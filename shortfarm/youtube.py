@@ -53,8 +53,9 @@ def upload(short: dict, cfg: dict) -> str:
     while resp is None:
         _, resp = req.next_chunk()
     vid = resp["id"]
+    now = datetime.now(timezone.utc)
     ledger.update_video(short["run_id"], youtube_id=vid, status="published",
-                        published_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+                        published_at=now.isoformat(timespec="seconds"), publish_slot=f"{now.hour:02d}h UTC")
     print(f"[upload] https://youtube.com/shorts/{vid}")
     return vid
 

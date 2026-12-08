@@ -19,6 +19,8 @@ def main() -> None:
         s.add_argument("--seed", type=int)
         s.add_argument("--count", type=int, default=1)
         s.add_argument("--config")
+        s.add_argument("--respect-cadence", action="store_true",
+                       help="ne publie que si le quota du jour (cadence.ramp) n'est pas atteint")
     st = sub.add_parser("stats", help="récupérer les statistiques YouTube")
     st.add_argument("--config")
     rp = sub.add_parser("report", help="résumé des performances par variable")
@@ -29,6 +31,13 @@ def main() -> None:
     if a.cmd in ("make", "publish"):
         from .pipeline import make_short
 
+        if a.cmd == "publish" and a.respect_cadence:
+            from .cadence import allowed_now
+
+            ok, why = allowed_now(cfg)
+            print(f"[cadence] {why}")
+            if not ok:
+                return
         ov = {k: getattr(a, k) for k in ("quiz_type", "n_questions", "sec_per_question", "hook_style")}
         for i in range(a.count):
             short = make_short(cfg, ov, None if a.seed is None else a.seed + i)

@@ -102,6 +102,7 @@ Ajoute un bloc dans `shortfarm/i18n.py`, copie `config/channel.yaml` avec `langu
 
 ## Prochaines étapes
 
+- Voix : désactivée pour l'instant (`tts.engine: none`) ; repasser à `edge` pour une voix neuronale gratuite.
 - Compilation longue hebdomadaire (« 100 Flags Quiz: Easy to Impossible ») dès ~20 Shorts.
 - Format « Guess the US state » (contours Natural Earth admin-1).
 - Rapport hebdo rédigé par Claude à partir de `strategy.report()`.

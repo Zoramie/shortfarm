@@ -90,7 +90,7 @@ def report(cfg: dict) -> str:
     if not rows:
         return "Pas encore assez de données (il faut des vidéos de plus de 48 h avec au moins 30 vues)."
     lines = [f"{len(rows)} vidéos mesurées."]
-    for dim in DIMENSIONS:
+    for dim in [*DIMENSIONS, "publish_slot"]:
         groups: dict[str, list[float]] = {}
         for r in rows:
             groups.setdefault(str(r.get(dim)), []).append(r["_reward"])
