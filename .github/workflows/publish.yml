@@ -1,0 +1,63 @@
+name: Publish Short
+
+on:
+  schedule:
+    # 2 Shorts/jour pour le public US : 14:00 et 20:00 UTC (= 15h et 21h à Paris en hiver)
+    - cron: "0 14 * * *"
+    - cron: "0 20 * * *"
+  workflow_dispatch:
+    inputs:
+      quiz_type:
+        description: "Forcer un type (flag, shape, capital, higher_lower, odd_one_out, flag_zoom). Vide = la stratégie choisit"
+        required: false
+      dry_run:
+        description: "Fabriquer sans publier"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shortfarm-data
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install system deps
+        run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg espeak-ng
+      - run: pip install -r requirements.txt
+      - name: Make (and publish) a Short
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          ARGS=""
+          if [ -n "${{ inputs.quiz_type }}" ]; then ARGS="--type ${{ inputs.quiz_type }}"; fi
+          if [ -z "$YT_REFRESH_TOKEN" ] || [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "Pas de publication (identifiants YouTube absents ou dry run) : fabrication seule"
+            python -m shortfarm make $ARGS
+          else
+            python -m shortfarm publish $ARGS
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ github.run_id }}
+          path: out/*/short.mp4
+          retention-days: 14
+      - name: Commit ledger
+        run: |
+          git config user.name "shortfarm-bot"
+          git config user.email "shortfarm-bot@users.noreply.github.com"
+          git add data/videos.csv
+          git diff --cached --quiet || (git commit -m "ledger: new short" && git pull --rebase && git push)

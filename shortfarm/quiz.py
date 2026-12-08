@@ -1,0 +1,213 @@
+"""Génération de quiz à partir des données ouvertes : chaque vidéo a des questions uniques."""
+from __future__ import annotations
+
+import hashlib
+import json
+import random
+from functools import lru_cache
+
+from PIL import Image
+
+from . import ledger
+from .config import DATA
+from .i18n import T, country_name
+
+EXCLUDED = {"PSE", "XKX", "TWN", "ESH"}
+
+QUIZ_TYPES = ["flag", "shape", "capital", "higher_lower", "odd_one_out", "flag_zoom"]
+
+# Bornes de rang d'obscurité par niveau (0 = pays le plus connu).
+TIERS = {
+    "easy": (0, 45),
+    "medium": (35, 95),
+    "hard": (80, 150),
+    "impossible": (140, 400),
+}
+
+
+@lru_cache(maxsize=1)
+def countries() -> list[dict]:
+    data = json.loads((DATA / "countries.json").read_text(encoding="utf-8"))
+    # On écarte les territoires contestés : pas de polémique, pas de signalements.
+    data = [c for c in data if c["cca3"] not in EXCLUDED]
+    return sorted(data, key=lambda c: c["obscurity"])
+
+
+@lru_cache(maxsize=1)
+def shapes() -> dict:
+    return json.loads((DATA / "shapes.json").read_text(encoding="utf-8"))
+
+
+@lru_cache(maxsize=256)
+def flag_signature(code: str) -> tuple:
+    im = Image.open(DATA / "flags" / f"{code.lower()}.png").convert("RGB").resize((6, 4))
+    return tuple(im.tobytes())
+
+
+def _flag_distance(a: str, b: str) -> float:
+    sa, sb = flag_signature(a), flag_signature(b)
+    return sum((x - y) ** 2 for x, y in zip(sa, sb)) ** 0.5
+
+
+def tier_plan(n: int) -> list[str]:
+    """Difficulté croissante, dernière question « impossible »."""
+    plan = []
+    for i in range(n - 1):
+        f = i / max(1, n - 2)
+        plan.append("easy" if f < 0.34 else "medium" if f < 0.7 else "hard")
+    plan.append("impossible")
+    return plan
+
+
+def _pool(tier: str, exclude: set[str], need_shape: bool = False) -> list[dict]:
+    lo, hi = TIERS[tier]
+    cs = countries()[lo:hi]
+    return [c for c in cs if c["cca2"] not in exclude and (c["has_shape"] or not need_shape)]
+
+
+def _recent_answers(qtype: str, lookback: int = 40) -> set[str]:
+    used: set[str] = set()
+    for v in ledger.videos()[-lookback:]:
+        if v.get("quiz_type") == qtype and v.get("answers"):
+            used.update(v["answers"].split("|"))
+    return used
+
+
+def _distractors(ans: dict, k: int, tier: str, rnd: random.Random, by: str = "region") -> list[dict]:
+    cands = [c for c in countries() if c["cca2"] != ans["cca2"]]
+    if by == "flag":
+        cands.sort(key=lambda c: _flag_distance(ans["cca2"], c["cca2"]))
+        top = cands[: {"easy": 40, "medium": 14, "hard": 8, "impossible": 5}[tier]]
+        if tier == "easy":
+            top = [c for c in top if c["obscurity"] < countries()[90]["obscurity"]] or top
+        return rnd.sample(top, k)
+    same = [c for c in cands if c["subregion"] == ans["subregion"]]
+    region = [c for c in cands if c["region"] == ans["region"]]
+    if tier in ("hard", "impossible") and len(same) >= k:
+        return rnd.sample(same, k)
+    pool = region if len(region) >= k and tier != "easy" else cands[:120]
+    return rnd.sample(pool, k)
+
+
+def _mc(ans_label: str, wrong: list[str], rnd: random.Random) -> tuple[list[str], int]:
+    opts = wrong + [ans_label]
+    rnd.shuffle(opts)
+    return opts, opts.index(ans_label)
+
+
+def _fmt_num(n: float) -> str:
+    if n >= 1e9:
+        return f"{n / 1e9:.1f}B"
+    if n >= 1e6:
+        return f"{n / 1e6:.1f}M"
+    if n >= 1e3:
+        return f"{n / 1e3:.0f}K"
+    return f"{n:.0f}"
+
+
+def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lang: str) -> dict:
+    tr = T(lang)
+    name = lambda c: country_name(c, lang)  # noqa: E731
+
+    if qtype in ("flag", "shape", "flag_zoom"):
+        pool = _pool(tier, used, need_shape=qtype == "shape")
+        ans = rnd.choice(pool)
+        wrong = _distractors(ans, 3, tier, rnd, by="flag" if qtype != "shape" else "region")
+        opts, idx = _mc(name(ans), [name(c) for c in wrong], rnd)
+        key = {"flag": "q_flag", "shape": "q_shape", "flag_zoom": "q_zoom"}[qtype]
+        return {
+            "type": qtype, "tier": tier, "ids": [ans["cca2"]], "answer_code": ans["cca2"],
+            "prompt": tr[key], "voice_q": tr[key + "_voice"], "voice_a": tr["a_country"].format(name(ans)),
+            "visual": {"kind": "shape" if qtype == "shape" else qtype, "code": ans["cca2"],
+                       "zoom_seed": rnd.random()},
+            "options": opts, "answer": idx, "note": "",
+        }
+
+    if qtype == "capital":
+        pool = [c for c in _pool(tier, used) if c["capital"]]
+        ans = rnd.choice(pool)
+        wrong = [c for c in _distractors(ans, 6, tier, rnd) if c["capital"] and c["capital"] != ans["capital"]][:3]
+        opts, idx = _mc(ans["capital"], [c["capital"] for c in wrong], rnd)
+        return {
+            "type": qtype, "tier": tier, "ids": [ans["cca2"]], "answer_code": ans["cca2"],
+            "prompt": tr["q_capital"].format(name(ans)),
+            "voice_q": tr["q_capital_voice"].format(name(ans)),
+            "voice_a": tr["a_plain"].format(ans["capital"]),
+            "visual": {"kind": "flag_label", "code": ans["cca2"], "label": name(ans)},
+            "options": opts, "answer": idx, "note": "",
+        }
+
+    if qtype == "higher_lower":
+        metric = rnd.choice(["population", "area_km2"])
+        pool = _pool(tier, used)
+        for _ in range(200):
+            a, b = rnd.sample(pool, 2)
+            va, vb = a[metric], b[metric]
+            if min(va, vb) <= 0:
+                continue
+            ratio = max(va, vb) / min(va, vb)
+            lo, hi = {"easy": (3, 1e9), "medium": (1.6, 6), "hard": (1.15, 2.2), "impossible": (1.0, 1.3)}[tier]
+            if lo <= ratio <= hi:
+                break
+        idx = 0 if a[metric] > b[metric] else 1
+        unit = " km²" if metric == "area_km2" else ""
+        q = tr["q_more_people"] if metric == "population" else tr["q_bigger"]
+        win = a if idx == 0 else b
+        return {
+            "type": qtype, "tier": tier, "ids": sorted([a["cca2"], b["cca2"]]), "answer_code": win["cca2"],
+            "prompt": q, "voice_q": q, "voice_a": tr["a_plain"].format(name(win)),
+            "visual": {"kind": "pair", "codes": [a["cca2"], b["cca2"]],
+                       "values": [_fmt_num(a[metric]) + unit, _fmt_num(b[metric]) + unit]},
+            "options": [name(a), name(b)], "answer": idx,
+            "note": tr["src_pop"] if metric == "population" else tr["src_area"],
+        }
+
+    if qtype == "odd_one_out":
+        regions = ["Europe", "Africa", "Asia", "Americas", "Oceania"]
+        for _ in range(100):
+            reg = rnd.choice(regions)
+            pool = _pool(tier if tier != "impossible" else "hard", used)
+            inside = [c for c in pool if c["region"] == reg]
+            outside = [c for c in pool if c["region"] != reg]
+            if len(inside) >= 3 and outside:
+                break
+        three = rnd.sample(inside, 3)
+        odd = rnd.choice(outside)
+        group = three + [odd]
+        rnd.shuffle(group)
+        idx = group.index(odd)
+        return {
+            "type": qtype, "tier": tier, "ids": sorted(c["cca2"] for c in group), "answer_code": odd["cca2"],
+            "prompt": tr["q_odd"].format(tr["region_" + reg]),
+            "voice_q": tr["q_odd"].format(tr["region_" + reg]),
+            "voice_a": tr["a_odd"].format(name(odd), tr["region_" + odd["region"]]),
+            "visual": {"kind": "grid", "codes": [c["cca2"] for c in group]},
+            "options": [name(c) for c in group], "answer": idx, "note": "",
+        }
+
+    raise ValueError(qtype)
+
+
+def quiz_hash(questions: list[dict]) -> str:
+    key = "|".join(f"{q['type']}:{','.join(q['ids'])}" for q in questions)
+    return hashlib.sha1(key.encode()).hexdigest()[:16]
+
+
+def build_quiz(qtype: str, n_questions: int, lang: str, seed: int, mixed: bool = False) -> dict:
+    """Construit un quiz unique. `mixed` = types variés dans la même vidéo."""
+    rnd = random.Random(seed)
+    seen_hashes = {v.get("quiz_hash") for v in ledger.videos()}
+    for attempt in range(20):
+        used = set(_recent_answers(qtype))
+        questions = []
+        for tier in tier_plan(n_questions):
+            t = rnd.choice(QUIZ_TYPES) if mixed else qtype
+            q = make_question(t, tier, rnd, used, lang)
+            used.update(q["ids"])
+            questions.append(q)
+        h = quiz_hash(questions)
+        if h not in seen_hashes:
+            return {"type": "mixed" if mixed else qtype, "lang": lang, "seed": seed,
+                    "questions": questions, "hash": h}
+        rnd = random.Random(seed + attempt + 1)
+    raise RuntimeError("Impossible de générer un quiz inédit")

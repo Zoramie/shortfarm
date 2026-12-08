@@ -1,0 +1,43 @@
+# Configuration de la chaîne. Cloner ce fichier pour lancer une chaîne dans une autre langue
+# (SHORTFARM_CONFIG=config/channel_fr.yaml).
+channel:
+  name: "Quiz Planet"
+  language: "en"            # en | fr (ajouter d'autres langues dans shortfarm/i18n.py)
+  default_tags: ["quiz", "geography", "trivia", "shorts"]
+  category_id: "27"         # 27 = Education
+  privacy: "public"         # public | unlisted | private
+  made_for_kids: false
+  contains_synthetic_media: false   # TTS sur graphiques animés : pas de déclaration requise
+
+# Ce que la boucle d'auto-amélioration a le droit de faire varier.
+strategy:
+  quiz_types: ["flag", "shape", "capital", "higher_lower", "odd_one_out", "flag_zoom"]
+  n_questions: [6, 8, 10]
+  sec_per_question: [3.0, 3.5, 4.0]
+  hook_styles: ["percent", "challenge", "speed", "levels"]
+  max_type_share: 0.4       # un format ne dépasse jamais 40 % des 10 dernières vidéos
+  epsilon: 0.25             # part d'exploration une fois qu'on a des données
+  min_samples: 3            # mesures minimum avant de faire confiance à une valeur
+  min_age_hours: 48         # on ne juge une vidéo qu'après 48 h
+
+render:
+  sec_per_question: 3.5     # écrasé par la stratégie
+  reveal_seconds: 1.3
+  hook_seconds: 1.6
+  end_seconds: 2.4
+  loop_fade: 0.4
+  preset: "medium"
+
+tts:
+  engine: "edge"            # edge (gratuit, neuronal) | elevenlabs | espeak (hors-ligne) | none
+  edge_voice: "en-US-AndrewNeural"
+  edge_rate: "+8%"
+  elevenlabs_voice_id: ""
+
+music:
+  dir: "assets/music"       # pistes .mp3 libres de droits (YouTube Audio Library, etc.)
+  volume: 0.10
+
+llm:
+  enabled: true             # titres/descriptions réécrits par Claude si ANTHROPIC_API_KEY est fournie
+  model: "claude-sonnet-5-5"

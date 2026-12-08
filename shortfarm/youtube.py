@@ -1,0 +1,104 @@
+"""Publication (YouTube Data API v3) et collecte des statistiques (Data API + YouTube Analytics API v2)."""
+from __future__ import annotations
+
+from datetime import date, datetime, timedelta, timezone
+
+from . import ledger
+from .config import env
+
+SCOPES = [
+    "https://www.googleapis.com/auth/youtube.upload",
+    "https://www.googleapis.com/auth/youtube.readonly",
+    "https://www.googleapis.com/auth/yt-analytics.readonly",
+]
+
+
+def credentials():
+    from google.oauth2.credentials import Credentials
+
+    return Credentials(
+        token=None,
+        refresh_token=env("YT_REFRESH_TOKEN"),
+        token_uri="https://oauth2.googleapis.com/token",
+        client_id=env("YT_CLIENT_ID"),
+        client_secret=env("YT_CLIENT_SECRET"),
+        scopes=SCOPES,
+    )
+
+
+def upload(short: dict, cfg: dict) -> str:
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+
+    ch = cfg["channel"]
+    yt = build("youtube", "v3", credentials=credentials(), cache_discovery=False)
+    body = {
+        "snippet": {
+            "title": short["meta"]["title"],
+            "description": short["meta"]["description"],
+            "tags": short["meta"]["tags"],
+            "categoryId": str(ch["category_id"]),
+            "defaultLanguage": ch["language"],
+            "defaultAudioLanguage": ch["language"],
+        },
+        "status": {
+            "privacyStatus": ch["privacy"],
+            "selfDeclaredMadeForKids": bool(ch["made_for_kids"]),
+            "containsSyntheticMedia": bool(ch.get("contains_synthetic_media", False)),
+        },
+    }
+    media = MediaFileUpload(str(short["path"]), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
+    req = yt.videos().insert(part="snippet,status", body=body, media_body=media)
+    resp = None
+    while resp is None:
+        _, resp = req.next_chunk()
+    vid = resp["id"]
+    ledger.update_video(short["run_id"], youtube_id=vid, status="published",
+                        published_at=datetime.now(timezone.utc).isoformat(timespec="seconds"))
+    print(f"[upload] https://youtube.com/shorts/{vid}")
+    return vid
+
+
+def fetch_stats(days_back: int = 60) -> int:
+    """Ajoute une ligne de stats par vidéo publiée (vues, likes, commentaires, rétention...)."""
+    from googleapiclient.discovery import build
+
+    creds = credentials()
+    ids = [v["youtube_id"] for v in ledger.videos() if v.get("youtube_id")]
+    if not ids:
+        print("[stats] aucune vidéo publiée")
+        return 0
+    yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
+    yta = build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False)
+
+    basic = {}
+    for i in range(0, len(ids), 50):
+        r = yt.videos().list(part="statistics", id=",".join(ids[i:i + 50])).execute()
+        for it in r.get("items", []):
+            basic[it["id"]] = it["statistics"]
+
+    adv = {}
+    start = (date.today() - timedelta(days=days_back)).isoformat()
+    for i in range(0, len(ids), 200):
+        try:
+            r = yta.reports().query(
+                ids="channel==MINE", startDate=start, endDate=date.today().isoformat(),
+                metrics="views,averageViewDuration,averageViewPercentage,subscribersGained,shares",
+                dimensions="video", filters="video==" + ",".join(ids[i:i + 200]), maxResults=200,
+            ).execute()
+            for row in r.get("rows", []):
+                adv[row[0]] = row[1:]
+        except Exception as e:
+            print(f"[stats] Analytics indisponible pour ce lot : {e}")
+
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for vid in ids:
+        b, a = basic.get(vid, {}), adv.get(vid)
+        ledger.log_stat({
+            "fetched_at": now, "youtube_id": vid,
+            "views": b.get("viewCount", 0), "likes": b.get("likeCount", 0), "comments": b.get("commentCount", 0),
+            "avg_view_duration_s": a[1] if a else "", "avg_view_pct": a[2] if a else "",
+            "subs_gained": a[3] if a else "", "shares": a[4] if a else "",
+        })
+    print(f"[stats] {len(ids)} vidéos mises à jour")
+    return len(ids)

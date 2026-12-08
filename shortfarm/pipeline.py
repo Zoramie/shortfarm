@@ -1,0 +1,76 @@
+"""Orchestration : stratégie -> quiz -> voix + sons -> rendu -> métadonnées -> journal."""
+from __future__ import annotations
+
+import json
+import random
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+from . import audio, ledger, strategy
+from .config import OUT, ROOT
+from .metadata import make_hook, make_metadata
+from .quiz import build_quiz
+from .render import Renderer, timeline
+from .tts import SR, speak
+
+
+def make_short(cfg: dict, overrides: dict | None = None, seed: int | None = None) -> dict:
+    seed = seed if seed is not None else int(time.time())
+    rnd = random.Random(seed)
+    pick = strategy.choose(cfg, seed)
+    pick.update({k: v for k, v in (overrides or {}).items() if v is not None})
+    cfg = json.loads(json.dumps(cfg))  # copie
+    cfg["render"]["sec_per_question"] = float(pick["sec_per_question"])
+    lang = cfg["channel"]["language"]
+
+    run_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + f"-{seed % 10000:04d}"
+    work = OUT / run_id
+    work.mkdir(parents=True, exist_ok=True)
+
+    quiz = build_quiz(pick["quiz_type"], int(pick["n_questions"]), lang, seed, mixed=pick["quiz_type"] == "mixed")
+    hook = make_hook(pick["hook_style"], len(quiz["questions"]), cfg["render"]["sec_per_question"], rnd)
+
+    # Voix : question + réponse pour chaque item
+    cache = ROOT / ".cache" / "tts"
+    voices = []
+    for q in quiz["questions"]:
+        vq, va = speak(q["voice_q"], cfg, cache), speak(q["voice_a"], cfg, cache)
+        voices.append((vq, va))
+    lens = [((len(a) / SR) if a is not None else 0, (len(b) / SR) if b is not None else 0) for a, b in voices]
+    segs, total = timeline(quiz, cfg, lens)
+
+    mix = audio.Mixer(total)
+    for seg, (vq, va) in zip(segs, voices):
+        mix.add(audio.whoosh(), seg.start, 0.8)
+        mix.add(vq, seg.start + 0.15, 1.0, is_voice=True)
+        n_ticks = int(seg.q_len)
+        for k in range(n_ticks):
+            at = seg.start + seg.q_len - (n_ticks - k)
+            mix.add(audio.tick(strong=k >= n_ticks - 3), at)
+        reveal = seg.start + seg.q_len
+        mix.add(audio.ding(), reveal, 0.9)
+        mix.add(va, reveal + 0.12, 1.0, is_voice=True)
+    mix.add(audio.jingle(), segs[-1].start, 0.8)
+    mix.add_music(ROOT / cfg["music"]["dir"], cfg["music"]["volume"], seed)
+    wav = mix.write(work / "audio.wav", total)
+
+    video = work / "short.mp4"
+    Renderer(quiz, cfg, hook, segs, total).render(wav, video)
+
+    episode = sum(1 for v in ledger.videos() if v.get("quiz_type") == quiz["type"]) + 1
+    meta = make_metadata(quiz, hook, cfg, episode, rnd)
+    (work / "quiz.json").write_text(json.dumps({"pick": pick, "quiz": quiz, "meta": meta}, indent=1,
+                                               ensure_ascii=False), encoding="utf-8")
+    row = {
+        "run_id": run_id, "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "status": "rendered", "lang": lang, "quiz_type": quiz["type"], "n_questions": len(quiz["questions"]),
+        "sec_per_question": cfg["render"]["sec_per_question"], "hook_style": pick["hook_style"], "hook": hook,
+        "title": meta["title"], "description": meta["description"], "tags": "|".join(meta["tags"]),
+        "duration_s": round(total, 2), "quiz_hash": quiz["hash"],
+        "answers": "|".join(q["answer_code"] for q in quiz["questions"]),
+        "tts_engine": cfg["tts"]["engine"], "file": str(video.relative_to(ROOT)),
+    }
+    ledger.log_video(row)
+    print(f"[make] {video} ({total:.1f}s) — {meta['title']} — choix: {pick}")
+    return {**row, "path": Path(video), "meta": meta}

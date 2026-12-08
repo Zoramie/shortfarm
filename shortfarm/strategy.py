@@ -1,0 +1,99 @@
+"""Boucle d'auto-amélioration : choisit les paramètres du prochain Short d'après les performances passées.
+
+Bandit epsilon-greedy factorisé : chaque variable (type de quiz, nb de questions, durée par question,
+style d'accroche) est choisie indépendamment, en exploitant la meilleure valeur observée la plupart du
+temps et en explorant le reste du temps. Récompense = rétention moyenne (%) normalisée par la médiane de
+la chaîne, plus un bonus d'engagement (commentaires/vue, le signal « je commente mon score »).
+"""
+from __future__ import annotations
+
+import random
+import statistics
+from datetime import datetime, timezone
+
+from . import ledger
+
+DIMENSIONS = {
+    "quiz_type": "quiz_types",
+    "n_questions": "n_questions",
+    "sec_per_question": "sec_per_question",
+    "hook_style": "hook_styles",
+}
+
+
+def _age_hours(iso: str) -> float:
+    try:
+        dt = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    except ValueError:
+        return 0
+    return (datetime.now(timezone.utc) - dt).total_seconds() / 3600
+
+
+def scored_videos(min_age_hours: float) -> list[dict]:
+    st = ledger.latest_stats()
+    rows = []
+    for v in ledger.videos():
+        s = st.get(v.get("youtube_id") or "")
+        if not s or _age_hours(v.get("published_at") or "") < min_age_hours:
+            continue
+        views = float(s.get("views") or 0)
+        if views < 30:
+            continue
+        rows.append({**v, "_pct": float(s.get("avg_view_pct") or 0),
+                     "_cpv": float(s.get("comments") or 0) / max(views, 1), "_views": views})
+    if not rows:
+        return []
+    med_pct = statistics.median(r["_pct"] for r in rows) or 1
+    med_cpv = statistics.median(r["_cpv"] for r in rows) or 1e-4
+    for r in rows:
+        r["_reward"] = 0.75 * r["_pct"] / med_pct + 0.25 * min(r["_cpv"] / med_cpv, 4)
+    return rows
+
+
+def choose(cfg: dict, seed: int | None = None) -> dict:
+    s = cfg["strategy"]
+    rnd = random.Random(seed)
+    rows = scored_videos(s.get("min_age_hours", 48))
+    last10 = [v.get("quiz_type") for v in ledger.videos()[-10:]]
+    recent_types = last10[-2:]
+    max_share = s.get("max_type_share", 0.4)
+    pick: dict = {"explored": []}
+
+    for dim, key in DIMENSIONS.items():
+        options = list(s[key])
+        if dim == "quiz_type":  # jamais 3 fois le même format d'affilée (anti « gabarit »)
+            if len(recent_types) == 2 and recent_types[0] == recent_types[1] and len(options) > 1:
+                options = [o for o in options if str(o) != recent_types[0]]
+            # aucun format ne dépasse max_type_share des 10 dernières vidéos : rotation garantie
+            capped = [o for o in options if last10.count(str(o)) < max_share * 10]
+            options = capped or options
+        means = {}
+        for o in options:
+            rs = [r["_reward"] for r in rows if str(r.get(dim)) == str(o)]
+            if len(rs) >= s.get("min_samples", 3):
+                means[o] = statistics.mean(rs)
+        untested = [o for o in options if o not in means]
+        if untested and (not means or rnd.random() < 0.6):
+            pick[dim] = rnd.choice(untested)
+            pick["explored"].append(dim)
+        elif means and rnd.random() > s.get("epsilon", 0.25):
+            pick[dim] = max(means, key=means.get)
+        else:
+            pick[dim] = rnd.choice(options)
+            pick["explored"].append(dim)
+    return pick
+
+
+def report(cfg: dict) -> str:
+    """Résumé lisible des performances par variable (utilisé dans les logs et le rapport hebdo)."""
+    rows = scored_videos(cfg["strategy"].get("min_age_hours", 48))
+    if not rows:
+        return "Pas encore assez de données (il faut des vidéos de plus de 48 h avec au moins 30 vues)."
+    lines = [f"{len(rows)} vidéos mesurées."]
+    for dim in DIMENSIONS:
+        groups: dict[str, list[float]] = {}
+        for r in rows:
+            groups.setdefault(str(r.get(dim)), []).append(r["_reward"])
+        ranked = sorted(groups.items(), key=lambda kv: -statistics.mean(kv[1]))
+        lines.append(f"- {dim} : " + ", ".join(f"{k} ({statistics.mean(v):.2f}, n={len(v)})" for k, v in ranked))
+    return "\n".join(lines)
