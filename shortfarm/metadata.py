@@ -43,8 +43,8 @@ def make_metadata(quiz: dict, hook: str, cfg: dict, episode: int, rnd: random.Ra
     s = cfg["render"]["sec_per_question"]
     topic, tags = TOPIC.get(quiz["type"], TOPIC["mixed"])
     title = rnd.choice(TITLE_TEMPLATES).format(topic=topic, n=n, s=int(round(s)), k=episode)
-    answers_hint = ", ".join(sorted({q["tier"] for q in quiz["questions"]}))
-    desc = (f"{hook}! {n} questions from easy to impossible ({answers_hint}). "
+    hook_txt = hook if hook.rstrip()[-1:] in "!?." else hook + "!"
+    desc = (f"{hook_txt} {n} questions, from easy to impossible. "
             f"Comment your score below 👇\n\n"
             f"Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.\n\n"
             f"#shorts #quiz #geography")
