@@ -1,0 +1,6 @@
+run_id,created_at,status,youtube_id,lang,quiz_type,n_questions,sec_per_question,hook_style,hook,title,description,tags,duration_s,quiz_hash,answers,tts_engine,publish_slot,published_at,file
+20261208-131509-5709,2026-12-08T13:15:48+00:00,rendered,,en,odd_one_out,6,3.0,challenge,Beat my score: 6/6,Odd One Out: Countries – Only Geniuses Get 6/6 🧠,"Beat my score: 6/6! 6 questions from easy to impossible (easy, hard, impossible, medium). Comment your score below 👇
+
+Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
+
+#shorts #quiz #geography",odd one out|flags|continents|quiz|geography|trivia|shorts,31.8,3c42615ecee3c5b8,AO|UA|DZ|BA|MN|LT,none,,,out/20261208-131509-5709/short.mp4
