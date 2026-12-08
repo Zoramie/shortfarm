@@ -49,6 +49,9 @@ jobs:
         run: |
           ARGS=""
           if [ -n "${{ inputs.quiz_type }}" ]; then ARGS="--type ${{ inputs.quiz_type }}"; fi
+          if [ -z "$YT_REFRESH_TOKEN" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "Identifiants YouTube absents : rien à faire sur ce créneau"; exit 0
+          fi
           if [ -z "$YT_REFRESH_TOKEN" ] || [ "${{ inputs.dry_run }}" = "true" ]; then
             echo "Pas de publication (identifiants YouTube absents ou dry run) : fabrication seule"
             python -m shortfarm make $ARGS
