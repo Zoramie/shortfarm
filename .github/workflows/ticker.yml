@@ -1,0 +1,53 @@
+name: Ticker
+
+# Les cron GitHub arrivent avec des heures de retard (ou pas du tout).
+# Ce job tourne ~5 h 40, vérifie la cadence toutes les 20 min et lance publish.yml
+# quand c'est le moment, puis se relance lui-même. Gratuit sur un dépôt public.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 */4 * * *"   # filet de sécurité si la chaîne s'interrompt
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: ticker
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyyaml
+      - name: Boucle
+        run: |
+          for i in $(seq 1 17); do
+            git pull -q --rebase origin main || true
+            if python -c "
+          import sys
+          from shortfarm.config import load_config
+          from shortfarm.cadence import allowed_now
+          ok, why = allowed_now(load_config())
+          print('[ticker]', why)
+          sys.exit(0 if ok else 1)
+          "; then
+              running=$(gh api "repos/${{ github.repository }}/actions/workflows/publish.yml/runs?status=in_progress" --jq '.total_count')
+              queued=$(gh api "repos/${{ github.repository }}/actions/workflows/publish.yml/runs?status=queued" --jq '.total_count')
+              if [ "$running" = "0" ] && [ "$queued" = "0" ]; then
+                gh api -X POST "repos/${{ github.repository }}/actions/workflows/publish.yml/dispatches" -f ref=main && echo "[ticker] publish lancé"
+              fi
+            fi
+            [ "$i" -lt 17 ] && sleep 1200
+          done
+      - name: Relance
+        if: always()
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/ticker.yml/dispatches" -f ref=main
