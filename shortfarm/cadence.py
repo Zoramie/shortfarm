@@ -32,15 +32,24 @@ def active_slots(cfg: dict, limit: int) -> list[int]:
 
 
 def allowed_now(cfg: dict) -> tuple[bool, str]:
+    """Décide si ce run planifié publie.
+
+    Les cron GitHub arrivent souvent avec plusieurs heures de retard : on ne se fie
+    donc pas à l'heure du run. Règle : au plus `limit` Shorts sur 24 h glissantes,
+    espacés d'au moins 0.75 x (24 h / limit), et rien pendant les heures creuses US.
+    """
     now = datetime.now(timezone.utc)
-    today = now.date().isoformat()
-    done = sum(1 for v in ledger.videos() if (v.get("published_at") or "").startswith(today))
     limit = daily_limit(cfg, now)
-    active = active_slots(cfg, limit)
-    past = [s for s in cfg["cadence"]["slots_utc"] if s <= now.hour]
-    slot = max(past) if past else None
-    if done >= limit:
-        return False, f"{done}/{limit} Shorts déjà publiés aujourd'hui"
-    if slot not in active:
-        return False, f"créneau {slot}h UTC inactif aujourd'hui (actifs : {active})"
-    return True, f"{done}/{limit} publiés, créneau {slot}h UTC actif"
+    quiet = cfg["cadence"].get("quiet_hours_utc", [])
+    if now.hour in quiet:
+        return False, f"heure creuse ({now.hour}h UTC)"
+    times = sorted(datetime.fromisoformat(v["published_at"])
+                   for v in ledger.videos() if v.get("published_at"))
+    last24 = [t for t in times if (now - t).total_seconds() < 86400]
+    if len(last24) >= limit:
+        return False, f"{len(last24)}/{limit} Shorts publiés sur les dernières 24 h"
+    gap_h = 0.75 * 24 / limit
+    if times and (now - times[-1]).total_seconds() < gap_h * 3600:
+        since = (now - times[-1]).total_seconds() / 3600
+        return False, f"dernier Short il y a {since:.1f} h (< {gap_h:.1f} h)"
+    return True, f"{len(last24)}/{limit} sur 24 h, on publie"
