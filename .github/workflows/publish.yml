@@ -1,4 +1,4 @@
-name: Publish Short  # crons actives par le compte proprietaire
+name: Publish Short  # crons actives par le compte proprietaire (horaire)
 
 on:
   schedule:
