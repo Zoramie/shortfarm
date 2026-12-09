@@ -24,12 +24,11 @@ strategy:
 # Quota YouTube : 10 000 unités/jour, un upload = 1 600 -> 6 max ; on plafonne à 5 pour garder de la marge.
 cadence:
   ramp:                     # [jours depuis la 1re publication, Shorts max par jour]
-    - [0, 3]
-    - [7, 4]
-    - [21, 5]
+    - [0, 5]                # carte blanche (9 déc.) : 5/jour d'emblée, plafond quota API = 6
   max_per_day: 5
-  slots_utc: [13, 15, 17, 19, 21, 23]   # doit correspondre aux cron de publish.yml
-  quiet_hours_utc: [7, 8, 9, 10, 11]     # 2h-7h heure de l'Est : on ne publie pas
+  slots_utc: [13, 15, 17, 19, 21, 23]   # indicatif ; publish.yml tourne toutes les heures
+  quiet_hours_utc: []                     # pas d'heures creuses : le flux Shorts est mondial
+  min_gap_factor: 0.5                     # écart mini = 0.5 x 24 h / limite (2.4 h à 5/jour)
 
 render:
   sec_per_question: 3.5     # écrasé par la stratégie

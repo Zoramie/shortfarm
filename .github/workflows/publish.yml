@@ -2,14 +2,9 @@ name: Publish Short  # crons actives par le compte proprietaire
 
 on:
   schedule:
-    # 6 créneaux calés sur le public US (heure de l'Est = UTC-5) ; la cadence (config) décide
-    # combien sont réellement utilisés chaque jour (3 au début, puis 4, puis 5).
-    - cron: "7 13 * * *"
-    - cron: "7 15 * * *"
-    - cron: "7 17 * * *"
-    - cron: "7 19 * * *"
-    - cron: "7 21 * * *"
-    - cron: "7 23 * * *"
+    # Toutes les heures : GitHub retarde souvent les cron, la cadence (shortfarm/cadence.py)
+    # décide si ce run publie (max N sur 24 h glissantes, écart minimum).
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       quiz_type:

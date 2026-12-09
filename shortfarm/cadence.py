@@ -36,7 +36,7 @@ def allowed_now(cfg: dict) -> tuple[bool, str]:
 
     Les cron GitHub arrivent souvent avec plusieurs heures de retard : on ne se fie
     donc pas à l'heure du run. Règle : au plus `limit` Shorts sur 24 h glissantes,
-    espacés d'au moins 0.75 x (24 h / limit), et rien pendant les heures creuses US.
+    espacés d'au moins min_gap_factor x (24 h / limit).
     """
     now = datetime.now(timezone.utc)
     limit = daily_limit(cfg, now)
@@ -48,7 +48,7 @@ def allowed_now(cfg: dict) -> tuple[bool, str]:
     last24 = [t for t in times if (now - t).total_seconds() < 86400]
     if len(last24) >= limit:
         return False, f"{len(last24)}/{limit} Shorts publiés sur les dernières 24 h"
-    gap_h = 0.75 * 24 / limit
+    gap_h = cfg["cadence"].get("min_gap_factor", 0.5) * 24 / limit
     if times and (now - times[-1]).total_seconds() < gap_h * 3600:
         since = (now - times[-1]).total_seconds() / 3600
         return False, f"dernier Short il y a {since:.1f} h (< {gap_h:.1f} h)"
