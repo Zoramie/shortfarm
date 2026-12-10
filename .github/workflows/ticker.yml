@@ -46,7 +46,7 @@ jobs:
                 gh api -X POST "repos/${{ github.repository }}/actions/workflows/publish.yml/dispatches" -f ref=main && echo "[ticker] publish lancé"
               fi
             fi
-            [ "$i" -lt 17 ] && sleep 1200
+            [ "$i" -lt 17 ] && sleep 1200 || true
           done
       - name: Relance
         if: always()
