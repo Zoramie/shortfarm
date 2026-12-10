@@ -123,6 +123,25 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
             "options": opts, "answer": idx, "note": "",
         }
 
+    if qtype == "real_flag":
+        from .fakeflag import pick_mode
+
+        pool = _pool(tier, used)
+        for _ in range(30):
+            ans = rnd.choice(pool)
+            seed = round(rnd.random(), 4)
+            mode = pick_mode(ans["cca2"], tier, seed)
+            if mode:
+                break
+        real = rnd.randrange(2)
+        return {
+            "type": qtype, "tier": tier, "ids": [ans["cca2"]], "answer_code": ans["cca2"],
+            "prompt": tr["q_real"].format(name(ans)), "voice_q": tr["q_real"].format(name(ans)),
+            "voice_a": tr["a_plain"].format(tr["opt_ab"][real]),
+            "visual": {"kind": "duel", "code": ans["cca2"], "mode": mode, "seed": seed, "real": real},
+            "options": list(tr["opt_ab"]), "answer": real, "note": "",
+        }
+
     if qtype == "capital":
         pool = [c for c in _pool(tier, used) if c["capital"]]
         ans = rnd.choice(pool)

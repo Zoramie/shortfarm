@@ -89,6 +89,7 @@ def fetch_stats(days_back: int = 60) -> int:
             ).execute()
             for row in r.get("rows", []):
                 adv[row[0]] = row[1:]
+            print(f"[stats] Analytics : {len(r.get('rows', []))} vidéo(s) avec rétention")
         except Exception as e:
             print(f"[stats] Analytics indisponible pour ce lot : {e}")
 

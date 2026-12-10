@@ -22,7 +22,7 @@ TOP, BOTTOM = 210, 1480
 TYPE_ACCENT = {
     "flag": (255, 196, 0), "flag_zoom": (255, 120, 60), "shape": (0, 214, 170),
     "capital": (90, 170, 255), "higher_lower": (255, 80, 140), "odd_one_out": (170, 120, 255),
-    "mixed": (255, 196, 0),
+    "real_flag": (255, 70, 70), "mixed": (255, 196, 0),
 }
 TIER_COLOR = {"easy": (46, 204, 113), "medium": (241, 196, 15), "hard": (231, 76, 60), "impossible": (155, 89, 182)}
 GREEN, RED, WHITE, INK = (46, 204, 113), (231, 76, 60), (255, 255, 255), (20, 22, 40)
@@ -139,7 +139,17 @@ def bg_frame(accent: tuple, t: float) -> Image.Image:
 
 @lru_cache(maxsize=256)
 def flag_img(code: str, max_w: int, max_h: int, radius: int = 22, border: int = 6) -> Image.Image:
-    im = Image.open(DATA / "flags" / f"{code.lower()}.png").convert("RGBA")
+    return frame_img(Image.open(DATA / "flags" / f"{code.lower()}.png").convert("RGBA"), max_w, max_h, radius, border)
+
+
+@lru_cache(maxsize=32)
+def fake_flag_img(code: str, mode: str, seed: float, max_w: int, max_h: int) -> Image.Image:
+    from .fakeflag import fake_image
+
+    return frame_img(fake_image(code, mode, seed), max_w, max_h)
+
+
+def frame_img(im: Image.Image, max_w: int, max_h: int, radius: int = 22, border: int = 6) -> Image.Image:
     s = min(max_w / im.width, max_h / im.height)
     im = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
     framed = Image.new("RGBA", (im.width + 2 * border, im.height + 2 * border), (0, 0, 0, 0))
@@ -360,6 +370,38 @@ class Renderer:
             self.pair(canvas, q, t_in, revealed)
         elif v["kind"] == "grid":
             self.grid(canvas, q, t_in, revealed)
+        elif v["kind"] == "duel":
+            self.duel(canvas, q, t_in, revealed)
+
+    def duel(self, canvas, q, t_in, revealed):
+        """Deux drapeaux empilés : un vrai, un faux. Réponse A (haut) ou B (bas)."""
+        d = ImageDraw.Draw(canvas)
+        v = q["visual"]
+        ys = [810, 1230]
+        for k in range(2):
+            pop = ease_out_back((t_in - 0.12 * k) / 0.32)
+            is_real = k == v["real"]
+            img = flag_img(v["code"], 700, 340) if is_real else fake_flag_img(v["code"], v["mode"], v["seed"], 700, 340)
+            sc, alpha = pop, 1.0
+            if revealed is not None:
+                if is_real:
+                    sc *= 1 + 0.07 * math.sin(min(1, revealed / 0.35) * math.pi)
+                else:
+                    alpha = 0.45
+            cx = W / 2 - 30
+            paste_center(canvas, img, cx, ys[k], sc, alpha=alpha)
+            lx, ly = cx - img.width / 2 + 40, ys[k] - img.height / 2 + 40
+            d.ellipse((lx - 50, ly - 50, lx + 50, ly + 50), fill=(*self.accent, 255), outline=WHITE, width=6)
+            text_center(d, (lx, ly + 2), q["options"][k], font(56, "Black"), fill=INK)
+            if revealed is not None:
+                tag = self.tr["real"] if is_real else self.tr["fake"]
+                col = GREEN if is_real else RED
+                layer = Image.new("RGBA", (420, 130), (0, 0, 0, 0))
+                ld = ImageDraw.Draw(layer)
+                ld.rounded_rectangle((10, 10, 410, 120), 30, fill=(*col, 235), outline=WHITE, width=6)
+                text_center(ld, (210, 66), tag, font(72, "Black"))
+                layer = layer.rotate(-8 if is_real else 8, resample=Image.BICUBIC, expand=True)
+                paste_center(canvas, layer, cx, ys[k], ease_out_back(revealed / 0.3))
 
     def pair(self, canvas, q, t_in, revealed):
         d = ImageDraw.Draw(canvas)
@@ -418,10 +460,10 @@ class Renderer:
         self.header(d, seg.idx, q)
         self.prompt(d, q["prompt"])
         self.visual(canvas, q, t_in, frac, revealed)
-        if q["visual"]["kind"] not in ("pair", "grid"):
+        if q["visual"]["kind"] not in ("pair", "grid", "duel"):
             self.options(canvas, q, t_in, revealed)
         if revealed is None:
-            if q["visual"]["kind"] in ("pair", "grid"):
+            if q["visual"]["kind"] in ("pair", "grid", "duel"):
                 self.timer_small(canvas, 1 - frac, seg.q_len - t_in)
             else:
                 self.timer(canvas, 1 - frac, seg.q_len - t_in)
@@ -468,11 +510,18 @@ class Renderer:
         lines, f = wrap(self.tr["end_2"], W - 260, 70, max_lines=2)
         for k, line in enumerate(lines):
             text_center(d, (W / 2 - 30, 1080 + k * 80), line, f, fill=(*self.accent, 255), stroke=6)
-        # flèche vers les commentaires (qui sont à droite / en bas)
-        bob = 14 * math.sin(te * 8)
-        ax, ay = W / 2 - 30, 1290 + bob
-        d.polygon([(ax - 50, ay), (ax + 50, ay), (ax, ay + 70)], fill=WHITE)
-        d.rectangle((ax - 16, ay - 60, ax + 16, ay), fill=WHITE)
+        # bandeau « abonne-toi » (il faut 1 000 abonnés pour monétiser)
+        fl = ease_out_back((te - 0.35) / 0.35)
+        if fl > 0:
+            lines, f = wrap(self.tr["follow"], W - 300, 58, max_lines=2)
+            bh = int(f.size * 1.15 * len(lines) + 70)
+            layer = Image.new("RGBA", (W - 200, bh), (0, 0, 0, 0))
+            ld = ImageDraw.Draw(layer)
+            ld.rounded_rectangle((0, 0, W - 201, bh - 1), 36, fill=(*RED, 255), outline=WHITE, width=6)
+            for k, line in enumerate(lines):
+                text_center(ld, ((W - 200) / 2, 35 + f.size * 0.58 + k * f.size * 1.15), line, f)
+            pulse = 1 + 0.04 * math.sin(te * 6)
+            paste_center(canvas, shadowed(layer), W / 2 - 30, 1290, fl * pulse)
         text_center(d, (W / 2 - 30, 1440), self.tr["sources"], font(24, "Medium"), fill=(200, 200, 220))
         # boucle : fondu vers la première image
         lf = self.cfg["render"]["loop_fade"]

@@ -2,11 +2,12 @@
 
 Bandit epsilon-greedy factorisé : chaque variable (type de quiz, nb de questions, durée par question,
 style d'accroche) est choisie indépendamment, en exploitant la meilleure valeur observée la plupart du
-temps et en explorant le reste du temps. Récompense = rétention moyenne (%) normalisée par la médiane de
-la chaîne, plus un bonus d'engagement (commentaires/vue, le signal « je commente mon score »).
+temps et en explorant le reste du temps. Récompense : voir scored_videos (vues relatives,
+rétention, commentaires, abonnés).
 """
 from __future__ import annotations
 
+import math
 import random
 import statistics
 from datetime import datetime, timezone
@@ -29,24 +30,44 @@ def _age_hours(iso: str) -> float:
     return (datetime.now(timezone.utc) - dt).total_seconds() / 3600
 
 
+def _f(x) -> float | None:
+    try:
+        return float(x) if x not in (None, "") else None
+    except ValueError:
+        return None
+
+
 def scored_videos(min_age_hours: float) -> list[dict]:
+    """Note chaque vidéo assez ancienne, flops compris (un Short à 4 vues doit être puni).
+
+    Récompense = vues relatives à la médiane (échelle log, signal principal du flux Shorts)
+    + rétention relative quand YouTube Analytics la fournit + commentaires/vue + abonnés/vue.
+    """
     st = ledger.latest_stats()
     rows = []
     for v in ledger.videos():
         s = st.get(v.get("youtube_id") or "")
         if not s or _age_hours(v.get("published_at") or "") < min_age_hours:
             continue
-        views = float(s.get("views") or 0)
-        if views < 30:
-            continue
-        rows.append({**v, "_pct": float(s.get("avg_view_pct") or 0),
-                     "_cpv": float(s.get("comments") or 0) / max(views, 1), "_views": views})
+        views = _f(s.get("views")) or 0.0
+        rows.append({**v, "_views": views, "_pct": _f(s.get("avg_view_pct")),
+                     "_cpv": (_f(s.get("comments")) or 0) / max(views, 1),
+                     "_spv": (_f(s.get("subs_gained")) or 0) / max(views, 1)})
     if not rows:
         return []
-    med_pct = statistics.median(r["_pct"] for r in rows) or 1
-    med_cpv = statistics.median(r["_cpv"] for r in rows) or 1e-4
+    med_lv = statistics.median(math.log1p(r["_views"]) for r in rows) or 1
+    pcts = [r["_pct"] for r in rows if r["_pct"]]
+    med_pct = statistics.median(pcts) if pcts else None
+    med_cpv = statistics.median(r["_cpv"] for r in rows) or 1e-3
+    med_spv = statistics.median(r["_spv"] for r in rows) or 5e-4
     for r in rows:
-        r["_reward"] = 0.75 * r["_pct"] / med_pct + 0.25 * min(r["_cpv"] / med_cpv, 4)
+        v_term = math.log1p(r["_views"]) / med_lv
+        c_term = min(r["_cpv"] / med_cpv, 3)
+        s_term = min(r["_spv"] / med_spv, 3)
+        if med_pct and r["_pct"]:
+            r["_reward"] = 0.5 * v_term + 0.3 * r["_pct"] / med_pct + 0.1 * c_term + 0.1 * s_term
+        else:
+            r["_reward"] = 0.8 * v_term + 0.1 * c_term + 0.1 * s_term
     return rows
 
 
@@ -88,7 +109,7 @@ def report(cfg: dict) -> str:
     """Résumé lisible des performances par variable (utilisé dans les logs et le rapport hebdo)."""
     rows = scored_videos(cfg["strategy"].get("min_age_hours", 48))
     if not rows:
-        return "Pas encore assez de données (il faut des vidéos de plus de 48 h avec au moins 30 vues)."
+        return "Pas encore assez de données (il faut des vidéos de plus de 24 h)."
     lines = [f"{len(rows)} vidéos mesurées."]
     for dim in [*DIMENSIONS, "publish_slot"]:
         groups: dict[str, list[float]] = {}

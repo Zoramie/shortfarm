@@ -25,3 +25,15 @@ def test_no_repeated_answer_within_a_video():
 def test_french_strings():
     quiz = build_quiz("capital", 6, "fr", 1)
     assert "capitale" in quiz["questions"][0]["prompt"].lower()
+
+
+def test_real_flag_quiz_has_valid_fakes():
+    from shortfarm.fakeflag import fake_image
+    from shortfarm.quiz import build_quiz
+
+    q = build_quiz("real_flag", 4, "en", seed=123)
+    assert len(q["questions"]) == 4
+    for item in q["questions"]:
+        v = item["visual"]
+        assert v["mode"] and item["answer"] == v["real"]
+        fake_image(v["code"], v["mode"], v["seed"])

@@ -20,6 +20,11 @@ def make_short(cfg: dict, overrides: dict | None = None, seed: int | None = None
     rnd = random.Random(seed)
     pick = strategy.choose(cfg, seed)
     pick.update({k: v for k, v in (overrides or {}).items() if v is not None})
+    # formats courts (ex. real_flag) : nb de questions et durée imposés par la config
+    fixed = cfg["strategy"].get("fixed_params", {}).get(pick["quiz_type"], {})
+    for k, v in fixed.items():
+        if (overrides or {}).get(k) is None:
+            pick[k] = v
     cfg = json.loads(json.dumps(cfg))  # copie
     cfg["render"]["sec_per_question"] = float(pick["sec_per_question"])
     lang = cfg["channel"]["language"]

@@ -21,16 +21,28 @@ TOPIC = {
     "capital": ("Capital Cities Quiz", ["capitals", "capital cities", "geography quiz"]),
     "higher_lower": ("Higher or Lower: Countries", ["higher or lower", "countries", "population"]),
     "odd_one_out": ("Odd One Out: Countries", ["odd one out", "flags", "continents"]),
+    "real_flag": ("Spot the Real Flag", ["fake flag", "real or fake", "flag quiz"]),
     "mixed": ("Geography Quiz", ["geography", "trivia", "general knowledge"]),
 }
 
-TITLE_TEMPLATES = [
-    "{topic}: Can You Get {n}/{n}? 🌍",
-    "{topic} – Only Geniuses Get {n}/{n} 🧠",
-    "{topic} (Easy → Impossible) 🌎",
-    "Guess Them All in {s} Seconds! {topic} ⏱️",
-    "{topic} #{k} – How Many Can You Get?",
-]
+# Pas de numérotation (« #4 ») : les Shorts géo qui cartonnent promettent un défi chiffré.
+TITLES = {
+    "flag": ["Only {p}% Can Name All {n} Flags 🌍", "Can You Guess All {n} Flags? 🌍🔥 (99% Fail!)",
+             "Guess the Country by Its Flag (Easy → Impossible) 🌎", "{p}% Fail This Flag Quiz 😳"],
+    "flag_zoom": ["Guess the Flag Before It Zooms Out 🔍", "Only {p}% Recognise These Zoomed Flags 🔍",
+                  "Can You Guess All {n} Zoomed Flags? (99% Fail!)"],
+    "shape": ["Only {p}% Know These Countries by Shape 🗺️", "Guess the Country by Its Shape (Easy → Impossible) 🌎",
+              "Can You Name All {n} Countries by Shape? 🗺️🔥"],
+    "capital": ["Capital Cities Quiz (Easy → Impossible) 🌎", "Only {p}% Know All {n} Capitals 🧠",
+                "Can You Name All {n} Capitals? 🌍🔥 (99% Fail!)", "{p}% Fail This Capital Quiz 😳"],
+    "higher_lower": ["Which Country Has More People? Only {p}% Get {n}/{n}", "Higher or Lower: {p}% Fail This 🌍",
+                     "Bigger or Smaller? Can You Get {n}/{n}? 🌍"],
+    "odd_one_out": ["Odd One Out: Countries – Only Geniuses Get {n}/{n} 🧠", "Spot the Odd Country Out! {p}% Fail 🌍",
+                    "Which Country Doesn't Belong? (99% Fail!)"],
+    "real_flag": ["One of These Flags Is FAKE 👀", "Spot the Real Flag! Only {p}% Get {n}/{n} 🌍",
+                  "Real or Fake Flag? 99% Fail the Last One 😳", "Which Flag Is Real? 👀🌍"],
+    "mixed": ["Geography Quiz (Easy → Impossible) 🌎", "Only {p}% Get {n}/{n} 🌍"],
+}
 
 
 def make_hook(style: str, n: int, s: float, rnd: random.Random) -> str:
@@ -42,10 +54,11 @@ def make_metadata(quiz: dict, hook: str, cfg: dict, episode: int, rnd: random.Ra
     n = len(quiz["questions"])
     s = cfg["render"]["sec_per_question"]
     topic, tags = TOPIC.get(quiz["type"], TOPIC["mixed"])
-    title = rnd.choice(TITLE_TEMPLATES).format(topic=topic, n=n, s=int(round(s)), k=episode)
+    title = rnd.choice(TITLES.get(quiz["type"], TITLES["mixed"])).format(
+        topic=topic, n=n, s=int(round(s)), p=rnd.choice([1, 2, 3, 5]))
     hook_txt = hook if hook.rstrip()[-1:] in "!?." else hook + "!"
     desc = (f"{hook_txt} {n} questions, from easy to impossible. "
-            f"Comment your score below 👇\n\n"
+            f"Comment your score below 👇 Follow for a new quiz every day!\n\n"
             f"Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.\n\n"
             f"#shorts #quiz #geography")
     meta = {"title": title[:95], "description": desc,
