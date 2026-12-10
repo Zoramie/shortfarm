@@ -93,6 +93,14 @@ def fetch_stats(days_back: int = 60) -> int:
         except Exception as e:
             print(f"[stats] Analytics indisponible pour ce lot : {e}")
 
+    if not adv:  # diagnostic : la chaîne a-t-elle des données Analytics, tous jours confondus ?
+        try:
+            r = yta.reports().query(ids="channel==MINE", startDate=start, endDate=date.today().isoformat(),
+                                    metrics="views,averageViewPercentage", dimensions="day").execute()
+            print(f"[stats] Analytics par jour : {r.get('rows', [])[-5:]}")
+        except Exception as e:
+            print(f"[stats] Analytics par jour indisponible : {e}")
+
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for vid in ids:
         b, a = basic.get(vid, {}), adv.get(vid)
