@@ -1,76 +1,97 @@
-run_id,created_at,status,youtube_id,lang,quiz_type,n_questions,sec_per_question,hook_style,hook,title,description,tags,duration_s,quiz_hash,answers,tts_engine,publish_slot,published_at,file
+run_id,created_at,status,youtube_id,lang,quiz_type,n_questions,sec_per_question,hook_style,hook,title,description,tags,duration_s,quiz_hash,answers,tts_engine,publish_slot,published_at,file,title_style,music,part
 20261208-131509-5709,2026-12-08T13:15:48+00:00,rendered,,en,odd_one_out,6,3.0,challenge,Beat my score: 6/6,Odd One Out: Countries – Only Geniuses Get 6/6 🧠,"Beat my score: 6/6! 6 questions from easy to impossible (easy, hard, impossible, medium). Comment your score below 👇
 
 Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
 
-#shorts #quiz #geography",odd one out|flags|continents|quiz|geography|trivia|shorts,31.8,3c42615ecee3c5b8,AO|UA|DZ|BA|MN|LT,none,,,out/20261208-131509-5709/short.mp4
+#shorts #quiz #geography",odd one out|flags|continents|quiz|geography|trivia|shorts,31.8,3c42615ecee3c5b8,AO|UA|DZ|BA|MN|LT,none,,,out/20261208-131509-5709/short.mp4,,,
 20261208-135430-8070,2026-12-08T13:55:08+00:00,published,EiuEwBc9hBc,en,capital,10,3.0,speed,You have 3 seconds. Go!,Capital Cities Quiz (Easy → Impossible) 🌎,"You have 3 seconds. Go!! 10 questions from easy to impossible (easy, hard, impossible, medium). Comment your score below 👇
 
 Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
 
-#shorts #quiz #geography",capitals|capital cities|geography quiz|quiz|geography|trivia|shorts,45.4,6601e5eed6163df9,PH|CL|PL|IQ|NO|CM|TJ|SK|BW|KN,none,13h UTC,2026-12-08T13:55:10+00:00,out/20261208-135430-8070/short.mp4
+#shorts #quiz #geography",capitals|capital cities|geography quiz|quiz|geography|trivia|shorts,45.4,6601e5eed6163df9,PH|CL|PL|IQ|NO|CM|TJ|SK|BW|KN,none,13h UTC,2026-12-08T13:55:10+00:00,out/20261208-135430-8070/short.mp4,,,
 20261208-182432-4272,2026-12-08T18:25:22+00:00,published,sYX7ULPXwlI,en,odd_one_out,10,3.5,percent,Only 5% can finish this,Odd One Out: Countries: Can You Get 10/10? 🌍,"Only 5% can finish this! 10 questions, from easy to impossible. Comment your score below 👇
 
 Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
 
-#shorts #quiz #geography",odd one out|flags|continents|quiz|geography|trivia|shorts,56.4,897d4a74a3e1842e,EG|BE|CL|RO|GN|PG|BG|SG|GA|SI,none,18h UTC,2026-12-08T18:25:24+00:00,out/20261208-182432-4272/short.mp4
+#shorts #quiz #geography",odd one out|flags|continents|quiz|geography|trivia|shorts,56.4,897d4a74a3e1842e,EG|BE|CL|RO|GN|PG|BG|SG|GA|SI,none,18h UTC,2026-12-08T18:25:24+00:00,out/20261208-182432-4272/short.mp4,,,
 20261208-234140-3300,2026-12-08T23:42:30+00:00,published,avJGqxJB3cE,en,flag,8,4.0,percent,Only 5% get 8/8,Flag Quiz #1 – How Many Can You Get?,"Only 5% get 8/8! 8 questions, from easy to impossible. Comment your score below 👇
 
 Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
 
-#shorts #quiz #geography",flags|flag quiz|guess the flag|quiz|geography|trivia|shorts,44.8,9a7d717c154cad35,BR|AR|IQ|TN|HU|BH|QA|TL,none,23h UTC,2026-12-08T23:42:32+00:00,out/20261208-234140-3300/short.mp4
+#shorts #quiz #geography",flags|flag quiz|guess the flag|quiz|geography|trivia|shorts,44.8,9a7d717c154cad35,BR|AR|IQ|TN|HU|BH|QA|TL,none,23h UTC,2026-12-08T23:42:32+00:00,out/20261208-234140-3300/short.mp4,,,
 20261209-112836-5716,2026-12-09T11:29:04+00:00,published,rhaYjm8iDHE,en,capital,8,4.0,challenge,Bet you can't get 8/8,Capital Cities Quiz – Only Geniuses Get 8/8 🧠,"Bet you can't get 8/8! 8 questions, from easy to impossible. Comment your score below 👇
 
 Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
 
-#shorts #quiz #geography",capitals|capital cities|geography quiz|quiz|geography|trivia|shorts,44.8,e3889e592354c273,VN|CO|IR|DO|UZ|PY|RW|FM,none,11h UTC,2026-12-09T11:29:07+00:00,out/20261209-112836-5716/short.mp4
+#shorts #quiz #geography",capitals|capital cities|geography quiz|quiz|geography|trivia|shorts,44.8,e3889e592354c273,VN|CO|IR|DO|UZ|PY|RW|FM,none,11h UTC,2026-12-09T11:29:07+00:00,out/20261209-112836-5716/short.mp4,,,
 20261209-140209-4929,2026-12-09T14:02:57+00:00,published,Ym4li83Agko,en,capital,10,3.0,percent,7% of people fail this,Capital Cities Quiz: Can You Get 10/10? 🌍,"7% of people fail this! 10 questions, from easy to impossible. Comment your score below 👇
 
 Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
 
-#shorts #quiz #geography",capitals|capital cities|geography quiz|quiz|geography|trivia|shorts,45.4,bf667ef5850848df,ZA|TZ|PE|NP|MM|MA|BY|CY|EE|SR,none,14h UTC,2026-12-09T14:02:59+00:00,out/20261209-140209-4929/short.mp4
+#shorts #quiz #geography",capitals|capital cities|geography quiz|quiz|geography|trivia|shorts,45.4,bf667ef5850848df,ZA|TZ|PE|NP|MM|MA|BY|CY|EE|SR,none,14h UTC,2026-12-09T14:02:59+00:00,out/20261209-140209-4929/short.mp4,,,
 20261209-164222-4542,2026-12-09T16:43:07+00:00,published,5D0ELhU9NA8,en,higher_lower,8,3.5,percent,5% of people fail this,Guess Them All in 4 Seconds! Higher or Lower: Countries ⏱️,"5% of people fail this! 8 questions, from easy to impossible. Comment your score below 👇
 
 Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
 
-#shorts #quiz #geography",higher or lower|countries|population|quiz|geography|trivia|shorts,45.6,3a5703d7f02b5f4d,CD|BR|RU|BO|NE|TG|AZ|PW,none,16h UTC,2026-12-09T16:43:10+00:00,out/20261209-164222-4542/short.mp4
+#shorts #quiz #geography",higher or lower|countries|population|quiz|geography|trivia|shorts,45.6,3a5703d7f02b5f4d,CD|BR|RU|BO|NE|TG|AZ|PW,none,16h UTC,2026-12-09T16:43:10+00:00,out/20261209-164222-4542/short.mp4,,,
 20261209-192224-4144,2026-12-09T19:23:05+00:00,published,R8jX5_tpzyY,en,shape,8,3.0,challenge,Can you get 8/8?,Country Shape Quiz – Only Geniuses Get 8/8 🧠,"Can you get 8/8? 8 questions, from easy to impossible. Comment your score below 👇
 
 Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
 
-#shorts #quiz #geography",maps|geography|guess the country|quiz|trivia|shorts,36.8,3806b2a9dcfc38e4,PK|ID|PL|BO|MM|NI|NA|GY,none,19h UTC,2026-12-09T19:23:08+00:00,out/20261209-192224-4144/short.mp4
+#shorts #quiz #geography",maps|geography|guess the country|quiz|trivia|shorts,36.8,3806b2a9dcfc38e4,PK|ID|PL|BO|MM|NI|NA|GY,none,19h UTC,2026-12-09T19:23:08+00:00,out/20261209-192224-4144/short.mp4,,,
 20261210-000221-0941,2026-12-10T00:03:06+00:00,published,b1waTzdiI1U,en,odd_one_out,10,3.5,levels,Level 10 is impossible,Guess Them All in 4 Seconds! Odd One Out: Countries ⏱️,"Level 10 is impossible! 10 questions, from easy to impossible. Comment your score below 👇
 
 Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
 
-#shorts #quiz #geography",odd one out|flags|continents|quiz|geography|trivia|shorts,56.4,826fd618cb682eaa,MY|BR|PK|ZM|BY|NE|SL|HR|MW|SN,none,00h UTC,2026-12-10T00:03:08+00:00,out/20261210-000221-0941/short.mp4
+#shorts #quiz #geography",odd one out|flags|continents|quiz|geography|trivia|shorts,56.4,826fd618cb682eaa,MY|BR|PK|ZM|BY|NE|SL|HR|MW|SN,none,00h UTC,2026-12-10T00:03:08+00:00,out/20261210-000221-0941/short.mp4,,,
 20261210-114323-3003,2026-12-10T11:44:02+00:00,published,0XQBuFX7eDc,en,higher_lower,10,3.5,levels,It gets harder every question,Higher or Lower: Countries #2 – How Many Can You Get?,"It gets harder every question! 10 questions, from easy to impossible. Comment your score below 👇
 
 Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
 
-#shorts #quiz #geography",higher or lower|countries|population|quiz|geography|trivia|shorts,56.4,56293825b0596b95,MA|CN|IN|UZ|NP|ZW|CR|SL|RS|SC,none,11h UTC,2026-12-10T11:44:04+00:00,out/20261210-114323-3003/short.mp4
+#shorts #quiz #geography",higher or lower|countries|population|quiz|geography|trivia|shorts,56.4,56293825b0596b95,MA|CN|IN|UZ|NP|ZW|CR|SL|RS|SC,none,11h UTC,2026-12-10T11:44:04+00:00,out/20261210-114323-3003/short.mp4,,,
 20261210-142340-2620,2026-12-10T14:24:23+00:00,published,hfOLZUJZ1EA,en,capital,10,4.0,challenge,Bet you can't get 10/10,Capital Cities Quiz #4 – How Many Can You Get?,"Bet you can't get 10/10! 10 questions, from easy to impossible. Comment your score below 👇
 
 Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
 
-#shorts #quiz #geography",capitals|capital cities|geography quiz|quiz|geography|trivia|shorts,55.4,74cd14e6b8196c2a,EG|JP|VE|GR|AE|BO|GN|PA|LU|BN,none,14h UTC,2026-12-10T14:24:24+00:00,out/20261210-142340-2620/short.mp4
+#shorts #quiz #geography",capitals|capital cities|geography quiz|quiz|geography|trivia|shorts,55.4,74cd14e6b8196c2a,EG|JP|VE|GR|AE|BO|GN|PA|LU|BN,none,14h UTC,2026-12-10T14:24:24+00:00,out/20261210-142340-2620/short.mp4,,,
 20261210-170537-2337,2026-12-10T17:06:08+00:00,published,YFKdyE5aEHw,en,higher_lower,6,4.0,challenge,Bet you can't get 6/6,Higher or Lower: Countries #3 – How Many Can You Get?,"Bet you can't get 6/6! 6 questions, from easy to impossible. Comment your score below 👇
 
 Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
 
-#shorts #quiz #geography",higher or lower|countries|population|quiz|geography|trivia|shorts,37.8,ed957a3c30ab334c,AO|ID|LY|BG|KG|KI,none,17h UTC,2026-12-10T17:06:10+00:00,out/20261210-170537-2337/short.mp4
+#shorts #quiz #geography",higher or lower|countries|population|quiz|geography|trivia|shorts,37.8,ed957a3c30ab334c,AO|ID|LY|BG|KG|KI,none,17h UTC,2026-12-10T17:06:10+00:00,out/20261210-170537-2337/short.mp4,,,
 20261210-173656-4216,2026-12-10T17:37:16+00:00,rendered,,en,real_flag,4,3.0,challenge,Bet you can't get 4/4,One of These Flags Is FAKE 👀,"Bet you can't get 4/4! 4 questions, from easy to impossible. Comment your score below 👇 Follow for a new quiz every day!
 
 Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
 
-#shorts #quiz #geography",fake flag|real or fake|flag quiz|quiz|geography|trivia|shorts,19.6,c60c5df866deb7a7,KE|SN|SK|VU,none,,,out/20261210-173656-4216/short.mp4
+#shorts #quiz #geography",fake flag|real or fake|flag quiz|quiz|geography|trivia|shorts,19.6,c60c5df866deb7a7,KE|SN|SK|VU,none,,,out/20261210-173656-4216/short.mp4,,,
 20261210-194427-1867,2026-12-10T19:45:09+00:00,published,hS3VxmE0YLQ,en,flag_zoom,6,4.0,speed,You have 4 seconds. Go!,Can You Guess All 6 Zoomed Flags? (99% Fail!),"You have 4 seconds. Go! 6 questions, from easy to impossible. Comment your score below 👇 Follow for a new quiz every day!
 
 Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
 
-#shorts #quiz #geography",flags|zoom quiz|guess the flag|quiz|geography|trivia|shorts,34.2,52231ad19f266194,VN|CO|MG|RW|TJ|WS,none,19h UTC,2026-12-10T19:45:12+00:00,out/20261210-194427-1867/short.mp4
+#shorts #quiz #geography",flags|zoom quiz|guess the flag|quiz|geography|trivia|shorts,34.2,52231ad19f266194,VN|CO|MG|RW|TJ|WS,none,19h UTC,2026-12-10T19:45:12+00:00,out/20261210-194427-1867/short.mp4,,,
 20261211-000437-7477,2026-12-11T00:05:07+00:00,published,R-O5aqQbR1I,en,odd_one_out,6,3.5,challenge,Can you get 6/6?,Spot the Odd Country Out! 3% Fail 🌍,"Can you get 6/6? 6 questions, from easy to impossible. Comment your score below 👇 Follow for a new quiz every day!
 
 Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
 
-#shorts #quiz #geography",odd one out|flags|continents|quiz|geography|trivia|shorts,34.8,b50a824b1b2b6987,ID|ES|IL|AM|IS|HN,none,00h UTC,2026-12-11T00:05:09+00:00,out/20261211-000437-7477/short.mp4
+#shorts #quiz #geography",odd one out|flags|continents|quiz|geography|trivia|shorts,34.8,b50a824b1b2b6987,ID|ES|IL|AM|IS|HN,none,00h UTC,2026-12-11T00:05:09+00:00,out/20261211-000437-7477/short.mp4,,,
+20261211-114503-9503,2026-12-11T11:45:47+00:00,published,a0QZhNwSQWw,en,bigger_country,8,3.5,speed,You have 4 seconds. Go!,Which Country Is Bigger? 95% Fail 🌍,"You have 4 seconds. Go! 8 questions, from easy to impossible. Comment your score below 👇 Follow for a new quiz every day!
+
+Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
+
+#shorts #quiz #geography",bigger country|country size|higher or lower|quiz|geography|trivia|shorts,40.8,047c1c4cd660f1bd,KE|IN|AR|NE|JO|GN|KW|FM,none,11h UTC,2026-12-11T11:45:49+00:00,out/20261211-114503-9503/short.mp4,challenge,synth,1
+20261211-114549-long,2026-12-11T12:05:27+00:00,published,uvT4XHbtbhY,en,long,88,5.0,levels,week 1,88 Geography Questions: How Smart Are You? 🧠🌍,"88 geography questions in 8 rounds: flags, capitals, countries and more. Pause the video if you need more time and comment your final score! 👇
+
+0:00 Round 1: Flag Quiz
+1:17 Round 2: Capital Cities Quiz
+2:35 Round 3: Odd One Out: Countries
+4:01 Round 4: Missing Letters Quiz
+5:19 Round 5: Zoomed Flag Quiz
+6:37 Round 6: Spot the Real Flag
+7:04 Round 7: Which Country Is Bigger?
+8:22 Round 8: Flag Quiz
+
+Subscribe for a new quiz every day!
+
+Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.
+
+#quiz #geography #trivia",geography quiz|flag quiz|capital cities quiz|trivia|quiz|general knowledge|countries quiz|guess the flag,580.8,long-1796989549,,none,12h UTC,2026-12-11T12:05:30+00:00,out/20261211-114549-long/long.mp4,,,
