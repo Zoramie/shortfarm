@@ -19,6 +19,8 @@ DIMENSIONS = {
     "n_questions": "n_questions",
     "sec_per_question": "sec_per_question",
     "hook_style": "hook_styles",
+    "title_style": "title_styles",
+    "music": "music_modes",
 }
 
 
@@ -46,6 +48,8 @@ def scored_videos(min_age_hours: float) -> list[dict]:
     st = ledger.latest_stats()
     rows = []
     for v in ledger.videos():
+        if v.get("quiz_type") == "long":  # la compilation hebdo n'entre pas dans le bandit des Shorts
+            continue
         s = st.get(v.get("youtube_id") or "")
         if not s or _age_hours(v.get("published_at") or "") < min_age_hours:
             continue
@@ -75,12 +79,14 @@ def choose(cfg: dict, seed: int | None = None) -> dict:
     s = cfg["strategy"]
     rnd = random.Random(seed)
     rows = scored_videos(s.get("min_age_hours", 48))
-    last10 = [v.get("quiz_type") for v in ledger.videos()[-10:]]
+    last10 = [v.get("quiz_type") for v in ledger.videos() if v.get("quiz_type") != "long"][-10:]
     recent_types = last10[-2:]
     max_share = s.get("max_type_share", 0.4)
     pick: dict = {"explored": []}
 
     for dim, key in DIMENSIONS.items():
+        if key not in s:
+            continue
         options = list(s[key])
         if dim == "quiz_type":  # jamais 3 fois le même format d'affilée (anti « gabarit »)
             if len(recent_types) == 2 and recent_types[0] == recent_types[1] and len(options) > 1:

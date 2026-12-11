@@ -156,8 +156,38 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
             "options": opts, "answer": idx, "note": "",
         }
 
-    if qtype == "higher_lower":
-        metric = rnd.choice(["population", "area_km2"])
+    if qtype in ("missing_letters", "first_two_letters"):
+        pool = [c for c in _pool(tier, used) if 4 <= len(name(c).replace(" ", "")) <= 14]
+        ans = rnd.choice(pool)
+        nm = name(ans).upper()
+        letters = [i for i, ch in enumerate(nm) if ch.isalpha()]
+        if qtype == "first_two_letters":
+            shown = set(letters[:2])
+        else:  # on cache 30 % (facile) -> 60 % (impossible) des lettres, jamais la 1re
+            hide_frac = {"easy": 0.3, "medium": 0.4, "hard": 0.5, "impossible": 0.6}[tier]
+            k = max(1, round(len(letters) * hide_frac))
+            hidden = set(rnd.sample(letters[1:], min(k, len(letters) - 1)))
+            shown = set(letters) - hidden
+        puzzle = " ".join(ch if (i in shown or not ch.isalpha()) else "_" for i, ch in enumerate(nm)).replace("   ", "  ")
+        same_len = [c for c in countries() if c["cca2"] != ans["cca2"] and abs(len(name(c)) - len(nm)) <= 2
+                    and (qtype != "first_two_letters" or name(c).upper()[:1] == nm[:1])]
+        if qtype == "first_two_letters":  # mêmes 2 premières lettres si possible : la longueur et le continent départagent
+            same2 = [c for c in countries() if c["cca2"] != ans["cca2"] and name(c).upper()[:2] == nm[:2]]
+            same_len = same2 + [c for c in same_len if c not in same2] if len(same2) < 3 else same2
+        wrong = (same_len[:3] if qtype == "first_two_letters" and len(same_len) >= 3 else
+                 rnd.sample(same_len, 3) if len(same_len) >= 3 else _distractors(ans, 3, tier, rnd))
+        opts, idx = _mc(name(ans), [name(c) for c in wrong], rnd)
+        key = "q_missing" if qtype == "missing_letters" else "q_first2"
+        return {
+            "type": qtype, "tier": tier, "ids": [ans["cca2"]], "answer_code": ans["cca2"],
+            "prompt": tr[key], "voice_q": tr[key], "voice_a": tr["a_country"].format(name(ans)),
+            "visual": {"kind": "word", "text": puzzle, "full": " ".join(nm), "code": ans["cca2"],
+                       "hint": tr["region_" + ans["region"]] if qtype == "first_two_letters" else ""},
+            "options": opts, "answer": idx, "note": "",
+        }
+
+    if qtype in ("higher_lower", "bigger_country"):
+        metric = "area_km2" if qtype == "bigger_country" else rnd.choice(["population", "area_km2"])
         pool = _pool(tier, used)
         for _ in range(200):
             a, b = rnd.sample(pool, 2)

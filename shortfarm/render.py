@@ -22,7 +22,8 @@ TOP, BOTTOM = 210, 1480
 TYPE_ACCENT = {
     "flag": (255, 196, 0), "flag_zoom": (255, 120, 60), "shape": (0, 214, 170),
     "capital": (90, 170, 255), "higher_lower": (255, 80, 140), "odd_one_out": (170, 120, 255),
-    "real_flag": (255, 70, 70), "mixed": (255, 196, 0),
+    "real_flag": (255, 70, 70), "mixed": (255, 196, 0), "missing_letters": (0, 200, 255),
+    "first_two_letters": (120, 220, 90), "bigger_country": (255, 150, 30),
 }
 TIER_COLOR = {"easy": (46, 204, 113), "medium": (241, 196, 15), "hard": (231, 76, 60), "impossible": (155, 89, 182)}
 GREEN, RED, WHITE, INK = (46, 204, 113), (231, 76, 60), (255, 255, 255), (20, 22, 40)
@@ -372,6 +373,24 @@ class Renderer:
             self.grid(canvas, q, t_in, revealed)
         elif v["kind"] == "duel":
             self.duel(canvas, q, t_in, revealed)
+        elif v["kind"] == "word":
+            self.word(canvas, v, pop, revealed)
+
+    def word(self, canvas, v, pop, revealed):
+        """Nom du pays à trous (missing_letters / first_two_letters) ; à la réponse : nom complet + drapeau."""
+        text = v["full"] if revealed is not None else v["text"]
+        f = fit_font(text, W - 300, 110, min_size=44)
+        card = Image.new("RGBA", (W - 200, 300), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(card)
+        cd.rounded_rectangle((0, 0, W - 201, 299), 40, fill=(255, 255, 255, 240))
+        text_center(cd, ((W - 200) / 2, 150 if not v.get("hint") else 125), text, f,
+                    fill=GREEN if revealed is not None else INK)
+        if v.get("hint") and revealed is None:
+            text_center(cd, ((W - 200) / 2, 240), v["hint"].upper(), font(44, "ExtraBold"), fill=(*self.accent, 255))
+        paste_center(canvas, shadowed(card), W / 2 - 30, 700, pop)
+        if revealed is not None:
+            img = flag_img(v["code"], 260, 160)
+            paste_center(canvas, img, W / 2 - 30, 920, ease_out_back(min(1, revealed / 0.3)))
 
     def duel(self, canvas, q, t_in, revealed):
         """Deux drapeaux empilés : un vrai, un faux. Réponse A (haut) ou B (bas)."""
@@ -457,19 +476,21 @@ class Renderer:
         t_in = t - seg.start
         revealed = None if t_in < seg.q_len else t_in - seg.q_len
         frac = min(1.0, t_in / seg.q_len)
-        self.header(d, seg.idx, q)
+        # 1re question : tout est déjà affiché dès l'image 0 (pas d'animation d'entrée, pas de carte d'accroche)
+        t_anim = t_in + (2.0 if seg.idx == 0 else 0.0)
+        if seg.idx == 0 and t < self.cfg["render"]["hook_seconds"]:
+            self.hook_banner(canvas, t)
+        else:
+            self.header(d, seg.idx, q)
         self.prompt(d, q["prompt"])
-        self.visual(canvas, q, t_in, frac, revealed)
+        self.visual(canvas, q, t_anim, frac, revealed)
         if q["visual"]["kind"] not in ("pair", "grid", "duel"):
-            self.options(canvas, q, t_in, revealed)
+            self.options(canvas, q, t_anim, revealed)
         if revealed is None:
             if q["visual"]["kind"] in ("pair", "grid", "duel"):
                 self.timer_small(canvas, 1 - frac, seg.q_len - t_in)
             else:
                 self.timer(canvas, 1 - frac, seg.q_len - t_in)
-        # accroche sur la 1re question
-        if t < self.cfg["render"]["hook_seconds"]:
-            self.hook_overlay(canvas, t)
         return canvas
 
     def timer_small(self, canvas, frac_left, secs_left):
@@ -480,6 +501,16 @@ class Renderer:
         xe = x0 + (x1 - x0) * max(0.0, frac_left)
         if xe > x0 + 20:
             d.rounded_rectangle((x0, y - 10, xe, y + 10), 10, fill=(*col, 255))
+
+    def hook_banner(self, canvas: Image.Image, t: float):
+        """Accroche en bandeau à la place de l'en-tête : la question reste visible derrière."""
+        f = fit_font(self.hook.upper(), W - 300, 64, min_size=36)
+        layer = Image.new("RGBA", (W - 200, 120), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(layer)
+        ld.rounded_rectangle((0, 0, W - 201, 119), 36, fill=(*self.accent, 255))
+        text_center(ld, ((W - 200) / 2, 60), self.hook.upper(), f, fill=INK)
+        paste_center(canvas, layer.rotate(-1.5, resample=Image.BICUBIC, expand=True), W / 2 - 30, TOP + 60,
+                     1 + 0.03 * math.sin(t * 8))
 
     def hook_overlay(self, canvas: Image.Image, t: float):
         hk = self.cfg["render"]["hook_seconds"]
@@ -513,7 +544,8 @@ class Renderer:
         # bandeau « abonne-toi » (il faut 1 000 abonnés pour monétiser)
         fl = ease_out_back((te - 0.35) / 0.35)
         if fl > 0:
-            lines, f = wrap(self.tr["follow"], W - 300, 58, max_lines=2)
+            cta = self.tr["next_part"].format(self.q["part"] + 1) if self.q.get("part") else self.tr["follow"]
+            lines, f = wrap(cta, W - 300, 58, max_lines=2)
             bh = int(f.size * 1.15 * len(lines) + 70)
             layer = Image.new("RGBA", (W - 200, bh), (0, 0, 0, 0))
             ld = ImageDraw.Draw(layer)

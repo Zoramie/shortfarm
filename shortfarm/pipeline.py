@@ -36,6 +36,34 @@ def make_short(cfg: dict, overrides: dict | None = None, seed: int | None = None
     quiz = build_quiz(pick["quiz_type"], int(pick["n_questions"]), lang, seed, mixed=pick["quiz_type"] == "mixed")
     hook = make_hook(pick["hook_style"], len(quiz["questions"]), cfg["render"]["sec_per_question"], rnd)
 
+    # série « Part N » par format (l'écran final annonce la partie suivante)
+    episode = sum(1 for v in ledger.videos() if v.get("quiz_type") == quiz["type"] and v.get("published_at")) + 1
+    quiz["part"] = episode
+    music = str(pick.get("music", "file"))
+    video, total = render_quiz(quiz, hook, cfg, seed, work, music=music)
+
+    title_style = str(pick.get("title_style", "challenge"))
+    meta = make_metadata(quiz, hook, cfg, episode, rnd, title_style)
+    (work / "quiz.json").write_text(json.dumps({"pick": pick, "quiz": quiz, "meta": meta}, indent=1,
+                                               ensure_ascii=False), encoding="utf-8")
+    row = {
+        "run_id": run_id, "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "status": "rendered", "lang": lang, "quiz_type": quiz["type"], "n_questions": len(quiz["questions"]),
+        "sec_per_question": cfg["render"]["sec_per_question"], "hook_style": pick["hook_style"], "hook": hook,
+        "title": meta["title"], "description": meta["description"], "tags": "|".join(meta["tags"]),
+        "duration_s": round(total, 2), "quiz_hash": quiz["hash"],
+        "answers": "|".join(q["answer_code"] for q in quiz["questions"]),
+        "tts_engine": cfg["tts"]["engine"], "file": str(video.relative_to(ROOT)),
+        "title_style": title_style, "music": music, "part": episode,
+    }
+    ledger.log_video(row)
+    print(f"[make] {video} ({total:.1f}s) — {meta['title']} — choix: {pick}")
+    return {**row, "path": Path(video), "meta": meta}
+
+
+def render_quiz(quiz: dict, hook: str, cfg: dict, seed: int, work: Path, name: str = "short.mp4",
+                music: str = "file") -> tuple[Path, float]:
+    """Voix + sons + rendu d'un quiz déjà construit (réutilisé par la compilation longue)."""
     # Voix : question + réponse pour chaque item
     cache = ROOT / ".cache" / "tts"
     voices = []
@@ -57,25 +85,10 @@ def make_short(cfg: dict, overrides: dict | None = None, seed: int | None = None
         mix.add(audio.ding(), reveal, 0.9)
         mix.add(va, reveal + 0.12, 1.0, is_voice=True)
     mix.add(audio.jingle(), segs[-1].start, 0.8)
-    mix.add_music(ROOT / cfg["music"]["dir"], cfg["music"]["volume"], seed)
+    mix.add_music(ROOT / cfg["music"]["dir"], cfg["music"]["volume"], seed, mode=music)
     wav = mix.write(work / "audio.wav", total)
 
-    video = work / "short.mp4"
+    video = work / name
     Renderer(quiz, cfg, hook, segs, total).render(wav, video)
 
-    episode = sum(1 for v in ledger.videos() if v.get("quiz_type") == quiz["type"]) + 1
-    meta = make_metadata(quiz, hook, cfg, episode, rnd)
-    (work / "quiz.json").write_text(json.dumps({"pick": pick, "quiz": quiz, "meta": meta}, indent=1,
-                                               ensure_ascii=False), encoding="utf-8")
-    row = {
-        "run_id": run_id, "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "status": "rendered", "lang": lang, "quiz_type": quiz["type"], "n_questions": len(quiz["questions"]),
-        "sec_per_question": cfg["render"]["sec_per_question"], "hook_style": pick["hook_style"], "hook": hook,
-        "title": meta["title"], "description": meta["description"], "tags": "|".join(meta["tags"]),
-        "duration_s": round(total, 2), "quiz_hash": quiz["hash"],
-        "answers": "|".join(q["answer_code"] for q in quiz["questions"]),
-        "tts_engine": cfg["tts"]["engine"], "file": str(video.relative_to(ROOT)),
-    }
-    ledger.log_video(row)
-    print(f"[make] {video} ({total:.1f}s) — {meta['title']} — choix: {pick}")
-    return {**row, "path": Path(video), "meta": meta}
+    return video, total
