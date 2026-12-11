@@ -30,7 +30,7 @@ cadence:
   max_per_day: 5
   slots_utc: [13, 15, 17, 19, 21, 23]   # indicatif ; publish.yml tourne toutes les heures
   quiet_hours_utc: []                     # pas d'heures creuses : le flux Shorts est mondial
-  min_gap_factor: 0.5                     # écart mini = 0.5 x 24 h / limite (2.4 h à 5/jour)
+  min_gap_factor: 0.9                     # écart mini = 0.9 x 24 h / limite (4.3 h à 5/jour) : publications étalées sur 24 h au lieu de 5 en 12 h puis 12 h de trou
 
 render:
   sec_per_question: 3.5     # écrasé par la stratégie

@@ -1,4 +1,4 @@
-"""CLI : python -m shortfarm {make,publish,stats,report}"""
+"""CLI : python -m shortfarm {make,publish,stats,report,export}"""
 from __future__ import annotations
 
 import argparse
@@ -25,6 +25,9 @@ def main() -> None:
     st.add_argument("--config")
     rp = sub.add_parser("report", help="résumé des performances par variable")
     rp.add_argument("--config")
+    ex = sub.add_parser("export", help="table de performance (1 ligne par Short) en CSV")
+    ex.add_argument("--config")
+    ex.add_argument("--out", help="fichier de sortie (défaut : stdout)")
     a = p.parse_args()
     cfg = load_config(a.config)
 
@@ -50,6 +53,14 @@ def main() -> None:
 
         fetch_stats()
         print(strategy.report(cfg))
+    elif a.cmd == "export":
+        from .export import to_csv
+
+        txt = to_csv()
+        if a.out:
+            open(a.out, "w", encoding="utf-8").write(txt)
+        else:
+            print(txt, end="")
     elif a.cmd == "report":
         print(strategy.report(cfg))
 
