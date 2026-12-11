@@ -11,11 +11,14 @@ channel:
 
 # Ce que la boucle d'auto-amélioration a le droit de faire varier.
 strategy:
-  quiz_types: ["flag", "shape", "capital", "higher_lower", "odd_one_out", "flag_zoom", "real_flag"]
+  # 11/12 (diagnostic analyste) : shape et higher_lower retirés (flops), 3 nouveaux formats
+  quiz_types: ["flag", "capital", "odd_one_out", "flag_zoom", "real_flag", "missing_letters", "first_two_letters", "bigger_country"]
   fixed_params:             # formats courts (12-21 s) : boucle plus facile
     real_flag: {n_questions: 4, sec_per_question: 3.0}
-  n_questions: [6, 8, 10]
-  sec_per_question: [3.0, 3.5, 4.0]
+  n_questions: [4, 5, 8]    # Shorts courts (15-25 s) ; 8 = bras de comparaison du test A/B
+  sec_per_question: [3.0, 3.5]
+  title_styles: ["part", "challenge"]   # A/B : « … – Part N | Can You Get 5/5? » vs titre défi
+  music_modes: ["synth", "none"]        # A/B : boucle rythmée générée par le code vs sans musique
   hook_styles: ["percent", "challenge", "speed", "levels"]
   max_type_share: 0.4       # un format ne dépasse jamais 40 % des 10 dernières vidéos
   epsilon: 0.25             # part d'exploration une fois qu'on a des données
@@ -31,6 +34,15 @@ cadence:
   slots_utc: [13, 15, 17, 19, 21, 23]   # indicatif ; publish.yml tourne toutes les heures
   quiet_hours_utc: []                     # pas d'heures creuses : le flux Shorts est mondial
   min_gap_factor: 0.9                     # écart mini = 0.9 x 24 h / limite (4.3 h à 5/jour) : publications étalées sur 24 h au lieu de 5 en 12 h puis 12 h de trou
+
+# Compilation longue 16:9 (RPM bien plus élevé que les Shorts) : lancée après un Short publié
+longform:
+  enabled: true
+  every_days: 7
+  min_shorts: 10
+  questions_per_round: 12   # ~9-10 min : au-delà de 8 min, YouTube autorise les mid-rolls
+  sec_per_question: 5.0
+  rounds: ["flag", "capital", "odd_one_out", "missing_letters", "flag_zoom", "real_flag", "bigger_country", "flag"]
 
 render:
   sec_per_question: 3.5     # écrasé par la stratégie
@@ -48,7 +60,7 @@ tts:
 
 music:
   dir: "assets/music"       # pistes .mp3 libres de droits (YouTube Audio Library, etc.)
-  volume: 0.10
+  volume: 0.15
 
 llm:
   enabled: true             # titres/descriptions réécrits par Claude si ANTHROPIC_API_KEY est fournie

@@ -48,6 +48,16 @@ def main() -> None:
                 from .youtube import upload
 
                 upload(short, cfg)
+        if a.cmd == "publish":  # le ticker lance publish sans --respect-cadence : on vérifie ici
+            from . import longform
+
+            if longform.due(cfg):
+                from .youtube import upload
+
+                try:
+                    upload(longform.make_long(cfg), cfg)
+                except Exception as e:  # la compilation est un bonus : ne casse jamais le run
+                    print(f"[long] échec : {e}")
     elif a.cmd == "stats":
         from .youtube import fetch_stats
 

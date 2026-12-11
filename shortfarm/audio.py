@@ -63,11 +63,12 @@ class Mixer:
         if is_voice:
             self.voice[s:e] += np.abs(clip[: e - s])
 
-    def add_music(self, music_dir: Path, volume: float, seed: int) -> None:
-        tracks = sorted(music_dir.glob("*.mp3")) if music_dir.exists() else []
-        if not tracks:
+    def add_music(self, music_dir: Path, volume: float, seed: int, mode: str = "file") -> None:
+        """mode : file (pistes .mp3 du dossier, sinon synthèse) | synth (boucle générée) | none."""
+        if mode == "none":
             return
-        m = decode(random.Random(seed).choice(tracks))
+        tracks = sorted(music_dir.glob("*.mp3")) if music_dir.exists() and mode == "file" else []
+        m = decode(random.Random(seed).choice(tracks)) if tracks else synth_loop(seed)
         reps = int(np.ceil(len(self.buf) / len(m)))
         m = np.tile(m, reps)[: len(self.buf)]
         # ducking : la musique baisse quand la voix parle
@@ -89,3 +90,42 @@ class Mixer:
             w.setframerate(SR)
             w.writeframes(pcm)
         return path
+
+
+def synth_loop(seed: int, bars: int = 8) -> np.ndarray:
+    """Boucle électro rythmée générée par le code (libre de droits) : kick, charleston, basse, arpège."""
+    rnd = random.Random(seed)
+    bpm = rnd.choice([118, 122, 126, 128])
+    beat = int(SR * 60 / bpm)
+    n = beat * 4 * bars
+    out = np.zeros(n, dtype=np.float32)
+    roots = rnd.choice([[57, 53, 48, 55], [52, 48, 55, 50], [50, 46, 53, 48], [55, 52, 48, 50]])  # MIDI
+    hz = lambda m: 440.0 * 2 ** ((m - 69) / 12)  # noqa: E731
+    kn = int(0.18 * SR)
+    kt = np.arange(kn) / SR
+    kick = np.sin(2 * np.pi * (50 + 90 * np.exp(-kt * 30)) * kt).astype(np.float32) * _env(kn, 6)
+    hn = int(0.03 * SR)
+    hat = np.random.default_rng(seed).standard_normal(hn).astype(np.float32) * _env(hn, 8) * 0.18
+    hat = np.diff(hat, prepend=0)  # passe-haut grossier
+    for b in range(4 * bars):
+        st = b * beat
+        out[st:st + kn] += kick[: n - st] * 0.9
+        for h in (beat // 2,):
+            p = st + h
+            out[p:p + hn] += hat[: max(0, n - p)]
+        root = roots[(b // 4) % 4]
+        # basse en croches décalées
+        bn = beat // 2
+        t = np.arange(bn) / SR
+        f = hz(root - 12)
+        bass = (np.sign(np.sin(2 * np.pi * f * t)) * 0.12 + np.sin(2 * np.pi * f * t) * 0.25).astype(np.float32)
+        p = st + beat // 2
+        out[p:p + bn] += (bass * _env(bn, 3))[: max(0, n - p)]
+        # arpège pluck en doubles croches
+        sn = beat // 4
+        t = np.arange(sn) / SR
+        for k, iv in enumerate((0, 7, 12, 16) if b % 2 == 0 else (12, 7, 3, 7)):
+            p = st + k * sn
+            note = np.sin(2 * np.pi * hz(root + 12 + iv) * t).astype(np.float32) * _env(sn, 7) * 0.12
+            out[p:p + sn] += note[: max(0, n - p)]
+    return out / (np.max(np.abs(out)) or 1) * 0.8

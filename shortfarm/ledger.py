@@ -12,7 +12,7 @@ STATS = DATA / "stats.csv"
 VIDEO_FIELDS = [
     "run_id", "created_at", "status", "youtube_id", "lang", "quiz_type", "n_questions",
     "sec_per_question", "hook_style", "hook", "title", "description", "tags", "duration_s",
-    "quiz_hash", "answers", "tts_engine", "publish_slot", "published_at", "file",
+    "quiz_hash", "answers", "tts_engine", "publish_slot", "published_at", "file", "title_style", "music", "part",
 ]
 STAT_FIELDS = [
     "fetched_at", "youtube_id", "views", "likes", "comments", "avg_view_duration_s",
@@ -46,7 +46,18 @@ def stats() -> list[dict]:
 
 
 def log_video(row: dict) -> None:
-    _append(VIDEOS, VIDEO_FIELDS, row)
+    rows = videos()
+    if rows and list(rows[0].keys()) != VIDEO_FIELDS:  # nouvelles colonnes : on réécrit l'en-tête
+        _rewrite(rows + [row])
+    else:
+        _append(VIDEOS, VIDEO_FIELDS, row)
+
+
+def _rewrite(rows: list[dict]) -> None:
+    with open(VIDEOS, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=VIDEO_FIELDS, extrasaction="ignore")
+        w.writeheader()
+        w.writerows(rows)
 
 
 def update_video(run_id: str, **changes) -> None:

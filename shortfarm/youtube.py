@@ -56,7 +56,12 @@ def upload(short: dict, cfg: dict) -> str:
     now = datetime.now(timezone.utc)
     ledger.update_video(short["run_id"], youtube_id=vid, status="published",
                         published_at=now.isoformat(timespec="seconds"), publish_slot=f"{now.hour:02d}h UTC")
-    print(f"[upload] https://youtube.com/shorts/{vid}")
+    if short.get("thumb"):
+        try:
+            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(short["thumb"]))).execute()
+        except Exception as e:  # miniatures perso = chaîne vérifiée par téléphone
+            print(f"[upload] miniature refusée : {e}")
+    print(f"[upload] https://youtube.com/{'watch?v=' if short.get('quiz_type') == 'long' else 'shorts/'}{vid}")
     return vid
 
 

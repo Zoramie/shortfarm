@@ -8,7 +8,7 @@ import re
 from .config import env
 
 HOOKS = {
-    "percent": ["Only {p}% get {n}/{n}", "{p}% of people fail this", "Only {p}% can finish this"],
+    "percent": ["Only {p}% get {n}/{n}", "{f}% of people fail this", "Only {p}% can finish this"],
     "challenge": ["Can you get {n}/{n}?", "Bet you can't get {n}/{n}", "Beat my score: {n}/{n}"],
     "speed": ["{n} questions, {s} seconds each", "You have {s} seconds. Go!", "Answer before the timer!"],
     "levels": ["Easy to IMPOSSIBLE", "It gets harder every question", "Level {n} is impossible"],
@@ -22,40 +22,61 @@ TOPIC = {
     "higher_lower": ("Higher or Lower: Countries", ["higher or lower", "countries", "population"]),
     "odd_one_out": ("Odd One Out: Countries", ["odd one out", "flags", "continents"]),
     "real_flag": ("Spot the Real Flag", ["fake flag", "real or fake", "flag quiz"]),
+    "missing_letters": ("Missing Letters Quiz", ["missing letters", "guess the country", "word quiz"]),
+    "first_two_letters": ("First Letters Quiz", ["guess the country", "first letters", "word quiz"]),
+    "bigger_country": ("Which Country Is Bigger?", ["bigger country", "country size", "higher or lower"]),
     "mixed": ("Geography Quiz", ["geography", "trivia", "general knowledge"]),
 }
 
 # Pas de numérotation (« #4 ») : les Shorts géo qui cartonnent promettent un défi chiffré.
 TITLES = {
     "flag": ["Only {p}% Can Name All {n} Flags 🌍", "Can You Guess All {n} Flags? 🌍🔥 (99% Fail!)",
-             "Guess the Country by Its Flag (Easy → Impossible) 🌎", "{p}% Fail This Flag Quiz 😳"],
+             "Guess the Country by Its Flag (Easy → Impossible) 🌎", "{f}% Fail This Flag Quiz 😳"],
     "flag_zoom": ["Guess the Flag Before It Zooms Out 🔍", "Only {p}% Recognise These Zoomed Flags 🔍",
                   "Can You Guess All {n} Zoomed Flags? (99% Fail!)"],
     "shape": ["Only {p}% Know These Countries by Shape 🗺️", "Guess the Country by Its Shape (Easy → Impossible) 🌎",
               "Can You Name All {n} Countries by Shape? 🗺️🔥"],
     "capital": ["Capital Cities Quiz (Easy → Impossible) 🌎", "Only {p}% Know All {n} Capitals 🧠",
-                "Can You Name All {n} Capitals? 🌍🔥 (99% Fail!)", "{p}% Fail This Capital Quiz 😳"],
-    "higher_lower": ["Which Country Has More People? Only {p}% Get {n}/{n}", "Higher or Lower: {p}% Fail This 🌍",
+                "Can You Name All {n} Capitals? 🌍🔥 (99% Fail!)", "{f}% Fail This Capital Quiz 😳"],
+    "higher_lower": ["Which Country Has More People? Only {p}% Get {n}/{n}", "Higher or Lower: {f}% Fail This 🌍",
                      "Bigger or Smaller? Can You Get {n}/{n}? 🌍"],
-    "odd_one_out": ["Odd One Out: Countries – Only Geniuses Get {n}/{n} 🧠", "Spot the Odd Country Out! {p}% Fail 🌍",
+    "odd_one_out": ["Odd One Out: Countries – Only Geniuses Get {n}/{n} 🧠", "Spot the Odd Country Out! {f}% Fail 🌍",
                     "Which Country Doesn't Belong? (99% Fail!)"],
     "real_flag": ["One of These Flags Is FAKE 👀", "Spot the Real Flag! Only {p}% Get {n}/{n} 🌍",
                   "Real or Fake Flag? 99% Fail the Last One 😳", "Which Flag Is Real? 👀🌍"],
+    "missing_letters": ["Guess the Country by the Missing Letters 🌍", "Only {p}% Can Fill In All {n} Countries 🧠",
+                        "Missing Letters: Can You Get {n}/{n}? 🔤"],
+    "first_two_letters": ["Guess the Country From 2 Letters 🌍", "Only {p}% Can Get {n}/{n} From 2 Letters 🧠"],
+    "bigger_country": ["Which Country Is Bigger? {f}% Fail 🌍", "Bigger or Smaller? Only {p}% Get {n}/{n} 🗺️",
+                       "Which Country Is Bigger? (99% Fail the Last One!)"],
     "mixed": ["Geography Quiz (Easy → Impossible) 🌎", "Only {p}% Get {n}/{n} 🌍"],
+}
+
+SERIES = {
+    "flag": "Guess the Flag", "flag_zoom": "Guess the Zoomed Flag", "capital": "Guess the Capital",
+    "odd_one_out": "Odd One Out", "real_flag": "Spot the FAKE Flag", "missing_letters": "Guess the Country by Missing Letters",
+    "first_two_letters": "Guess the Country From 2 Letters", "bigger_country": "Which Country Is Bigger?",
+    "shape": "Guess the Country Shape", "higher_lower": "Higher or Lower",
 }
 
 
 def make_hook(style: str, n: int, s: float, rnd: random.Random) -> str:
     tpl = rnd.choice(HOOKS.get(style, HOOKS["challenge"]))
-    return tpl.format(n=n, s=int(round(s)), p=rnd.choice([2, 3, 4, 5, 7]))
+    return tpl.format(n=n, s=int(round(s)), p=rnd.choice([2, 3, 4, 5, 7]), f=rnd.choice([93, 95, 97, 98]))
 
 
-def make_metadata(quiz: dict, hook: str, cfg: dict, episode: int, rnd: random.Random) -> dict:
+def make_metadata(quiz: dict, hook: str, cfg: dict, episode: int, rnd: random.Random,
+                  title_style: str = "challenge") -> dict:
     n = len(quiz["questions"])
     s = cfg["render"]["sec_per_question"]
     topic, tags = TOPIC.get(quiz["type"], TOPIC["mixed"])
-    title = rnd.choice(TITLES.get(quiz["type"], TITLES["mixed"])).format(
-        topic=topic, n=n, s=int(round(s)), p=rnd.choice([1, 2, 3, 5]))
+    if title_style == "part":  # série : « Guess the Country by Missing Letters – Part 3 | Can You Get 5/5? »
+        title = f"{SERIES.get(quiz['type'], topic)} – Part {episode} | " + rnd.choice(
+            ["Can You Get {n}/{n}?", "Only {p}% Get {n}/{n}", "{f}% Fail the Last One"]).format(
+            n=n, p=rnd.choice([1, 2, 3, 5]), f=rnd.choice([95, 97, 98, 99]))
+    else:
+        title = rnd.choice(TITLES.get(quiz["type"], TITLES["mixed"])).format(
+            topic=topic, n=n, s=int(round(s)), p=rnd.choice([1, 2, 3, 5]), f=rnd.choice([95, 97, 98, 99]))
     hook_txt = hook if hook.rstrip()[-1:] in "!?." else hook + "!"
     desc = (f"{hook_txt} {n} questions, from easy to impossible. "
             f"Comment your score below 👇 Follow for a new quiz every day!\n\n"
@@ -65,7 +86,10 @@ def make_metadata(quiz: dict, hook: str, cfg: dict, episode: int, rnd: random.Ra
             "tags": list(dict.fromkeys(tags + cfg["channel"]["default_tags"]))}
     if cfg.get("llm", {}).get("enabled") and env("ANTHROPIC_API_KEY", required=False):
         try:
+            keep = meta["title"]
             meta.update(_llm_polish(quiz, hook, meta, cfg))
+            if title_style == "part":  # le titre de série fait partie du test A/B : on le garde tel quel
+                meta["title"] = keep
         except Exception as e:  # le LLM est un bonus : on ne casse jamais la publication
             print(f"[metadata] LLM ignoré : {e}")
     return meta
