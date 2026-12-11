@@ -48,7 +48,7 @@ def main() -> None:
                 from .youtube import upload
 
                 upload(short, cfg)
-        if a.cmd == "publish" and a.respect_cadence:
+        if a.cmd == "publish":  # le ticker lance publish sans --respect-cadence : on vérifie ici
             from . import longform
 
             if longform.due(cfg):
