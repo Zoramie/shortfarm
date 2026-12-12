@@ -1,4 +1,4 @@
-"""CLI : python -m shortfarm {make,publish,stats,report,export}"""
+"""CLI : python -m shortfarm {make,publish,stats,report,export,long-preview}"""
 from __future__ import annotations
 
 import argparse
@@ -28,6 +28,10 @@ def main() -> None:
     ex = sub.add_parser("export", help="table de performance (1 ligne par Short) en CSV")
     ex.add_argument("--config")
     ex.add_argument("--out", help="fichier de sortie (défaut : stdout)")
+    lp = sub.add_parser("long-preview", help="rendu de test de la compilation longue + contrôle qualité")
+    lp.add_argument("--questions", type=int, default=2, help="questions par manche (défaut 2 = rendu rapide)")
+    lp.add_argument("--seed", type=int, default=12345)
+    lp.add_argument("--config")
     a = p.parse_args()
     cfg = load_config(a.config)
 
@@ -71,6 +75,14 @@ def main() -> None:
             open(a.out, "w", encoding="utf-8").write(txt)
         else:
             print(txt, end="")
+    elif a.cmd == "long-preview":
+        import sys
+
+        from .longform import make_long
+
+        res = make_long(cfg, seed=a.seed, questions=a.questions, preview=True)
+        print(f"[long-preview] {res['path']}")
+        sys.exit(0 if res["qc"]["ok"] else 1)
     elif a.cmd == "report":
         print(strategy.report(cfg))
 

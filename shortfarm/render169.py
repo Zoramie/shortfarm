@@ -1,0 +1,337 @@
+"""Rendu natif 16:9 (1920x1080) pour la compilation longue.
+
+Avant : chaque manche était le Short vertical posé au centre d'un fond flouté (2/3 de l'écran perdus,
+texte minuscule sur TV/ordi). Ici la mise en page est pensée pour le paysage : visuel à gauche,
+question + 4 réponses à droite, bandeau de manche en haut, écran de fin de manche avec score.
+Réutilise tout le dessin du rendu Short (drapeaux, formes, icônes, animations) ; seules les positions changent.
+"""
+from __future__ import annotations
+
+import math
+from functools import lru_cache
+
+from PIL import Image, ImageDraw, ImageFilter
+
+from .render import (GREEN, INK, RED, TIER_COLOR, WHITE, Renderer, Seg, check_icon, ease_out, ease_out_back,
+                     fake_flag_img, fit_font, flag_img, font, paste_center, shadowed, shape_img, text_center, wrap,
+                     zoom_crop)
+
+LW, LH = 1920, 1080
+TOPB = 46                  # haut du bandeau
+LX = 560                   # centre du panneau visuel (gauche)
+RX0, RX1 = 1070, 1840      # panneau question/réponses (droite)
+
+
+@lru_cache(maxsize=4)
+def background169(accent: tuple) -> Image.Image:
+    bh = 1400
+    top, bot = (18, 16, 48), (52, 24, 92)
+    grad = Image.new("RGB", (1, bh))
+    for y in range(bh):
+        f = y / bh
+        grad.putpixel((0, y), tuple(int(top[i] + (bot[i] - top[i]) * f) for i in range(3)))
+    bg = grad.resize((LW, bh)).convert("RGBA")
+    blobs = Image.new("RGBA", (LW, bh), (0, 0, 0, 0))
+    d = ImageDraw.Draw(blobs)
+    for (x, y, r, c, a) in [(250, 250, 420, accent, 70), (1500, 500, 520, (90, 60, 255), 80),
+                            (900, 1150, 460, (255, 60, 140), 55), (1750, 1250, 380, accent, 55)]:
+        d.ellipse((x - r, y - r, x + r, y + r), fill=(*c, a))
+    bg.alpha_composite(blobs.filter(ImageFilter.GaussianBlur(160)))
+    dots = Image.new("RGBA", (LW, bh), (0, 0, 0, 0))
+    dd = ImageDraw.Draw(dots)
+    for yy in range(0, bh, 54):
+        for xx in range(0, LW, 54):
+            dd.ellipse((xx, yy, xx + 4, yy + 4), fill=(255, 255, 255, 18))
+    bg.alpha_composite(dots)
+    return bg
+
+
+def bg169(accent: tuple, t: float) -> Image.Image:
+    bg = background169(accent)
+    off = int((math.sin(t * 0.3) * 0.5 + 0.5) * (bg.height - LH))
+    return bg.crop((0, off, LW, off + LH)).copy()
+
+
+class LandscapeRenderer(Renderer):
+    SIZE = (LW, LH)
+
+    @property
+    def rnd(self) -> dict:
+        return self.q.get("round") or {}
+
+    # -- bandeau --
+    def header(self, d, i, q):
+        r = self.rnd
+        f = font(38, "ExtraBold")
+        left = (f"ROUND {r['i'] + 1}/{r['n']} · {r['name'].upper()}" if r else "")
+        x = 60
+        if left:
+            w = int(f.getlength(left)) + 60
+            d.rounded_rectangle((x, TOPB, x + w, TOPB + 66), 33, fill=(*self.accent, 255))
+            text_center(d, (x + w / 2, TOPB + 34), left, f, fill=INK)
+            x += w + 20
+        qn = f"QUESTION {r.get('q_offset', 0) + i + 1}/{r.get('q_total', self.n)}"
+        w = int(f.getlength(qn)) + 60
+        d.rounded_rectangle((x, TOPB, x + w, TOPB + 66), 33, fill=(255, 255, 255, 235))
+        text_center(d, (x + w / 2, TOPB + 34), qn, f, fill=INK)
+        tier = self.tr["tier_" + q["tier"]]
+        tw = int(f.getlength(tier)) + 60
+        d.rounded_rectangle((LW - 60 - tw, TOPB, LW - 60, TOPB + 66), 33, fill=(*TIER_COLOR[q["tier"]], 255))
+        text_center(d, (LW - 60 - tw / 2, TOPB + 34), tier, f)
+        # progression dans la manche
+        gap = 30
+        sx = LW / 2 - (self.n - 1) * gap / 2
+        for k in range(self.n):
+            c = (*self.accent, 255) if k < i else ((255, 255, 255, 255) if k == i else (255, 255, 255, 70))
+            rr = 8 if k == i else 6
+            d.ellipse((sx + k * gap - rr, 1046 - rr, sx + k * gap + rr, 1046 + rr), fill=c)
+
+    def hook_banner(self, canvas, t):
+        """Ouverture de manche : grand bandeau à la place de l'en-tête (la question reste lisible)."""
+        text = self.hook.upper()
+        f = fit_font(text, LW - 500, 70, min_size=44)
+        layer = Image.new("RGBA", (int(f.getlength(text)) + 120, 112), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(layer)
+        ld.rounded_rectangle((0, 0, layer.width - 1, 111), 40, fill=(*self.accent, 255), outline=WHITE, width=5)
+        text_center(ld, (layer.width / 2, 58), text, f, fill=INK)
+        paste_center(canvas, shadowed(layer.rotate(-1.5, resample=Image.BICUBIC, expand=True)), LW / 2, 80,
+                     ease_out_back(t / 0.35) * (1 + 0.02 * math.sin(t * 8)))
+
+    # -- question --
+    def full_width(self, q) -> bool:
+        return q["visual"]["kind"] in ("pair", "grid", "duel")
+
+    def prompt(self, d, text, y=None):
+        q = self._cur
+        if self.full_width(q):
+            lines, f = wrap(text, LW - 300, 66)
+            cx, y = LW / 2, 200
+        else:
+            lines, f = wrap(text, RX1 - RX0, 62)
+            cx, y = (RX0 + RX1) / 2, 230
+        lh = f.size * 1.12
+        y0 = y - (len(lines) - 1) * lh / 2
+        for k, line in enumerate(lines):
+            text_center(d, (cx, y0 + k * lh), line, f, stroke=6)
+
+    def timer(self, canvas, frac_left, secs_left):
+        d = ImageDraw.Draw(canvas)
+        y, x0, x1 = 940, LX - 400, LX + 400
+        d.rounded_rectangle((x0, y - 13, x1, y + 13), 13, fill=(255, 255, 255, 50))
+        col = RED if secs_left <= 1.0 else self.accent
+        xe = x0 + (x1 - x0) * max(0.0, frac_left)
+        if xe > x0 + 26:
+            d.rounded_rectangle((x0, y - 13, xe, y + 13), 13, fill=(*col, 255))
+        n = max(1, math.ceil(secs_left))
+        pulse = 1 + 0.12 * max(0.0, 1 - ((secs_left % 1) / 0.25)) if secs_left > 0 else 1
+        r = int(44 * pulse)
+        d.ellipse((LX - r, y - r, LX + r, y + r), fill=(*col, 255), outline=WHITE, width=5)
+        text_center(d, (LX, y + 2), str(n), font(int(48 * pulse), "Black"))
+
+    def timer_small(self, canvas, frac_left, secs_left):
+        d = ImageDraw.Draw(canvas)
+        y, x0, x1 = 985, 300, LW - 300
+        d.rounded_rectangle((x0, y - 11, x1, y + 11), 11, fill=(255, 255, 255, 50))
+        col = RED if secs_left <= 1.0 else self.accent
+        xe = x0 + (x1 - x0) * max(0.0, frac_left)
+        if xe > x0 + 22:
+            d.rounded_rectangle((x0, y - 11, xe, y + 11), 11, fill=(*col, 255))
+        n = max(1, math.ceil(secs_left))
+        d.ellipse((x1 + 30, y - 34, x1 + 98, y + 34), fill=(*col, 255), outline=WHITE, width=4)
+        text_center(d, (x1 + 64, y + 2), str(n), font(38, "Black"))
+
+    def options(self, canvas, q, t_in, revealed):
+        bw, bh, gy = RX1 - RX0, 118, 22
+        y0 = 420
+        for k, label in enumerate(q["options"]):
+            appear = ease_out_back((t_in - 0.12 - 0.07 * k) / 0.3)
+            if appear <= 0:
+                continue
+            bx = RX0 + (1 - min(1, appear)) * 80
+            by = y0 + k * (bh + gy)
+            layer = Image.new("RGBA", (bw + 40, bh + 40), (0, 0, 0, 0))
+            ld = ImageDraw.Draw(layer)
+            fill, txt = (255, 255, 255, 240), INK
+            if revealed is not None:
+                fill, txt = ((*GREEN, 255), WHITE) if k == q["answer"] else ((255, 255, 255, 90), (60, 60, 80))
+            ld.rounded_rectangle((20, 20, 20 + bw, 20 + bh), 30, fill=fill)
+            ld.ellipse((44, 20 + bh / 2 - 32, 108, 20 + bh / 2 + 32),
+                       fill=(*self.accent, 255) if revealed is None else (255, 255, 255, 200))
+            text_center(ld, (76, 20 + bh / 2 + 1), "ABCD"[k], font(36, "Black"), fill=INK)
+            lines, f = wrap(label, bw - 200, 50, "ExtraBold")
+            lh = f.size * 1.1
+            for j, line in enumerate(lines):
+                ld.text((140, 20 + bh / 2 + (j - (len(lines) - 1) / 2) * lh), line, font=f, fill=txt, anchor="lm")
+            scale = 1.0
+            if revealed is not None and k == q["answer"]:
+                scale = 1 + 0.05 * math.sin(min(1, revealed / 0.35) * math.pi)
+                layer.alpha_composite(check_icon(70), (bw - 70, 20 + (bh - 70) // 2))
+            paste_center(canvas, layer, bx + bw / 2, by + bh / 2, scale * min(1.0, 0.9 + 0.1 * appear),
+                         alpha=min(1, max(0, appear)))
+
+    def visual(self, canvas, q, t_in, frac, revealed):
+        v = q["visual"]
+        cy = 560
+        pop = ease_out_back(t_in / 0.32)
+        if v["kind"] in ("flag", "flag_label"):
+            labelled = v["kind"] == "flag_label"
+            img = flag_img(v["code"], 820, 420 if labelled else 520)
+            paste_center(canvas, img, LX, cy - (50 if labelled else 0), pop)
+            if labelled:
+                f = fit_font(v["label"], 860, 72)
+                text_center(ImageDraw.Draw(canvas), (LX, cy + 235), v["label"], f, fill=(*self.accent, 255), stroke=6)
+        elif v["kind"] == "flag_zoom":
+            if revealed is None:
+                zoom = round((4.2 - 2.6 * ease_out(frac)) * 10) / 10
+                img = zoom_crop(v["code"], zoom, round(v["zoom_seed"], 3), 820, 520)
+                sc = pop
+            else:
+                img = flag_img(v["code"], 820, 520)
+                sc = 1 + 0.05 * math.sin(min(1, revealed / 0.3) * math.pi)
+            paste_center(canvas, img, LX, cy, sc)
+        elif v["kind"] == "shape":
+            img = shape_img(v["code"], 800, 560, GREEN if revealed is not None else self.accent)
+            paste_center(canvas, img, LX, cy, pop)
+        elif v["kind"] == "word":
+            self.word(canvas, v, pop, revealed)
+        elif v["kind"] == "pair":
+            self.pair(canvas, q, t_in, revealed)
+        elif v["kind"] == "grid":
+            self.grid(canvas, q, t_in, revealed)
+        elif v["kind"] == "duel":
+            self.duel(canvas, q, t_in, revealed)
+
+    def word(self, canvas, v, pop, revealed):
+        text = v["full"] if revealed is not None else v["text"]
+        cw, ch = 900, 300
+        f = fit_font(text, cw - 80, 110, min_size=44)
+        card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(card)
+        cd.rounded_rectangle((0, 0, cw - 1, ch - 1), 40, fill=(255, 255, 255, 240))
+        text_center(cd, (cw / 2, 150 if not v.get("hint") else 125), text, f,
+                    fill=GREEN if revealed is not None else INK)
+        if v.get("hint") and revealed is None:
+            text_center(cd, (cw / 2, 240), v["hint"].upper(), font(44, "ExtraBold"), fill=(*self.accent, 255))
+        paste_center(canvas, shadowed(card), LX, 470, pop)
+        if revealed is not None:
+            paste_center(canvas, flag_img(v["code"], 300, 180), LX, 760, ease_out_back(min(1, revealed / 0.3)))
+
+    def pair(self, canvas, q, t_in, revealed):
+        d = ImageDraw.Draw(canvas)
+        v = q["visual"]
+        xs, y = [LW / 2 - 460, LW / 2 + 460], 520
+        for k, code in enumerate(v["codes"]):
+            sc = ease_out_back((t_in - 0.1 * k) / 0.32)
+            if revealed is not None and k == q["answer"]:
+                sc *= 1 + 0.06 * math.sin(min(1, revealed / 0.35) * math.pi)
+            paste_center(canvas, flag_img(code, 620, 360), xs[k], y, sc,
+                         alpha=1 if revealed is None or k == q["answer"] else 0.45)
+            lines, f = wrap(q["options"][k], 640, 58, "ExtraBold")
+            for j, line in enumerate(lines):
+                text_center(d, (xs[k], y + 250 + j * 64), line, f, stroke=5)
+            if revealed is not None:
+                col = GREEN if k == q["answer"] else (200, 200, 210)
+                text_center(d, (xs[k], y + 370), v["values"][k], font(70, "Black"), fill=col, stroke=6)
+                if k == q["answer"]:
+                    canvas.alpha_composite(check_icon(96), (int(xs[k] + 230), int(y - 230)))
+        d.ellipse((LW / 2 - 70, y - 70, LW / 2 + 70, y + 70), fill=(*self.accent, 255), outline=WHITE, width=6)
+        text_center(d, (LW / 2, y + 2), "VS", font(56, "Black"), fill=INK)
+        if revealed is not None and q.get("note"):
+            text_center(d, (LW / 2, 1000), q["note"], font(30, "Medium"), fill=(220, 220, 235))
+
+    def grid(self, canvas, q, t_in, revealed):
+        d = ImageDraw.Draw(canvas)
+        v = q["visual"]
+        n = len(v["codes"])
+        step = (LW - 240) / n
+        for k, code in enumerate(v["codes"]):
+            cx, cy = 120 + step * (k + 0.5), 540
+            dim = revealed is not None and k != q["answer"]
+            sc = ease_out_back((t_in - 0.08 * k) / 0.3)
+            if revealed is not None and k == q["answer"]:
+                sc *= 1 + 0.07 * math.sin(min(1, revealed / 0.35) * math.pi)
+            paste_center(canvas, flag_img(code, int(step) - 60, 260), cx, cy, sc, alpha=0.4 if dim else 1)
+            lines, f = wrap(q["options"][k], int(step) - 40, 46, "ExtraBold")
+            for j, line in enumerate(lines):
+                text_center(d, (cx, cy + 200 + j * 50), line, f, fill=WHITE if not dim else (150, 150, 170), stroke=5)
+            d.ellipse((cx - 32, cy - 220, cx + 32, cy - 156), fill=(*self.accent, 255), outline=WHITE, width=4)
+            text_center(d, (cx, cy - 187), "ABCD"[k], font(36, "Black"), fill=INK)
+            if revealed is not None and k == q["answer"]:
+                canvas.alpha_composite(check_icon(84), (int(cx + step / 2 - 110), int(cy - 230)))
+
+    def duel(self, canvas, q, t_in, revealed):
+        d = ImageDraw.Draw(canvas)
+        v = q["visual"]
+        xs, y = [LW / 2 - 450, LW / 2 + 450], 560
+        for k in range(2):
+            is_real = k == v["real"]
+            img = flag_img(v["code"], 760, 440) if is_real else fake_flag_img(v["code"], v["mode"], v["seed"], 760, 440)
+            sc, alpha = ease_out_back((t_in - 0.12 * k) / 0.32), 1.0
+            if revealed is not None:
+                if is_real:
+                    sc *= 1 + 0.06 * math.sin(min(1, revealed / 0.35) * math.pi)
+                else:
+                    alpha = 0.45
+            paste_center(canvas, img, xs[k], y, sc, alpha=alpha)
+            lx, ly = xs[k], y + img.height / 2 + 10
+            d.ellipse((lx - 50, ly - 50, lx + 50, ly + 50), fill=(*self.accent, 255), outline=WHITE, width=6)
+            text_center(d, (lx, ly + 2), q["options"][k], font(56, "Black"), fill=INK)
+            if revealed is not None:
+                tag, col = (self.tr["real"], GREEN) if is_real else (self.tr["fake"], RED)
+                layer = Image.new("RGBA", (440, 140), (0, 0, 0, 0))
+                ld = ImageDraw.Draw(layer)
+                ld.rounded_rectangle((10, 10, 430, 130), 30, fill=(*col, 235), outline=WHITE, width=6)
+                text_center(ld, (220, 72), tag, font(80, "Black"))
+                layer = layer.rotate(-8 if is_real else 8, resample=Image.BICUBIC, expand=True)
+                paste_center(canvas, layer, xs[k], y, ease_out_back(revealed / 0.3))
+
+    def question_frame(self, seg: Seg, t: float) -> Image.Image:
+        q = self.q["questions"][seg.idx]
+        self._cur = q
+        canvas = bg169(self.accent, t)
+        d = ImageDraw.Draw(canvas)
+        t_in = t - seg.start
+        revealed = None if t_in < seg.q_len else t_in - seg.q_len
+        frac = min(1.0, t_in / seg.q_len)
+        if seg.idx == 0 and t < self.cfg["render"]["hook_seconds"]:
+            self.hook_banner(canvas, t)
+        else:
+            self.header(d, seg.idx, q)
+        self.prompt(d, q["prompt"])
+        self.visual(canvas, q, t_in, frac, revealed)
+        if not self.full_width(q):
+            self.options(canvas, q, t_in, revealed)
+        if revealed is None:
+            (self.timer_small if self.full_width(q) else self.timer)(canvas, 1 - frac, seg.q_len - t_in)
+        return canvas
+
+    # -- fin de manche --
+    def end_frame(self, seg: Seg, t: float) -> Image.Image:
+        canvas = bg169(self.accent, t)
+        d = ImageDraw.Draw(canvas)
+        te = t - seg.start
+        r = self.rnd
+        last = not r or r["i"] + 1 >= r["n"]
+        title = (f"ROUND {r['i'] + 1} COMPLETE!" if r and not last else self.tr["end_1"].upper())
+        f = fit_font(title, LW - 300, 110)
+        layer = Image.new("RGBA", (LW, 170), (0, 0, 0, 0))
+        text_center(ImageDraw.Draw(layer), (LW / 2, 85), title, f, stroke=8)
+        paste_center(canvas, layer, LW / 2, 250, ease_out_back(te / 0.35))
+        total = r.get("q_total", self.n) if last else self.n
+        paste_center(canvas, self._pill(f"?/{total}", 170), LW / 2, 500, ease_out_back((te - 0.15) / 0.35))
+        text_center(d, (LW / 2, 720), self.tr["end_2"], fit_font(self.tr["end_2"], LW - 400, 72),
+                    fill=(*self.accent, 255), stroke=6)
+        fl = ease_out_back((te - 0.35) / 0.35)
+        if fl > 0:
+            cta = f"NEXT: {r['next'].upper()}" if r and not last else self.tr["follow"]
+            f2 = fit_font(cta, LW - 500, 64)
+            w = int(f2.getlength(cta)) + 140
+            b = Image.new("RGBA", (w, 130), (0, 0, 0, 0))
+            bd = ImageDraw.Draw(b)
+            bd.rounded_rectangle((0, 0, w - 1, 129), 40, fill=(*(RED if last else (40, 44, 80)), 255), outline=WHITE,
+                                 width=6)
+            text_center(bd, (w / 2, 66), cta, f2)
+            paste_center(canvas, shadowed(b), LW / 2, 880, fl * (1 + 0.03 * math.sin(te * 6)))
+        if last:
+            text_center(d, (LW / 2, 1040), self.tr["sources"], font(24, "Medium"), fill=(200, 200, 220))
+        return canvas

@@ -256,6 +256,8 @@ def timeline(quiz: dict, cfg: dict, voice_lens: list[tuple[float, float]]) -> tu
 
 # ---------- dessin ----------
 class Renderer:
+    SIZE = (W, H)
+
     def __init__(self, quiz: dict, cfg: dict, hook: str, segs: list[Seg], total: float):
         self.q, self.cfg, self.hook, self.segs, self.total = quiz, cfg, hook, segs, total
         self.tr = T(quiz["lang"])
@@ -580,7 +582,7 @@ class Renderer:
     def render(self, wav: Path, out: Path) -> Path:
         self._first = self.question_frame(self.segs[0], 0.0).convert("RGBA")
         nframes = int(round(self.total * FPS))
-        cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+        cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{self.SIZE[0]}x{self.SIZE[1]}", "-r", str(FPS),
                "-i", "-", "-i", str(wav), "-map", "0:v", "-map", "1:a",
                "-c:v", "libx264", "-preset", self.cfg["render"].get("preset", "medium"), "-crf", "19",
                "-pix_fmt", "yuv420p", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k",
