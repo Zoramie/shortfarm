@@ -81,4 +81,4 @@ tiktok:
   channel_id: "6b1d1ab55ead0a865da6d019"
   mode: "shareNow"
   thumbnail_ms: 1500
-  hashtags: "#quiz #geography #trivia #flags #geographyquiz #fyp"
+  hashtags: "#geographyquiz #quiz #geography #trivia"   # + 2 hashtags du format ; pas de #fyp (inutile selon TikTok)
