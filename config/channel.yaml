@@ -65,3 +65,13 @@ music:
 llm:
   enabled: true             # titres/descriptions réécrits par Claude si ANTHROPIC_API_KEY est fournie
   model: "claude-sonnet-5-5"
+
+# Republication TikTok via Buffer (compte connecté par Nils le 12/12). Actif seulement si le secret
+# BUFFER_API_KEY est passé au workflow. Les envois sont journalisés dans data/tiktok.csv.
+tiktok:
+  enabled: true
+  organization_id: "6b1adeb49160892ce579e5ea"
+  channel_id: "6b1d1ab55ead0a865da6d019"
+  mode: "shareNow"
+  thumbnail_ms: 1500
+  hashtags: "#quiz #geography #trivia #flags #geographyquiz #fyp"
