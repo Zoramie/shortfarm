@@ -1,4 +1,4 @@
-"""Republication des Shorts sur TikTok via l'API Buffer (https://developers.buffer.com).
+"""Publication sur TikTok via l'API Buffer (Shorts republiés, et toute vidéo verticale : `post(dict(path=..., caption=..., run_id=...), cfg)`) (https://developers.buffer.com).
 
 Activé seulement si la variable d'environnement BUFFER_API_KEY est présente et `tiktok.enabled` est vrai.
 Étapes : upload du MP4 (protocole tus, une seule requête < 100 Mo) -> attente « ready » -> createPost.
@@ -79,6 +79,8 @@ def _wait_ready(key: str, org: str, asset_id: str, max_wait: float = 300) -> Non
 
 
 def caption(short: dict, cfg: dict) -> str:
+    if short.get("caption"):  # légende déjà prête (ex. TikTok long)
+        return str(short["caption"])[:2000]
     meta = short.get("meta") or {}
     title = meta.get("title") or short.get("title") or ""
     tags = cfg.get("tiktok", {}).get("hashtags", "#quiz #geography #trivia #flags #fyp")
