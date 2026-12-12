@@ -57,10 +57,21 @@ def upload(short: dict, cfg: dict) -> str:
     ledger.update_video(short["run_id"], youtube_id=vid, status="published",
                         published_at=now.isoformat(timespec="seconds"), publish_slot=f"{now.hour:02d}h UTC")
     if short.get("thumb"):
-        try:
-            yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(short["thumb"]))).execute()
-        except Exception as e:  # miniatures perso = chaîne vérifiée par téléphone
-            print(f"[upload] miniature refusée : {e}")
+        import time
+
+        # Juste après l'envoi, YouTube répond souvent 404 « video not found » le temps de l'indexer :
+        # on réessaie quelques fois (12/12 : miniature perdue sur la longue EQQklaDO15k).
+        for attempt in range(6):
+            try:
+                yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(short["thumb"]))).execute()
+                print("[upload] miniature posée")
+                break
+            except Exception as e:  # 404 = pas encore indexée ; 403 = chaîne non vérifiée par téléphone
+                if "404" in str(e) and attempt < 5:
+                    time.sleep(20 * (attempt + 1))
+                    continue
+                print(f"[upload] miniature refusée : {e}")
+                break
     print(f"[upload] https://youtube.com/{'watch?v=' if short.get('quiz_type') == 'long' else 'shorts/'}{vid}")
     return vid
 
