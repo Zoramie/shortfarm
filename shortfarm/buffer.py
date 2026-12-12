@@ -79,12 +79,19 @@ def _wait_ready(key: str, org: str, asset_id: str, max_wait: float = 300) -> Non
 
 
 def caption(short: dict, cfg: dict) -> str:
+    """Légende TikTok pensée pour la recherche TikTok : mots-clés en 1re ligne, 4-5 hashtags de niche, pas de #fyp."""
     if short.get("caption"):  # légende déjà prête (ex. TikTok long)
         return str(short["caption"])[:2000]
+    from .metadata import TOPIC
     meta = short.get("meta") or {}
     title = meta.get("title") or short.get("title") or ""
-    tags = cfg.get("tiktok", {}).get("hashtags", "#quiz #geography #trivia #flags #fyp")
-    return f"{title}\nComment your score 👇 Follow for a new quiz every day!\n{tags}"[:2000]
+    qtype = (short.get("quiz") or {}).get("type") or short.get("quiz_type") or "mixed"
+    topic, kws = TOPIC.get(qtype, TOPIC["mixed"])
+    keywords = " • ".join(dict.fromkeys([topic.lower(), *kws[:2], "geography quiz"]))
+    niche = ["#" + k.replace(" ", "") for k in kws[:2]]
+    base = cfg.get("tiktok", {}).get("hashtags", "#geographyquiz #quiz #geography")
+    tags = " ".join(dict.fromkeys(niche + base.split()))
+    return f"{title}\n{keywords}\nComment your score 👇 Follow for a new quiz every day!\n{tags}"[:2000]
 
 
 def _log(row: dict) -> None:
@@ -102,6 +109,8 @@ def post(short: dict, cfg: dict) -> str | None:
     key = os.environ.get("BUFFER_API_KEY", "").strip()
     if not key or not tcfg.get("enabled"):
         return None
+    if tcfg.get("skip_silent", True) and str(short.get("music", "")).lower() == "none" and not short.get("caption"):
+        return None  # décision équipe 12/12 : jamais de vidéo muette sur TikTok (bras music=none = YouTube seulement)
     org, channel = tcfg.get("organization_id"), tcfg.get("channel_id")
     row = {"posted_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "run_id": short.get("run_id", ""), "youtube_id": short.get("youtube_id", ""),
