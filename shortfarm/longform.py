@@ -7,19 +7,26 @@ comptent pour le Programme Partenaire (4 000 h). Lancée automatiquement après 
 from __future__ import annotations
 
 import json
+import os
 import random
 import subprocess
 import time
+from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageDraw
 
 from . import ledger
 from .config import OUT, ROOT
-from .metadata import TOPIC, make_hook
+from .metadata import TOPIC
 from .quiz import build_quiz
 
+ROUND_NAME = {
+    "flag": "Flags", "flag_zoom": "Zoomed Flags", "shape": "Country Shapes", "capital": "Capitals",
+    "higher_lower": "Higher or Lower", "odd_one_out": "Odd One Out", "real_flag": "Real or Fake Flag",
+    "missing_letters": "Missing Letters", "first_two_letters": "First Letters", "bigger_country": "Bigger Country",
+}
 ROUNDS = ["flag", "capital", "odd_one_out", "higher_lower", "flag_zoom", "real_flag", "capital", "flag"]
 LONG_TYPE = "long"
 
@@ -40,75 +47,120 @@ def due(cfg: dict) -> bool:
     return (datetime.now(timezone.utc) - last).total_seconds() > lf.get("every_days", 7) * 86400 - 3600
 
 
-def _landscape(src: Path, out: Path) -> None:
-    """Vertical 1080x1920 -> 1920x1080 : fond flouté + vidéo centrée (rendu habituel des compilations)."""
-    vf = ("[0:v]split[a][b];[a]scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,"
-          "boxblur=30:3,eq=brightness=-0.08[bg];[b]scale=-2:1080[fg];[bg][fg]overlay=(W-w)/2:0")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-filter_complex", vf, "-c:v", "libx264",
-                    "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-c:a", "copy",
-                    "-movflags", "+faststart", str(out)], check=True)
-
-
 def _thumbnail(codes: list[str], n: int, out: Path) -> Path:
-    from .config import DATA
-    from .render import font
-
-    FLAGS_DIR = DATA / "flags"
+    """Miniature 1280x720 lisible en petit : gros chiffre à gauche, 3 drapeaux en éventail à droite."""
+    from .render import TIER_COLOR, flag_img, font, shadowed
+    from .render169 import background169
 
     W, H = 1280, 720
-    im = Image.new("RGB", (W, H), (18, 22, 40))
-    flags = [Image.open(FLAGS_DIR / f"{c.lower()}.png").convert("RGB") for c in codes[:12]
-             if (FLAGS_DIR / f"{c.lower()}.png").exists()]
-    for i, fl in enumerate(flags):
-        fl = fl.resize((320, 200))
-        im.paste(fl, ((i % 4) * 320, (i // 4) * 240))
-    im = im.filter(ImageFilter.GaussianBlur(3))
+    im = background169((255, 196, 0)).crop((0, 200, 1920, 1280)).resize((W, H)).convert("RGBA")
     d = ImageDraw.Draw(im)
-    d.rectangle([0, 230, W, 520], fill=(0, 0, 0))
-    d.text((W / 2, 320), f"{n} QUESTIONS", font=font(110), fill=(255, 214, 0), anchor="mm")
-    d.text((W / 2, 440), "EASY → IMPOSSIBLE", font=font(70), fill=(255, 255, 255), anchor="mm")
-    im.save(out, quality=92)
+    picks = [c for c in dict.fromkeys(codes) if c][:3]
+    for k, (c, ang, x, y) in enumerate(zip(picks, (10, -7, 4), (1040, 950, 1030), (170, 360, 550))):
+        fl = flag_img(c, 380, 230).rotate(ang, resample=Image.BICUBIC, expand=True)
+        im.alpha_composite(fl, (int(x - fl.width / 2), int(y - fl.height / 2)))
+    q = Image.new("RGBA", (170, 170), (0, 0, 0, 0))
+    qd = ImageDraw.Draw(q)
+    qd.ellipse((0, 0, 169, 169), fill=(231, 76, 60, 255), outline=(255, 255, 255, 255), width=9)
+    qd.text((85, 90), "?", font=font(130), fill=(255, 255, 255), anchor="mm")
+    q = shadowed(q)
+    im.alpha_composite(q, (1265 - q.width + 40, 690 - q.height + 40))
+    d.text((60, 250), str(n), font=font(260), fill=(255, 214, 0), anchor="lm", stroke_width=12,
+           stroke_fill=(20, 22, 40))
+    d.text((70, 430), "QUESTIONS", font=font(96), fill=(255, 255, 255), anchor="lm", stroke_width=8,
+           stroke_fill=(20, 22, 40))
+    x = 70
+    for label, tier in (("EASY", "easy"), ("→", None), ("IMPOSSIBLE", "impossible")):
+        f = font(56)
+        w = int(f.getlength(label))
+        if tier:
+            d.rounded_rectangle((x - 18, 520, x + w + 18, 610), 30, fill=(*TIER_COLOR[tier], 255))
+        d.text((x, 566), label, font=f, fill=(255, 255, 255), anchor="lm")
+        x += w + 46
+    im.convert("RGB").save(out, quality=90)
     return out
 
 
-def make_long(cfg: dict, seed: int | None = None) -> dict:
+def _render_round(job) -> tuple[Path, float]:
     from .pipeline import render_quiz
+    from .render169 import LandscapeRenderer
 
+    quiz, hook, cfg, seed, rd, kind = job
+    if kind == "vertical":
+        from .render169 import RoundsVerticalRenderer as R
+    else:
+        R = LandscapeRenderer
+    return render_quiz(quiz, hook, cfg, seed, rd, "round.mp4", renderer=R)
+
+
+def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lang: str, work: Path,
+                  renderer: str = "landscape", tiers: list[str] | None = None, names: list[str] | None = None,
+                  hooks: list[str] | None = None):
+    """Construit et rend chaque manche (en parallèle). Renvoie (fichiers, chapitres, codes pays, durée)."""
+    jobs = []
+    for i, qtype in enumerate(rounds):
+        quiz = build_quiz(qtype, sizes[i], lang, seed + i, tier=tiers[i] if tiers else None)
+        nm = names or [ROUND_NAME.get(q, TOPIC.get(q, TOPIC["mixed"])[0]) for q in rounds]
+        name, nxt = nm[i], (nm[i + 1] if i + 1 < len(rounds) else "")
+        quiz["round"] = {"i": i, "n": len(rounds), "name": name, "next": nxt,
+                         "q_offset": sum(sizes[:i]), "q_total": sum(sizes)}
+        rd = work / f"r{i:02d}"
+        rd.mkdir(exist_ok=True)
+        jobs.append((quiz, hooks[i] if hooks else f"Round {i + 1}: {name}", cfg, seed + i, rd, renderer))
+    # manches indépendantes : rendues en parallèle (le rendu image par image est mono-cœur)
+    workers = max(1, min(len(jobs), (os.cpu_count() or 2)))
+    with ProcessPoolExecutor(workers) as ex:
+        results = list(ex.map(_render_round, jobs))
+    parts, chapters, codes, t = [], [], [], 0.0
+    for (quiz, hook, *_), (vid, dur) in zip(jobs, results):
+        parts.append(vid)
+        chapters.append((t, hook))
+        codes += [q.get("answer_code", "") for q in quiz["questions"]]
+        t += dur
+        print(f"[long] {hook} ({dur:.0f}s)")
+    return parts, chapters, codes, t
+
+
+def concat(parts: list[Path], video: Path) -> Path:
+    """Assemble les manches (vidéo copiée) et règle le volume de l'ensemble à -14 LUFS + limiteur."""
+    from .qc import loudness
+
+    lst = video.parent / "list.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
+    raw = video.parent / "concat.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
+                    str(raw)], check=True)
+    gain = -14.0 - (loudness(raw) or -14.0)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-c:v", "copy", "-af",
+                    f"volume={gain:.2f}dB,alimiter=limit=0.85:level=disabled", "-c:a", "aac", "-b:a", "192k",
+                    "-ar", "48000", "-movflags", "+faststart", str(video)], check=True)
+    raw.unlink()
+    return video
+
+
+def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, preview: bool = False) -> dict:
+    """Rend la compilation en 16:9 natif, puis la passe au contrôle qualité (qc.py).
+
+    preview=True : rendu de test (pas d'écriture dans le registre), utilisé par le workflow QC des PR.
+    Si le contrôle qualité échoue en production, on lève une erreur : la vidéo n'est pas publiée.
+    """
     seed = seed if seed is not None else int(time.time())
     rnd = random.Random(seed)
     lf = cfg.get("longform", {})
-    n_q = int(lf.get("questions_per_round", 10))
+    n_q = int(questions or lf.get("questions_per_round", 10))
     cfg = json.loads(json.dumps(cfg))
-    cfg["render"]["sec_per_question"] = float(lf.get("sec_per_question", 5.0))
+    cfg["render"].update(sec_per_question=float(lf.get("sec_per_question", 5.0)), loop_fade=0.0,
+                         end_seconds=float(lf.get("round_end_seconds", 4.0)), hook_seconds=1.8)
     lang = cfg["channel"]["language"]
-    run_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + "-long"
+    run_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + ("-preview" if preview else "-long")
     work = OUT / run_id
     work.mkdir(parents=True, exist_ok=True)
 
-    parts, chapters, codes, t = [], [], [], 0.0
     rounds = lf.get("rounds", ROUNDS)
-    for i, qtype in enumerate(rounds):
-        nq = 4 if qtype == "real_flag" else n_q
-        quiz = build_quiz(qtype, nq, lang, seed + i)
-        hook = make_hook("levels", nq, cfg["render"]["sec_per_question"], rnd)
-        rd = work / f"r{i:02d}"
-        rd.mkdir(exist_ok=True)
-        vert, dur = render_quiz(quiz, hook, cfg, seed + i, rd, "vertical.mp4")
-        land = rd / "round.mp4"
-        _landscape(vert, land)
-        vert.unlink(missing_ok=True)
-        parts.append(land)
-        chapters.append((t, f"Round {i + 1}: {TOPIC.get(qtype, TOPIC['mixed'])[0]}"))
-        codes += [q.get("answer_code", "") for q in quiz["questions"]]
-        t += dur
-        print(f"[long] manche {i + 1}/{len(rounds)} {qtype} ({dur:.0f}s)")
-
-    lst = work / "list.txt"
-    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
-    video = work / "long.mp4"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
-                    "-movflags", "+faststart", str(video)], check=True)
-    n_total = sum(4 if q == "real_flag" else n_q for q in rounds)
+    sizes = [min(4, n_q) if q == "real_flag" else n_q for q in rounds]
+    parts, chapters, codes, t = render_rounds(rounds, sizes, cfg, seed, lang, work)
+    video = concat(parts, work / "long.mp4")
+    n_total = sum(sizes)
     week = sum(1 for v in ledger.videos() if v.get("quiz_type") == LONG_TYPE) + 1
     title = rnd.choice([
         f"Ultimate Geography Quiz: {n_total} Questions (Easy → Impossible) 🌍",
@@ -128,13 +180,20 @@ def make_long(cfg: dict, seed: int | None = None) -> dict:
         thumb = _thumbnail([c for c in codes if c], n_total, work / "thumb.jpg")
     except Exception as e:
         print(f"[long] miniature ignorée : {e}")
+    from .qc import check
+
+    meta = {"title": title, "description": desc, "tags": tags}
+    rep = check(video, meta, thumb, expected_s=t, min_minutes=0 if preview else 8.0)
+    print(f"[qc] {'OK' if rep['ok'] else 'ÉCHEC'} {rep['info']} erreurs={rep['errors']} alertes={rep['warnings']}")
     row = {"run_id": run_id, "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-           "status": "rendered", "lang": lang, "quiz_type": LONG_TYPE, "n_questions": n_total,
-           "sec_per_question": cfg["render"]["sec_per_question"], "hook_style": "levels", "hook": f"week {week}",
-           "title": title, "description": desc, "tags": "|".join(tags), "duration_s": round(t, 2),
-           "quiz_hash": f"long-{seed}", "answers": "", "tts_engine": cfg["tts"]["engine"],
+           "status": "rendered" if rep["ok"] else "qc_failed", "lang": lang, "quiz_type": LONG_TYPE,
+           "n_questions": n_total, "sec_per_question": cfg["render"]["sec_per_question"], "hook_style": "levels",
+           "hook": f"week {week}", "title": title, "description": desc, "tags": "|".join(tags),
+           "duration_s": round(t, 2), "quiz_hash": f"long-{seed}", "answers": "", "tts_engine": cfg["tts"]["engine"],
            "file": str(video.relative_to(ROOT))}
-    ledger.log_video(row)
+    if not preview:
+        ledger.log_video(row)
     print(f"[long] {video} ({t / 60:.1f} min) — {title}")
-    return {**row, "path": Path(video), "thumb": thumb,
-            "meta": {"title": title, "description": desc, "tags": tags}}
+    if not rep["ok"] and not preview:
+        raise RuntimeError(f"contrôle qualité refusé, compilation non publiée : {rep['errors']}")
+    return {**row, "path": Path(video), "thumb": thumb, "qc": rep, "meta": meta}

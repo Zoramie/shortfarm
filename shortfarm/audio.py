@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import random
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -20,7 +21,25 @@ def tick(strong: bool = False) -> np.ndarray:
     return (0.5 if strong else 0.32) * np.sin(2 * np.pi * f * t).astype(np.float32) * _env(n, 9)
 
 
+SFX = Path(__file__).resolve().parent.parent / "assets" / "sfx"
+
+
+@lru_cache(maxsize=1)
+def _transition_file() -> np.ndarray | None:
+    """Son de transition fourni par Nils (assets/sfx/transition.mp3, ElevenLabs), coupé à 0,8 s avec fondu."""
+    f = SFX / "transition.mp3"
+    if not f.exists():
+        return None
+    a = decode(f)[: int(0.8 * SR)]
+    fade = min(len(a), int(0.08 * SR))
+    a[-fade:] *= np.linspace(1, 0, fade, dtype=np.float32)
+    return 0.7 * a
+
+
 def whoosh() -> np.ndarray:
+    clip = _transition_file()
+    if clip is not None:
+        return clip
     n = int(0.28 * SR)
     noise = np.random.default_rng(1).standard_normal(n).astype(np.float32)
     kernel = np.ones(24, dtype=np.float32) / 24

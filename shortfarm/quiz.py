@@ -242,16 +242,17 @@ def quiz_hash(questions: list[dict]) -> str:
     return hashlib.sha1(key.encode()).hexdigest()[:16]
 
 
-def build_quiz(qtype: str, n_questions: int, lang: str, seed: int, mixed: bool = False) -> dict:
+def build_quiz(qtype: str, n_questions: int, lang: str, seed: int, mixed: bool = False,
+               tier: str | None = None) -> dict:
     """Construit un quiz unique. `mixed` = types variés dans la même vidéo."""
     rnd = random.Random(seed)
     seen_hashes = {v.get("quiz_hash") for v in ledger.videos()}
     for attempt in range(20):
         used = set(_recent_answers(qtype))
         questions = []
-        for tier in tier_plan(n_questions):
+        for tr in ([tier] * n_questions if tier else tier_plan(n_questions)):
             t = rnd.choice(QUIZ_TYPES) if mixed else qtype
-            q = make_question(t, tier, rnd, used, lang)
+            q = make_question(t, tr, rnd, used, lang)
             used.update(q["ids"])
             questions.append(q)
         h = quiz_hash(questions)

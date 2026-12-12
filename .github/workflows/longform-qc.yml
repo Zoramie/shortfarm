@@ -1,0 +1,47 @@
+name: Long video QC  # rendu de test + controle qualite avant fusion
+
+# Toute modification du rendu des videos longues passe par ici AVANT d'aller en prod :
+# rendu court (2 questions par manche), controles automatiques (shortfarm/qc.py),
+# et planche d'images + video de test telechargeables dans les artefacts du run.
+on:
+  pull_request:
+    paths:
+      - "shortfarm/**"
+      - "config/**"
+      - "assets/**"
+      - "data/countries.json"
+      - "data/shapes.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -q tests
+      - name: Test render + QC
+        run: |
+          python -m shortfarm long-preview --questions 2
+          python -m shortfarm tiktok-long --preview --seed 42
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: long-preview
+          path: |
+            out/*-preview/long.mp4
+            out/*-preview/qc_sheet.jpg
+            out/*-preview/qc.json
+            out/*-preview/thumb.jpg
+            out/*-tkpreview/tiktok.mp4
+            out/*-tkpreview/qc_sheet.jpg
+          retention-days: 14

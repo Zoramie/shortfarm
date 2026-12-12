@@ -62,7 +62,7 @@ def make_short(cfg: dict, overrides: dict | None = None, seed: int | None = None
 
 
 def render_quiz(quiz: dict, hook: str, cfg: dict, seed: int, work: Path, name: str = "short.mp4",
-                music: str = "file") -> tuple[Path, float]:
+                music: str = "file", renderer=None) -> tuple[Path, float]:
     """Voix + sons + rendu d'un quiz déjà construit (réutilisé par la compilation longue)."""
     # Voix : question + réponse pour chaque item
     cache = ROOT / ".cache" / "tts"
@@ -89,6 +89,6 @@ def render_quiz(quiz: dict, hook: str, cfg: dict, seed: int, work: Path, name: s
     wav = mix.write(work / "audio.wav", total)
 
     video = work / name
-    Renderer(quiz, cfg, hook, segs, total).render(wav, video)
+    (renderer or Renderer)(quiz, cfg, hook, segs, total).render(wav, video)
 
     return video, total
