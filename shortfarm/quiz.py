@@ -242,15 +242,25 @@ def quiz_hash(questions: list[dict]) -> str:
     return hashlib.sha1(key.encode()).hexdigest()[:16]
 
 
+def hard_tier_plan(n: int) -> list[str]:
+    """Vidéos longues (« pas trop facile ») : 1 facile pour démarrer, puis surtout difficile, 2 impossibles à la fin."""
+    if n <= 4:
+        return ["medium", "hard", "hard", "impossible"][-n:]
+    k_imp, rest = 2, n - 3
+    k_med = max(1, round(rest * 0.4))
+    return ["easy"] + ["medium"] * k_med + ["hard"] * (rest - k_med) + ["impossible"] * k_imp
+
+
 def build_quiz(qtype: str, n_questions: int, lang: str, seed: int, mixed: bool = False,
-               tier: str | None = None) -> dict:
+               tier: str | list[str] | None = None, exclude: set[str] | None = None) -> dict:
     """Construit un quiz unique. `mixed` = types variés dans la même vidéo."""
     rnd = random.Random(seed)
     seen_hashes = {v.get("quiz_hash") for v in ledger.videos()}
     for attempt in range(20):
-        used = set(_recent_answers(qtype))
+        used = set(_recent_answers(qtype)) | set(exclude or ())
         questions = []
-        for tr in ([tier] * n_questions if tier else tier_plan(n_questions)):
+        plan = tier if isinstance(tier, list) else ([tier] * n_questions if tier else tier_plan(n_questions))
+        for tr in plan:
             t = rnd.choice(QUIZ_TYPES) if mixed else qtype
             q = make_question(t, tr, rnd, used, lang)
             used.update(q["ids"])
