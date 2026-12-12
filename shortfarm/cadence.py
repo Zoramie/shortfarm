@@ -5,6 +5,8 @@ from datetime import datetime, timezone
 
 from . import ledger
 
+NON_SHORT_TYPES = {"long", "tiktok_long"}
+
 
 def daily_limit(cfg: dict, now: datetime | None = None) -> int:
     now = now or datetime.now(timezone.utc)
@@ -43,8 +45,9 @@ def allowed_now(cfg: dict) -> tuple[bool, str]:
     quiet = cfg["cadence"].get("quiet_hours_utc", [])
     if now.hour in quiet:
         return False, f"heure creuse ({now.hour}h UTC)"
-    times = sorted(datetime.fromisoformat(v["published_at"])
-                   for v in ledger.videos() if v.get("published_at"))
+    # seuls les Shorts comptent : les vidéos longues (YouTube, TikTok) ont leur propre rythme hebdo/quotidien
+    times = sorted(datetime.fromisoformat(v["published_at"]) for v in ledger.videos()
+                   if v.get("published_at") and v.get("quiz_type") not in NON_SHORT_TYPES)
     last24 = [t for t in times if (now - t).total_seconds() < 86400]
     if len(last24) >= limit:
         return False, f"{len(last24)}/{limit} Shorts publiés sur les dernières 24 h"
