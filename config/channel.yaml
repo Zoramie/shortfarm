@@ -35,6 +35,13 @@ cadence:
   quiet_hours_utc: []                     # pas d'heures creuses : le flux Shorts est mondial
   min_gap_factor: 0.9                     # écart mini = 0.9 x 24 h / limite (4.3 h à 5/jour) : publications étalées sur 24 h au lieu de 5 en 12 h puis 12 h de trou
 
+# Vidéo longue TikTok (verticale ~90 s, > 1 min pour Creator Rewards) : 1/jour via Buffer
+tiktok_long:
+  enabled: true
+  questions_per_level: 4
+  sec_per_question: 3.8
+  level_end_seconds: 2.6
+
 # Compilation longue 16:9 (RPM bien plus élevé que les Shorts) : lancée après un Short publié
 longform:
   enabled: true

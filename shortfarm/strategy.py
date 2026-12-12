@@ -48,7 +48,7 @@ def scored_videos(min_age_hours: float) -> list[dict]:
     st = ledger.latest_stats()
     rows = []
     for v in ledger.videos():
-        if v.get("quiz_type") == "long":  # la compilation hebdo n'entre pas dans le bandit des Shorts
+        if v.get("quiz_type") in ("long", "tiktok_long"):  # vidéos longues n'entre pas dans le bandit des Shorts
             continue
         s = st.get(v.get("youtube_id") or "")
         if not s or _age_hours(v.get("published_at") or "") < min_age_hours:
@@ -79,7 +79,7 @@ def choose(cfg: dict, seed: int | None = None) -> dict:
     s = cfg["strategy"]
     rnd = random.Random(seed)
     rows = scored_videos(s.get("min_age_hours", 48))
-    last10 = [v.get("quiz_type") for v in ledger.videos() if v.get("quiz_type") != "long"][-10:]
+    last10 = [v.get("quiz_type") for v in ledger.videos() if v.get("quiz_type") not in ("long", "tiktok_long")][-10:]
     recent_types = last10[-2:]
     max_share = s.get("max_type_share", 0.4)
     pick: dict = {"explored": []}

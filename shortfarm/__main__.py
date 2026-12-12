@@ -68,6 +68,15 @@ def main() -> None:
                     upload(longform.make_long(cfg), cfg)
                 except Exception as e:  # la compilation est un bonus : ne casse jamais le run
                     print(f"[long] échec : {e}")
+            from . import tiktok
+
+            if tiktok.due(cfg):  # 1 TikTok long (> 1 min) par jour, via Buffer
+                from . import buffer
+
+                try:
+                    buffer.post(tiktok.make_tiktok_long(cfg), cfg)
+                except Exception as e:  # bonus : ne casse jamais le run
+                    print(f"[tiktok-long] échec : {e}")
     elif a.cmd == "stats":
         from .youtube import fetch_stats
 

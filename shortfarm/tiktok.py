@@ -77,3 +77,26 @@ def make_tiktok_long(cfg: dict, seed: int | None = None, preview: bool = False,
     if not rep["ok"] and not preview:
         raise RuntimeError(f"contrôle qualité refusé : {rep['errors']}")
     return {**row, "path": Path(video), "qc": rep, "caption": caption}
+
+
+def due(cfg: dict, hours: float = 22.0) -> bool:
+    """Au plus 1 TikTok long par ~24 h (essais réussis ou ratés, lus dans data/tiktok.csv), clé Buffer requise."""
+    import csv
+    import os
+
+    from .buffer import LOG
+
+    if not cfg.get("tiktok_long", {}).get("enabled") or not os.environ.get("BUFFER_API_KEY", "").strip():
+        return False
+    if not LOG.exists():
+        return True
+    now = datetime.now(timezone.utc)
+    with LOG.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r.get("quiz_type") == TIKTOK_TYPE and r.get("posted_at"):
+                try:
+                    if (now - datetime.fromisoformat(r["posted_at"])).total_seconds() < hours * 3600:
+                        return False
+                except ValueError:
+                    continue
+    return True
