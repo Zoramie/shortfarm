@@ -15,7 +15,7 @@ strategy:
   quiz_types: ["flag", "capital", "odd_one_out", "flag_zoom", "real_flag", "missing_letters", "first_two_letters", "bigger_country"]
   fixed_params:             # formats courts (12-21 s) : boucle plus facile
     real_flag: {n_questions: 4, sec_per_question: 3.0}
-  n_questions: [4, 5, 8]    # Shorts courts (15-25 s) ; 8 = bras de comparaison du test A/B
+  n_questions: [4, 5]       # Shorts courts (15-25 s) ; bras 8 (~45 s) retiré le 12/12 (rétention)
   sec_per_question: [3.0, 3.5]
   title_styles: ["part", "challenge"]   # A/B : « … – Part N | Can You Get 5/5? » vs titre défi
   music_modes: ["synth", "none"]        # A/B : boucle rythmée générée par le code vs sans musique

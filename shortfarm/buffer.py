@@ -109,6 +109,8 @@ def post(short: dict, cfg: dict) -> str | None:
     key = os.environ.get("BUFFER_API_KEY", "").strip()
     if not key or not tcfg.get("enabled"):
         return None
+    if tcfg.get("skip_silent", True) and str(short.get("music", "")).lower() == "none" and not short.get("caption"):
+        return None  # décision équipe 12/12 : jamais de vidéo muette sur TikTok (bras music=none = YouTube seulement)
     org, channel = tcfg.get("organization_id"), tcfg.get("channel_id")
     row = {"posted_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "run_id": short.get("run_id", ""), "youtube_id": short.get("youtube_id", ""),
