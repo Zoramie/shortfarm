@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw
 from . import ledger
 from .config import OUT, ROOT
 from .metadata import TOPIC
-from .quiz import build_quiz
+from .quiz import build_quiz, hard_tier_plan
 
 ROUND_NAME = {
     "flag": "Flags", "flag_zoom": "Zoomed Flags", "shape": "Country Shapes", "capital": "Capitals",
@@ -29,6 +29,56 @@ ROUND_NAME = {
 }
 ROUNDS = ["flag", "capital", "odd_one_out", "higher_lower", "flag_zoom", "real_flag", "capital", "flag"]
 LONG_TYPE = "long"
+
+
+# Une longue par jour (décision Nils 12/12) : on alterne des thèmes pour que deux jours de suite ne se ressemblent
+# pas (politique « inauthentic content » de YouTube : pas de gabarit répété à l'identique).
+POOL = ["flag", "capital", "odd_one_out", "missing_letters", "flag_zoom", "bigger_country", "first_two_letters"]
+THEMES = {
+    "ultimate": {"rounds": POOL, "n": 8, "boss": "real_flag",
+                 "titles": ["Ultimate Geography Quiz: {n} Questions (Easy → Impossible) 🌍",
+                            "Only 1% Can Get {n}/{n} – Ultimate Geography Quiz 🌍",
+                            "{n} Geography Questions: How Smart Are You? 🧠🌍"],
+                 "what": "flags, capitals, countries and more"},
+    "flags": {"rounds": ["flag", "flag_zoom", "odd_one_out", "flag"], "n": 7, "boss": "real_flag",
+              "titles": ["Guess the Flag: {n} Flags from Easy to Impossible 🚩",
+                         "Flag Quiz Marathon: Can You Name {n} Flags? 🚩",
+                         "{n} Flags Only Experts Can Guess 🚩🌍"],
+              "what": "flags, zoomed flags, odd one out and real-or-fake flags"},
+    "countries": {"rounds": ["capital", "missing_letters", "first_two_letters", "bigger_country", "capital"], "n": 8,
+                  "boss": None,
+                  "titles": ["Capitals & Countries Quiz: {n} Questions (Easy → Impossible) 🏛️",
+                             "Can You Get {n}/{n}? Capital Cities & Countries Quiz 🌍",
+                             "{n} Questions About Countries Most People Get Wrong 🌍"],
+                  "what": "capital cities, country names and country sizes"},
+    "speed": {"rounds": POOL, "n": 8, "boss": "real_flag", "sec": 4.0, "per_round": 14,
+              "titles": ["Speed Geography Quiz: {n} Questions, 4 Seconds Each ⏱️",
+                         "Fast Geography Quiz: Can You Keep Up? {n} Questions ⏱️🌍",
+                         "{n} Quick-Fire Geography Questions ⏱️"],
+              "what": "fast questions on flags, capitals and countries"},
+}
+
+
+def pick_theme(rnd: random.Random) -> str:
+    """Thème différent des 2 dernières longues publiées."""
+    recent = [v.get("hook_style", "") for v in ledger.videos() if v.get("quiz_type") == LONG_TYPE][-2:]
+    choices = [t for t in THEMES if f"theme:{t}" not in recent] or list(THEMES)
+    return rnd.choice(choices)
+
+
+def plan_rounds(theme: str, rnd: random.Random) -> list[str]:
+    th = THEMES[theme]
+    base = list(th["rounds"])
+    out = []
+    while len(out) < th["n"] - (1 if th["boss"] else 0):
+        rnd.shuffle(base)
+        for q in base:
+            if not out or q != out[-1]:
+                out.append(q)
+    out = out[: th["n"] - (1 if th["boss"] else 0)]
+    if th["boss"]:
+        out.insert(len(out) - 2, th["boss"])  # manche « vrai ou faux » vers la fin, avant les 2 dernières
+    return out
 
 
 def _ts(sec: float) -> str:
@@ -97,9 +147,14 @@ def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lan
                   renderer: str = "landscape", tiers: list[str] | None = None, names: list[str] | None = None,
                   hooks: list[str] | None = None):
     """Construit et rend chaque manche (en parallèle). Renvoie (fichiers, chapitres, codes pays, durée)."""
-    jobs = []
+    jobs, seen = [], set()
     for i, qtype in enumerate(rounds):
-        quiz = build_quiz(qtype, sizes[i], lang, seed + i, tier=tiers[i] if tiers else None)
+        tier = tiers[i] if tiers else (hard_tier_plan(sizes[i]) if renderer == "landscape" else None)
+        try:  # éviter qu'un même pays soit la bonne réponse deux fois dans la vidéo
+            quiz = build_quiz(qtype, sizes[i], lang, seed + i, tier=tier, exclude=seen)
+        except (ValueError, IndexError, RuntimeError):
+            quiz = build_quiz(qtype, sizes[i], lang, seed + i, tier=tier)
+        seen.update(q.get("answer_code", "") for q in quiz["questions"])
         nm = names or [ROUND_NAME.get(q, TOPIC.get(q, TOPIC["mixed"])[0]) for q in rounds]
         name, nxt = nm[i], (nm[i + 1] if i + 1 < len(rounds) else "")
         quiz["round"] = {"i": i, "n": len(rounds), "name": name, "next": nxt,
@@ -147,27 +202,26 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     seed = seed if seed is not None else int(time.time())
     rnd = random.Random(seed)
     lf = cfg.get("longform", {})
-    n_q = int(questions or lf.get("questions_per_round", 10))
+    theme = lf.get("theme") or pick_theme(rnd)
+    th = THEMES[theme]
+    n_q = int(questions or th.get("per_round") or lf.get("questions_per_round", 10))
     cfg = json.loads(json.dumps(cfg))
-    cfg["render"].update(sec_per_question=float(lf.get("sec_per_question", 5.0)), loop_fade=0.0,
+    cfg["render"].update(sec_per_question=float(th.get("sec") or lf.get("sec_per_question", 5.0)), loop_fade=0.0,
                          end_seconds=float(lf.get("round_end_seconds", 4.0)), hook_seconds=1.8)
     lang = cfg["channel"]["language"]
     run_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + ("-preview" if preview else "-long")
     work = OUT / run_id
     work.mkdir(parents=True, exist_ok=True)
 
-    rounds = lf.get("rounds", ROUNDS)
+    rounds = plan_rounds(theme, rnd)
+    print(f"[long] thème {theme} : {rounds}")
     sizes = [min(4, n_q) if q == "real_flag" else n_q for q in rounds]
     parts, chapters, codes, t = render_rounds(rounds, sizes, cfg, seed, lang, work)
     video = concat(parts, work / "long.mp4")
     n_total = sum(sizes)
     week = sum(1 for v in ledger.videos() if v.get("quiz_type") == LONG_TYPE) + 1
-    title = rnd.choice([
-        f"Ultimate Geography Quiz: {n_total} Questions (Easy → Impossible) 🌍",
-        f"Only 1% Can Get {n_total}/{n_total} – Ultimate Geography Quiz 🌍",
-        f"{n_total} Geography Questions: How Smart Are You? 🧠🌍",
-    ])
-    desc = (f"{n_total} geography questions in {len(rounds)} rounds: flags, capitals, countries and more. "
+    title = rnd.choice(th["titles"]).format(n=n_total)
+    desc = (f"{n_total} geography questions in {len(rounds)} rounds: {th['what']}. "
             f"Pause the video if you need more time and comment your final score! 👇\n\n"
             + "\n".join(f"{_ts(s)} {name}" for s, name in chapters)
             + "\n\nSubscribe for a new quiz every day!\n\n"
@@ -187,8 +241,8 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     print(f"[qc] {'OK' if rep['ok'] else 'ÉCHEC'} {rep['info']} erreurs={rep['errors']} alertes={rep['warnings']}")
     row = {"run_id": run_id, "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "status": "rendered" if rep["ok"] else "qc_failed", "lang": lang, "quiz_type": LONG_TYPE,
-           "n_questions": n_total, "sec_per_question": cfg["render"]["sec_per_question"], "hook_style": "levels",
-           "hook": f"week {week}", "title": title, "description": desc, "tags": "|".join(tags),
+           "n_questions": n_total, "sec_per_question": cfg["render"]["sec_per_question"], "hook_style": f"theme:{theme}",
+           "hook": f"long {week}", "title": title, "description": desc, "tags": "|".join(tags),
            "duration_s": round(t, 2), "quiz_hash": f"long-{seed}", "answers": "", "tts_engine": cfg["tts"]["engine"],
            "file": str(video.relative_to(ROOT))}
     if not preview:
