@@ -41,6 +41,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
         run: |
           ARGS=""
           if [ -n "${{ inputs.quiz_type }}" ]; then ARGS="--type ${{ inputs.quiz_type }}"; fi
@@ -67,5 +68,5 @@ jobs:
         run: |
           git config user.name "shortfarm-bot"
           git config user.email "shortfarm-bot@users.noreply.github.com"
-          git add data/videos.csv data/stats.csv
+          git add data/videos.csv data/stats.csv; git add data/tiktok.csv 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "ledger: new short + stats" && git pull --rebase && git push)
