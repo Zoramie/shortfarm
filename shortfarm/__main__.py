@@ -32,6 +32,10 @@ def main() -> None:
     lp.add_argument("--questions", type=int, default=2, help="questions par manche (défaut 2 = rendu rapide)")
     lp.add_argument("--seed", type=int, default=12345)
     lp.add_argument("--config")
+    tp = sub.add_parser("tiktok-long", help="fabriquer une vidéo longue TikTok (verticale, > 1 min) + QC")
+    tp.add_argument("--seed", type=int)
+    tp.add_argument("--preview", action="store_true", help="rendu de test (registre non modifié)")
+    tp.add_argument("--config")
     a = p.parse_args()
     cfg = load_config(a.config)
 
@@ -82,6 +86,14 @@ def main() -> None:
 
         res = make_long(cfg, seed=a.seed, questions=a.questions, preview=True)
         print(f"[long-preview] {res['path']}")
+        sys.exit(0 if res["qc"]["ok"] else 1)
+    elif a.cmd == "tiktok-long":
+        import sys
+
+        from .tiktok import make_tiktok_long
+
+        res = make_tiktok_long(cfg, seed=a.seed, preview=a.preview)
+        print(f"[tiktok-long] {res['path']}\n{res['caption']}")
         sys.exit(0 if res["qc"]["ok"] else 1)
     elif a.cmd == "report":
         print(strategy.report(cfg))

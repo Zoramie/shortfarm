@@ -85,8 +85,57 @@ def _render_round(job) -> tuple[Path, float]:
     from .pipeline import render_quiz
     from .render169 import LandscapeRenderer
 
-    quiz, hook, cfg, seed, rd = job
-    return render_quiz(quiz, hook, cfg, seed, rd, "round.mp4", renderer=LandscapeRenderer)
+    quiz, hook, cfg, seed, rd, kind = job
+    if kind == "vertical":
+        from .render169 import RoundsVerticalRenderer as R
+    else:
+        R = LandscapeRenderer
+    return render_quiz(quiz, hook, cfg, seed, rd, "round.mp4", renderer=R)
+
+
+def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lang: str, work: Path,
+                  renderer: str = "landscape", tiers: list[str] | None = None, names: list[str] | None = None,
+                  hooks: list[str] | None = None):
+    """Construit et rend chaque manche (en parallèle). Renvoie (fichiers, chapitres, codes pays, durée)."""
+    jobs = []
+    for i, qtype in enumerate(rounds):
+        quiz = build_quiz(qtype, sizes[i], lang, seed + i, tier=tiers[i] if tiers else None)
+        nm = names or [ROUND_NAME.get(q, TOPIC.get(q, TOPIC["mixed"])[0]) for q in rounds]
+        name, nxt = nm[i], (nm[i + 1] if i + 1 < len(rounds) else "")
+        quiz["round"] = {"i": i, "n": len(rounds), "name": name, "next": nxt,
+                         "q_offset": sum(sizes[:i]), "q_total": sum(sizes)}
+        rd = work / f"r{i:02d}"
+        rd.mkdir(exist_ok=True)
+        jobs.append((quiz, hooks[i] if hooks else f"Round {i + 1}: {name}", cfg, seed + i, rd, renderer))
+    # manches indépendantes : rendues en parallèle (le rendu image par image est mono-cœur)
+    workers = max(1, min(len(jobs), (os.cpu_count() or 2)))
+    with ProcessPoolExecutor(workers) as ex:
+        results = list(ex.map(_render_round, jobs))
+    parts, chapters, codes, t = [], [], [], 0.0
+    for (quiz, hook, *_), (vid, dur) in zip(jobs, results):
+        parts.append(vid)
+        chapters.append((t, hook))
+        codes += [q.get("answer_code", "") for q in quiz["questions"]]
+        t += dur
+        print(f"[long] {hook} ({dur:.0f}s)")
+    return parts, chapters, codes, t
+
+
+def concat(parts: list[Path], video: Path) -> Path:
+    """Assemble les manches (vidéo copiée) et règle le volume de l'ensemble à -14 LUFS + limiteur."""
+    from .qc import loudness
+
+    lst = video.parent / "list.txt"
+    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
+    raw = video.parent / "concat.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
+                    str(raw)], check=True)
+    gain = -14.0 - (loudness(raw) or -14.0)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-c:v", "copy", "-af",
+                    f"volume={gain:.2f}dB,alimiter=limit=0.85:level=disabled", "-c:a", "aac", "-b:a", "192k",
+                    "-ar", "48000", "-movflags", "+faststart", str(video)], check=True)
+    raw.unlink()
+    return video
 
 
 def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, preview: bool = False) -> dict:
@@ -109,42 +158,8 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
 
     rounds = lf.get("rounds", ROUNDS)
     sizes = [min(4, n_q) if q == "real_flag" else n_q for q in rounds]
-    jobs = []
-    for i, qtype in enumerate(rounds):
-        quiz = build_quiz(qtype, sizes[i], lang, seed + i)
-        name = ROUND_NAME.get(qtype, TOPIC.get(qtype, TOPIC["mixed"])[0])
-        nxt = ROUND_NAME.get(rounds[i + 1], "") if i + 1 < len(rounds) else ""
-        quiz["round"] = {"i": i, "n": len(rounds), "name": name, "next": nxt,
-                         "q_offset": sum(sizes[:i]), "q_total": sum(sizes)}
-        rd = work / f"r{i:02d}"
-        rd.mkdir(exist_ok=True)
-        jobs.append((quiz, f"Round {i + 1}: {name}", cfg, seed + i, rd))
-    # manches indépendantes : rendues en parallèle (le rendu image par image est mono-cœur)
-    workers = max(1, min(len(jobs), (os.cpu_count() or 2)))
-    with ProcessPoolExecutor(workers) as ex:
-        results = list(ex.map(_render_round, jobs))
-    parts, chapters, codes, t = [], [], [], 0.0
-    for (quiz, hook, *_), (land, dur) in zip(jobs, results):
-        parts.append(land)
-        chapters.append((t, hook))
-        codes += [q.get("answer_code", "") for q in quiz["questions"]]
-        t += dur
-        print(f"[long] {hook} ({dur:.0f}s)")
-
-    lst = work / "list.txt"
-    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
-    video = work / "long.mp4"
-    raw = work / "concat.mp4"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
-                    str(raw)], check=True)
-    # volume : gain mesuré sur toute la vidéo (cible -14 LUFS comme YouTube) + limiteur, vidéo copiée telle quelle
-    from .qc import loudness
-
-    gain = -14.0 - (loudness(raw) or -14.0)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-c:v", "copy", "-af",
-                    f"volume={gain:.2f}dB,alimiter=limit=0.85:level=disabled", "-c:a", "aac", "-b:a", "192k",
-                    "-ar", "48000", "-movflags", "+faststart", str(video)], check=True)
-    raw.unlink()
+    parts, chapters, codes, t = render_rounds(rounds, sizes, cfg, seed, lang, work)
+    video = concat(parts, work / "long.mp4")
     n_total = sum(sizes)
     week = sum(1 for v in ledger.videos() if v.get("quiz_type") == LONG_TYPE) + 1
     title = rnd.choice([

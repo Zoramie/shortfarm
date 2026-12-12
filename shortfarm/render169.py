@@ -12,7 +12,7 @@ from functools import lru_cache
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from .render import (GREEN, INK, RED, TIER_COLOR, WHITE, Renderer, Seg, check_icon, ease_out, ease_out_back,
+from .render import (GREEN, INK, RED, TIER_COLOR, TOP, W, WHITE, Renderer, Seg, check_icon, ease_out, ease_out_back,
                      fake_flag_img, fit_font, flag_img, font, paste_center, shadowed, shape_img, text_center, wrap,
                      zoom_crop)
 
@@ -335,3 +335,66 @@ class LandscapeRenderer(Renderer):
         if last:
             text_center(d, (LW / 2, 1040), self.tr["sources"], font(24, "Medium"), fill=(200, 200, 220))
         return canvas
+
+
+class RoundsVerticalRenderer(Renderer):
+    """Vertical 1080x1920 en manches (format long TikTok > 1 min) : compteur global, paliers, points de score."""
+
+    @property
+    def rnd(self) -> dict:
+        return self.q.get("round") or {}
+
+    def header(self, d, i, q):
+        r = self.rnd
+        f = font(38, "ExtraBold")
+        label = f"Q {r.get('q_offset', 0) + i + 1}/{r.get('q_total', self.n)}"
+        w = int(f.getlength(label)) + 56
+        x0 = 70
+        d.rounded_rectangle((x0, TOP, x0 + w, TOP + 70), 35, fill=(255, 255, 255, 235))
+        text_center(d, (x0 + w / 2, TOP + 36), label, f, fill=INK)
+        lv = f"LEVEL {r['i'] + 1}/{r['n']}" if r else self.tr["tier_" + q["tier"]]
+        tw = int(f.getlength(lv)) + 56
+        x1 = W - 130 - tw
+        d.rounded_rectangle((x1, TOP, x1 + tw, TOP + 70), 35, fill=(*TIER_COLOR[q["tier"]], 255))
+        text_center(d, (x1 + tw / 2, TOP + 36), lv, f)
+        # barre de progression globale (toute la vidéo) : la progression se voit
+        qt = r.get("q_total", self.n)
+        done = (r.get("q_offset", 0) + i) / max(1, qt)
+        x0b, x1b, yb = 80, W - 140, TOP + 100
+        d.rounded_rectangle((x0b, yb - 7, x1b, yb + 7), 7, fill=(255, 255, 255, 60))
+        if done > 0:
+            d.rounded_rectangle((x0b, yb - 7, x0b + (x1b - x0b) * done, yb + 7), 7, fill=(*self.accent, 255))
+
+    def end_frame(self, seg, t):
+        r = self.rnd
+        if not r or r["i"] + 1 >= r["n"]:
+            return super().end_frame(seg, t)
+        canvas = bg_frame_v(self.accent, t)
+        d = ImageDraw.Draw(canvas)
+        te = t - seg.start
+        cx = W / 2 - 30
+        f = fit_font(f"LEVEL {r['i'] + 1} DONE!", W - 260, 100)
+        layer = Image.new("RGBA", (W, 150), (0, 0, 0, 0))
+        text_center(ImageDraw.Draw(layer), (W / 2, 75), f"LEVEL {r['i'] + 1} DONE!", f, stroke=8)
+        paste_center(canvas, layer, cx, 560, ease_out_back(te / 0.3))
+        done = r["q_offset"] + self.n
+        paste_center(canvas, self._pill(f"?/{done}", 150), cx, 800, ease_out_back((te - 0.12) / 0.3))
+        text_center(d, (cx, 1000), self.tr["end_2"], fit_font(self.tr["end_2"], W - 260, 66),
+                    fill=(*self.accent, 255), stroke=6)
+        fl = ease_out_back((te - 0.3) / 0.3)
+        if fl > 0:
+            cta = f"NEXT: {r['next'].upper()}"
+            f2 = fit_font(cta, W - 320, 58)
+            w = int(f2.getlength(cta)) + 110
+            b = Image.new("RGBA", (w, 120), (0, 0, 0, 0))
+            bd = ImageDraw.Draw(b)
+            bd.rounded_rectangle((0, 0, w - 1, 119), 36, fill=(40, 44, 80, 255), outline=WHITE, width=6)
+            text_center(bd, (w / 2, 61), cta, f2)
+            paste_center(canvas, shadowed(b), cx, 1200, fl * (1 + 0.03 * math.sin(te * 6)))
+        return canvas
+
+
+def bg_frame_v(accent, t):
+    from .render import bg_frame
+
+    return bg_frame(accent, t)

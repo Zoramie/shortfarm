@@ -50,19 +50,21 @@ def contact_sheet(video: Path, duration: float, out: Path, n: int = 16) -> Path:
         t = duration * (k + 0.5) / n
         f = out.with_suffix(f".{k}.jpg")
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-ss", f"{t:.2f}", "-i", str(video), "-frames:v", "1",
-                        "-vf", "scale=480:-2", str(f)], check=True)
+                        "-vf", "scale='min(480,iw)':-2", str(f)], check=True)
         tiles.append(Image.open(f).convert("RGB"))
         f.unlink()
     w, h = tiles[0].size
-    sheet = Image.new("RGB", (w * 4, h * ((n + 3) // 4)), (0, 0, 0))
+    cols = 4 if w > h else 8
+    sheet = Image.new("RGB", (w * cols, h * ((n + cols - 1) // cols)), (0, 0, 0))
     for k, im in enumerate(tiles):
-        sheet.paste(im, ((k % 4) * w, (k // 4) * h))
+        sheet.paste(im, ((k % cols) * w, (k // cols) * h))
     sheet.save(out, quality=85)
     return out
 
 
 def check(video: Path, meta: dict | None = None, thumb: Path | None = None, expected_s: float | None = None,
-          min_minutes: float = 8.0, sheet: bool = True) -> dict:
+          min_minutes: float = 8.0, sheet: bool = True, size: tuple[int, int] = (1920, 1080),
+          min_seconds_hard: float = 0) -> dict:
     video = Path(video)
     errors, warnings, info = [], [], {}
     pr = _probe(video)
@@ -76,8 +78,8 @@ def check(video: Path, meta: dict | None = None, thumb: Path | None = None, expe
         info["size"] = f"{v['width']}x{v['height']}"
         num, den = (int(x) for x in v["r_frame_rate"].split("/"))
         info["fps"] = round(num / den, 2)
-        if (v["width"], v["height"]) != (1920, 1080):
-            errors.append(f"résolution {info['size']} (attendu 1920x1080)")
+        if (v["width"], v["height"]) != tuple(size):
+            errors.append(f"résolution {info['size']} (attendu {size[0]}x{size[1]})")
         if abs(info["fps"] - 30) > 0.5:
             errors.append(f"{info['fps']} i/s (attendu 30)")
         if v.get("codec_name") != "h264" or v.get("pix_fmt") != "yuv420p":
@@ -86,6 +88,8 @@ def check(video: Path, meta: dict | None = None, thumb: Path | None = None, expe
         errors.append("pas de piste audio")
     if expected_s and abs(dur - expected_s) > max(2.0, expected_s * 0.01):
         errors.append(f"durée {dur:.1f} s au lieu de {expected_s:.1f} s (concat cassé ?)")
+    if dur < min_seconds_hard:
+        errors.append(f"durée {dur:.0f} s < {min_seconds_hard:.0f} s (minimum exigé par la plateforme)")
     if dur < min_minutes * 60:
         warnings.append(f"durée {dur / 60:.1f} min < {min_minutes} min (pas de mid-roll)")
 

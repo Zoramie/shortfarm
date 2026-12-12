@@ -30,7 +30,9 @@ jobs:
       - run: pip install -r requirements.txt pytest
       - run: python -m pytest -q tests
       - name: Test render + QC
-        run: python -m shortfarm long-preview --questions 2
+        run: |
+          python -m shortfarm long-preview --questions 2
+          python -m shortfarm tiktok-long --preview --seed 42
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -40,4 +42,6 @@ jobs:
             out/*-preview/qc_sheet.jpg
             out/*-preview/qc.json
             out/*-preview/thumb.jpg
+            out/*-tkpreview/tiktok.mp4
+            out/*-tkpreview/qc_sheet.jpg
           retention-days: 14
