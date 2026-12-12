@@ -45,11 +45,11 @@ tiktok_long:
 # Compilation longue 16:9 (RPM bien plus élevé que les Shorts) : lancée après un Short publié
 longform:
   enabled: true
-  every_days: 7
+  every_days: 1             # 12/12 (Nils) : une longue par jour ; le thème alterne (longform.THEMES)
   min_shorts: 10
   questions_per_round: 12   # ~9-10 min : au-delà de 8 min, YouTube autorise les mid-rolls
   sec_per_question: 5.0
-  rounds: ["flag", "capital", "odd_one_out", "missing_letters", "flag_zoom", "real_flag", "bigger_country", "flag"]
+  # theme: flags            # forcer un thème (ultimate | flags | countries | speed) ; vide = rotation automatique
 
 render:
   sec_per_question: 3.5     # écrasé par la stratégie
