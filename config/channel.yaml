@@ -18,7 +18,7 @@ strategy:
   n_questions: [4, 5]       # Shorts courts (15-25 s) ; bras 8 (~45 s) retiré le 12/12 (rétention)
   sec_per_question: [3.0, 3.5]
   title_styles: ["part", "challenge"]   # A/B : « … – Part N | Can You Get 5/5? » vs titre défi
-  music_modes: ["synth", "none"]        # A/B : boucle rythmée générée par le code vs sans musique
+  music_modes: ["synth"]                # 12/12 (Nils) : toujours de la musique -> mêmes Shorts sur YouTube et TikTok
   hook_styles: ["percent", "challenge", "speed", "levels"]
   max_type_share: 0.4       # un format ne dépasse jamais 40 % des 10 dernières vidéos
   epsilon: 0.25             # part d'exploration une fois qu'on a des données
@@ -31,7 +31,10 @@ cadence:
   ramp:                     # [jours depuis la 1re publication, Shorts max par jour]
     - [0, 5]                # carte blanche (9 déc.) : 5/jour d'emblée, plafond quota API = 6
   max_per_day: 5
-  slots_utc: [13, 15, 17, 19, 21, 23]   # indicatif ; publish.yml tourne toutes les heures
+  # 12/12 (Nils) : 5 Shorts/jour à heure fixe, mêmes vidéos et mêmes heures sur YouTube et TikTok.
+  # Public anglophone : 14/17/20/23/02 UTC = 9h/12h/15h/18h/21h New York, 19h30-0h30 Inde, 15h/18h/21h/0h/3h Paris.
+  slots_utc: [14, 17, 20, 23, 2]
+  slot_grace_hours: 3                    # créneau raté de plus de 3 h (cron en retard) : on attend le suivant
   quiet_hours_utc: []                     # pas d'heures creuses : le flux Shorts est mondial
   min_gap_factor: 0.9                     # écart mini = 0.9 x 24 h / limite (4.3 h à 5/jour) : publications étalées sur 24 h au lieu de 5 en 12 h puis 12 h de trou
 

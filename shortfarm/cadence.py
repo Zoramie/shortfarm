@@ -33,26 +33,40 @@ def active_slots(cfg: dict, limit: int) -> list[int]:
     return sorted({slots[round(i * (len(slots) - 1) / (limit - 1))] for i in range(limit)})
 
 
-def allowed_now(cfg: dict) -> tuple[bool, str]:
-    """Décide si ce run planifié publie.
+def current_slot(cfg: dict, now: datetime) -> datetime | None:
+    """Créneau fixe le plus récent (<= now) encore dans la fenêtre de tolérance, sinon None."""
+    from datetime import timedelta
+    grace = float(cfg["cadence"].get("slot_grace_hours", 3))
+    best = None
+    for h in cfg["cadence"].get("slots_utc", []):
+        for d in (0, 1):
+            t = (now - timedelta(days=d)).replace(hour=int(h) % 24, minute=0, second=0, microsecond=0)
+            if t <= now and (now - t).total_seconds() <= grace * 3600 and (best is None or t > best):
+                best = t
+    return best
 
-    Les cron GitHub arrivent souvent avec plusieurs heures de retard : on ne se fie
-    donc pas à l'heure du run. Règle : au plus `limit` Shorts sur 24 h glissantes,
-    espacés d'au moins min_gap_factor x (24 h / limit).
+
+def allowed_now(cfg: dict, now: datetime | None = None) -> tuple[bool, str]:
+    """Décide si ce run publie.
+
+    Les cron GitHub arrivent en retard : le ticker teste toutes les ~20 min. Règle : on publie dès
+    qu'un créneau fixe (slots_utc) est passé depuis moins de slot_grace_hours et qu'aucun Short n'a
+    été publié depuis ce créneau. Garde-fou : au plus `limit` Shorts sur 24 h glissantes.
     """
-    now = datetime.now(timezone.utc)
+    now = now or datetime.now(timezone.utc)
     limit = daily_limit(cfg, now)
     quiet = cfg["cadence"].get("quiet_hours_utc", [])
     if now.hour in quiet:
         return False, f"heure creuse ({now.hour}h UTC)"
-    # seuls les Shorts comptent : les vidéos longues (YouTube, TikTok) ont leur propre rythme hebdo/quotidien
+    # seuls les Shorts comptent : les vidéos longues (YouTube, TikTok) ont leur propre rythme
     times = sorted(datetime.fromisoformat(v["published_at"]) for v in ledger.videos()
                    if v.get("published_at") and v.get("quiz_type") not in NON_SHORT_TYPES)
     last24 = [t for t in times if (now - t).total_seconds() < 86400]
     if len(last24) >= limit:
         return False, f"{len(last24)}/{limit} Shorts publiés sur les dernières 24 h"
-    gap_h = cfg["cadence"].get("min_gap_factor", 0.5) * 24 / limit
-    if times and (now - times[-1]).total_seconds() < gap_h * 3600:
-        since = (now - times[-1]).total_seconds() / 3600
-        return False, f"dernier Short il y a {since:.1f} h (< {gap_h:.1f} h)"
-    return True, f"{len(last24)}/{limit} sur 24 h, on publie"
+    slot = current_slot(cfg, now)
+    if slot is None:
+        return False, "pas de créneau en cours"
+    if times and times[-1] >= slot:
+        return False, f"créneau {slot:%H}h UTC déjà servi"
+    return True, f"créneau {slot:%H}h UTC, {len(last24)}/{limit} sur 24 h, on publie"
