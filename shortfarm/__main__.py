@@ -46,8 +46,10 @@ def main() -> None:
             short = make_short(cfg, ov, None if a.seed is None else a.seed + i)
             if a.cmd == "publish":
                 from .youtube import upload
+                from . import tiktok
 
-                upload(short, cfg)
+                short["youtube_id"] = upload(short, cfg) or ""
+                tiktok.post(short, cfg)  # republication TikTok via Buffer (si BUFFER_API_KEY)
         if a.cmd == "publish":  # le ticker lance publish sans --respect-cadence : on vérifie ici
             from . import longform
 
