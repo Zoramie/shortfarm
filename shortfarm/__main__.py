@@ -49,6 +49,14 @@ def main() -> None:
             print(f"[cadence] {why}")
             if not ok:
                 return
+        if a.cmd == "publish" and a.quiz_type == "long":
+            # publication immédiate de la longue du jour (dispatch de publish.yml avec quiz_type=long) :
+            # pas de Short en plus (quota API), le QC reste bloquant
+            from . import longform
+            from .youtube import upload
+
+            upload(longform.make_long(cfg), cfg)
+            return
         ov = {k: getattr(a, k) for k in ("quiz_type", "n_questions", "sec_per_question", "hook_style")}
         for i in range(a.count):
             short = make_short(cfg, ov, None if a.seed is None else a.seed + i)
