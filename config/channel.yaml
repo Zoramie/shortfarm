@@ -52,7 +52,7 @@ longform:
   min_shorts: 10
   questions_per_round: 12   # ~9-10 min : au-delà de 8 min, YouTube autorise les mid-rolls
   sec_per_question: 5.0
-  # theme: flags            # forcer un thème (ultimate | flags | countries | speed) ; vide = rotation automatique
+  theme: flags100           # 13/12 : « Guess 100 Flags » (format des longues géo qui cartonnent, objectif 3 000 h). Vide = rotation (ultimate | flags | countries | speed)
 
 render:
   sec_per_question: 3.5     # écrasé par la stratégie

@@ -252,12 +252,17 @@ def hard_tier_plan(n: int) -> list[str]:
 
 
 def build_quiz(qtype: str, n_questions: int, lang: str, seed: int, mixed: bool = False,
-               tier: str | list[str] | None = None, exclude: set[str] | None = None) -> dict:
-    """Construit un quiz unique. `mixed` = types variés dans la même vidéo."""
+               tier: str | list[str] | None = None, exclude: set[str] | None = None,
+               avoid_recent: bool = True) -> dict:
+    """Construit un quiz unique. `mixed` = types variés dans la même vidéo.
+
+    avoid_recent=False : ne pas écarter les réponses des derniers Shorts (longue « 100 drapeaux », qui a besoin
+    de tout le vivier de pays faciles).
+    """
     rnd = random.Random(seed)
     seen_hashes = {v.get("quiz_hash") for v in ledger.videos()}
     for attempt in range(20):
-        used = set(_recent_answers(qtype)) | set(exclude or ())
+        used = (set(_recent_answers(qtype)) if avoid_recent else set()) | set(exclude or ())
         questions = []
         plan = tier if isinstance(tier, list) else ([tier] * n_questions if tier else tier_plan(n_questions))
         for tr in plan:
