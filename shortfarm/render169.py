@@ -63,7 +63,7 @@ class LandscapeRenderer(Renderer):
     def header(self, d, i, q):
         r = self.rnd
         f = font(38, "ExtraBold")
-        left = (f"ROUND {r['i'] + 1}/{r['n']} · {r['name'].upper()}" if r else "")
+        left = (f"{r.get('label', 'ROUND')} {r['i'] + 1}/{r['n']} · {r['name'].upper()}" if r else "")
         x = 60
         if left:
             w = int(f.getlength(left)) + 60
@@ -312,7 +312,7 @@ class LandscapeRenderer(Renderer):
         te = t - seg.start
         r = self.rnd
         last = not r or r["i"] + 1 >= r["n"]
-        title = (f"ROUND {r['i'] + 1} COMPLETE!" if r and not last else self.tr["end_1"].upper())
+        title = (f"{r.get('label', 'ROUND')} {r['i'] + 1} COMPLETE!" if r and not last else self.tr["end_1"].upper())
         f = fit_font(title, LW - 300, 110)
         layer = Image.new("RGBA", (LW, 170), (0, 0, 0, 0))
         text_center(ImageDraw.Draw(layer), (LW / 2, 85), title, f, stroke=8)
