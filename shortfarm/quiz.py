@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import random
 from functools import lru_cache
 
@@ -105,6 +106,83 @@ def _fmt_num(n: float) -> str:
     return f"{n:.0f}"
 
 
+def math_question(tier: str, rnd: random.Random) -> tuple[str, int]:
+    """Calcul mental (15/12, 1er thème hors géo) : réponse entière calculée par le code, donc exacte.
+    Niveaux calqués sur les quiz de maths Easy → Impossible qui font des millions de vues en 2026."""
+    r = rnd.randint
+    if tier == "easy":
+        k = rnd.choice("+-x")
+        if k == "+":
+            a, b = r(3, 20), r(3, 20)
+            return f"{a} + {b}", a + b
+        if k == "-":
+            a = r(10, 30)
+            b = r(2, a - 1)
+            return f"{a} − {b}", a - b
+        a, b = r(2, 9), r(2, 9)
+        return f"{a} × {b}", a * b
+    if tier == "medium":
+        k = rnd.choice(["+", "-", "x", "/", "sq"])
+        if k == "+":
+            a, b = r(21, 89), r(11, 79)
+            return f"{a} + {b}", a + b
+        if k == "-":
+            a = r(40, 99)
+            b = r(11, a - 5)
+            return f"{a} − {b}", a - b
+        if k == "x":
+            a, b = r(6, 12), r(6, 12)
+            return f"{a} × {b}", a * b
+        if k == "/":
+            b, q = r(3, 12), r(3, 12)
+            return f"{b * q} ÷ {b}", q
+        a = r(11, 15)
+        return f"{a}²", a * a
+    if tier == "hard":
+        k = rnd.choice(["x", "ops", "pct", "sqrt", "-"])
+        if k == "x":
+            a, b = r(13, 49), r(3, 9)
+            return f"{a} × {b}", a * b
+        if k == "ops":
+            a, b, c = r(2, 20), r(2, 9), r(2, 9)
+            return f"{a} + {b} × {c}", a + b * c
+        if k == "pct":
+            p = rnd.choice([10, 20, 25, 50])
+            n = r(2, 30) * (100 // math.gcd(p, 100))
+            return f"{p}% of {n}", p * n // 100
+        if k == "sqrt":
+            a = r(11, 20)
+            return f"√{a * a}", a
+        a, b = r(150, 999), r(25, 99)
+        return f"{a} − {b}", a - b
+    k = rnd.choice(["x", "pct", "paren", "cube", "/"])
+    if k == "x":
+        a, b = r(13, 39), r(13, 39)
+        return f"{a} × {b}", a * b
+    if k == "pct":
+        p = rnd.choice([12, 15, 35, 45, 75])
+        n = r(2, 20) * (100 // math.gcd(p, 100))
+        return f"{p}% of {n}", p * n // 100
+    if k == "paren":
+        a, b, c, d = r(3, 19), r(3, 19), r(3, 9), r(2, 30)
+        return f"({a} + {b}) × {c} − {d}", (a + b) * c - d
+    if k == "cube":
+        a = r(4, 12)
+        return f"{a}³", a ** 3
+    b, q = r(3, 9), r(21, 99)
+    return f"{b * q} ÷ {b}", q
+
+
+def _math_distractors(ans: int, rnd: random.Random) -> list[int]:
+    """3 fausses réponses plausibles : erreurs de calcul typiques (±1, ±2, ±10, chiffres inversés)."""
+    cands = {ans + d for d in (-10, -2, -1, 1, 2, 10)}
+    if ans >= 10 and str(ans)[::-1] != str(ans) and not str(ans).endswith("0"):
+        cands.add(int(str(ans)[::-1]))
+    cands = sorted(c for c in cands if c > 0 and c != ans)
+    rnd.shuffle(cands)
+    return cands[:3]
+
+
 def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lang: str) -> dict:
     tr = T(lang)
     name = lambda c: country_name(c, lang)  # noqa: E731
@@ -120,6 +198,19 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
             "prompt": tr[key], "voice_q": tr[key + "_voice"], "voice_a": tr["a_country"].format(name(ans)),
             "visual": {"kind": "shape" if qtype == "shape" else qtype, "code": ans["cca2"],
                        "zoom_seed": rnd.random()},
+            "options": opts, "answer": idx, "note": "",
+        }
+
+    if qtype == "math":
+        for _ in range(50):
+            expr, ans = math_question(tier, rnd)
+            if expr not in used:
+                break
+        opts, idx = _mc(str(ans), [str(x) for x in _math_distractors(ans, rnd)], rnd)
+        return {
+            "type": qtype, "tier": tier, "ids": [expr], "answer_code": "",
+            "prompt": tr["q_math"], "voice_q": f"{expr}?", "voice_a": tr["a_plain"].format(ans),
+            "visual": {"kind": "word", "text": f"{expr} = ?", "full": f"{expr} = {ans}", "code": ""},
             "options": opts, "answer": idx, "note": "",
         }
 

@@ -57,7 +57,7 @@ longform:
   # = meilleure vidéo de la chaîne), décliné en thèmes qui changent chaque jour. Un nom de thème = thème forcé ;
   # vide = ancienne rotation (ultimate | flags | countries | speed).
   theme: rotation
-  rotation: [flags100, novowels100, capitals100]
+  rotation: [flags100, novowels100, capitals100, math100]   # 15/12 : + maths (1er sujet hors géo)
 
 render:
   sec_per_question: 3.5     # écrasé par la stratégie

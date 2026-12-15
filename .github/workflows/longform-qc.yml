@@ -17,7 +17,7 @@ on:
         description: "Questions par manche (2 = rapide ; 25 = longue complete de 100 questions)"
         default: "2"
       theme:
-        description: "Theme a rendre (vide = les 3 themes de la rotation)"
+        description: "Theme a rendre (vide = les 4 themes de la rotation)"
         required: false
 
 permissions:
@@ -40,7 +40,7 @@ jobs:
         run: |
           Q="${{ inputs.questions || '2' }}"
           THEMES="${{ inputs.theme }}"
-          if [ -z "$THEMES" ]; then THEMES="flags100 novowels100 capitals100"; fi
+          if [ -z "$THEMES" ]; then THEMES="flags100 novowels100 capitals100 math100"; fi
           for T in $THEMES; do python -m shortfarm long-preview --questions "$Q" --theme "$T"; done
           if [ "$Q" = "2" ]; then python -m shortfarm tiktok-long --preview --seed 42; fi
       - uses: actions/upload-artifact@v4

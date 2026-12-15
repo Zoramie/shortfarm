@@ -27,6 +27,7 @@ ROUND_NAME = {
     "higher_lower": "Higher or Lower", "odd_one_out": "Odd One Out", "real_flag": "Real or Fake Flag",
     "missing_letters": "Missing Letters", "first_two_letters": "First Letters", "bigger_country": "Bigger Country",
     "no_vowels": "Countries",
+    "math": "Math",
 }
 ROUNDS = ["flag", "capital", "odd_one_out", "higher_lower", "flag_zoom", "real_flag", "capital", "flag"]
 LONG_TYPE = "long"
@@ -92,7 +93,7 @@ THEMES["flags100"]["titles"] = [
 ]
 THEMES["flags100"]["hero"] = ("GUESS THE", "FLAG")
 THEMES["novowels100"] = {
-    "levels": LEVELS, "qtype": "no_vowels", "per_round": 25, "sec": 6.0,
+    "levels": LEVELS, "qtype": "no_vowels", "per_round": 25, "sec": 6.0, "level_sec": [5.0, 6.0, 7.0, 8.0],
     "titles": ["Guess the Country Without Vowels 🌍 | {n} Countries, Easy to Impossible",
                "Can You Name {n} Countries Without Vowels? 🌍 Easy → Impossible",
                "Guess the Country by Its Consonants 🌍 | {n} Questions, Easy, Medium, Hard, Impossible"],
@@ -100,7 +101,7 @@ THEMES["novowels100"] = {
     "hero": ("GUESS THE", "COUNTRY"),
     "what": "guess 100 countries with their vowels removed, from easy to impossible",
     "intro": ("Guess the country without vowels! {n} countries in 4 levels: Easy, Medium, Hard and Impossible. "
-              "You have {s} seconds for each one. Keep count of your score and comment it below 👇"),
+              "The timer gets longer as the levels get harder. Keep count of your score and comment it below 👇"),
     "tags": ["guess the country", "country quiz", "without vowels", "no vowels quiz", "geography quiz",
              "countries of the world", "word quiz", "easy medium hard impossible", "quiz", "trivia",
              "guess the country without vowels", "100 countries"],
@@ -121,7 +122,27 @@ THEMES["capitals100"] = {
              "trivia"],
     "hashtags": "#capitalcities #geographyquiz #quiz #trivia",
 }
-ROTATION = ["flags100", "novowels100", "capitals100"]
+# 15/12 (Nils : plusieurs sujets, qualité pro, jamais d'emoji) : 1er thème hors géo = calcul mental Easy → Impossible
+# (benchmark 2026 : Quiz Blitz 7,7 M, 3,1 M en 2026, 923 k en 8 jours en déc.). Réponses calculées = exactes.
+THEMES["math100"] = {
+    "levels": LEVELS, "qtype": "math", "per_round": 25, "sec": 6.0, "level_sec": [4.0, 6.0, 8.0, 10.0],
+    "facts": False,
+    "titles": ["Math Quiz: {n} Questions 🧮 | Easy, Medium, Hard, Impossible",
+               "Can You Solve All {n}? 🧮 Mental Math Quiz from Easy to Impossible",
+               "Mental Math Challenge 🧮 | {n} Questions, Easy → Impossible"],
+    "hook": "{n} MATH QUESTIONS · NO CALCULATOR!",
+    "hero": ("CAN YOU", "SOLVE IT?"),
+    "what": "solve 100 mental math questions, from easy to impossible",
+    "intro": ("Mental math quiz! {n} questions in 4 levels: Easy, Medium, Hard and Impossible. "
+              "No calculator! The timer gets longer as the questions get harder. "
+              "Keep count of your score and comment it below 👇"),
+    "credits": "All questions and answers are computed by code, so every answer is exact.",
+    "sources": "Every answer computed and checked by code",
+    "tags": ["math quiz", "mental math", "math challenge", "maths quiz", "brain test", "quiz",
+             "easy medium hard impossible", "trivia", "general knowledge", "math games", "100 questions"],
+    "hashtags": "#mathquiz #mentalmath #quiz #braintest",
+}
+ROTATION = ["flags100", "novowels100", "capitals100", "math100"]
 
 
 def next_rotation_theme(rotation: list[str]) -> str:
@@ -362,6 +383,33 @@ def _thumbnail_hero(questions: list[dict], headline: list[str], out: Path) -> Pa
     return out
 
 
+def _people(n: int) -> str:
+    if n >= 1e9:
+        return f"{n / 1e9:.1f}".rstrip("0").rstrip(".") + " billion"
+    if n >= 1e6:
+        return f"{n / 1e6:.1f}".rstrip("0").rstrip(".") + " million"
+    return f"{n:,}"
+
+
+def country_fact(q: dict) -> str:
+    """Info affichée sous la réponse, tirée des données du pays (année des chiffres toujours affichée)."""
+    from .quiz import countries
+
+    c = next((x for x in countries() if x["cca2"] == q.get("answer_code")), None)
+    if not c:
+        return ""
+    parts = []
+    if q.get("type") != "capital" and c.get("capital"):
+        parts.append(f"Capital: {c['capital']}")
+    if c.get("population"):
+        parts.append(f"Population: {_people(int(c['population']))} ({c['pop_year']})")
+    if q.get("type") == "capital" and c.get("area_km2"):
+        parts.append(f"Area: {int(c['area_km2']):,} km²")
+    if c.get("subregion") or c.get("region"):
+        parts.append(c.get("subregion") or c["region"])
+    return " · ".join(parts)
+
+
 def _render_round(job) -> tuple[Path, float]:
     from .pipeline import render_quiz
     from .render169 import LandscapeRenderer
@@ -377,7 +425,8 @@ def _render_round(job) -> tuple[Path, float]:
 def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lang: str, work: Path,
                   renderer: str = "landscape", tiers: list[str] | None = None, names: list[str] | None = None,
                   hooks: list[str] | None = None, label: str | None = None, avoid_recent: bool = True,
-                  quizzes_out: list | None = None):
+                  quizzes_out: list | None = None, secs: list[float] | None = None, facts: bool = False,
+                  sources: str | None = None):
     """Construit et rend chaque manche (en parallèle). Renvoie (fichiers, chapitres, codes pays, durée)."""
     jobs, seen = [], set()
     for i, qtype in enumerate(rounds):
@@ -395,9 +444,18 @@ def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lan
                          "q_offset": sum(sizes[:i]), "q_total": sum(sizes)}
         if label:
             quiz["round"]["label"] = label
+        if sources:
+            quiz["sources"] = sources
+        if facts:
+            for q in quiz["questions"]:
+                q["fact"] = country_fact(q)
+        rcfg = cfg
+        if secs:  # timer propre au niveau (15/12 : plus de temps quand la question devient dure)
+            rcfg = json.loads(json.dumps(cfg))
+            rcfg["render"]["sec_per_question"] = float(secs[i])
         rd = work / f"r{i:02d}"
         rd.mkdir(exist_ok=True)
-        jobs.append((quiz, hooks[i] if hooks else f"Round {i + 1}: {name}", cfg, seed + i, rd, renderer))
+        jobs.append((quiz, hooks[i] if hooks else f"Round {i + 1}: {name}", rcfg, seed + i, rd, renderer))
     # manches indépendantes : rendues en parallèle (le rendu image par image est mono-cœur)
     workers = max(1, min(len(jobs), (os.cpu_count() or 2)))
     with ProcessPoolExecutor(workers) as ex:
@@ -489,6 +547,8 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     cfg = json.loads(json.dumps(cfg))
     cfg["render"].update(sec_per_question=float(th.get("sec") or lf.get("sec_per_question", 5.0)), loop_fade=0.0,
                          end_seconds=float(lf.get("round_end_seconds", 4.0)), hook_seconds=1.8)
+    if "levels" in th:  # 15/12 (standards des leaders) : la réponse reste ~3,5 s au lieu de 1,3 s, avec une info
+        cfg["render"]["reveal_seconds"] = float(lf.get("reveal_seconds", 3.5))
     lang = cfg["channel"]["language"]
     run_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + ("-preview" if preview else "-long")
     work = OUT / run_id
@@ -504,7 +564,9 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
         print(f"[long] thème {theme} : {len(rounds)} niveaux x {n_q}")
         parts, chapters, codes, t = render_rounds(rounds, sizes, cfg, seed, lang, work,
                                                   tiers=[tr for _, tr in th["levels"]], names=names, hooks=hooks,
-                                                  label="LEVEL", avoid_recent=False, quizzes_out=quizzes)
+                                                  label="LEVEL", avoid_recent=False, quizzes_out=quizzes,
+                                                  secs=th.get("level_sec"), facts=th.get("facts", True),
+                                                  sources=th.get("sources"))
         # chapitres lisibles et cherchables (« Level 1 – Easy Flags (1-25) »)
         chapters = [(s0, f"Level {k + 1} – {names[k]} {ROUND_NAME[rounds[k]]} ({sum(sizes[:k]) + 1}-{sum(sizes[:k + 1])})")
                     for k, (s0, _) in enumerate(chapters)]
@@ -534,7 +596,8 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     desc = (intro + "\n\n"
             + "\n".join(f"{_ts(s)} {name}" for s, name in chapters)
             + "\n\nSubscribe for a new quiz every day!\n\n"
-              "Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.\n\n"
+            + th.get("credits", "Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.")
+            + "\n\n"
             + th.get("hashtags", "#quiz #geography #trivia"))
     tags = th.get("tags") or ["geography quiz", "flag quiz", "capital cities quiz", "trivia", "quiz",
                               "general knowledge", "countries quiz", "guess the flag"]
