@@ -44,7 +44,8 @@ def upload(short: dict, cfg: dict) -> str:
         "status": {
             "privacyStatus": ch["privacy"],
             "selfDeclaredMadeForKids": bool(ch["made_for_kids"]),
-            "containsSyntheticMedia": bool(ch.get("contains_synthetic_media", False)),
+            # présentatrice IA (visage + voix réalistes) : à déclarer, sinon risque de sanction YouTube
+            "containsSyntheticMedia": bool(short.get("synthetic") or ch.get("contains_synthetic_media", False)),
         },
     }
     media = MediaFileUpload(str(short["path"]), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)

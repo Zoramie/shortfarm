@@ -215,7 +215,7 @@ class LandscapeRenderer(Renderer):
         if v.get("hint") and revealed is None:
             text_center(cd, (cw / 2, 240), v["hint"].upper(), font(44, "ExtraBold"), fill=(*self.accent, 255))
         paste_center(canvas, shadowed(card), LX, 470, pop)
-        if revealed is not None:
+        if revealed is not None and v.get("code"):  # pas de drapeau pour un calcul (thème maths)
             paste_center(canvas, flag_img(v["code"], 300, 180), LX, 760, ease_out_back(min(1, revealed / 0.3)))
 
     def word_open(self, canvas, v, pop, revealed):
@@ -320,7 +320,19 @@ class LandscapeRenderer(Renderer):
             self.options(canvas, q, t_in, revealed)
         if revealed is None:
             (self.timer_small if self.full_width(q) else self.timer)(canvas, 1 - frac, seg.q_len - t_in)
+        elif q.get("fact"):
+            self.fact(canvas, q["fact"], revealed)
         return canvas
+
+    def fact(self, canvas, text, revealed):
+        """Info sous la réponse (15/12, standards des leaders : la réponse reste 4-7 s avec une info à retenir)."""
+        f = fit_font(text, LW - 360, 44, min_size=26)
+        w = int(f.getlength(text)) + 90
+        b = Image.new("RGBA", (w, 84), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(b)
+        bd.rounded_rectangle((0, 0, w - 1, 83), 42, fill=(14, 16, 40, 225), outline=(*self.accent, 255), width=4)
+        text_center(bd, (w / 2, 43), text, f, fill=(240, 240, 250))
+        paste_center(canvas, b, LW / 2, 1008, 1.0, alpha=ease_out(min(1, max(0.0, (revealed - 0.25) / 0.35))))
 
     # -- fin de manche --
     def end_frame(self, seg: Seg, t: float) -> Image.Image:
@@ -350,7 +362,8 @@ class LandscapeRenderer(Renderer):
             text_center(bd, (w / 2, 66), cta, f2)
             paste_center(canvas, shadowed(b), LW / 2, 880, fl * (1 + 0.03 * math.sin(te * 6)))
         if last:
-            text_center(d, (LW / 2, 1040), self.tr["sources"], font(24, "Medium"), fill=(200, 200, 220))
+            text_center(d, (LW / 2, 1040), self.q.get("sources") or self.tr["sources"], font(24, "Medium"),
+                        fill=(200, 200, 220))
         return canvas
 
 

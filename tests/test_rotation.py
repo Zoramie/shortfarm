@@ -88,3 +88,43 @@ def test_shorts_cap_window_20h():
             {"published_at": at(14, 30).isoformat(), "quiz_type": "flag"}]
     with mock.patch.object(cadence.ledger, "videos", return_value=rows):
         assert cadence.shorts_allowed(cfg, at(23, 10))[0]
+def test_host_intro_only_for_themes_with_a_clip():
+    import random
+
+    from shortfarm import longform
+
+    rnd = random.Random(1)
+    clip = longform.host_clip("novowels100", "intro", rnd)
+    assert clip is not None and clip.exists()
+    assert longform.host_clip("flags100", "intro", rnd) is None
+
+
+def test_math_answers_are_exact_and_options_unique():
+    import random
+
+    from shortfarm.quiz import make_question
+
+    rnd = random.Random(7)
+    for tier in ("easy", "medium", "hard", "impossible"):
+        for _ in range(200):
+            q = make_question("math", tier, rnd, set(), "en")
+            expr = q["visual"]["text"].removesuffix(" = ?")
+            py = (expr.replace("×", "*").replace("÷", "//").replace("−", "-").replace("²", "**2")
+                  .replace("³", "**3"))
+            if "% of " in py:
+                p, n = py.split("% of ")
+                val = int(p) * int(n) / 100
+            elif py.startswith("√"):
+                val = int(py[1:]) ** 0.5
+            else:
+                val = eval(py)  # noqa: S307 - expression générée par le code, chiffres et opérateurs seulement
+            ans = q["options"][q["answer"]]
+            assert float(ans) == val, (expr, ans)
+            assert len(set(q["options"])) == 4 and all(int(o) > 0 for o in q["options"])
+
+
+def test_country_fact_shows_data_year():
+    from shortfarm.longform import country_fact
+
+    fact = country_fact({"type": "flag", "answer_code": "FR"})
+    assert "Capital: Paris" in fact and "Population:" in fact and "(20" in fact
