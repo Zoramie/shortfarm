@@ -175,6 +175,8 @@ def due(cfg: dict) -> bool:
     lf = cfg.get("longform", {})
     if not lf.get("enabled"):
         return False
+    if str(lf.get("pause_until") or "") > datetime.now(timezone.utc).date().isoformat():
+        return False  # pause ponctuelle (ex. 15/12 : Nils publie lui-même la longue du jour)
     longs = [v for v in ledger.videos() if v.get("quiz_type") == LONG_TYPE and v.get("published_at")]
     if not longs:
         return sum(1 for v in ledger.videos() if v.get("published_at")) >= lf.get("min_shorts", 10)
