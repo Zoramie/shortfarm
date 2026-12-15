@@ -1,19 +1,21 @@
-"""Longue « Cyberpunk Quiz » (16:9, anglais) : 60 questions en 4 niveaux Easy → Impossible.
+"""Longue « The Ultimate CYBERPUNK Quiz » (16:9, anglais) : 40 questions, 4 manches de 10, Easy → Impossible.
 
-Niveaux 1-2 : deviner un film / jeu / série / anime cyberpunk à partir d'emojis (réponse ouverte, 6 s).
-Niveaux 3-4 : culture Cyberpunk 2077, Edgerunners et classiques du genre en QCM A/B/C/D (10 s).
-Visuels 100 % générés par le code (ville néon, grille, emojis Noto sous licence OFL) : aucune image de jeu ni affiche.
+Version 2 (15/12, demande de Nils : « que des quiz de qualité pro, pas d'emojis »). Format décidé par l'équipe de
+recherche (Recherches.md du coffre) : 4 manches nommées, 7 types de questions (QCM, vrai/faux, intrus, qui est sorti
+en premier, citation à compléter, nombre, chronologie), fait « INTEL » à chaque révélation, rang final à commenter.
+Questions vérifiées une par une (data/cyberquiz_questions.json, une source par question).
 
-Pourquoi (benchmark du 15/12, Recherches.md du coffre) : les quiz « fan » Cyberpunk 2077 en texte seul plafonnent à
-1-30 k vues ; les gros succès pop culture / gaming sont « Guess the … by Emoji » (9 M) et « Easy → Impossible » à
-nombre rond. On combine les deux et on élargit au genre (Matrix, Blade Runner, Akira…) pour toucher plus de monde.
+Habillage 100 % généré par le code : ville néon en parallaxe, sol en grille qui défile, HUD à coins coupés, effets de
+glitch et de décodage du texte, minuteur circulaire. Polices OFL (Orbitron, Rajdhani, Share Tech Mono, assets/fonts).
+Musique synthwave et bruitages générés (shortfarm/synth.py) : aucun extrait de jeu, de film ni de musique protégée.
+
 Usage : python -m shortfarm.cyberquiz [--out DIR] [--intro clip.mp4] [--outro clip.mp4] [--preview]
-Intro/outro de Maya (ElevenLabs, voix WwCnx4CdUkpmrh5ic6qJ + heygen-avatar6-turbo) : project-files
-shortfarm/longues/cyberpunk/maya/ (trop lourds pour le dépôt).
+Intro/outro de Maya (ElevenLabs) : project-files shortfarm/longues/cyberpunk/maya/ (trop lourds pour le dépôt).
 """
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import random
 import subprocess
@@ -25,380 +27,640 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-from .audio import ding, synth_loop, tick, whoosh
+from . import synth
 from .config import OUT
-from .render import ease_out_back, fit_font, font, paste_center, text_center, wrap
 from .tts import SR
 
+ROOT = Path(__file__).resolve().parent.parent
+FONTS = ROOT / "assets" / "fonts"
 LW, LH, FPS = 1920, 1080, 30
-EMOJI_FONT = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
-WHITE, INK = (255, 255, 255), (8, 4, 20)
-CYAN, MAGENTA, YELLOW, RED, GREEN = (0, 235, 255), (255, 46, 200), (255, 226, 0), (255, 56, 86), (60, 255, 150)
+HOR = 700  # ligne d'horizon
 
-# ---------- questions (vérifiées le 15/12/2026, voir Recherches.md du coffre) ----------
-# (emojis, catégorie affichée, réponse, sous-titre de la révélation)
-EASY = [
-    ("💊 🕶️ 💻 🐇", "MOVIE", "The Matrix", "Movie · 1999"),
-    ("👁️ 🤖", "MOVIE", "I, Robot", "Movie · 2004  (Eye + Robot)"),
-    ("⌚ 🐶", "VIDEO GAME", "Watch Dogs", "Video game · 2014"),
-    ("🤖 🕶️ 🏍️ ⏳", "MOVIE", "The Terminator", "Movie · 1984"),
-    ("👻 🐚", "ANIME", "Ghost in the Shell", "Anime film · 1995"),
-    ("🌃 🦾 🎸 🔥", "VIDEO GAME", "Cyberpunk 2077", "Video game · 2020"),
-    ("💻 🏍️ 💡 🥏", "MOVIE", "Tron", "Movie · 1982"),
-    ("🎮 🥽 🥚 🏁", "MOVIE", "Ready Player One", "Movie · 2018"),
-    ("🤖 👮 🏙️", "MOVIE", "RoboCop", "Movie · 1987"),
-    ("🗡️ 🏃 🦄 🌧️", "MOVIE", "Blade Runner", "Movie · 1982"),
-    ("⬛ 🪞 📱", "TV SERIES", "Black Mirror", "TV series · 2011"),
-    ("🧠 💾 🔴 🪐", "MOVIE", "Total Recall", "Movie · 1990  (memories of Mars)"),
-    ("🏍️ 🔴 💥 🏙️", "ANIME", "Akira", "Anime film · 1988"),
-    ("👧 🦾 ⚔️ 👼", "MOVIE", "Alita: Battle Angel", "Movie · 2019"),
-    ("🔮 👁️ 👮 🚔", "MOVIE", "Minority Report", "Movie · 2002  (crimes stopped before they happen)"),
+WHITE, INK = (255, 255, 255), (6, 3, 16)
+CYAN, YELLOW, MAGENTA, RED, GREEN = (0, 240, 255), (252, 238, 10), (255, 42, 160), (255, 60, 80), (40, 255, 160)
+DIM = (70, 60, 100)
+
+QS: list[dict] = json.loads((ROOT / "data" / "cyberquiz_questions.json").read_text(encoding="utf-8"))
+ROUNDS = [
+    {"name": "WAKE UP, SAMURAI", "level": "EASY", "color": CYAN},
+    {"name": "NEON CLASSICS", "level": "MEDIUM", "color": YELLOW},
+    {"name": "DEEP CUTS", "level": "HARD", "color": MAGENTA},
+    {"name": "LORE MASTERS", "level": "IMPOSSIBLE", "color": RED},
 ]
-MEDIUM = [
-    ("👻 🗽", "GAME EXPANSION", "Phantom Liberty", "Cyberpunk 2077 expansion · 2023"),
-    ("⬅️ 🌍 🤠 🤖", "TV SERIES", "Westworld", "TV series · 2016  (West + World)"),
-    ("5️⃣ 🔥 💧 💨 🌍", "MOVIE", "The Fifth Element", "Movie · 1997"),
-    ("❤️ 💀 🤖", "TV SERIES", "Love, Death & Robots", "TV series · 2019"),
-    ("🪞 🔪 🏃‍♀️ 🏙️", "VIDEO GAME", "Mirror's Edge", "Video game · 2008"),
-    ("🤖 ➡️ 🧑 🚗 🏭", "VIDEO GAME", "Detroit: Become Human", "Video game · 2018  (androids in Motor City)"),
-    ("2️⃣ 🤖 ⚖️ 📅", "MOVIE", "Terminator 2: Judgment Day", "Movie · 1991"),
-    ("👨 📱 ❤️ 🗣️", "MOVIE", "Her", "Movie · 2013  (in love with an AI)"),
-    ("👩‍💻 👨‍💻 🛼 💾", "MOVIE", "Hackers", "Movie · 1995"),
-    ("🤖 👩 🔒 🧪", "MOVIE", "Ex Machina", "Movie · 2014"),
-    ("🌍 😷 ➡️ 🛰️ 💎", "MOVIE", "Elysium", "Movie · 2013  (the rich live on a space station)"),
-    ("⚖️ 👮 🏢 💊", "MOVIE", "Dredd", "Movie · 2012"),
-    ("👨 🧠 💾 🐬", "MOVIE", "Johnny Mnemonic", "Movie · 1995  (data stored in his brain)"),
-    ("🎩 🤖 💻 🎭", "TV SERIES", "Mr. Robot", "TV series · 2015"),
-    ("🧠 💾 🔄 🧍", "TV SERIES", "Altered Carbon", "TV series · 2018  (minds swapped between bodies)"),
-]
-# (question, bonne réponse, [3 mauvaises], petite anecdote de révélation)
-HARD = [
-    ("In Cyberpunk 2077, what is the name of the city?", "Night City",
-     ["Neo-Tokyo", "Mega-City One", "Los Santos"], "Night City is set in the Free State of Northern California."),
-    ("Who plays Johnny Silverhand in Cyberpunk 2077?", "Keanu Reeves",
-     ["Tom Hardy", "Ryan Gosling", "Idris Elba"], "Keanu also starred in Johnny Mnemonic (1995)."),
-    ("Which studio developed Cyberpunk 2077?", "CD Projekt Red",
-     ["Rockstar Games", "Bethesda", "Ubisoft"], "The same Polish studio made The Witcher 3."),
-    ("What is the name of Johnny Silverhand's rock band?", "Samurai",
-     ["Ronin", "Shogun", "Katana"], "Samurai's songs play on the radio all over Night City."),
-    ("Which megacorporation's tower did Johnny blow up with a nuke?", "Arasaka",
-     ["Militech", "Biotechnica", "Kang Tao"], "Arasaka Tower stands again in Night City by 2077."),
-    ("What is the name of the chip that holds Johnny inside V's head?", "The Relic",
-     ["The Shard", "The Core", "The Engram"], "The Relic slowly overwrites V's mind with Johnny's."),
-    ("Who is V's best friend in the prologue of Cyberpunk 2077?", "Jackie Welles",
-     ["Panam Palmer", "Judy Alvarez", "Goro Takemura"], "Jackie dreams of making it to the big leagues."),
-    ("Who created the Cyberpunk tabletop role-playing game?", "Mike Pondsmith",
-     ["Gary Gygax", "William Gibson", "Philip K. Dick"], "The first edition came out in 1988."),
-    ("Who wrote the 1984 novel \"Neuromancer\"?", "William Gibson",
-     ["Philip K. Dick", "Isaac Asimov", "Neal Stephenson"], "It won the Hugo, the Nebula and the Philip K. Dick Award."),
-    ("Blade Runner is based on which Philip K. Dick novel?", "Do Androids Dream of Electric Sheep?",
-     ["Ubik", "A Scanner Darkly", "The Man in the High Castle"], "The novel was published in 1968."),
-    ("In Blade Runner, what are the artificial humans called?", "Replicants",
-     ["Synths", "Hosts", "Cylons"], "Hosts are from Westworld, Cylons from Battlestar Galactica."),
-    ("In which year is the original Blade Runner (1982) set?", "2019",
-     ["2049", "2077", "1999"], "Akira (1988) is set in 2019 too!"),
-    ("Which studio animated Cyberpunk: Edgerunners (2022)?", "Studio Trigger",
-     ["Studio Ghibli", "MAPPA", "Madhouse"], "Trigger is also behind Kill la Kill."),
-    ("What is the name of the main character of Cyberpunk: Edgerunners?", "David Martinez",
-     ["Jackie Welles", "Viktor Vektor", "Adam Smasher"], "His jacket can be found in Cyberpunk 2077."),
-    ("Who plays Solomon Reed in Phantom Liberty?", "Idris Elba",
-     ["Keanu Reeves", "Michael B. Jordan", "John Boyega"], "Reed is an FIA sleeper agent."),
-]
-IMPOSSIBLE = [
-    ("Which Arasaka cyborg killed Johnny Silverhand in 2023?", "Adam Smasher",
-     ["Goro Takemura", "Dexter DeShawn", "Royce"], "Smasher is more machine than man."),
-    ("In 2077, who kills Saburo Arasaka in front of V?", "Yorinobu Arasaka",
-     ["Hanako Arasaka", "Goro Takemura", "Adam Smasher"], "Yorinobu is Saburo's own son."),
-    ("In which year did Johnny Silverhand nuke Arasaka Tower?", "2023",
-     ["2013", "2020", "2045"], "54 years before the game."),
-    ("In Cyberpunk 2077, what is the AI that runs a taxi company?", "Delamain",
-     ["SHODAN", "Skynet", "HAL 9000"], "SHODAN, Skynet and HAL are AIs from System Shock, Terminator and 2001."),
-    ("Which netrunner was forced by Arasaka to create Soulkiller?", "Alt Cunningham",
-     ["Rache Bartmoss", "Spider Murphy", "Lucy"], "Alt was Johnny Silverhand's girlfriend."),
-    ("In which Night City district is Phantom Liberty set?", "Dogtown",
-     ["Kabuki", "Japantown", "Heywood"], "Dogtown is a walled-off part of Pacifica."),
-    ("Which tabletop edition is set 57 years before the game?", "Cyberpunk 2020",
-     ["Cyberpunk RED", "Cyberpunk 2013", "Cyberpunk V3.0"], "2077 - 57 = 2020. Cyberpunk RED is set in 2045."),
-    ("Which megabuilding is V's apartment in?", "Megabuilding H10",
-     ["Megabuilding H8", "Megabuilding H4", "Megabuilding H11"], "H10 is in Little China, Watson."),
-    ("Who first used the word \"cyberpunk\", in a short story?", "Bruce Bethke",
-     ["William Gibson", "Bruce Sterling", "Philip K. Dick"], "His story \"Cyberpunk\" was published in 1983."),
-    ("Which word did William Gibson coin before Neuromancer?", "Cyberspace",
-     ["Metaverse", "Internet", "Avatar"], "First used in his 1982 story \"Burning Chrome\"."),
-    ("Which 1992 novel gave us the word \"metaverse\"?", "Snow Crash",
-     ["Neuromancer", "Ready Player One", "Altered Carbon"], "Written by Neal Stephenson."),
-    ("Who directed the anime Ghost in the Shell (1995)?", "Mamoru Oshii",
-     ["Katsuhiro Otomo", "Hayao Miyazaki", "Satoshi Kon"], "Otomo directed Akira."),
-    ("What is the Major's full name in Ghost in the Shell?", "Motoko Kusanagi",
-     ["Rei Ayanami", "Makoto Niijima", "Motoko Aramaki"], "She leads the cyber unit Section 9."),
-    ("In The Matrix, what is the name of Morpheus's ship?", "Nebuchadnezzar",
-     ["Logos", "Mjolnir", "Zion"], "Logos and Mjolnir are other ships; Zion is the last human city."),
-    ("In Blade Runner, which test exposes replicants?", "Voight-Kampff",
-     ["Turing", "Rorschach", "Baxter-Holt"], "It measures emotional reactions through the eyes."),
-]
-LEVELS = [
-    {"name": "EASY", "accent": CYAN, "kind": "emoji", "qs": EASY, "think": 6.0, "reveal": 3.0,
-     "card": "Guess the movie, game or show from the emojis"},
-    {"name": "MEDIUM", "accent": YELLOW, "kind": "emoji", "qs": MEDIUM, "think": 6.0, "reveal": 3.0,
-     "card": "Harder emojis. Still with us?"},
-    {"name": "HARD", "accent": MAGENTA, "kind": "mcq", "qs": HARD, "think": 10.0, "reveal": 4.0,
-     "card": "Trivia time: Cyberpunk 2077 & classics"},
-    {"name": "IMPOSSIBLE", "accent": RED, "kind": "mcq", "qs": IMPOSSIBLE, "think": 10.0, "reveal": 4.0,
-     "card": "Only true netrunners survive this"},
-]
-TOTAL_Q = sum(len(lv["qs"]) for lv in LEVELS)
+RANKS = [("0-10", "GONK", (150, 150, 170)), ("11-20", "CHOOM", CYAN), ("21-30", "EDGERUNNER", YELLOW),
+         ("31-37", "NETRUNNER", MAGENTA), ("38-40", "LEGEND", RED)]
+TYPE_LABEL = {"multiple_choice": "MULTIPLE CHOICE", "true_false": "TRUE OR FALSE", "odd_one_out": "ODD ONE OUT",
+              "which_came_first": "WHICH CAME FIRST?", "complete_the_quote": "COMPLETE THE QUOTE",
+              "closest_number": "NAME THE NUMBER", "timeline_order": "TIMELINE"}
+# (réflexion, révélation) en secondes
+TIMING = {"multiple_choice": (8, 4.5), "odd_one_out": (8, 4.5), "true_false": (6, 4.5), "which_came_first": (6, 4.5),
+          "complete_the_quote": (7, 4.5), "closest_number": (7, 4.5), "timeline_order": (10, 5.5)}
+TITLE = "The Ultimate CYBERPUNK Quiz | 40 Questions from Easy to Impossible"
+CARD_TITLE, CARD_ROUND, CARD_FINAL = 5.0, 4.0, 8.0
 
 
-# ---------- dessin néon ----------
-@lru_cache(maxsize=8)
-def city_bg(accent: tuple, w: int = LW, h: int = LH) -> Image.Image:
-    """Ville néon générée : dégradé, soleil rayé, immeubles aux fenêtres allumées, grille au sol, scanlines."""
-    rnd = random.Random(2077)
-    hor = int(h * 0.70)
-    y = np.linspace(0, 1, h, dtype=np.float32)[:, None]
-    top, mid = np.array([10, 3, 30], np.float32), np.array([70, 14, 92], np.float32)
-    col = top + (mid - top) * np.clip(y / (hor / h), 0, 1) ** 1.6
-    col = np.where(y > hor / h, np.array([12, 4, 28], np.float32), col)
-    arr = np.broadcast_to(col[:, None, :], (h, w, 3)).astype(np.uint8)
-    im = Image.fromarray(arr.copy()).convert("RGBA")
-    # halo magenta sur l'horizon (derrière la ville)
-    cx = w // 2
-    yy = np.arange(h, dtype=np.float32)[:, None]
-    xx = np.arange(w, dtype=np.float32)[None, :]
-    g = np.exp(-(((yy - hor) / (h * 0.16)) ** 2) - (((xx - cx) / (w * 0.45)) ** 2)) * (yy <= hor)
-    ga = np.zeros((h, w, 4), np.uint8)
-    ga[..., 0], ga[..., 1], ga[..., 2] = 255, 50, 170
-    ga[..., 3] = (g * 150).astype(np.uint8)
-    im.alpha_composite(Image.fromarray(ga, "RGBA"))
-    # immeubles
-    city = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    cd = ImageDraw.Draw(city)
-    for layer, (shade, hmin, hmax) in enumerate((((26, 10, 52), 0.18, 0.42), ((14, 6, 30), 0.10, 0.30))):
-        x = -20
-        while x < w:
-            bw = rnd.randint(int(w * 0.035), int(w * 0.08))
-            bh = int(h * rnd.uniform(hmin, hmax))
-            cd.rectangle((x, hor - bh, x + bw, hor), fill=(*shade, 255))
-            if layer == 1:
-                for wy in range(hor - bh + 14, hor - 8, 16):
-                    for wx in range(x + 8, x + bw - 8, 14):
-                        if rnd.random() < 0.22:
-                            wc = rnd.choice([CYAN, MAGENTA, YELLOW, (255, 255, 255)])
-                            cd.rectangle((wx, wy, wx + 6, wy + 8), fill=(*wc, rnd.randint(120, 230)))
-                if rnd.random() < 0.3:
-                    cd.rectangle((x + 4, hor - bh - 3, x + bw - 4, hor - bh), fill=(*accent, 255))
-            x += bw + rnd.randint(0, 10)
-    im.alpha_composite(city)
-    # grille au sol (avec halo)
-    grid = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    gd = ImageDraw.Draw(grid)
-    for k in range(-22, 23):
-        gd.line((cx + k * 40, hor, cx + k * 260, h), fill=(*accent, 200), width=3)
-    for k in range(1, 14):
-        yy = hor + (h - hor) * (k / 13) ** 2.2
-        gd.line((0, yy, w, yy), fill=(*accent, 200), width=3)
-    gd.line((0, hor, w, hor), fill=(*accent, 255), width=4)
-    glow = grid.resize((w // 4, h // 4)).filter(ImageFilter.GaussianBlur(4)).resize((w, h))
-    im.alpha_composite(glow)
-    im.alpha_composite(grid)
-    # voile sombre pour la lisibilité + scanlines
-    veil = Image.new("RGBA", (w, h), (6, 2, 18, 90))
-    im.alpha_composite(veil)
-    sl = np.zeros((h, w, 4), np.uint8)
-    sl[::4, :, 3] = 38
-    im.alpha_composite(Image.fromarray(sl, "RGBA"))
-    return im
+# ---------- polices et texte ----------
+@lru_cache(maxsize=None)
+def F(kind: str, size: int) -> ImageFont.FreeTypeFont:
+    name = {"title": "Orbitron-Black.ttf", "body": "Rajdhani-Bold.ttf", "semi": "Rajdhani-SemiBold.ttf",
+            "mono": "ShareTechMono-Regular.ttf"}[kind]
+    return ImageFont.truetype(str(FONTS / name), size)
 
 
-def neon_text(text: str, f: ImageFont.FreeTypeFont, color: tuple, glow: int = 14) -> Image.Image:
-    """Texte néon : halo flou de la couleur + cœur clair avec contour coloré."""
-    pad = glow * 3
-    tw = int(f.getlength(text)) + 2 * pad
-    asc, desc = f.getmetrics()
-    th = asc + desc + 2 * pad
-    lay = Image.new("RGBA", (tw, th), (0, 0, 0, 0))
-    d = ImageDraw.Draw(lay)
-    d.text((tw / 2, th / 2), text, font=f, fill=(*color, 255), anchor="mm", stroke_width=max(2, glow // 3),
-           stroke_fill=(*color, 255))
-    halo = lay.filter(ImageFilter.GaussianBlur(glow))
-    out = Image.new("RGBA", lay.size, (0, 0, 0, 0))
-    out.alpha_composite(halo)
-    out.alpha_composite(halo)
-    core = tuple(int(255 * 0.75 + c * 0.25) for c in color)
-    ImageDraw.Draw(out).text((tw / 2, th / 2), text, font=f, fill=(*core, 255), anchor="mm",
-                             stroke_width=max(2, glow // 4), stroke_fill=(*color, 255))
+def fit(kind: str, text: str, max_w: int, size: int, min_size: int = 26) -> ImageFont.FreeTypeFont:
+    while size > min_size and F(kind, size).getlength(text) > max_w:
+        size -= 2
+    return F(kind, size)
+
+
+def wrap(kind: str, text: str, max_w: int, size: int, max_lines: int = 2, min_size: int = 30):
+    """Coupe en lignes, réduit la taille jusqu'à ce que tout rentre. Renvoie (police, lignes)."""
+    while True:
+        f = F(kind, size)
+        lines, cur = [], ""
+        for w in text.split():
+            trial = (cur + " " + w).strip()
+            if f.getlength(trial) <= max_w or not cur:
+                cur = trial
+            else:
+                lines.append(cur)
+                cur = w
+        lines.append(cur)
+        if (len(lines) <= max_lines and all(f.getlength(x) <= max_w for x in lines)) or size <= min_size:
+            return f, lines
+        size -= 2
+
+
+def _blur_q(mask: Image.Image, r: float) -> Image.Image:
+    """Flou large calculé au quart de la taille (rapide)."""
+    w, h = mask.size
+    s = mask.resize((max(1, w // 4), max(1, h // 4)), Image.BILINEAR).filter(ImageFilter.GaussianBlur(max(1, r / 4)))
+    return s.resize((w, h), Image.BILINEAR)
+
+
+def glow_text(text: str, f: ImageFont.FreeTypeFont, color: tuple, glow: int = 12, core=None) -> Image.Image:
+    """Texte néon : halo coloré + cœur clair."""
+    pad = glow * 2 + 8
+    l, t, r, b = f.getbbox(text)
+    w, h = r - l + 2 * pad, b - t + 2 * pad
+    m = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(m).text((pad - l, pad - t), text, font=f, fill=255)
+    halo = _blur_q(m, glow).point(lambda v: min(255, int(v * 2.2)))
+    out = Image.new("RGBA", (w, h), (*color, 0))
+    out.putalpha(halo)
+    core = core or tuple(int(c + (255 - c) * 0.55) for c in color)
+    c = Image.new("RGBA", (w, h), (*core, 0))
+    c.putalpha(m)
+    out.alpha_composite(c)
     return out
 
 
-@lru_cache(maxsize=4)
-def _efont(size: int = 109) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(EMOJI_FONT, size)
-
-
-def emoji_row(seq: str, height: int, gap: int = 46) -> Image.Image:
-    """Emojis couleur (Noto, rendus à 109 px puis mis à l'échelle)."""
-    tiles = []
-    for e in seq.split():
-        f = _efont()
-        w = int(f.getlength(e)) + 20
-        t = Image.new("RGBA", (w, 140), (0, 0, 0, 0))
-        ImageDraw.Draw(t).text((10, 8), e, font=f, embedded_color=True)
-        t = t.crop(t.getbbox())
-        s = height / t.height
-        tiles.append(t.resize((max(1, int(t.width * s)), height), Image.LANCZOS))
-    W = sum(t.width for t in tiles) + gap * (len(tiles) - 1)
-    row = Image.new("RGBA", (W, height), (0, 0, 0, 0))
-    x = 0
-    for t in tiles:
-        row.alpha_composite(t, (x, 0))
-        x += t.width + gap
-    return row
-
-
-def panel(w: int, h: int, accent: tuple, fill=(10, 4, 28, 200), r: int = 34, width: int = 5) -> Image.Image:
-    pad = 30
-    im = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle((pad, pad, pad + w, pad + h), r, outline=(*accent, 255), width=width + 6)
-    im = im.filter(ImageFilter.GaussianBlur(10))
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle((pad, pad, pad + w, pad + h), r, fill=fill, outline=(*accent, 255), width=width)
+def plain_text(text: str, f: ImageFont.FreeTypeFont, color: tuple, stroke: int = 0) -> Image.Image:
+    l, t, r, b = f.getbbox(text, stroke_width=stroke)
+    im = Image.new("RGBA", (r - l + 4, b - t + 4), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((2 - l, 2 - t), text, font=f, fill=color, stroke_width=stroke, stroke_fill=INK)
     return im
 
 
-def pill(text: str, f, fill, color=INK, pad: int = 30, h: int = 62) -> Image.Image:
-    w = int(f.getlength(text)) + 2 * pad
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+def put(canvas: Image.Image, layer: Image.Image, cx: float, cy: float, alpha: float = 1.0, scale: float = 1.0):
+    """Colle un calque RGBA centré en (cx, cy)."""
+    if alpha <= 0.01 or scale <= 0.01:
+        return
+    if abs(scale - 1) > 1e-3:
+        layer = layer.resize((max(1, int(layer.width * scale)), max(1, int(layer.height * scale))), Image.BILINEAR)
+    if alpha < 0.999:
+        layer = layer.copy()
+        layer.putalpha(layer.getchannel("A").point(lambda v: int(v * alpha)))
+    canvas.alpha_composite(layer, (int(cx - layer.width / 2), int(cy - layer.height / 2)))
+
+
+GLYPHS = "#$%&*<>/\\|01XZ"
+
+
+def decoded(s: str, k: int, n: int = 15) -> str:
+    """Effet « décodage » : les lettres se figent de gauche à droite sur n images."""
+    if k >= n:
+        return s
+    rng = random.Random(k * 7919 + len(s))
+    cut = int(len(s) * k / n)
+    return s[:cut] + "".join(c if c == " " else rng.choice(GLYPHS) for c in s[cut:])
+
+
+def ease(x: float) -> float:
+    x = min(max(x, 0.0), 1.0)
+    return 1 - (1 - x) ** 3
+
+
+# ---------- éléments d'interface ----------
+P = 22  # marge autour des panneaux (halo)
+
+
+def hud_panel(w: int, h: int, color: tuple, fill=(8, 5, 24, 215), cut: int = 26, width: int = 3,
+              glow: bool = True) -> Image.Image:
+    """Panneau HUD à coins coupés (haut-gauche, bas-droite), liseré néon et petites équerres."""
+    W, H = w + 2 * P, h + 2 * P
+    pts = [(P + cut, P), (P + w, P), (P + w, P + h - cut), (P + w - cut, P + h), (P, P + h), (P, P + cut)]
+    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    if glow:
+        m = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(m).line(pts + [pts[0]], fill=255, width=width + 4)
+        g = Image.new("RGBA", (W, H), (*color, 0))
+        g.putalpha(m.filter(ImageFilter.GaussianBlur(9)).point(lambda v: int(v * 0.9)))
+        im.alpha_composite(g)
     d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, w - 1, h - 1), h // 2, fill=fill)
-    text_center(d, (w / 2, h / 2 + 1), text, f, fill=color)
+    d.polygon(pts, fill=fill)
+    d.line(pts + [pts[0]], fill=(*color, 255), width=width)
+    s = 18  # équerres décoratives (haut-droite, bas-gauche)
+    d.line([(P + w - s, P - 7), (P + w + 7, P - 7), (P + w + 7, P + s)], fill=(*color, 200), width=2)
+    d.line([(P - 7, P + h - s), (P - 7, P + h + 7), (P + s, P + h + 7)], fill=(*color, 200), width=2)
     return im
 
 
-def header(im: Image.Image, li: int, qi: int, gidx: int) -> None:
-    lv = LEVELS[li]
-    f = font(34, "ExtraBold")
-    p1 = pill(f"LEVEL {li + 1} · {lv['name']}", f, (*lv["accent"], 255))
-    im.alpha_composite(p1, (56, 40))
-    p2 = pill(f"{qi + 1}/{len(lv['qs'])}", f, (255, 255, 255, 235))
-    im.alpha_composite(p2, (56 + p1.width + 16, 40))
-    p3 = pill(f"QUESTION {gidx + 1}/{TOTAL_Q}", font(30, "ExtraBold"), (10, 4, 28, 220), WHITE, h=56)
-    im.alpha_composite(p3, (LW - 56 - p3.width, 43))
-    # barre de progression globale
-    d = ImageDraw.Draw(im)
-    d.rectangle((0, LH - 10, LW, LH), fill=(255, 255, 255, 40))
-    d.rectangle((0, LH - 10, int(LW * (gidx + 1) / TOTAL_Q), LH), fill=(*lv["accent"], 255))
-
-
-def timer(im: Image.Image, t: float, dur: float, y: int, accent) -> None:
-    d = ImageDraw.Draw(im)
-    left = max(0.0, 1 - t / dur)
-    x0, x1 = LW / 2 - 460, LW / 2 + 460
-    d.rounded_rectangle((x0, y - 13, x1, y + 13), 13, fill=(255, 255, 255, 45))
-    col = accent if left > 0.5 else (YELLOW if left > 0.25 else RED)
-    if left > 0:
-        d.rounded_rectangle((x0, y - 13, x0 + (x1 - x0) * left, y + 13), 13, fill=(*col, 255))
-    secs = max(1, math.ceil(dur - t))
-    d.ellipse((LW / 2 - 46, y - 46, LW / 2 + 46, y + 46), fill=(10, 4, 28, 255), outline=(*col, 255), width=6)
-    text_center(d, (LW / 2, y + 2), str(secs), font(50, "Black"), fill=WHITE)
-
-
-def check_badge(size: int) -> Image.Image:
+def badge(text: str, color: tuple, size: int = 96, fsize: int = 60, fg=INK) -> Image.Image:
     im = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    d.ellipse((0, 0, size - 1, size - 1), fill=(*GREEN, 255))
-    w = max(6, size // 9)
-    d.line((size * 0.27, size * 0.53, size * 0.44, size * 0.70, size * 0.75, size * 0.33), fill=INK, width=w,
-           joint="curve")
+    c = size // 5
+    d.polygon([(c, 0), (size, 0), (size, size - c), (size - c, size), (0, size), (0, c)], fill=(*color, 255))
+    d.text((size / 2, size / 2 + 2), text, font=F("title", fsize), fill=fg, anchor="mm")
     return im
 
 
-# ---------- écrans ----------
-def emoji_layers(li: int, qi: int, gidx: int):
-    """(base sans contenu, calque question, calque révélation)."""
-    lv = LEVELS[li]
-    emo, cat, ans, sub = lv["qs"][qi]
-    base = city_bg(lv["accent"]).copy()
-    header(base, li, qi, gidx)
-    q = Image.new("RGBA", (LW, LH), (0, 0, 0, 0))
-    paste_center(q, neon_text(f"GUESS THE {cat}", fit_font(f"GUESS THE {cat}", 1500, 86), lv["accent"]),
-                 LW / 2, 200)
-    row = emoji_row(emo, 190)
-    if row.width > 1500:
-        row = row.resize((1500, int(row.height * 1500 / row.width)), Image.LANCZOS)
-    pn = panel(row.width + 140, row.height + 110, lv["accent"])
-    paste_center(q, pn, LW / 2, 520)
-    paste_center(q, row, LW / 2, 520)
-    rv = Image.new("RGBA", (LW, LH), (0, 0, 0, 0))
-    small = row.resize((int(row.width * 0.62), int(row.height * 0.62)), Image.LANCZOS)
-    pn2 = panel(small.width + 100, small.height + 70, lv["accent"])
-    paste_center(rv, pn2, LW / 2, 330)
-    paste_center(rv, small, LW / 2, 330)
-    ftxt = fit_font(ans, 1500, 120)
-    at = neon_text(ans, ftxt, GREEN, glow=16)
-    paste_center(rv, at, LW / 2, 640)
-    cb = check_badge(96)
-    rv.alpha_composite(cb, (int(LW / 2 - ftxt.getlength(ans) / 2 - 140), 640 - 48))
-    text_center(ImageDraw.Draw(rv), (LW / 2, 790), sub, fit_font(sub, 1500, 50, "Bold"), fill=WHITE, stroke=5)
-    return base, q, rv
+def tag(text: str, color: tuple, fsize: int = 30, fg=INK) -> Image.Image:
+    f = F("title", fsize)
+    w, h = int(f.getlength(text)) + 40, fsize + 22
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.polygon([(12, 0), (w, 0), (w - 12, h), (0, h)], fill=(*color, 255))
+    d.text((w / 2, h / 2 + 1), text, font=f, fill=fg, anchor="mm")
+    return im
 
 
-def _mcq_opts(li: int, qi: int) -> tuple[list[str], int]:
-    q, good, bad, _ = LEVELS[li]["qs"][qi]
-    opts = [good, *bad]
-    random.Random(f"{li}-{qi}-cyber").shuffle(opts)
-    return opts, opts.index(good)
+def fade(layer: Image.Image, a: float) -> Image.Image:
+    out = layer.copy()
+    out.putalpha(layer.getchannel("A").point(lambda v: int(v * a)))
+    return out
 
 
-def mcq_layers(li: int, qi: int, gidx: int):
-    lv = LEVELS[li]
-    q, good, bad, fact = lv["qs"][qi]
-    opts, ci = _mcq_opts(li, qi)
-    base = city_bg(lv["accent"]).copy()
-    header(base, li, qi, gidx)
+def timer_ring(frac: float, secs: int, color: tuple, size: int = 150) -> Image.Image:
+    """Minuteur circulaire anti-crénelé (dessiné x4 puis réduit)."""
+    S = 4
+    big = Image.new("RGBA", (size * S, size * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(big)
+    m = 10 * S
+    box = (m, m, size * S - m, size * S - m)
+    d.ellipse(box, fill=(8, 5, 24, 210))
+    d.arc(box, 0, 360, fill=(255, 255, 255, 45), width=9 * S)
+    if frac > 0.002:
+        d.arc(box, -90, -90 + 360 * frac, fill=(*color, 255), width=9 * S)
+    im = big.resize((size, size), Image.LANCZOS)
+    ImageDraw.Draw(im).text((size / 2, size / 2 + 2), str(secs), font=F("title", 56), fill=WHITE, anchor="mm")
+    return im
 
-    def draw(reveal: bool) -> Image.Image:
-        lay = Image.new("RGBA", (LW, LH), (0, 0, 0, 0))
-        lines, f = wrap(q, 1640, 70, "Black", max_lines=2)
-        y0 = 235 - (len(lines) - 1) * 44
-        for k, ln in enumerate(lines):
-            text_center(ImageDraw.Draw(lay), (LW / 2, y0 + k * 88), ln, f, fill=WHITE, stroke=7)
-        bw, bh = 800, 138
-        for k, opt in enumerate(opts):
-            cx = LW / 2 + (-1 if k % 2 == 0 else 1) * (bw / 2 + 24)
-            cy = 500 + (k // 2) * (bh + 40)
-            good_k = reveal and k == ci
-            acc = GREEN if good_k else lv["accent"]
-            fill = (20, 90, 55, 235) if good_k else ((10, 4, 28, 150) if reveal else (10, 4, 28, 215))
-            pn = panel(bw, bh, acc, fill=fill, r=30, width=4)
-            if reveal and not good_k:
-                pn.putalpha(pn.getchannel("A").point(lambda a: a * 0.45))
-            paste_center(lay, pn, cx, cy)
-            d = ImageDraw.Draw(lay)
-            lx = cx - bw / 2 + 62
-            d.ellipse((lx - 38, cy - 38, lx + 38, cy + 38), fill=(*acc, 255 if (not reveal or good_k) else 110))
-            text_center(d, (lx, cy + 2), "ABCD"[k], font(46, "Black"), fill=INK)
-            col = WHITE if (not reveal or good_k) else (170, 160, 190)
-            fo = fit_font(opt, bw - 150, 52, "ExtraBold", min_size=40)
-            if fo.getlength(opt) <= bw - 150:
-                d.text((lx + 62, cy), opt, font=fo, fill=col, anchor="lm")
-            else:  # option longue (titre de roman) : deux lignes
-                lines2, f2 = wrap(opt, bw - 170, 44, "ExtraBold", max_lines=2)
-                for m, ln in enumerate(lines2):
-                    d.text((lx + 62, cy + (m - (len(lines2) - 1) / 2) * 50), ln, font=f2, fill=col, anchor="lm")
-            if good_k:
-                lay.alpha_composite(check_badge(70), (int(cx + bw / 2 - 95), int(cy - 35)))
-        if reveal:
-            text_center(ImageDraw.Draw(lay), (LW / 2, 905), fact, fit_font(fact, 1700, 46, "Bold", min_size=26),
-                        fill=YELLOW, stroke=5)
-        return lay
 
-    return base, draw(False), draw(True)
+def chevron(color: tuple, w: int = 46, h: int = 70) -> Image.Image:
+    im = Image.new("RGBA", (w + 20, h + 20), (0, 0, 0, 0))
+    ImageDraw.Draw(im).line([(10, 10), (w + 6, h / 2 + 10), (10, h + 10)], fill=(*color, 255), width=9, joint="curve")
+    return im
+
+
+# ---------- décor animé ----------
+class Backdrop:
+    """Ville néon en 3 plans de parallaxe + sol en grille qui défile + poussière de données."""
+
+    def __init__(self, accent: tuple, seed: int = 7):
+        rng = np.random.default_rng(seed)
+        self.accent = accent
+        acc = np.array(accent, np.float32)
+        y = np.linspace(0, 1, HOR, dtype=np.float32)[:, None]
+        top, mid = np.array([3, 2, 12], np.float32), np.array([30, 8, 52], np.float32)
+        sky = top + (mid - top) * y ** 1.5
+        glowband = np.exp(-(1 - y) * HOR / 110)[..., None] * 0.55
+        sky = sky[:, None, :] + glowband * (0.6 * acc + 0.4 * np.array(MAGENTA, np.float32))
+        sky = np.broadcast_to(sky, (HOR, LW, 3)).copy()
+        for _ in range(140):  # étoiles discrètes
+            sy, sx = rng.integers(0, 380), rng.integers(0, LW)
+            sky[sy, sx] = np.minimum(255, sky[sy, sx] + rng.integers(60, 160))
+        full = np.zeros((LH, LW, 3), np.float32)
+        full[:HOR] = sky
+        self.sky = Image.fromarray(np.clip(full, 0, 255).astype(np.uint8))
+        self.layers = [self._city(rng, 150, 360, (32, 14, 64), 70, 4, 6),
+                       self._city(rng, 90, 280, (18, 8, 40), 140, 7, 14),
+                       self._city(rng, 50, 200, (8, 4, 20), 210, 10, 30)]
+        self.floor = [self._floor(p / 30) for p in range(30)]
+        # vignette + lignes de balayage, en un seul masque
+        yy, xx = np.mgrid[0:LH, 0:LW].astype(np.float32)
+        r = np.sqrt(((xx - LW / 2) / (LW / 2)) ** 2 + ((yy - LH / 2) / (LH / 2)) ** 2)
+        vig = np.clip((r - 0.55) / 0.9, 0, 1) ** 1.6 * 190
+        vig[::3] += 16
+        self.vmask = Image.fromarray(np.clip(vig, 0, 255).astype(np.uint8), "L")
+        self.black = Image.new("RGB", (LW, LH), (0, 0, 0))
+        self.dust = [(rng.uniform(0, LW), rng.uniform(0, LH), rng.uniform(8, 30), rng.integers(1, 3),
+                      rng.uniform(0.25, 0.9)) for _ in range(46)]
+
+    def _city(self, rng, hmin, hmax, col, win_a, n_neon, speed):
+        h = hmax + 60
+        im = Image.new("RGBA", (2 * LW, h), (0, 0, 0, 0))
+        glow = Image.new("RGBA", (2 * LW, h), (0, 0, 0, 0))
+        d, gd = ImageDraw.Draw(im), ImageDraw.Draw(glow)
+        palette = [(255, 196, 120), CYAN, MAGENTA, (255, 230, 170)]
+        x = 0
+        while x < LW:
+            w = int(rng.integers(50, 210))
+            bh = int(rng.integers(hmin, hmax))
+            top = h - bh
+            for o in (0, LW, -LW):
+                d.rectangle((x + o, top, x + o + w, h), fill=(*col, 255))
+                if rng.random() < 0.25:  # antenne
+                    ax = x + o + w // 2
+                    d.rectangle((ax - 2, top - 40, ax + 2, top), fill=(*col, 255))
+            for wy in range(top + 14, h - 10, 18):
+                for wx in range(x + 8, x + w - 10, 14):
+                    if rng.random() < 0.22:
+                        c = palette[int(rng.integers(0, len(palette)))]
+                        a = int(win_a * rng.uniform(0.5, 1))
+                        for o in (0, LW, -LW):
+                            d.rectangle((wx + o, wy, wx + o + 5, wy + 8), fill=(*c, a))
+            x += w + int(rng.integers(0, 14))
+        for _ in range(n_neon):  # enseignes verticales
+            nx = int(rng.integers(0, LW))
+            ny = int(rng.integers(h - hmax + 20, h - 60))
+            c = [self.accent, MAGENTA, CYAN][int(rng.integers(0, 3))]
+            nh = int(rng.integers(50, 130))
+            for o in (0, LW, -LW):
+                gd.rectangle((nx + o - 6, ny - 6, nx + o + 18, ny + nh + 6), fill=(*c, 160))
+                d.rectangle((nx + o, ny, nx + o + 12, ny + nh), fill=(*[min(255, v + 90) for v in c], 255))
+        out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+        g = _blur_q(glow.getchannel("A"), 26)
+        gl = Image.new("RGBA", im.size, (*self.accent, 0))
+        gl.putalpha(g)
+        out.alpha_composite(gl)
+        out.alpha_composite(im)
+        return out, HOR - h, speed
+
+    def _floor(self, ph: float) -> Image.Image:
+        H = LH - HOR
+        m = Image.new("L", (LW, H), 0)
+        d = ImageDraw.Draw(m)
+        for i in range(0, 26):
+            s = i - ph
+            yy = H * 3 / (s + 3) - 1 if s > -2.9 else H * 3
+            if 0 <= yy < H:
+                d.line([(0, yy), (LW, yy)], fill=int(90 + 165 * yy / H), width=2 if yy > 60 else 1)
+        for k in range(-16, 17):
+            d.line([(LW / 2 + k * 30, 0), (LW / 2 + k * 260, H)], fill=200, width=2)
+        a = np.asarray(m, np.float32) / 255
+        g = np.asarray(_blur_q(m, 14), np.float32) / 255
+        fadev = np.linspace(0.35, 1, H, dtype=np.float32)[:, None]
+        base = np.array([6, 2, 16], np.float32)
+        acc = np.array(self.accent, np.float32)
+        out = base + ((a * 0.75 + g * 0.9) * fadev)[..., None] * acc
+        hz = np.exp(-np.arange(H, dtype=np.float32) / 30)[:, None, None] * acc * 0.45  # lueur d'horizon
+        return Image.fromarray(np.clip(out + hz, 0, 255).astype(np.uint8))
+
+    def frame(self, t: float) -> Image.Image:
+        im = self.sky.copy()
+        for lay, y, sp in self.layers:
+            off = int(t * sp) % LW
+            crop = lay.crop((off, 0, off + LW, lay.height))
+            im.paste(crop, (0, y), crop)
+        im.paste(self.floor[int(t * FPS) % 30], (0, HOR))
+        d = ImageDraw.Draw(im)
+        for x0, y0, sp, r, a in self.dust:
+            yy = (y0 - t * sp) % LH
+            xx = (x0 + 12 * math.sin(t * 0.7 + y0)) % LW
+            c = tuple(int(v * a) for v in self.accent)
+            d.ellipse((xx - r, yy - r, xx + r, yy + r), fill=c)
+        im.paste(self.black, (0, 0), self.vmask)
+        return im
+
+
+@lru_cache(maxsize=4)
+def backdrop(ri: int) -> Backdrop:
+    return Backdrop(ROUNDS[ri]["color"], seed=11 + ri)
+
+
+def glitch(im: Image.Image, k: int, seed: int) -> Image.Image:
+    """Aberration chromatique + bandes décalées, qui s'éteint en quelques images."""
+    a = np.asarray(im).copy()
+    rng = np.random.default_rng(seed * 31 + k)
+    amp = 1 - k / 6
+    dx = int(14 * amp) + 2
+    a[:, :, 0] = np.roll(a[:, :, 0], dx, axis=1)
+    a[:, :, 2] = np.roll(a[:, :, 2], -dx, axis=1)
+    for _ in range(int(5 * amp) + 1):
+        y0 = int(rng.integers(0, LH - 60))
+        hh = int(rng.integers(6, 50))
+        a[y0:y0 + hh] = np.roll(a[y0:y0 + hh], int(rng.integers(-70, 70) * amp), axis=1)
+    return Image.fromarray(a)
+
+
+# ---------- écrans de question ----------
+def header_layer(g: int) -> Image.Image:
+    q = QS[g]
+    ri = q["round"] - 1
+    acc = ROUNDS[ri]["color"]
+    im = Image.new("RGBA", (LW, LH), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, LW, 92), fill=(4, 2, 14, 190))
+    d.line([(0, 92), (LW, 92)], fill=(*acc, 255), width=2)
+    d.text((60, 47), f"ROUND {ri + 1} // {ROUNDS[ri]['name']}", font=F("mono", 34), fill=(*acc, 255), anchor="lm")
+    d.text((LW / 2, 47), TYPE_LABEL[q["type"]], font=F("title", 28), fill=WHITE, anchor="mm")
+    d.text((LW - 60, 47), f"Q {g + 1:02d}/{len(QS)}", font=F("title", 34), fill=WHITE, anchor="rm")
+    x0, x1, gap = 60, LW - 60, 6
+    sw = (x1 - x0 - gap * (len(QS) - 1)) / len(QS)
+    for k in range(len(QS)):
+        x = x0 + k * (sw + gap)
+        if k < g:
+            c = (*ROUNDS[QS[k]["round"] - 1]["color"], 230)
+        elif k == g:
+            c = (255, 255, 255, 255)
+        else:
+            c = (*DIM, 150)
+        d.rectangle((x, 106, x + sw, 114), fill=c)
+    return im
+
+
+def _options(g: int) -> list[str]:
+    q = QS[g]
+    opts = list(q["options"])
+    if q["type"] in ("multiple_choice", "odd_one_out"):
+        random.Random(f"cq-{g}").shuffle(opts)
+    return opts
+
+
+def option_box(letter: str, text: str, acc: tuple, w: int = 790, h: int = 136, state: str = "") -> Image.Image:
+    col = GREEN if state == "ok" else acc
+    fill = (8, 50, 36, 230) if state == "ok" else (8, 5, 24, 215)
+    im = hud_panel(w, h, col, fill=fill, glow=state != "off")
+    put(im, badge(letter, col, 100, 58), P + 14 + 50, P + h / 2)
+    f, lines = wrap("body", text, w - 170, 58, 2, 36)
+    lh = f.size * 0.98
+    y0 = P + h / 2 - lh * (len(lines) - 1) / 2
+    d = ImageDraw.Draw(im)
+    for i, ln in enumerate(lines):
+        d.text((P + 140, y0 + i * lh), ln, font=f, fill=WHITE, anchor="lm")
+    return fade(im, 0.32) if state == "off" else im
+
+
+def question_panel(text: str, acc: tuple, size: int = 70, w: int = 1600) -> tuple[Image.Image, ImageFont.FreeTypeFont, list]:
+    f, lines = wrap("body", text, w - 120, size, 2, 44)
+    h = int(70 + len(lines) * f.size * 1.02)
+    return hud_panel(w, h, acc, fill=(6, 4, 20, 225)), f, lines
+
+
+def text_block(lines: list[str], f, color=WHITE) -> Image.Image:
+    lh = int(f.size * 1.02)
+    w = int(max(f.getlength(x) for x in lines)) + 8
+    im = Image.new("RGBA", (w, lh * len(lines) + 10), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for i, ln in enumerate(lines):
+        d.text((w / 2, lh * i + lh / 2 + 4), ln, font=f, fill=color, anchor="mm")
+    return im
+
+
+def intel_panel(fact: str, acc: tuple) -> Image.Image:
+    w, h = 1600, 150
+    im = hud_panel(w, h, acc, fill=(6, 4, 20, 232))
+    d = ImageDraw.Draw(im)
+    d.text((P + 40, P + 34), "INTEL //", font=F("mono", 32), fill=(*acc, 255), anchor="lm")
+    f, lines = wrap("semi", fact, w - 100, 46, 2, 32)
+    lh = f.size * 1.0
+    y0 = P + 95 - lh * (len(lines) - 1) / 2
+    for i, ln in enumerate(lines):
+        d.text((P + w / 2, y0 + i * lh), ln, font=f, fill=WHITE, anchor="mm")
+    return im
+
+
+def _quote_parts(q: dict) -> tuple[str, str, str]:
+    """« Complete X's line: "debut ___ fin" » -> (étiquette, avant, après)."""
+    label, quote = q["question"].split(":", 1)
+    quote = quote.strip()
+    if "___" in quote:
+        a, b = quote.split("___", 1)
+    else:  # se termine par ...", le trou est à la fin
+        a, b = quote.rstrip('"').rstrip(".").rstrip(), '"'
+        a += " "
+    return label.strip(), a, b
+
+
+def quote_layer(q: dict, acc: tuple, reveal: bool) -> Image.Image:
+    _, a, b = _quote_parts(q)
+    words: list[tuple[str, tuple]] = [(w, WHITE) for w in a.split()]
+    blank = q["answer"] if reveal else "______"
+    tail = b.split()
+    glue = ""
+    if tail and not b[0].isspace():  # ponctuation collée au trou (« burn" ») : même ligne que le mot
+        glue = tail.pop(0)
+    words.append((blank, GREEN if reveal else acc))
+    if glue:
+        words.append(("\0" + glue, WHITE))
+    words += [(w, WHITE) for w in tail]
+    f = F("body", 80)
+    maxw = 1440
+    lines, cur, curw = [], [], 0.0
+    sp = f.getlength(" ")
+    for w, c in words:
+        if w.startswith("\0"):  # collé au mot précédent
+            w = w[1:]
+            pw, pc, pww, _ = cur[-1]
+            cur[-1] = (pw, pc, pww, w)
+            curw += f.getlength(w)
+            continue
+        ww = f.getlength(w)
+        if cur and curw + sp + ww > maxw:
+            lines.append(cur)
+            cur, curw = [], 0.0
+        cur.append((w, c, ww, ""))
+        curw += (sp if len(cur) > 1 else 0) + ww
+    lines.append(cur)
+    lh = 100
+    im = Image.new("RGBA", (maxw + 40, lh * len(lines) + 20), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for i, ln in enumerate(lines):
+        tw = sum(x[2] + f.getlength(x[3]) for x in ln) + sp * (len(ln) - 1)
+        x = (im.width - tw) / 2
+        for w, c, ww, gl_ in ln:
+            if c == GREEN:
+                gl = glow_text(w, f, GREEN, 10)
+                im.alpha_composite(gl, (int(x - (gl.width - ww) / 2), int(lh * i + 10 + lh / 2 - gl.height / 2)))
+            d.text((x, lh * i + 10 + lh / 2), w, font=f, fill=c, anchor="lm")
+            if gl_:
+                d.text((x + ww, lh * i + 10 + lh / 2), gl_, font=f, fill=WHITE, anchor="lm")
+                ww += f.getlength(gl_)
+            x += ww + sp
+    return im
+
+
+def _timeline(q: dict) -> list[tuple[str, str]]:
+    """Ordre correct : [(intitulé affiché, année)], intitulés pris dans les options."""
+    entries = []
+    for part in q["answer"].split("→"):
+        part = part.strip()
+        name, year = part.rsplit("(", 1)
+        entries.append((name.strip(), year.rstrip(")").strip()))
+    opts = list(q["options"])
+    shown: list[str | None] = [None] * len(entries)
+    for i, (n, _) in enumerate(entries):
+        if n in opts:
+            shown[i] = n
+            opts.remove(n)
+    for i in range(len(entries)):
+        if shown[i] is None:
+            shown[i] = opts.pop(0)
+    return [(shown[i], entries[i][1]) for i in range(len(entries))]
+
+
+class QScreen:
+    """Calques d'une question : éléments de l'énoncé (apparition décalée) et de la révélation."""
+
+    def __init__(self, g: int):
+        q = self.q = QS[g]
+        self.g = g
+        self.ri = q["round"] - 1
+        acc = self.acc = ROUNDS[self.ri]["color"]
+        self.header = header_layer(g)
+        typ = q["type"]
+        self.qy = 270
+        qtext = q["question"]
+        if typ == "complete_the_quote":
+            qtext = _quote_parts(q)[0]
+        if typ == "true_false":
+            qtext = qtext.split(":", 1)[1].strip() if qtext.lower().startswith("true or false") else qtext
+        self.qpanel, self.qf, self.qlines = question_panel(qtext, acc, 74 if typ != "complete_the_quote" else 60)
+        if typ == "true_false":
+            self.qy = 330
+        think, reveal = [], []
+        if typ in ("multiple_choice", "odd_one_out"):
+            opts = _options(g)
+            pos = [(545, 520), (1375, 520), (545, 690), (1375, 690)]
+            for i, o in enumerate(opts):
+                think.append((option_box("ABCD"[i], o, acc), *pos[i]))
+                ok = o == q["answer"]
+                reveal.append((option_box("ABCD"[i], o, acc, state="ok" if ok else "off"), *pos[i]))
+                if ok:
+                    t = tag("CORRECT", GREEN, 24)
+                    reveal.append((t, pos[i][0] + 290, pos[i][1] - 78))
+        elif typ == "true_false":
+            for i, o in enumerate(["TRUE", "FALSE"]):
+                x = 640 + 640 * i
+                for st, lst in (("", think), ("ok" if o == q["answer"] else "off", reveal)):
+                    col = GREEN if st == "ok" else acc
+                    box = hud_panel(560, 190, col, fill=(8, 50, 36, 230) if st == "ok" else (8, 5, 24, 215),
+                                    glow=st != "off")
+                    put(box, glow_text(o, F("title", 96), col, 10), box.width / 2, box.height / 2)
+                    lst.append((fade(box, 0.32) if st == "off" else box, x, 640))
+        elif typ == "which_came_first":
+            opts = q["options"]
+            years = q.get("years") or {}
+            vs = glow_text("VS", F("title", 84), MAGENTA, 12)
+            for i, o in enumerate(opts):
+                x = 560 + 800 * i
+                ok = o == q["answer"]
+                for st, lst in (("", think), ("ok" if ok else "off", reveal)):
+                    col = GREEN if st == "ok" else acc
+                    box = hud_panel(620, 250, col, fill=(8, 50, 36, 230) if st == "ok" else (8, 5, 24, 215),
+                                    glow=st != "off")
+                    f, lines = wrap("body", o, 560, 72, 2, 44)
+                    tb = text_block(lines, f)
+                    if st:
+                        put(box, tb, box.width / 2, box.height / 2 - 34)
+                        put(box, plain_text(str(years.get(o, "")), F("mono", 64), col), box.width / 2,
+                            box.height / 2 + 62)
+                    else:
+                        put(box, tb, box.width / 2, box.height / 2)
+                    lst.append((fade(box, 0.4) if st == "off" else box, x, 610))
+                if ok:
+                    reveal.append((tag("FIRST", GREEN, 28), x + 220, 470))
+            think.append((vs, LW / 2, 610))
+            reveal.append((vs, LW / 2, 610))
+        elif typ == "complete_the_quote":
+            box = hud_panel(1600, 300, acc, fill=(6, 4, 20, 225))
+            mark = glow_text("“", F("title", 160), acc, 10)
+            think.append((box, LW / 2, 590))
+            think.append((mark, 200, 470))
+            think.append((quote_layer(q, acc, False), LW / 2, 590))
+            reveal.append((box, LW / 2, 590))
+            reveal.append((mark, 200, 470))
+            reveal.append((quote_layer(q, acc, True), LW / 2, 590))
+        elif typ == "closest_number":
+            for st, lst in (("", think), ("ok", reveal)):
+                col = GREEN if st else acc
+                ring = Image.new("RGBA", (420, 420), (0, 0, 0, 0))
+                m = Image.new("L", ring.size, 0)
+                ImageDraw.Draw(m).ellipse((40, 40, 380, 380), outline=255, width=10)
+                gl = Image.new("RGBA", ring.size, (*col, 0))
+                gl.putalpha(m.filter(ImageFilter.GaussianBlur(14)))
+                ring.alpha_composite(gl)
+                dd = ImageDraw.Draw(ring)
+                dd.ellipse((40, 40, 380, 380), fill=(6, 4, 20, 220), outline=(*col, 255), width=6)
+                dd.arc((14, 14, 406, 406), 200, 340, fill=(*col, 160), width=4)
+                dd.arc((14, 14, 406, 406), 20, 160, fill=(*col, 160), width=4)
+                txt = q["answer"] if st else "?"
+                put(ring, glow_text(txt, F("title", 200), col, 14), 210, 214)
+                lst.append((ring, LW / 2, 630))
+            reveal.append((tag("ANSWER", GREEN, 26), LW / 2, 400))
+        elif typ == "timeline_order":
+            xs = [400, 960, 1520]
+            for i, o in enumerate(q["options"]):
+                box = hud_panel(500, 230, acc)
+                put(box, badge("ABC"[i], acc, 70, 40), P + 50, P + 50)
+                f, lines = wrap("body", o, 440, 60, 2, 40)
+                put(box, text_block(lines, f), box.width / 2, box.height / 2 + 18)
+                think.append((box, xs[i], 600))
+            for i, (name, year) in enumerate(_timeline(q)):
+                box = hud_panel(500, 230, GREEN, fill=(8, 40, 30, 230))
+                put(box, badge(str(i + 1), GREEN, 70, 40), P + 50, P + 50)
+                f, lines = wrap("body", name, 440, 56, 2, 38)
+                put(box, text_block(lines, f), box.width / 2, box.height / 2 - 4)
+                put(box, plain_text(year, F("mono", 50), GREEN), box.width / 2, box.height - P - 38)
+                reveal.append((box, xs[i], 600))
+            for x in (680, 1240):
+                reveal.append((chevron(GREEN), x, 600))
+            think.append((plain_text("OLDEST  >>>  NEWEST", F("mono", 34), acc), LW / 2, 760))
+        self.think, self.reveal = think, reveal
+        self.intel = intel_panel(q["fact"], acc)
+        self._static_q = None
+        self._static_r = None
+
+    def qtext(self, k: int) -> Image.Image:
+        return text_block([decoded(x, k) for x in self.qlines], self.qf)
+
+    def think_ui(self, k: int) -> Image.Image:
+        """Calque d'interface de l'image k de la phase de réflexion."""
+        N = 26
+        if k >= N and self._static_q is not None:
+            return self._static_q
+        im = self.header.copy()
+        a = ease(k / 6)
+        put(im, self.qpanel, LW / 2, self.qy, alpha=a)
+        put(im, self.qtext(k), LW / 2, self.qy, alpha=a)
+        for i, (lay, x, y) in enumerate(self.think):
+            e = ease((k - 5 - 3 * i) / 7)
+            if e > 0:
+                put(im, lay, x, y + 40 * (1 - e), alpha=e)
+        if k >= N:
+            self._static_q = im
+        return im
+
+    def reveal_ui(self, j: int) -> Image.Image:
+        N = 14
+        if j >= N and self._static_r is not None:
+            return self._static_r
+        im = self.header.copy()
+        put(im, self.qpanel, LW / 2, self.qy)
+        put(im, self.qtext(99), LW / 2, self.qy)
+        for lay, x, y in self.reveal:
+            put(im, lay, x, y, scale=1 + 0.06 * max(0, 1 - j / 6) if lay.width > 300 else 1)
+        e = ease(j / 10)
+        put(im, self.intel, LW / 2, 905 + 60 * (1 - e), alpha=e)
+        if j >= N:
+            self._static_r = im
+        return im
 
 
 def _encode(frames, n: int, out: Path):
     p = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{LW}x{LH}",
-                          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                          "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
                           "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
     for k in range(n):
         p.stdin.write(frames(k))
@@ -406,90 +668,137 @@ def _encode(frames, n: int, out: Path):
     p.wait()
 
 
-def render_question(job) -> str:
-    li, qi, gidx, out = job
-    lv = LEVELS[li]
-    base, ql, rl = (emoji_layers if lv["kind"] == "emoji" else mcq_layers)(li, qi, gidx)
-    think, reveal = lv["think"], lv["reveal"]
-    nt, nr = int(think * FPS), int(reveal * FPS)
-    ty = 880 if lv["kind"] == "emoji" else 905
-    qstatic = base.copy()
-    qstatic.alpha_composite(ql)
-    rstatic = base.copy()
-    rstatic.alpha_composite(rl)
-    rbytes = rstatic.convert("RGB").tobytes()
-    cache = {}
+def _compose(bg: Image.Image, ui: Image.Image) -> Image.Image:
+    bb = ui.getbbox()
+    if bb:
+        crop = ui.crop(bb)
+        bg.paste(crop, bb[:2], crop)
+    return bg
 
-    def frame(k):
-        if k < nt:
-            t = k / FPS
-            if k < 12:
-                im = base.copy()
-                paste_center(im, ql, LW / 2, LH / 2, 0.9 + 0.1 * ease_out_back(k / 12), alpha=min(1, k / 6 + 0.2))
-            else:
-                im = qstatic.copy()
-            timer(im, t, think, ty, lv["accent"])
-            return im.convert("RGB").tobytes()
+
+def question_frame(s: QScreen, k: int, t0: float) -> Image.Image:
+    think, _ = TIMING[s.q["type"]]
+    nt = int(think * FPS)
+    bd = backdrop(s.ri)
+    im = bd.frame(t0 + k / FPS)
+    if k < nt:
+        _compose(im, s.think_ui(k))
+        left = think - k / FPS
+        ring = timer_ring(left / think, math.ceil(left - 1e-6), RED if left <= 3 else s.acc)
+        im.paste(ring, (LW // 2 - ring.width // 2, 905 - ring.height // 2), ring)
+        if k < 6:
+            im = glitch(im, k, s.g)
+    else:
         j = k - nt
-        if j < 9:
-            if j not in cache:
-                im = base.copy()
-                paste_center(im, rl, LW / 2, LH / 2, 0.88 + 0.12 * ease_out_back(j / 9))
-                cache[j] = im.convert("RGB").tobytes()
-            return cache[j]
-        return rbytes
+        _compose(im, s.reveal_ui(j))
+        if j < 3:
+            im = Image.blend(im, Image.new("RGB", im.size, GREEN), 0.18 * (1 - j / 3))
+        if j < 5:
+            im = glitch(im, j + 1, s.g + 100)
+    return im
 
-    _encode(frame, nt + nr, Path(out))
+
+def render_question(job) -> str:
+    g, t0, out = job
+    s = QScreen(g)
+    think, reveal = TIMING[s.q["type"]]
+    n = int(think * FPS) + int(reveal * FPS)
+    _encode(lambda k: question_frame(s, k, t0).tobytes(), n, Path(out))
     return out
 
 
-def card_frame(lines: list[tuple[str, int, tuple]], t: float, accent) -> Image.Image:
-    im = city_bg(accent).copy()
-    y = LH / 2 - sum(s * 1.3 for _, s, _ in lines) / 2
-    for k, (txt, size, col) in enumerate(lines):
-        if col == WHITE:  # petite ligne blanche : texte net à contour sombre (le halo blanc la rend illisible)
-            f = fit_font(txt, LW - 240, size)
-            lay = Image.new("RGBA", (int(f.getlength(txt)) + 40, int(size * 1.5)), (0, 0, 0, 0))
-            text_center(ImageDraw.Draw(lay), (lay.width / 2, lay.height / 2), txt, f, fill=WHITE, stroke=7)
-        else:
-            lay = neon_text(txt, fit_font(txt, LW - 240, size), col, glow=max(8, size // 8))
-        paste_center(im, lay, LW / 2, y + size * 0.65, ease_out_back((t - 0.12 * k) / 0.4))
-        y += size * 1.3
-    # léger scintillement du néon pour éviter un plan figé
-    if int(t * 10) % 17 == 3:
-        im.alpha_composite(Image.new("RGBA", im.size, (0, 0, 0, 40)))
+# ---------- cartons (titre, manches, score final) ----------
+def card_ui(kind: str, ri: int, k: int) -> Image.Image:
+    im = Image.new("RGBA", (LW, LH), (0, 0, 0, 0))
+    acc = ROUNDS[ri]["color"]
+
+    def line(txt, lay_fn, y, delay):
+        e = ease((k - delay) / 8)
+        if e > 0:
+            put(im, lay_fn(decoded(txt, max(0, k - delay), 14)), LW / 2, y + 30 * (1 - e), alpha=e)
+
+    if kind == "title":
+        line("THE ULTIMATE", lambda s: plain_text(s, F("mono", 54), WHITE), 250, 0)
+        line("CYBERPUNK", lambda s: glow_text(s, F("title", 200), MAGENTA, 20), 420, 4)
+        line("QUIZ", lambda s: glow_text(s, F("title", 150), CYAN, 18), 600, 8)
+        line("40 QUESTIONS  //  EASY TO IMPOSSIBLE", lambda s: plain_text(s, F("body", 62), YELLOW, 3), 760, 12)
+        line("GRAB A PEN AND KEEP SCORE", lambda s: plain_text(s, F("mono", 40), WHITE), 850, 16)
+    elif kind == "round":
+        r = ROUNDS[ri]
+        line(f"ROUND {ri + 1} / 4", lambda s: plain_text(s, F("mono", 60), WHITE), 330, 0)
+        line(r["name"], lambda s: glow_text(s, fit("title", s, LW - 220, 150), acc, 18), 490, 4)
+        line(f"{r['level']}  //  10 QUESTIONS", lambda s: plain_text(s, F("body", 66), acc, 3), 650, 8)
+        if ri:
+            line("SCORE CHECK: HOW ARE YOU DOING SO FAR?", lambda s: plain_text(s, F("mono", 40), YELLOW), 760, 12)
+    else:
+        line("FINAL SCORE", lambda s: glow_text(s, F("title", 120), YELLOW, 16), 170, 0)
+        line("HOW MANY DID YOU GET OUT OF 40?", lambda s: plain_text(s, F("body", 58), WHITE, 3), 285, 4)
+        for i, (rng_, name, col) in enumerate(RANKS):
+            e = ease((k - 10 - 4 * i) / 8)
+            if e <= 0:
+                continue
+            row = hud_panel(900, 92, col, fill=(6, 4, 20, 225))
+            d = ImageDraw.Draw(row)
+            d.text((P + 40, P + 46), rng_, font=F("mono", 46), fill=(*col, 255), anchor="lm")
+            d.text((P + 860, P + 46), name, font=F("title", 50), fill=WHITE, anchor="rm")
+            put(im, row, LW / 2 + 40 * (1 - e), 410 + i * 112, alpha=e)
+        line("COMMENT YOUR RANK BELOW", lambda s: plain_text(s, F("mono", 44), CYAN), 990, 34)
     return im
 
 
 def render_card(job) -> str:
-    lines, dur, accent, out = job
-    cache = {}
+    kind, ri, dur, t0, out = job
+    bd = backdrop(ri)
+    cache: dict[int, Image.Image] = {}
+    N = 60
 
     def frame(k):
-        t = k / FPS
-        key = min(k, 20) if int(t * 10) % 17 != 3 else -1
-        if key not in cache:
-            cache[key] = card_frame(lines, t if key != -1 else 9, accent).convert("RGB").tobytes()
-        return cache[key]
+        kk = min(k, N)
+        if kk not in cache:
+            cache[kk] = card_ui(kind, ri, kk)
+        im = _compose(bd.frame(t0 + k / FPS), cache[kk])
+        if k < 6:
+            im = glitch(im, k, 500 + ri)
+        return im.tobytes()
 
     _encode(frame, int(dur * FPS), Path(out))
     return out
 
 
 # ---------- audio ----------
-def soundtrack(events: list[tuple[float, str]], total: float, seed: int, mute: list[tuple[float, float]]) -> np.ndarray:
+def soundtrack(sections: list[tuple[float, float, int]], events: list[tuple[float, str]], total: float,
+               mute: list[tuple[float, float]], seed: int) -> np.ndarray:
     n = int(total * SR) + SR
-    out = np.zeros(n, dtype=np.float32)
-    loop = synth_loop(seed)
-    music = np.tile(loop, n // len(loop) + 1)[:n] * 0.22
-    for a, b in mute:  # sous la voix de Maya : la musique baisse
-        music[int(a * SR):int(b * SR)] *= 0.25
-    out += music
+    music = np.zeros(n, np.float32)
+    xf = int(0.6 * SR)
+    for a, b, ri in sections:
+        seg = synth.synthwave(b - a + 0.6, seed=seed + ri, bpm=100 + 4 * ri, prog=ri, transpose=[0, 2, 0, 1][ri])
+        p = int(a * SR)
+        seg = seg[: max(0, n - p)].copy()
+        seg[:xf] *= np.linspace(0, 1, min(xf, len(seg)))[: len(seg[:xf])]
+        tail = seg[-xf:]
+        tail *= np.linspace(1, 0, len(tail))
+        music[p:p + len(seg)] += seg
+    music *= 0.32
+    for a, b in mute:  # sous la voix de Maya, la musique baisse (fondu de 0,3 s)
+        i, j = int(a * SR), int(b * SR)
+        env = np.ones(n, np.float32)
+        env[i:j] = 0.35
+        r = int(0.3 * SR)
+        env[max(0, i - r):i] = np.linspace(1, 0.35, i - max(0, i - r))
+        env[j:j + r] = np.linspace(0.35, 1, len(env[j:j + r]))
+        music *= env
+    out = music
+    clips = {"tick": synth.sfx_tick(), "tick2": synth.sfx_tick(True), "ding": synth.sfx_ding(),
+             "whoosh": synth.sfx_whoosh(), "glitch": synth.sfx_glitch(), "riser": synth.sfx_riser()}
+    gains = {"tick": 0.8, "tick2": 0.9, "ding": 0.9, "whoosh": 0.9, "glitch": 0.7, "riser": 0.8}
     for t, kind in events:
-        clip = {"tick": tick(), "tick2": tick(True), "ding": ding(), "whoosh": whoosh()}[kind]
+        c = clips[kind] * gains[kind]
         p = int(t * SR)
-        out[p:p + len(clip)] += clip[: max(0, n - p)]
-    return np.clip(out, -1, 1)
+        if p < 0 or p >= n:
+            continue
+        out[p:p + len(c)] += c[: n - p]
+    return out
 
 
 def _wav(a: np.ndarray, path: Path):
@@ -497,7 +806,7 @@ def _wav(a: np.ndarray, path: Path):
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(SR)
-        w.writeframes((a * 32767).astype(np.int16).tobytes())
+        w.writeframes((np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes())
 
 
 def _ts(s: float) -> str:
@@ -512,11 +821,12 @@ def _probe_dur(p: Path) -> float:
 
 
 def _norm_clip(src: Path, out: Path) -> tuple[Path, float]:
-    """Clip de Maya mis au format du reste (1920x1080, 30 i/s, h264) ; son extrait à part."""
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-vf",
-                    f"scale={LW}:{LH}:force_original_aspect_ratio=decrease,pad={LW}:{LH}:(ow-iw)/2:(oh-ih)/2,fps={FPS}",
-                    "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", str(out)],
-                   check=True)
+    """Clip de Maya mis au format du reste (1920x1080, 30 i/s, h264) ; son traité à part."""
+    if not out.exists():
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src), "-vf",
+                        f"scale={LW}:{LH}:force_original_aspect_ratio=decrease,pad={LW}:{LH}:(ow-iw)/2:(oh-ih)/2,"
+                        f"fps={FPS}", "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "19",
+                        "-pix_fmt", "yuv420p", str(out)], check=True)
     return out, _probe_dur(out)
 
 
@@ -529,50 +839,113 @@ def _clip_audio(src: Path) -> np.ndarray:
         return np.zeros(1, np.float32)
 
 
+# ---------- miniature ----------
 def thumbnail(out: Path) -> Path:
     W, H = 1280, 720
-    im = city_bg(MAGENTA, W, H).copy()
-    d = ImageDraw.Draw(im)
-    d.rectangle((0, 0, W, 150), fill=(226, 32, 40, 255))
-    d.rectangle((0, 150, W, 160), fill=(150, 10, 20, 255))
-    f = font(104, "Black")
-    a, b = "CYBERPUNK ", "QUIZ"
-    x = (W - f.getlength(a + b)) / 2
-    d.text((x, 78), a, font=f, fill=WHITE, anchor="lm", stroke_width=6, stroke_fill=(90, 0, 0))
-    d.text((x + f.getlength(a), 78), b, font=f, fill=(255, 222, 0), anchor="lm", stroke_width=6, stroke_fill=(90, 0, 0))
-    row = emoji_row("💊 🕶️ 💻 🐇", 150, gap=30)
-    q = neon_text("?", font(170, "Black"), YELLOW, glow=12)
-    pn = panel(row.width + q.width + 40, row.height + 90, CYAN)
-    paste_center(im, pn, W / 2, 385)
-    paste_center(im, row, W / 2 - q.width / 2, 385)
-    paste_center(im, q, W / 2 + row.width / 2 + 10, 380)
-    p = pill("EASY → IMPOSSIBLE", font(50, "Black"), (*CYAN, 255), INK, pad=34, h=84)
-    im.alpha_composite(p, (60, 590))
-    tag = neon_text("99% FAIL", font(78, "Black"), RED, glow=10).rotate(6, expand=True, resample=Image.BICUBIC)
-    im.alpha_composite(tag, (W - tag.width - 10, 560))
-    im.convert("RGB").save(out, quality=92)
+    bg = Backdrop(MAGENTA, seed=5).frame(3.0).resize((W, H), Image.LANCZOS).convert("RGBA")
+    bg.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 70)))
+    size = 140
+    while F("title", size).getlength("CYBERPUNK QUIZ") > W - 90:
+        size -= 2
+    f = F("title", size)
+    x0 = (W - f.getlength("CYBERPUNK QUIZ")) / 2
+    a, b = glow_text("CYBERPUNK", f, MAGENTA, 18), glow_text("QUIZ", f, CYAN, 18)
+    put(bg, a, x0 + f.getlength("CYBERPUNK") / 2, 110)
+    put(bg, b, x0 + f.getlength("CYBERPUNK ") + f.getlength("QUIZ") / 2, 110)
+    q = QS[23]
+    pn = hud_panel(860, 96, YELLOW, fill=(6, 4, 20, 235))
+    put(pn, plain_text("WHO CREATED SOULKILLER?", F("body", 66), WHITE), pn.width / 2, pn.height / 2)
+    put(bg, pn, 500, 268)
+    opts = ["Alt Cunningham", "Lucy Kushinada", "Song So Mi", "T-Bug"]
+    assert q["answer"] in opts
+    for i, o in enumerate(opts):
+        x, y = 290 + (i % 2) * 430, 410 + (i // 2) * 132
+        box = hud_panel(400, 104, CYAN, fill=(8, 5, 24, 230))
+        put(box, badge("ABCD"[i], CYAN, 74, 44), P + 12 + 37, P + 52)
+        ImageDraw.Draw(box).text((P + 100, P + 52), o, font=fit("body", o, 280, 50), fill=WHITE, anchor="lm")
+        put(bg, box, x, y)
+    sc = glow_text("40/40?", F("title", 84), YELLOW, 14)
+    put(bg, sc.rotate(8, expand=True, resample=Image.BICUBIC), 1095, 470)
+    tiers = [("EASY", CYAN), ("MEDIUM", YELLOW), ("HARD", MAGENTA), ("IMPOSSIBLE", RED)]
+    x = 70
+    for name, col in tiers:
+        t = tag(name, col, 30)
+        bg.alpha_composite(t, (x, 640))
+        x += t.width + 14
+    bg.convert("RGB").save(out, quality=92)
     return out
 
 
+# ---------- plan, aperçu, rendu complet ----------
+def plan(intro_dur: float = 0.0, outro_dur: float = 0.0):
+    """Ordre des segments + événements sonores + chapitres + plages de musique."""
+    segs, events, chapters, sections, mute = [], [], [], [], []
+    t = 0.0
+    if intro_dur:
+        segs.append(("intro", None, intro_dur, t))
+        mute.append((t, t + intro_dur))
+        t += intro_dur
+    chapters.append((0.0, "Intro"))
+    segs.append(("card", ("title", 0), CARD_TITLE, t))
+    events += [(t, "glitch"), (t + 0.1, "whoosh")]
+    t += CARD_TITLE
+    g = 0
+    sec_start = 0.0
+    for ri in range(4):
+        if ri:
+            sections.append((sec_start, t, ri - 1))
+            sec_start = t
+        chapters.append((t, f"Round {ri + 1}: {ROUNDS[ri]['name'].title()} ({ROUNDS[ri]['level'].title()})"))
+        events += [(t - 1.2, "riser"), (t, "glitch"), (t + 0.1, "whoosh")]
+        segs.append(("card", ("round", ri), CARD_ROUND, t))
+        t += CARD_ROUND
+        while g < len(QS) and QS[g]["round"] == ri + 1:
+            think, reveal = TIMING[QS[g]["type"]]
+            segs.append(("q", g, think + reveal, t))
+            events.append((t, "glitch"))
+            for s in range(int(think)):
+                events.append((t + s, "tick2" if s >= think - 3 else "tick"))
+            events += [(t + think, "ding"), (t + think, "glitch")]
+            t += int(think * FPS) / FPS + int(reveal * FPS) / FPS
+            g += 1
+    chapters.append((t, "Final score: what's your rank?"))
+    events += [(t - 1.2, "riser"), (t, "glitch"), (t + 0.1, "whoosh")]
+    segs.append(("card", ("final", 3), CARD_FINAL, t))
+    t += CARD_FINAL
+    if outro_dur:
+        segs.append(("outro", None, outro_dur, t))
+        mute.append((t, t + outro_dur))
+        t += outro_dur
+    sections.append((sec_start, t, 3))
+    return segs, events, chapters, sections, mute, t
+
+
 def preview(out_dir: Path) -> Path:
-    """Planche des écrans clés (question + révélation de chaque niveau) sans rendre la vidéo."""
+    """Planche des écrans clés (un exemple de chaque type, question puis révélation, + cartons + miniature)."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    tiles, g = [], 0
-    for li, lv in enumerate(LEVELS):
-        qi = 3 if li < 2 else 1
-        base, ql, rl = (emoji_layers if lv["kind"] == "emoji" else mcq_layers)(li, qi, g + qi)
-        a = base.copy()
-        a.alpha_composite(ql)
-        timer(a, 2.2, lv["think"], 880 if lv["kind"] == "emoji" else 905, lv["accent"])
-        b = base.copy()
-        b.alpha_composite(rl)
-        tiles += [a.convert("RGB").resize((960, 540)), b.convert("RGB").resize((960, 540))]
-        g += len(lv["qs"])
-    sheet = Image.new("RGB", (1920, 540 * 4))
-    for k, t in enumerate(tiles):
-        sheet.paste(t, ((k % 2) * 960, (k // 2) * 540))
+    picks, seen = [], set()
+    for g, q in enumerate(QS):
+        if q["type"] not in seen:
+            seen.add(q["type"])
+            picks.append(g)
+    tiles = []
+    for g in picks:
+        s = QScreen(g)
+        think, _ = TIMING[s.q["type"]]
+        tiles.append(question_frame(s, int(2.5 * FPS), 3.0))
+        tiles.append(question_frame(s, int(think * FPS) + 40, 9.0))
+    for kind, ri in (("title", 0), ("round", 2), ("final", 3)):
+        tiles.append(_compose(backdrop(ri).frame(1.0), card_ui(kind, ri, 80)))
+    tiles.append(Image.open(thumbnail(out_dir / "thumb.jpg")).convert("RGB").resize((LW, LH)))
+    cols = 2
+    rows = (len(tiles) + 1) // cols
+    sheet = Image.new("RGB", (cols * 960, rows * 540))
+    for k, im in enumerate(tiles):
+        sheet.paste(im.resize((960, 540), Image.LANCZOS), ((k % cols) * 960, (k // cols) * 540))
     p = out_dir / "preview.jpg"
     sheet.save(p, quality=85)
+    for k, im in enumerate(tiles):
+        im.save(out_dir / f"tile_{k:02d}.jpg", quality=88)
     return p
 
 
@@ -580,78 +953,49 @@ def make(out_dir: Path, seed: int = 2077, intro: Path | None = None, outro: Path
     out_dir.mkdir(parents=True, exist_ok=True)
     seg = out_dir / "seg"
     seg.mkdir(exist_ok=True)
-    order, events, chapters, mute, voice = [], [], [], [], []
-    t = 0.0
+    clips = {}
     if intro:
-        clip, d = _norm_clip(Path(intro), seg / "maya_intro.mp4")
-        order.append(("clip", str(clip)))
-        voice.append((t, Path(intro)))
-        mute.append((t, t + d))
-        t += d
-    title_card = [("CYBERPUNK QUIZ", 150, MAGENTA), (f"{TOTAL_Q} QUESTIONS", 96, CYAN),
-                  ("Easy → Impossible · Comment your score!", 56, WHITE)]
-    order.append(("card", (title_card, 4.0, MAGENTA, str(seg / "title.mp4"))))
-    events.append((t, "whoosh"))
-    t += 4.0
-    g = 0
-    for li, lv in enumerate(LEVELS):
-        chapters.append((0.0 if not chapters else t, f"Level {li + 1}: {lv['name'].title()}"))
-        lines = [(f"LEVEL {li + 1}", 130, WHITE), (lv["name"], 150, lv["accent"]), (lv["card"], 56, WHITE)]
-        order.append(("card", (lines, 3.5, lv["accent"], str(seg / f"level{li}.mp4"))))
-        events.append((t, "whoosh"))
-        t += 3.5
-        for qi in range(len(lv["qs"])):
-            order.append(("q", (li, qi, g, str(seg / f"l{li}_{qi:02d}.mp4"))))
-            th = lv["think"]
-            for s in range(int(th)):
-                events.append((t + s, "tick2" if s >= th - 3 else "tick"))
-            events.append((t + th, "ding"))
-            t += th + lv["reveal"]
-            g += 1
-    outro_card = [("HOW MANY DID YOU GET?", 110, YELLOW), ("Comment your score below", 70, WHITE),
-                  ("Subscribe to Quiz Planet for a new quiz every day", 50, CYAN)]
-    if not outro:  # Maya dit déjà tout ça dans son outro
-        order.append(("card", (outro_card, 6.0, CYAN, str(seg / "end.mp4"))))
-        events.append((t, "whoosh"))
-        t += 6.0
+        clips["intro"] = _norm_clip(Path(intro), seg / "maya_intro.mp4")
     if outro:
-        clip, d = _norm_clip(Path(outro), seg / "maya_outro.mp4")
-        order.append(("clip", str(clip)))
-        voice.append((t, Path(outro)))
-        mute.append((t, t + d))
-        t += d
-    with ProcessPoolExecutor() as ex:
+        clips["outro"] = _norm_clip(Path(outro), seg / "maya_outro.mp4")
+    segs, events, chapters, sections, mute, total = plan(clips.get("intro", (0, 0))[1], clips.get("outro", (0, 0))[1])
+    with ProcessPoolExecutor(max_workers=4) as ex:
         futs = []
-        for k, j in order:
-            if k == "clip":
-                futs.append(j)
-            elif Path(j[-1]).exists() and Path(j[-1]).stat().st_size > 0:  # segment déjà rendu (relance)
-                futs.append(j[-1])
+        for i, (kind, payload, dur, t0) in enumerate(segs):
+            if kind in ("intro", "outro"):
+                futs.append(str(clips[kind][0]))
+                continue
+            out = seg / (f"q{payload:02d}.mp4" if kind == "q" else f"card_{payload[0]}_{payload[1]}.mp4")
+            if out.exists() and out.stat().st_size > 0:  # segment déjà rendu (relance)
+                futs.append(str(out))
+            elif kind == "q":
+                futs.append(ex.submit(render_question, (payload, t0, str(out))))
             else:
-                futs.append(ex.submit(render_question if k == "q" else render_card, j))
+                futs.append(ex.submit(render_card, (payload[0], payload[1], dur, t0, str(out))))
         parts = [f if isinstance(f, str) else f.result() for f in futs]
     lst = out_dir / "list.txt"
     lst.write_text("".join(f"file '{Path(p).resolve()}'\n" for p in parts))
     silent = out_dir / "video_silent.mp4"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
                     str(silent)], check=True)
-    audio = soundtrack(events, t, seed, mute)
+    total = _probe_dur(silent)
+    audio = soundtrack(sections, events, total, mute, seed)
     bed = np.ones(len(audio), bool)
     for a, b in mute:
         bed[int(a * SR):int(b * SR)] = False
     bed_rms = float(np.sqrt(np.mean(audio[bed] ** 2))) if bed.any() else 0.1
-    for at, src in voice:
-        v = _clip_audio(src)
+    for (a, _), src in zip(mute, [p for p in (intro, outro) if p]):
+        v = _clip_audio(Path(src))
         act = np.abs(v) > 0.02
         v_rms = float(np.sqrt(np.mean(v[act] ** 2))) if act.any() else 1.0
         v = v * (1.25 * bed_rms / v_rms)  # voix à peine plus forte que le quiz (pas de saut de volume)
-        p = int(at * SR)
+        p = int(a * SR)
         audio[p:p + len(v)] += v[: max(0, len(audio) - p)]
     wav = out_dir / "audio.wav"
-    _wav(np.clip(audio, -1, 1), wav)
+    _wav(audio, wav)
     from .qc import loudness
 
-    for _ in range(3):  # gain vers -14 LUFS puis écrêtage doux (la voix et les dings crêtent haut)
+    for _ in range(4):  # gain vers -14 LUFS puis écrêtage doux
         lufs = loudness(wav)
         if lufs is None or abs(lufs + 14) < 0.5:
             break
@@ -661,23 +1005,26 @@ def make(out_dir: Path, seed: int = 2077, intro: Path | None = None, outro: Path
         _wav(audio, wav)
     video = out_dir / "cyberpunk-quiz.mp4"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(silent), "-i", str(wav), "-map", "0:v", "-map", "1:a",
-                    "-c:v", "copy", "-c:a", "aac",
-                    "-b:a", "192k", "-ar", "48000", "-shortest", "-movflags", "+faststart", str(video)], check=True)
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest",
+                    "-movflags", "+faststart", str(video)], check=True)
     thumbnail(out_dir / "thumb.jpg")
-    title = "CYBERPUNK QUIZ 🌃 60 Questions from Easy to Impossible | Movies, Games & Anime"
-    desc = ("How well do you know the cyberpunk universe? Guess the movies, games and shows from emojis, then survive "
-            "the Cyberpunk 2077, Edgerunners, Blade Runner and Matrix trivia. 60 questions, from Easy to Impossible. "
-            "Only true netrunners reach the end 😏 Comment your score 👇\n\n"
+    desc = ("Think you know Night City? 40 questions on Cyberpunk 2077, Phantom Liberty, Cyberpunk: Edgerunners, "
+            "the tabletop RPG and the classics that started it all (Blade Runner, The Matrix, Neuromancer). "
+            "Four rounds, from Easy to Impossible. Keep score and tell us your rank in the comments!\n\n"
             + "\n".join(f"{_ts(s)} {n}" for s, n in chapters)
-            + "\n\nSubscribe to Quiz Planet for a new quiz every day!\n\n"
-              "Unofficial fan quiz, not affiliated with CD Projekt Red or any studio. All visuals are original; "
-              "emojis: Noto Emoji (Google, OFL).\n\n#cyberpunk2077 #quiz #cyberpunk #trivia #edgerunners")
-    tags = ("cyberpunk quiz, cyberpunk 2077 quiz, cyberpunk trivia, guess the movie by emoji, emoji quiz, "
-            "sci-fi quiz, video game quiz, edgerunners quiz, blade runner quiz, matrix quiz, gaming trivia, "
-            "easy to impossible quiz, pop culture quiz")
-    (out_dir / "youtube.txt").write_text(f"TITLE\n{title}\n\nDESCRIPTION\n{desc}\n\nTAGS\n{tags}\n", encoding="utf-8")
-    print(f"[cyberquiz] {video} ({t / 60:.1f} min)")
-    return {"path": video, "duration": t, "title": title, "description": desc, "tags": tags.split(", ")}
+            + "\n\nRanks: 0-10 Gonk · 11-20 Choom · 21-30 Edgerunner · 31-37 Netrunner · 38-40 Legend\n\n"
+              "Subscribe to Quiz Planet for a new quiz every day!\n\n"
+              "Unofficial fan quiz, not affiliated with CD Projekt Red, Netflix, Studio Trigger or R. Talsorian Games. "
+              "All visuals and music are original (made in code); fonts Orbitron, Rajdhani and Share Tech Mono "
+              "(SIL Open Font License). The host is an AI-generated presenter.\n\n"
+              "#cyberpunk2077 #quiz #cyberpunk #trivia #edgerunners")
+    tags = ("cyberpunk quiz, cyberpunk 2077 quiz, cyberpunk trivia, cyberpunk 2077 trivia, edgerunners quiz, "
+            "phantom liberty quiz, night city, blade runner quiz, matrix quiz, neuromancer, video game quiz, "
+            "gaming trivia, easy to impossible quiz, ultimate quiz, pop culture quiz")
+    (out_dir / "youtube.txt").write_text(f"TITLE\n{TITLE}\n\nDESCRIPTION\n{desc}\n\nTAGS\n{tags}\n", encoding="utf-8")
+    print(f"[cyberquiz] {video} ({total / 60:.1f} min)")
+    return {"path": video, "duration": total, "title": TITLE, "description": desc, "tags": tags.split(", "),
+            "chapters": chapters}
 
 
 if __name__ == "__main__":
