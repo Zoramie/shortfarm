@@ -125,7 +125,7 @@ THEMES["capitals100"] = {
 # 15/12 (Nils : plusieurs sujets, qualité pro, jamais d'emoji) : 1er thème hors géo = calcul mental Easy → Impossible
 # (benchmark 2026 : Quiz Blitz 7,7 M, 3,1 M en 2026, 923 k en 8 jours en déc.). Réponses calculées = exactes.
 THEMES["math100"] = {
-    "levels": LEVELS, "qtype": "math", "per_round": 25, "sec": 6.0, "level_sec": [4.0, 6.0, 8.0, 10.0],
+    "levels": LEVELS, "qtype": "math", "per_round": 25, "sec": 6.0, "level_sec": [4.0, 5.0, 6.0, 8.0],
     "facts": False,
     "titles": ["Math Quiz: {n} Questions 🧮 | Easy, Medium, Hard, Impossible",
                "Can You Solve All {n}? 🧮 Mental Math Quiz from Easy to Impossible",
