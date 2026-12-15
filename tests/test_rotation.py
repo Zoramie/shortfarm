@@ -1,0 +1,56 @@
+"""15/12 : Shorts à 2/jour, rotation des thèmes de la longue, quiz « sans voyelles »."""
+import random
+from datetime import datetime, timezone
+from unittest import mock
+
+from shortfarm import cadence, longform
+from shortfarm.config import load_config
+from shortfarm.quiz import build_quiz
+
+
+def at(h, m=0, d=15):
+    return datetime(2026, 12, d, h, m, tzinfo=timezone.utc)
+
+
+def test_two_shorts_per_day_from_config():
+    cfg = load_config()
+    rows = [{"published_at": at(14, 5).isoformat(), "quiz_type": "flag"},
+            {"published_at": at(15, 0).isoformat(), "quiz_type": "long"}]
+    with mock.patch.object(cadence.ledger, "videos", return_value=rows):
+        assert not cadence.allowed_now(cfg, at(16, 0))[0]  # 17h UTC n'est plus un créneau
+        assert cadence.allowed_now(cfg, at(23, 20))[0]     # 2e Short du jour (la longue ne compte pas)
+    rows.append({"published_at": at(23, 20).isoformat(), "quiz_type": "flag"})
+    with mock.patch.object(cadence.ledger, "videos", return_value=rows):
+        assert not cadence.allowed_now(cfg, at(2, 10, d=16))[0]
+
+
+def long_row(theme, title="t"):
+    return {"quiz_type": "long", "published_at": "2026-12-14T14:00:00+00:00", "hook_style": f"theme:{theme}",
+            "title": title}
+
+
+def test_rotation_follows_last_theme():
+    rot = ["flags100", "novowels100", "capitals100"]
+    with mock.patch.object(longform.ledger, "videos", return_value=[long_row("ultimate")]):
+        assert longform.next_rotation_theme(rot) == "flags100"
+    with mock.patch.object(longform.ledger, "videos", return_value=[long_row("flags100")]):
+        assert longform.next_rotation_theme(rot) == "novowels100"
+    with mock.patch.object(longform.ledger, "videos", return_value=[long_row("capitals100")]):
+        assert longform.next_rotation_theme(rot) == "flags100"
+
+
+def test_title_never_repeats_previous():
+    th = longform.THEMES["flags100"]
+    first = th["titles"][0].format(n=100, s="5")
+    with mock.patch.object(longform.ledger, "videos", return_value=[long_row("flags100", first)]):
+        for k in range(10):
+            assert longform.pick_title(th, random.Random(k), n=100, s="5") != first
+
+
+def test_no_vowels_quiz():
+    with mock.patch("shortfarm.quiz.ledger.videos", return_value=[]):
+        quiz = build_quiz("no_vowels", 25, "en", 3, tier="easy", avoid_recent=False)
+    for q in quiz["questions"]:
+        text = q["visual"]["text"]
+        assert not set(text) & set("AEIOU")
+        assert q["options"][q["answer"]].upper().replace(" ", "") == q["visual"]["full"].replace(" ", "")

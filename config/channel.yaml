@@ -29,11 +29,12 @@ strategy:
 # Quota YouTube : 10 000 unités/jour, un upload = 1 600 -> 6 max ; on plafonne à 5 pour garder de la marge.
 cadence:
   ramp:                     # [jours depuis la 1re publication, Shorts max par jour]
-    - [0, 5]                # carte blanche (9 déc.) : 5/jour d'emblée, plafond quota API = 6
-  max_per_day: 5
+    - [0, 2]                # 15/12 (pivot Nils) : focus quiz longs, Shorts réduits à 2/jour (YouTube + TikTok)
+  max_per_day: 2
   # 12/12 (Nils) : 5 Shorts/jour à heure fixe, mêmes vidéos et mêmes heures sur YouTube et TikTok.
   # Public anglophone : 14/17/20/23/02 UTC = 9h/12h/15h/18h/21h New York, 19h30-0h30 Inde, 15h/18h/21h/0h/3h Paris.
-  slots_utc: [14, 17, 20, 23, 2]
+  # 15/12 : 2 créneaux gardés = 9h et 18h New York (15h et 0h Paris), les meilleurs pour le public anglophone.
+  slots_utc: [14, 23]
   slot_grace_hours: 3                    # créneau raté de plus de 3 h (cron en retard) : on attend le suivant
   quiet_hours_utc: []                     # pas d'heures creuses : le flux Shorts est mondial
   min_gap_factor: 0.9                     # écart mini = 0.9 x 24 h / limite (4.3 h à 5/jour) : publications étalées sur 24 h au lieu de 5 en 12 h puis 12 h de trou
@@ -52,7 +53,11 @@ longform:
   min_shorts: 10
   questions_per_round: 12   # ~9-10 min : au-delà de 8 min, YouTube autorise les mid-rolls
   sec_per_question: 5.0
-  theme: flags100           # 13/12 : « Guess 100 Flags » (format des longues géo qui cartonnent, objectif 3 000 h). Vide = rotation (ultimate | flags | countries | speed)
+  # 15/12 (pivot Nils : focus quiz longs) : même format gagnant « 100 questions, Easy → Impossible » (Guess 100 Flags
+  # = meilleure vidéo de la chaîne), décliné en thèmes qui changent chaque jour. Un nom de thème = thème forcé ;
+  # vide = ancienne rotation (ultimate | flags | countries | speed).
+  theme: rotation
+  rotation: [flags100, novowels100, capitals100]
 
 render:
   sec_per_question: 3.5     # écrasé par la stratégie

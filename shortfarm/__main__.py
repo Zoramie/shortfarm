@@ -31,6 +31,7 @@ def main() -> None:
     lp = sub.add_parser("long-preview", help="rendu de test de la compilation longue + contrôle qualité")
     lp.add_argument("--questions", type=int, default=2, help="questions par manche (défaut 2 = rendu rapide)")
     lp.add_argument("--seed", type=int, default=12345)
+    lp.add_argument("--theme", help="forcer un thème (flags100, novowels100, capitals100…) ; défaut = config")
     lp.add_argument("--config")
     tp = sub.add_parser("tiktok-long", help="fabriquer une vidéo longue TikTok (verticale, > 1 min) + QC")
     tp.add_argument("--seed", type=int)
@@ -103,6 +104,8 @@ def main() -> None:
 
         from .longform import make_long
 
+        if a.theme:
+            cfg["longform"]["theme"] = a.theme
         res = make_long(cfg, seed=a.seed, questions=a.questions, preview=True)
         print(f"[long-preview] {res['path']}")
         sys.exit(0 if res["qc"]["ok"] else 1)
