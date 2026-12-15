@@ -96,21 +96,3 @@ def test_country_fact_shows_data_year():
 
     fact = country_fact({"type": "flag", "answer_code": "FR"})
     assert "Capital: Paris" in fact and "Population:" in fact and "(20" in fact
-
-
-def test_long_is_published_even_when_short_slot_is_blocked(monkeypatch):
-    from datetime import datetime, timezone
-
-    from shortfarm import cadence
-    from shortfarm.config import load_config
-
-    cfg = load_config()
-    now = datetime(2026, 12, 15, 19, 20, tzinfo=timezone.utc)  # hors créneau de Short
-    rows = [{"quiz_type": "flag", "published_at": "2026-12-15T03:10:00+00:00"},
-            {"quiz_type": "long", "published_at": "2026-12-14T14:40:00+00:00"}]
-    monkeypatch.setattr(cadence.ledger, "videos", lambda: rows)
-    assert not cadence.short_allowed(cfg, now)[0]
-    assert cadence.allowed_now(cfg, now)[0]
-    # une longue refusée par le QC il y a 1 h : pas de nouvel essai tout de suite
-    rows.append({"quiz_type": "long", "status": "qc_failed", "created_at": "2026-12-15T18:20:00+00:00"})
-    assert not cadence.allowed_now(cfg, now)[0]

@@ -7,26 +7,6 @@ from . import strategy
 from .config import load_config
 
 
-def _bonus(cfg: dict) -> None:
-    """Longue YouTube du jour + TikTok long, chacun à son rythme ; un échec ne casse jamais le run."""
-    from . import longform, tiktok
-
-    if longform.due(cfg):
-        from .youtube import upload
-
-        try:
-            upload(longform.make_long(cfg), cfg)
-        except Exception as e:
-            print(f"[long] échec : {e}")
-    if tiktok.due(cfg):  # 1 TikTok long (> 1 min) par jour, via Buffer
-        from . import buffer
-
-        try:
-            buffer.post(tiktok.make_tiktok_long(cfg), cfg)
-        except Exception as e:
-            print(f"[tiktok-long] échec : {e}")
-
-
 def main() -> None:
     p = argparse.ArgumentParser(prog="shortfarm")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -64,12 +44,11 @@ def main() -> None:
         from .pipeline import make_short
 
         if a.cmd == "publish" and a.respect_cadence:
-            from .cadence import short_allowed
+            from .cadence import allowed_now
 
-            ok, why = short_allowed(cfg)
+            ok, why = allowed_now(cfg)
             print(f"[cadence] {why}")
-            if not ok:  # pas de Short sur ce run, mais la longue et le TikTok long gardent leur propre rythme
-                _bonus(cfg)
+            if not ok:
                 return
         if a.cmd == "publish" and a.quiz_type == "long":
             # publication immédiate de la longue du jour (dispatch de publish.yml avec quiz_type=long) :
@@ -88,8 +67,25 @@ def main() -> None:
 
                 short["youtube_id"] = upload(short, cfg) or ""
                 buffer.post(short, cfg)  # republication TikTok via Buffer (si BUFFER_API_KEY)
-        if a.cmd == "publish":
-            _bonus(cfg)
+        if a.cmd == "publish":  # le ticker lance publish sans --respect-cadence : on vérifie ici
+            from . import longform
+
+            if longform.due(cfg):
+                from .youtube import upload
+
+                try:
+                    upload(longform.make_long(cfg), cfg)
+                except Exception as e:  # la compilation est un bonus : ne casse jamais le run
+                    print(f"[long] échec : {e}")
+            from . import tiktok
+
+            if tiktok.due(cfg):  # 1 TikTok long (> 1 min) par jour, via Buffer
+                from . import buffer
+
+                try:
+                    buffer.post(tiktok.make_tiktok_long(cfg), cfg)
+                except Exception as e:  # bonus : ne casse jamais le run
+                    print(f"[tiktok-long] échec : {e}")
     elif a.cmd == "stats":
         from .youtube import fetch_stats
 

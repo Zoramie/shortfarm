@@ -35,7 +35,6 @@ cadence:
   # Public anglophone : 14/17/20/23/02 UTC = 9h/12h/15h/18h/21h New York, 19h30-0h30 Inde, 15h/18h/21h/0h/3h Paris.
   # 15/12 : 2 créneaux gardés = 9h et 18h New York (15h et 0h Paris), les meilleurs pour le public anglophone.
   slots_utc: [14, 23]
-  cap_window_hours: 20      # 15/12 : plafond sur 20 h glissantes (24 h bloquait un créneau après un Short en retard)
   slot_grace_hours: 3                    # créneau raté de plus de 3 h (cron en retard) : on attend le suivant
   quiet_hours_utc: []                     # pas d'heures creuses : le flux Shorts est mondial
   min_gap_factor: 0.9                     # écart mini = 0.9 x 24 h / limite (4.3 h à 5/jour) : publications étalées sur 24 h au lieu de 5 en 12 h puis 12 h de trou
