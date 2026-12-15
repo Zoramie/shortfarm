@@ -51,7 +51,8 @@ def shorts_allowed(cfg: dict, now: datetime | None = None) -> tuple[bool, str]:
 
     Les cron GitHub arrivent en retard : le ticker teste toutes les ~20 min. Règle : on publie dès
     qu'un créneau fixe (slots_utc) est passé depuis moins de slot_grace_hours et qu'aucun Short n'a
-    été publié depuis ce créneau. Garde-fou : au plus `limit` Shorts sur 24 h glissantes.
+    été publié depuis ce créneau. Garde-fou : au plus `limit` Shorts sur `cap_window_hours` h glissantes
+    (config : 20 h ; avec 2 créneaux fixes, un Short publié en retard la veille ne bloque plus le suivant).
     """
     now = now or datetime.now(timezone.utc)
     limit = daily_limit(cfg, now)
@@ -61,15 +62,16 @@ def shorts_allowed(cfg: dict, now: datetime | None = None) -> tuple[bool, str]:
     # seuls les Shorts comptent : les vidéos longues (YouTube, TikTok) ont leur propre rythme
     times = sorted(datetime.fromisoformat(v["published_at"]) for v in ledger.videos()
                    if v.get("published_at") and v.get("quiz_type") not in NON_SHORT_TYPES)
-    last24 = [t for t in times if (now - t).total_seconds() < 86400]
+    window = float(cfg["cadence"].get("cap_window_hours", 24))
+    last24 = [t for t in times if (now - t).total_seconds() < window * 3600]
     if len(last24) >= limit:
-        return False, f"{len(last24)}/{limit} Shorts publiés sur les dernières 24 h"
+        return False, f"{len(last24)}/{limit} Shorts publiés sur les dernières {window:g} h"
     slot = current_slot(cfg, now)
     if slot is None:
         return False, "pas de créneau en cours"
     if times and times[-1] >= slot:
         return False, f"créneau {slot:%H}h UTC déjà servi"
-    return True, f"créneau {slot:%H}h UTC, {len(last24)}/{limit} sur 24 h, on publie"
+    return True, f"créneau {slot:%H}h UTC, {len(last24)}/{limit} sur {window:g} h, on publie"
 
 
 def long_due(cfg: dict, now: datetime | None = None) -> bool:
@@ -79,6 +81,16 @@ def long_due(cfg: dict, now: datetime | None = None) -> bool:
     if not lf.get("enabled"):
         return False
     vids = ledger.videos()
+    # longue refusée par le QC (qc_failed) : pas de nouvel essai avant 6 h, sinon le ticker relance
+    # un rendu de ~20 min toutes les 20 min
+    retry = float(lf.get("qc_retry_hours", 6))
+    for v in vids:
+        if v.get("quiz_type") == "long" and v.get("status") == "qc_failed" and v.get("created_at"):
+            try:
+                if (now - datetime.fromisoformat(v["created_at"])).total_seconds() < retry * 3600:
+                    return False
+            except ValueError:
+                continue
     longs = [datetime.fromisoformat(v["published_at"]) for v in vids
              if v.get("quiz_type") == "long" and v.get("published_at")]
     if not longs:

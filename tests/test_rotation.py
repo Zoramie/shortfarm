@@ -69,3 +69,22 @@ def test_long_due_even_without_short_slot():
         ok, why = cadence.allowed_now(cfg, at(20, 0))
         assert ok and "longue" in why
         assert not cadence.allowed_now(cfg, at(2, 0, d=15))[0]  # longue d'hier il y a < 23 h
+
+
+def test_long_qc_failed_waits_6h():
+    """Longue refusée par le QC : pas de nouveau rendu avant 6 h (sinon un rendu toutes les 20 min)."""
+    cfg = load_config()
+    rows = [{"published_at": at(3, 15, d=13).isoformat(), "quiz_type": "long"},
+            {"created_at": at(18, 0).isoformat(), "status": "qc_failed", "quiz_type": "long"}]
+    with mock.patch.object(cadence.ledger, "videos", return_value=rows):
+        assert not cadence.long_due(cfg, at(20, 0))
+        assert cadence.long_due(cfg, at(0, 30, d=16))
+
+
+def test_shorts_cap_window_20h():
+    """Short publié en retard la veille (2 h UTC) : le créneau de 23 h du lendemain reste servi."""
+    cfg = load_config()
+    rows = [{"published_at": at(2, 0).isoformat(), "quiz_type": "flag"},
+            {"published_at": at(14, 30).isoformat(), "quiz_type": "flag"}]
+    with mock.patch.object(cadence.ledger, "videos", return_value=rows):
+        assert cadence.shorts_allowed(cfg, at(23, 10))[0]
