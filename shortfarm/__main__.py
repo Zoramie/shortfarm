@@ -59,7 +59,16 @@ def main() -> None:
             upload(longform.make_long(cfg), cfg)
             return
         ov = {k: getattr(a, k) for k in ("quiz_type", "n_questions", "sec_per_question", "hook_style")}
-        for i in range(a.count):
+        count = a.count
+        if a.cmd == "publish" and not a.quiz_type:
+            # le run peut venir du ticker pour la longue / le TikTok long seulement : pas de Short hors créneau
+            from .cadence import shorts_allowed
+
+            ok_short, why = shorts_allowed(cfg)
+            if not ok_short:
+                print(f"[cadence] pas de Short sur ce run : {why}")
+                count = 0
+        for i in range(count):
             short = make_short(cfg, ov, None if a.seed is None else a.seed + i)
             if a.cmd == "publish":
                 from .youtube import upload

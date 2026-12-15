@@ -46,8 +46,8 @@ def current_slot(cfg: dict, now: datetime) -> datetime | None:
     return best
 
 
-def allowed_now(cfg: dict, now: datetime | None = None) -> tuple[bool, str]:
-    """Décide si ce run publie.
+def shorts_allowed(cfg: dict, now: datetime | None = None) -> tuple[bool, str]:
+    """Décide si ce run publie un Short.
 
     Les cron GitHub arrivent en retard : le ticker teste toutes les ~20 min. Règle : on publie dès
     qu'un créneau fixe (slots_utc) est passé depuis moins de slot_grace_hours et qu'aucun Short n'a
@@ -70,3 +70,53 @@ def allowed_now(cfg: dict, now: datetime | None = None) -> tuple[bool, str]:
     if times and times[-1] >= slot:
         return False, f"créneau {slot:%H}h UTC déjà servi"
     return True, f"créneau {slot:%H}h UTC, {len(last24)}/{limit} sur 24 h, on publie"
+
+
+def long_due(cfg: dict, now: datetime | None = None) -> bool:
+    """Longue YouTube due (rythme longform.every_days), indépendamment des Shorts. Léger : utilisé par le ticker."""
+    now = now or datetime.now(timezone.utc)
+    lf = cfg.get("longform", {})
+    if not lf.get("enabled"):
+        return False
+    vids = ledger.videos()
+    longs = [datetime.fromisoformat(v["published_at"]) for v in vids
+             if v.get("quiz_type") == "long" and v.get("published_at")]
+    if not longs:
+        return sum(1 for v in vids if v.get("published_at")) >= lf.get("min_shorts", 10)
+    return (now - max(longs)).total_seconds() > lf.get("every_days", 7) * 86400 - 3600
+
+
+def tiktok_long_due(cfg: dict, now: datetime | None = None, hours: float = 22.0) -> bool:
+    """TikTok long dû : aucun essai tiktok_long dans data/tiktok.csv depuis `hours` h."""
+    import csv
+
+    from .config import DATA
+
+    now = now or datetime.now(timezone.utc)
+    if not cfg.get("tiktok_long", {}).get("enabled"):
+        return False
+    log = DATA / "tiktok.csv"
+    if not log.exists():
+        return True
+    with log.open(encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            if r.get("quiz_type") == "tiktok_long" and r.get("posted_at"):
+                try:
+                    if (now - datetime.fromisoformat(r["posted_at"])).total_seconds() < hours * 3600:
+                        return False
+                except ValueError:
+                    continue
+    return True
+
+
+def allowed_now(cfg: dict, now: datetime | None = None) -> tuple[bool, str]:
+    """Le ticker lance publish.yml s'il y a quelque chose à faire : un Short à son créneau, OU la longue
+    du jour, OU le TikTok long. 15/12 : un créneau Short sauté ne doit plus bloquer la vidéo qui rapporte."""
+    ok, why = shorts_allowed(cfg, now)
+    if ok:
+        return ok, why
+    extra = [name for name, due in (("longue YouTube", long_due(cfg, now)),
+                                     ("TikTok long", tiktok_long_due(cfg, now))) if due]
+    if extra:
+        return True, f"pas de Short ({why}) mais {' + '.join(extra)} à publier"
+    return False, why

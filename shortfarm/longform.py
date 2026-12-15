@@ -172,14 +172,9 @@ def _ts(sec: float) -> str:
 
 
 def due(cfg: dict) -> bool:
-    lf = cfg.get("longform", {})
-    if not lf.get("enabled"):
-        return False
-    longs = [v for v in ledger.videos() if v.get("quiz_type") == LONG_TYPE and v.get("published_at")]
-    if not longs:
-        return sum(1 for v in ledger.videos() if v.get("published_at")) >= lf.get("min_shorts", 10)
-    last = max(datetime.fromisoformat(v["published_at"]) for v in longs)
-    return (datetime.now(timezone.utc) - last).total_seconds() > lf.get("every_days", 7) * 86400 - 3600
+    from .cadence import long_due
+
+    return long_due(cfg)
 
 
 def _thumbnail(codes: list[str], n: int, out: Path) -> Path:
