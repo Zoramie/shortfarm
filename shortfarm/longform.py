@@ -412,8 +412,31 @@ def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lan
     return parts, chapters, codes, t
 
 
-def concat(parts: list[Path], video: Path) -> Path:
-    """Assemble les manches (vidéo copiée) et règle le volume de l'ensemble à -14 LUFS + limiteur."""
+def host_clip(theme: str, kind: str, rnd: random.Random) -> Path | None:
+    """Clip de la présentatrice (assets/host/<kind>_<thème>_<n>.mp4), ou None s'il n'y en a pas pour ce thème."""
+    clips = sorted((ROOT / "assets" / "host").glob(f"{kind}_{theme}_*.mp4"))
+    return rnd.choice(clips) if clips else None
+
+
+def _probe_stream(path: Path, kind: str, entries: str) -> dict:
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", kind, "-show_entries", f"stream={entries}",
+                          "-of", "json", str(path)], capture_output=True, text=True, check=True).stdout
+    return (json.loads(out).get("streams") or [{}])[0]
+
+
+def _media_duration(path: Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                         capture_output=True, text=True, check=True).stdout
+    return float(out.strip())
+
+
+def concat(parts: list[Path], video: Path, intro: Path | None = None) -> Path:
+    """Assemble les manches (vidéo copiée) et règle le volume du quiz à -14 LUFS + limiteur.
+
+    intro : clip de la présentatrice placé en tête. Il est réencodé aux réglages des manches (taille, i/s, base de
+    temps, audio) pour que la concaténation reste une simple copie, et sa voix est réglée 1 LU au-dessus du quiz
+    (une voix seule paraît plus faible que la musique à volume mesuré égal).
+    """
     from .qc import loudness
 
     lst = video.parent / "list.txt"
@@ -422,10 +445,30 @@ def concat(parts: list[Path], video: Path) -> Path:
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
                     str(raw)], check=True)
     gain = -14.0 - (loudness(raw) or -14.0)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-c:v", "copy", "-af",
-                    f"volume={gain:.2f}dB,alimiter=limit=0.85:level=disabled", "-c:a", "aac", "-b:a", "192k",
-                    "-ar", "48000", "-movflags", "+faststart", str(video)], check=True)
+    audio = ["-af", f"volume={gain:.2f}dB,alimiter=limit=0.85:level=disabled", "-c:a", "aac", "-b:a", "192k",
+             "-ar", "48000", "-ac", "2"]
+    if not intro:
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-c:v", "copy", *audio,
+                        "-movflags", "+faststart", str(video)], check=True)
+        raw.unlink()
+        return video
+    quiz = video.parent / "quiz.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-c:v", "copy", *audio, str(quiz)], check=True)
     raw.unlink()
+    target = min(-12.0, (loudness(quiz) or -15.0) + 1.0)  # le limiteur laisse le quiz un peu sous -14
+    v = _probe_stream(parts[0], "v:0", "width,height,r_frame_rate,time_base")
+    num, den = (int(x) for x in v.get("r_frame_rate", "30/1").split("/"))
+    timescale = int(v.get("time_base", "1/15360").split("/")[1])
+    host = video.parent / "intro.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(intro),
+                    "-vf", f"scale={v.get('width', 1920)}:{v.get('height', 1080)},fps={num}/{den},format=yuv420p",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-video_track_timescale", str(timescale),
+                    "-af", f"loudnorm=I={target:.1f}:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+                    str(host)], check=True)
+    lst.write_text(f"file '{host.resolve()}'\nfile '{quiz.resolve()}'\n")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
+                    "-movflags", "+faststart", str(video)], check=True)
+    quiz.unlink()
     return video
 
 
@@ -471,13 +514,23 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
         sizes = [min(4, n_q) if q == "real_flag" else n_q for q in rounds]
         parts, chapters, codes, t = render_rounds(rounds, sizes, cfg, seed, lang, work)
         n_total = sum(sizes)
-    video = concat(parts, work / "long.mp4")
+    # 15/12 (Nils) : la présentatrice Maya ouvre la vidéo quand un clip existe pour ce thème (test : un seul clip,
+    # « sans voyelles », rien de plus à générer). Visage et voix synthétiques : déclarés à YouTube à l'envoi.
+    intro_clip = host_clip(theme, "intro", rnd) if lf.get("host", True) else None
+    video = concat(parts, work / "long.mp4", intro=intro_clip)
+    if intro_clip:
+        d = _media_duration(work / "intro.mp4")
+        chapters = [(0.0, "Intro")] + [(s0 + d, name) for s0, name in chapters]
+        t += d
+        print(f"[long] intro présentatrice : {intro_clip.name} ({d:.1f}s)")
     week = sum(1 for v in ledger.videos() if v.get("quiz_type") == LONG_TYPE) + 1
     sec = cfg["render"]["sec_per_question"]
     title = pick_title(th, rnd, n=n_total, s=f"{sec:g}")
     intro = (th["intro"].format(n=n_total, s=f"{sec:g}") if th.get("intro") else
              f"{n_total} geography questions in {len(rounds)} rounds: {th['what']}. "
              f"Pause the video if you need more time and comment your final score! 👇")
+    if intro_clip:
+        intro += "\nYour host Maya is an AI-generated presenter."
     desc = (intro + "\n\n"
             + "\n".join(f"{_ts(s)} {name}" for s, name in chapters)
             + "\n\nSubscribe for a new quiz every day!\n\n"
@@ -512,4 +565,4 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     print(f"[long] {video} ({t / 60:.1f} min) — {title}")
     if not rep["ok"] and not preview:
         raise RuntimeError(f"contrôle qualité refusé, compilation non publiée : {rep['errors']}")
-    return {**row, "path": Path(video), "thumb": thumb, "qc": rep, "meta": meta}
+    return {**row, "path": Path(video), "thumb": thumb, "qc": rep, "meta": meta, "synthetic": bool(intro_clip)}

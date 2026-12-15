@@ -54,3 +54,14 @@ def test_no_vowels_quiz():
         text = q["visual"]["text"]
         assert not set(text) & set("AEIOU")
         assert q["options"][q["answer"]].upper().replace(" ", "") == q["visual"]["full"].replace(" ", "")
+
+
+def test_host_intro_only_for_themes_with_a_clip():
+    import random
+
+    from shortfarm import longform
+
+    rnd = random.Random(1)
+    clip = longform.host_clip("novowels100", "intro", rnd)
+    assert clip is not None and clip.exists()
+    assert longform.host_clip("flags100", "intro", rnd) is None
