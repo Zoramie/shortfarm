@@ -12,6 +12,13 @@ on:
       - "data/countries.json"
       - "data/shapes.json"
   workflow_dispatch:
+    inputs:
+      questions:
+        description: "Questions par manche (2 = rapide ; 25 = longue complete de 100 questions)"
+        default: "2"
+      theme:
+        description: "Theme a rendre (vide = les 3 themes de la rotation)"
+        required: false
 
 permissions:
   contents: read
@@ -19,7 +26,7 @@ permissions:
 jobs:
   qc:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,8 +38,11 @@ jobs:
       - run: python -m pytest -q tests
       - name: Test render + QC
         run: |
-          python -m shortfarm long-preview --questions 2
-          python -m shortfarm tiktok-long --preview --seed 42
+          Q="${{ inputs.questions || '2' }}"
+          THEMES="${{ inputs.theme }}"
+          if [ -z "$THEMES" ]; then THEMES="flags100 novowels100 capitals100"; fi
+          for T in $THEMES; do python -m shortfarm long-preview --questions "$Q" --theme "$T"; done
+          if [ "$Q" = "2" ]; then python -m shortfarm tiktok-long --preview --seed 42; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:

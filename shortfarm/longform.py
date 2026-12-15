@@ -26,6 +26,7 @@ ROUND_NAME = {
     "flag": "Flags", "flag_zoom": "Zoomed Flags", "shape": "Country Shapes", "capital": "Capitals",
     "higher_lower": "Higher or Lower", "odd_one_out": "Odd One Out", "real_flag": "Real or Fake Flag",
     "missing_letters": "Missing Letters", "first_two_letters": "First Letters", "bigger_country": "Bigger Country",
+    "no_vowels": "Countries",
 }
 ROUNDS = ["flag", "capital", "odd_one_out", "higher_lower", "flag_zoom", "real_flag", "capital", "flag"]
 LONG_TYPE = "long"
@@ -79,10 +80,74 @@ THEMES["flags100"] = {
 }
 
 
+# 15/12 (pivot Nils : focus sur les quiz longs) : même structure gagnante (un seul jeu, 100 questions, 4 niveaux
+# jusqu'à Impossible) déclinée en plusieurs thèmes qui marchent en 2026, pour ne pas publier tous les jours la même
+# vidéo (« Guess 100 Flags » à l'identique = gabarit répété, risque « inauthentic content » + 196 drapeaux seulement).
+# Benchmark (recherche YouTube 2026, 4-20 min) : « Guess the Country Without Vowels » 1,4 M et 1,7 M vues,
+# capitales Easy → Impossible, « World Flags Quiz (Easy to Impossible) » 4,9 M.
+THEMES["flags100"]["titles"] = [
+    "Guess 100 Flags in {s} Seconds 🚩 | Easy, Medium, Hard, Impossible",
+    "Flag Quiz: Can You Guess All {n} Flags? 🚩 (Easy to Impossible)",
+    "Guess the Country by Its Flag 🚩 | {n} Flags from Easy to Impossible",
+]
+THEMES["flags100"]["hero"] = ("GUESS THE", "FLAG")
+THEMES["novowels100"] = {
+    "levels": LEVELS, "qtype": "no_vowels", "per_round": 25, "sec": 6.0,
+    "titles": ["Guess the Country Without Vowels 🌍 | {n} Countries, Easy to Impossible",
+               "Can You Name {n} Countries Without Vowels? 🌍 Easy → Impossible",
+               "Guess the Country by Its Consonants 🌍 | {n} Questions, Easy, Medium, Hard, Impossible"],
+    "hook": "{n} COUNTRIES · NO VOWELS!",
+    "hero": ("GUESS THE", "COUNTRY"),
+    "what": "guess 100 countries with their vowels removed, from easy to impossible",
+    "intro": ("Guess the country without vowels! {n} countries in 4 levels: Easy, Medium, Hard and Impossible. "
+              "You have {s} seconds for each one. Keep count of your score and comment it below 👇"),
+    "tags": ["guess the country", "country quiz", "without vowels", "no vowels quiz", "geography quiz",
+             "countries of the world", "word quiz", "easy medium hard impossible", "quiz", "trivia",
+             "guess the country without vowels", "100 countries"],
+    "hashtags": "#geographyquiz #guessthecountry #quiz #trivia",
+}
+THEMES["capitals100"] = {
+    "levels": LEVELS, "qtype": "capital", "per_round": 25, "sec": 6.0,
+    "titles": ["Guess 100 Capital Cities in {s} Seconds 🏛️ | Easy, Medium, Hard, Impossible",
+               "Capital Cities Quiz: Can You Get All {n}? 🏛️ (Easy to Impossible)",
+               "Guess the Capital City 🏛️ | {n} Countries from Easy to Impossible"],
+    "hook": "{n} CAPITALS · CAN YOU GET THEM ALL?",
+    "hero": ("GUESS THE", "CAPITAL"),
+    "what": "guess the capital city of 100 countries, from easy to impossible",
+    "intro": ("Guess the capital city! {n} countries in 4 levels: Easy, Medium, Hard and Impossible. "
+              "You have {s} seconds for each one. Keep count of your score and comment it below 👇"),
+    "tags": ["capital cities quiz", "guess the capital", "capitals of the world", "world capitals quiz",
+             "geography quiz", "100 capitals", "countries and capitals", "easy medium hard impossible", "quiz",
+             "trivia"],
+    "hashtags": "#capitalcities #geographyquiz #quiz #trivia",
+}
+ROTATION = ["flags100", "novowels100", "capitals100"]
+
+
+def next_rotation_theme(rotation: list[str]) -> str:
+    """Thème suivant le dernier thème publié dans la rotation (premier de la liste sinon)."""
+    rotation = [t for t in rotation if t in THEMES] or ROTATION
+    last = [v.get("hook_style", "").removeprefix("theme:") for v in ledger.videos()
+            if v.get("quiz_type") == LONG_TYPE and v.get("published_at")]
+    last = [t for t in last if t in rotation]
+    if not last:
+        return rotation[0]
+    return rotation[(rotation.index(last[-1]) + 1) % len(rotation)]
+
+
+def pick_title(th: dict, rnd: random.Random, **fmt) -> str:
+    """Titre jamais identique au titre de la longue précédente (deux vidéos au même titre se font concurrence)."""
+    prev = {v.get("title", "") for v in ledger.videos() if v.get("quiz_type") == LONG_TYPE}
+    titles = [t.format(**fmt) for t in th["titles"]]
+    fresh = [t for t in titles if t not in prev] or titles
+    return rnd.choice(fresh)
+
+
 def pick_theme(rnd: random.Random) -> str:
     """Thème différent des 2 dernières longues publiées."""
     recent = [v.get("hook_style", "") for v in ledger.videos() if v.get("quiz_type") == LONG_TYPE][-2:]
-    choices = [t for t in THEMES if f"theme:{t}" not in recent and "levels" not in THEMES[t]] or list(THEMES)
+    old = [t for t in THEMES if "levels" not in THEMES[t]]
+    choices = [t for t in old if f"theme:{t}" not in recent] or old
     return rnd.choice(choices)
 
 
@@ -212,6 +277,91 @@ def _thumbnail_grid(codes: list[str], headline: list[str], out: Path) -> Path:
     return out
 
 
+def _thumbnail_hero(questions: list[dict], headline: list[str], out: Path) -> Path:
+    """Miniature au code des leaders du genre (15/12, 8 miniatures du benchmark 2026) : bandeau rouge
+    « GUESS THE » + mot-clé jaune, fond bleu à rayons, UNE grande énigme à gauche (drapeau ou nom à trous)
+    et 3 réponses A/B/C à droite. L'énigme vient du niveau 1 de la vidéo (pas de promesse trompeuse)."""
+    import math
+
+    from .quiz import countries
+    from .render import flag_img, fit_font, font, shadowed
+
+    W, H = 1280, 720
+    im = Image.new("RGBA", (W, H), (18, 110, 235, 255))
+    rays = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(rays)
+    cx, cy = W / 2, H * 0.62
+    for k in range(24):  # rayons alternés depuis le centre
+        if k % 2:
+            continue
+        a0, a1 = 2 * math.pi * k / 24, 2 * math.pi * (k + 1) / 24
+        rd.polygon([(cx, cy), (cx + 1600 * math.cos(a0), cy + 1600 * math.sin(a0)),
+                    (cx + 1600 * math.cos(a1), cy + 1600 * math.sin(a1))], fill=(255, 255, 255, 26))
+    im.alpha_composite(rays)
+    known = [c["cca2"] for c in countries()[:40]]
+
+    def score(q):
+        v = q.get("visual", {})
+        k = known.index(q["answer_code"]) if q.get("answer_code") in known else 60
+        if v.get("kind") == "word":
+            k += 0 if 5 <= len(v.get("text", "").replace(" ", "")) <= 9 else 30
+        return k + (0 if 4 <= k else 8)  # ni le plus évident, ni un inconnu
+
+    best = sorted(questions, key=score)[:5]  # un des 5 meilleurs candidats, différent d'une vidéo à l'autre
+    q = best[sum(ord(ch) for x in questions for ch in x.get("answer_code", "")) % len(best)]
+    v = q["visual"]
+    # énigme à gauche
+    open_q = bool(v.get("open"))  # question ouverte (sans voyelles) : pas de A/B/C, l'énigme en grand
+    card_w, card_h = (1180, 330) if open_q else (700, 470)
+    card = Image.new("RGBA", (card_w, card_h), (0, 0, 0, 0))
+    cd = ImageDraw.Draw(card)
+    cd.rounded_rectangle((0, 0, card_w - 1, card_h - 1), 36, fill=(255, 255, 255, 255))
+    if v.get("kind") == "word":
+        text = v["text"].replace("  ", " ")
+        f = fit_font(text, card_w - 80, 210 if open_q else 150, min_size=60)
+        cd.text((card_w / 2, card_h / 2), text, font=f, fill=(20, 22, 40), anchor="mm")
+    else:
+        lab = v.get("label") if q["type"] == "capital" else None
+        fl = flag_img(v["code"], card_w - 60, card_h - (150 if lab else 60), radius=16, border=4)
+        card.alpha_composite(fl, (int((card_w - fl.width) / 2), int(((card_h - (90 if lab else 0)) - fl.height) / 2)))
+        if lab:
+            f = fit_font(lab.upper(), card_w - 60, 76, min_size=40)
+            cd.text((card_w / 2, card_h - 62), lab.upper(), font=f, fill=(20, 22, 40), anchor="mm")
+    im.alpha_composite(shadowed(card, radius=14, offset=8), (int((W - card_w) / 2) - 14 if open_q else 40 - 14,
+                                                            (275 if open_q else 190) - 14))
+    # 3 réponses : la bonne + 2 fausses, la bonne jamais en premier (on veut faire réfléchir)
+    opts = list(q.get("options") or [])
+    ans = opts[q["answer"]] if opts else ""
+    wrong = [o for i, o in enumerate(opts) if i != q["answer"]][:2]
+    three = [wrong[0], ans, wrong[1]] if len(wrong) == 2 and (len(ans) % 2) else (wrong + [ans])[:3]
+    if open_q:
+        three = []
+    d = ImageDraw.Draw(im)
+    for i, txt in enumerate(three):
+        y = 220 + i * 150
+        pill = Image.new("RGBA", (470, 118), (0, 0, 0, 0))
+        pd = ImageDraw.Draw(pill)
+        pd.rounded_rectangle((0, 0, 469, 117), 59, fill=(255, 255, 255, 255))
+        pd.ellipse((10, 10, 108, 108), fill=(226, 32, 40, 255))
+        pd.text((59, 61), "ABC"[i], font=font(68, "Black"), fill=(255, 255, 255), anchor="mm")
+        f = fit_font(txt.upper(), 330, 62, min_size=30)
+        pd.text((128, 61), txt.upper(), font=f, fill=(20, 22, 40), anchor="lm")
+        im.alpha_composite(shadowed(pill, radius=10, offset=6), (780 - 10, y - 10))
+    # bandeau titre (comme _thumbnail_grid)
+    d.rectangle((0, 0, W, 150), fill=(226, 32, 40, 255))
+    d.rectangle((0, 150, W, 160), fill=(150, 10, 20, 255))
+    white, yellow = headline[0], headline[1]
+    f = font(128, "Black")
+    while f.size > 60 and f.getlength(white + " " + yellow) > W - 70:
+        f = font(f.size - 4, "Black")
+    tw = f.getlength(white + " ")
+    x = (W - tw - f.getlength(yellow)) / 2
+    d.text((x, 78), white, font=f, fill=(255, 255, 255), anchor="lm", stroke_width=6, stroke_fill=(90, 0, 0))
+    d.text((x + tw, 78), yellow, font=f, fill=(255, 222, 0), anchor="lm", stroke_width=6, stroke_fill=(90, 0, 0))
+    im.convert("RGB").save(out, quality=92)
+    return out
+
+
 def _render_round(job) -> tuple[Path, float]:
     from .pipeline import render_quiz
     from .render169 import LandscapeRenderer
@@ -226,7 +376,8 @@ def _render_round(job) -> tuple[Path, float]:
 
 def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lang: str, work: Path,
                   renderer: str = "landscape", tiers: list[str] | None = None, names: list[str] | None = None,
-                  hooks: list[str] | None = None, label: str | None = None, avoid_recent: bool = True):
+                  hooks: list[str] | None = None, label: str | None = None, avoid_recent: bool = True,
+                  quizzes_out: list | None = None):
     """Construit et rend chaque manche (en parallèle). Renvoie (fichiers, chapitres, codes pays, durée)."""
     jobs, seen = [], set()
     for i, qtype in enumerate(rounds):
@@ -236,6 +387,8 @@ def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lan
         except (ValueError, IndexError, RuntimeError):
             quiz = build_quiz(qtype, sizes[i], lang, seed + i, tier=tier, avoid_recent=avoid_recent)
         seen.update(q.get("answer_code", "") for q in quiz["questions"])
+        if quizzes_out is not None:
+            quizzes_out.append(quiz)
         nm = names or [ROUND_NAME.get(q, TOPIC.get(q, TOPIC["mixed"])[0]) for q in rounds]
         name, nxt = nm[i], (nm[i + 1] if i + 1 < len(rounds) else "")
         quiz["round"] = {"i": i, "n": len(rounds), "name": name, "next": nxt,
@@ -286,6 +439,8 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     rnd = random.Random(seed)
     lf = cfg.get("longform", {})
     theme = lf.get("theme") or pick_theme(rnd)
+    if theme == "rotation":  # 15/12 : un thème « 100 questions » différent chaque jour
+        theme = next_rotation_theme(lf.get("rotation") or ROTATION)
     th = THEMES[theme]
     n_q = int(questions or th.get("per_round") or lf.get("questions_per_round", 10))
     cfg = json.loads(json.dumps(cfg))
@@ -296,6 +451,7 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     work = OUT / run_id
     work.mkdir(parents=True, exist_ok=True)
 
+    quizzes: list[dict] = []
     if "levels" in th:  # format « niveaux » : un seul type de question, difficulté imposée par niveau
         rounds = [th["qtype"]] * len(th["levels"])
         sizes = [n_q] * len(rounds)
@@ -305,7 +461,7 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
         print(f"[long] thème {theme} : {len(rounds)} niveaux x {n_q}")
         parts, chapters, codes, t = render_rounds(rounds, sizes, cfg, seed, lang, work,
                                                   tiers=[tr for _, tr in th["levels"]], names=names, hooks=hooks,
-                                                  label="LEVEL", avoid_recent=False)
+                                                  label="LEVEL", avoid_recent=False, quizzes_out=quizzes)
         # chapitres lisibles et cherchables (« Level 1 – Easy Flags (1-25) »)
         chapters = [(s0, f"Level {k + 1} – {names[k]} {ROUND_NAME[rounds[k]]} ({sum(sizes[:k]) + 1}-{sum(sizes[:k + 1])})")
                     for k, (s0, _) in enumerate(chapters)]
@@ -317,8 +473,9 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
         n_total = sum(sizes)
     video = concat(parts, work / "long.mp4")
     week = sum(1 for v in ledger.videos() if v.get("quiz_type") == LONG_TYPE) + 1
-    title = rnd.choice(th["titles"]).format(n=n_total)
-    intro = (th["intro"].format(n=n_total) if th.get("intro") else
+    sec = cfg["render"]["sec_per_question"]
+    title = pick_title(th, rnd, n=n_total, s=f"{sec:g}")
+    intro = (th["intro"].format(n=n_total, s=f"{sec:g}") if th.get("intro") else
              f"{n_total} geography questions in {len(rounds)} rounds: {th['what']}. "
              f"Pause the video if you need more time and comment your final score! 👇")
     desc = (intro + "\n\n"
@@ -330,7 +487,9 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
                               "general knowledge", "countries quiz", "guess the flag"]
     thumb = None
     try:
-        if th.get("thumb"):
+        if th.get("hero") and quizzes:
+            thumb = _thumbnail_hero(quizzes[0]["questions"], list(th["hero"]), work / "thumb.jpg")
+        elif th.get("thumb"):
             thumb = _thumbnail_grid([c for c in codes if c], [x.format(n=n_total) for x in th["thumb"]],
                                     work / "thumb.jpg")
         else:

@@ -23,7 +23,7 @@ TYPE_ACCENT = {
     "flag": (255, 196, 0), "flag_zoom": (255, 120, 60), "shape": (0, 214, 170),
     "capital": (90, 170, 255), "higher_lower": (255, 80, 140), "odd_one_out": (170, 120, 255),
     "real_flag": (255, 70, 70), "mixed": (255, 196, 0), "missing_letters": (0, 200, 255),
-    "first_two_letters": (120, 220, 90), "bigger_country": (255, 150, 30),
+    "first_two_letters": (120, 220, 90), "no_vowels": (0, 200, 255), "bigger_country": (255, 150, 30),
 }
 TIER_COLOR = {"easy": (46, 204, 113), "medium": (241, 196, 15), "hard": (231, 76, 60), "impossible": (155, 89, 182)}
 GREEN, RED, WHITE, INK = (46, 204, 113), (231, 76, 60), (255, 255, 255), (20, 22, 40)

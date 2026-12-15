@@ -99,7 +99,7 @@ class LandscapeRenderer(Renderer):
 
     # -- question --
     def full_width(self, q) -> bool:
-        return q["visual"]["kind"] in ("pair", "grid", "duel")
+        return q["visual"]["kind"] in ("pair", "grid", "duel") or bool(q["visual"].get("open"))
 
     def prompt(self, d, text, y=None):
         q = self._cur
@@ -202,6 +202,8 @@ class LandscapeRenderer(Renderer):
             self.duel(canvas, q, t_in, revealed)
 
     def word(self, canvas, v, pop, revealed):
+        if v.get("open"):
+            return self.word_open(canvas, v, pop, revealed)
         text = v["full"] if revealed is not None else v["text"]
         cw, ch = 900, 300
         f = fit_font(text, cw - 80, 110, min_size=44)
@@ -215,6 +217,21 @@ class LandscapeRenderer(Renderer):
         paste_center(canvas, shadowed(card), LX, 470, pop)
         if revealed is not None:
             paste_center(canvas, flag_img(v["code"], 300, 180), LX, 760, ease_out_back(min(1, revealed / 0.3)))
+
+    def word_open(self, canvas, v, pop, revealed):
+        """Question ouverte (15/12, « sans voyelles ») : pas de choix A/B/C/D qui donneraient la réponse, le nom à
+        trous en très grand au centre (lisible sur une télé), puis nom complet + drapeau à la réponse."""
+        text = v["full"] if revealed is not None else v["text"]
+        cw, ch = 1500, 330
+        f = fit_font(text, cw - 100, 170, min_size=60)
+        card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(card)
+        cd.rounded_rectangle((0, 0, cw - 1, ch - 1), 44, fill=(255, 255, 255, 245))
+        text_center(cd, (cw / 2, ch / 2 + 4), text, f, fill=GREEN if revealed is not None else INK)
+        y = 540 if revealed is None else 450
+        paste_center(canvas, shadowed(card), LW / 2, y, pop)
+        if revealed is not None:
+            paste_center(canvas, flag_img(v["code"], 420, 260), LW / 2, 790, ease_out_back(min(1, revealed / 0.3)))
 
     def pair(self, canvas, q, t_in, revealed):
         d = ImageDraw.Draw(canvas)

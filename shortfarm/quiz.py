@@ -156,13 +156,15 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
             "options": opts, "answer": idx, "note": "",
         }
 
-    if qtype in ("missing_letters", "first_two_letters"):
+    if qtype in ("missing_letters", "first_two_letters", "no_vowels"):
         pool = [c for c in _pool(tier, used) if 4 <= len(name(c).replace(" ", "")) <= 14]
         ans = rnd.choice(pool)
         nm = name(ans).upper()
         letters = [i for i, ch in enumerate(nm) if ch.isalpha()]
         if qtype == "first_two_letters":
             shown = set(letters[:2])
+        elif qtype == "no_vowels":  # 15/12 : « Guess the Country Without Vowels » (1,4-1,7 M vues en 2026)
+            shown = {i for i in letters if nm[i] not in "AEIOU"}
         else:  # on cache 30 % (facile) -> 60 % (impossible) des lettres, jamais la 1re
             hide_frac = {"easy": 0.3, "medium": 0.4, "hard": 0.5, "impossible": 0.6}[tier]
             k = max(1, round(len(letters) * hide_frac))
@@ -177,12 +179,13 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
         wrong = (same_len[:3] if qtype == "first_two_letters" and len(same_len) >= 3 else
                  rnd.sample(same_len, 3) if len(same_len) >= 3 else _distractors(ans, 3, tier, rnd))
         opts, idx = _mc(name(ans), [name(c) for c in wrong], rnd)
-        key = "q_missing" if qtype == "missing_letters" else "q_first2"
+        key = {"missing_letters": "q_missing", "first_two_letters": "q_first2", "no_vowels": "q_novowels"}[qtype]
         return {
             "type": qtype, "tier": tier, "ids": [ans["cca2"]], "answer_code": ans["cca2"],
             "prompt": tr[key], "voice_q": tr[key], "voice_a": tr["a_country"].format(name(ans)),
             "visual": {"kind": "word", "text": puzzle, "full": " ".join(nm), "code": ans["cca2"],
-                       "hint": tr["region_" + ans["region"]] if qtype == "first_two_letters" else ""},
+                       "hint": tr["region_" + ans["region"]] if qtype == "first_two_letters" else "",
+                       "open": qtype == "no_vowels"},
             "options": opts, "answer": idx, "note": "",
         }
 
