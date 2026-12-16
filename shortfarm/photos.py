@@ -12,6 +12,7 @@ import io
 import json
 import re
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -25,10 +26,17 @@ UA = {"User-Agent": "QuizPhotoFetcher/1.0 (GitHub Actions; educational quiz vide
 OUT = ASSETS / "photos"
 
 
-def _get(url: str) -> bytes:
-    req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return r.read()
+def _get(url: str, tries: int = 5) -> bytes:
+    for k in range(tries):
+        try:
+            req = urllib.request.Request(url, headers=UA)
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or k == tries - 1:
+                raise
+            time.sleep(5 * (k + 1))  # limite de débit Wikimedia : on attend et on réessaie
+    raise RuntimeError("unreachable")
 
 
 def _json(url: str) -> dict:
@@ -40,28 +48,27 @@ def _strip(html: str) -> str:
 
 
 def fetch(code: str, title: str) -> dict | None:
-    s = _json("https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(title.replace(" ", "_")))
-    src = (s.get("originalimage") or {}).get("source")
-    if not src:
-        return None
-    fname = urllib.parse.unquote(src.split("/")[-1])
-    if fname.lower().endswith((".svg", ".gif")):
+    q = ("https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages"
+         "&piprop=name&titles=" + urllib.parse.quote(title))
+    page = next(iter(_json(q)["query"]["pages"].values()))
+    fname = page.get("pageimage")
+    if not fname or fname.lower().endswith((".svg", ".gif", ".png")):
         return None
     q = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo"
          "&iiprop=url|extmetadata&iiurlwidth=1920&titles=" + urllib.parse.quote("File:" + fname))
-    pages = _json(q)["query"]["pages"]
-    info = next(iter(pages.values())).get("imageinfo", [{}])[0]
+    info = next(iter(_json(q)["query"]["pages"].values())).get("imageinfo", [{}])[0]
     meta = info.get("extmetadata", {})
-    url = info.get("thumburl") or info.get("url") or src
-    im = Image.open(io.BytesIO(_get(url))).convert("RGB")
-    if im.width < 900:
+    lic = _strip(meta.get("LicenseShortName", {}).get("value", ""))
+    if not lic or not info.get("thumburl"):
+        return None  # pas de licence lisible = on ne l'utilise pas
+    im = Image.open(io.BytesIO(_get(info["thumburl"]))).convert("RGB")
+    if im.width < 900 or im.width < im.height:  # trop petite ou portrait : mauvaise en plein écran 16:9
         return None
     if im.width > 1920:
         im = im.resize((1920, round(im.height * 1920 / im.width)), Image.LANCZOS)
     im.save(OUT / f"{code}.jpg", quality=86)
-    return {"subject": s.get("title", title), "file": fname, "page": info.get("descriptionurl", ""),
-            "author": _strip(meta.get("Artist", {}).get("value", ""))[:80],
-            "license": _strip(meta.get("LicenseShortName", {}).get("value", "")),
+    return {"subject": page.get("title", title), "file": fname, "page": info.get("descriptionurl", ""),
+            "author": _strip(meta.get("Artist", {}).get("value", ""))[:80], "license": lic,
             "w": im.width, "h": im.height}
 
 
@@ -71,6 +78,7 @@ def main() -> None:
                 if not k.startswith("_")}
     cpath = OUT / "credits.json"
     credits = json.loads(cpath.read_text(encoding="utf-8")) if cpath.exists() else {}
+    credits = {k: v for k, v in credits.items() if v.get("license")}  # anciennes entrées sans licence : refaites
     for code, title in subjects.items():
         if code in credits and (OUT / f"{code}.jpg").exists():
             continue
@@ -84,7 +92,7 @@ def main() -> None:
             print(f"[photos] {code} OK {c['file']} ({c['license']})")
         else:
             print(f"[photos] {code} {title}: pas d'image utilisable")
-        time.sleep(0.5)
+        time.sleep(1.5)
     cpath.write_text(json.dumps(credits, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
