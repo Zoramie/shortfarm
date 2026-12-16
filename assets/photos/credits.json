@@ -358,5 +358,104 @@
   "license": "CC BY-SA 4.0",
   "w": 1920,
   "h": 1440
+ },
+ "FR": {
+  "subject": "Eiffel Tower",
+  "file": "Tour_Eiffel_Wikimedia_Commons_(cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tour_Eiffel_Wikimedia_Commons_(cropped).jpg",
+  "author": "Benh LIEU SONG",
+  "license": "Public domain",
+  "w": 1153,
+  "h": 1920
+ },
+ "ES": {
+  "subject": "Sagrada Família",
+  "file": "Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fachada_de_la_Sagrada_Familia_-_2026_-_a.jpg",
+  "author": "ProtoplasmaKid",
+  "license": "CC BY 4.0",
+  "w": 1280,
+  "h": 1920
+ },
+ "BE": {
+  "subject": "Grand-Place",
+  "file": "Grand-Place,_Brussels_-_panorama,_June_2018.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Grand-Place,_Brussels_-_panorama,_June_2018.jpg",
+  "author": "Celuici",
+  "license": "CC BY-SA 4.0",
+  "w": 1920,
+  "h": 1092
+ },
+ "CL": {
+  "subject": "Torres del Paine National Park",
+  "file": "Torres_del_Paine_y_cuernos_del_Paine,_montaje.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Torres_del_Paine_y_cuernos_del_Paine,_montaje.jpg",
+  "author": "Karen Chan 16 y Miguel.v ( local | logs | global ) (originales), y Jorge Morales",
+  "license": "CC BY 4.0",
+  "w": 1517,
+  "h": 1920
+ },
+ "JO": {
+  "subject": "Petra",
+  "file": "Al_Deir_Petra.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Al_Deir_Petra.JPG",
+  "author": "Azurfrog",
+  "license": "CC BY-SA 3.0",
+  "w": 1920,
+  "h": 1280
+ },
+ "PY": {
+  "subject": "Palacio de los López",
+  "file": "Palacio_de_los_López_Asunción_1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Palacio_de_los_L%C3%B3pez_Asunci%C3%B3n_1.jpg",
+  "author": "MosheA",
+  "license": "CC0",
+  "w": 1280,
+  "h": 1011
+ },
+ "IS": {
+  "subject": "Skógafoss",
+  "file": "2008-05-24_35_Skógafoss.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2008-05-24_35_Sk%C3%B3gafoss.jpg",
+  "author": "Hansueli Krapf",
+  "license": "CC BY-SA 3.0",
+  "w": 1087,
+  "h": 1920
+ },
+ "TG": {
+  "subject": "Lomé",
+  "file": "C’est_Lomé.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:C%E2%80%99est_Lom%C3%A9.jpg",
+  "author": "Reich geck",
+  "license": "CC BY 4.0",
+  "w": 1440,
+  "h": 1920
+ },
+ "AM": {
+  "subject": "Tatev Monastery",
+  "file": "-2025.05_Татевский_монастырь_1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:-2025.05_%D0%A2%D0%B0%D1%82%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D0%BD%D0%B0%D1%81%D1%82%D1%8B%D1%80%D1%8C_1.jpg",
+  "author": "Well-read MountainMan",
+  "license": "CC BY-SA 4.0",
+  "w": 1440,
+  "h": 1920
+ },
+ "GY": {
+  "subject": "Kaieteur Falls",
+  "file": "GuyanaKaieteurFalls2004.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:GuyanaKaieteurFalls2004.jpg",
+  "author": "Sorenriise at English Wikipedia",
+  "license": "CC BY-SA 3.0",
+  "w": 1486,
+  "h": 1854
+ },
+ "BB": {
+  "subject": "Bridgetown",
+  "file": "Bridgetown_aerial.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Bridgetown_aerial.JPG",
+  "author": "P.Lechien",
+  "license": "CC0",
+  "w": 1434,
+  "h": 1920
  }
 }
