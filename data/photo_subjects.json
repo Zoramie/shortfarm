@@ -1,0 +1,18 @@
+{
+  "_doc": "Photo de révélation par pays : titre d'article Wikipedia (en) dont l'image principale est utilisée (Wikimedia Commons). Récupérées par .github/workflows/photos.yml (python -m shortfarm.photos), crédits dans assets/photos/credits.json.",
+  "CN": "Great Wall of China", "FR": "Eiffel Tower", "KR": "Gyeongbokgung", "PK": "Badshahi Mosque",
+  "IR": "Naqsh-e Jahan Square", "ES": "Sagrada Família", "ZA": "Table Mountain", "BD": "Ahsan Manzil",
+  "ET": "Church of Saint George, Lalibela", "PL": "Main Square, Kraków", "UA": "Saint Sophia Cathedral, Kyiv",
+  "DZ": "Notre-Dame d'Afrique", "BE": "Grand-Place", "MM": "Shwedagon Pagoda", "MA": "Jemaa el-Fnaa",
+  "MY": "Petronas Towers", "CL": "Torres del Paine National Park", "TZ": "Mount Kilimanjaro", "UZ": "Registan",
+  "SE": "Gamla stan", "UG": "Murchison Falls", "CI": "St. Paul's Cathedral, Abidjan", "NL": "Kinderdijk",
+  "AE": "Burj Khalifa", "ML": "Great Mosque of Djenné", "CZ": "Charles Bridge", "PG": "Port Moresby",
+  "LY": "Leptis Magna", "JO": "Petra", "GN": "Conakry", "BF": "Grand Mosque of Bobo-Dioulasso",
+  "NE": "Grand Mosque of Agadez", "OM": "Sultan Qaboos Grand Mosque", "AZ": "Flame Towers",
+  "PY": "Palacio de los López", "UY": "Palacio Salvo", "TJ": "Pamir Mountains", "KG": "Issyk-Kul",
+  "GA": "Loango National Park", "BA": "Stari Most", "IS": "Skógafoss", "SI": "Lake Bled", "LR": "Monrovia",
+  "TG": "Lomé", "AL": "Berat", "TT": "Maracas Bay", "CY": "Kyrenia", "LU": "Vianden Castle",
+  "EE": "Tallinn Old Town", "AM": "Tatev Monastery", "SZ": "Mbabane", "GY": "Kaieteur Falls",
+  "LS": "Maletsunyane Falls", "BB": "Bridgetown", "ME": "Bay of Kotor", "GW": "Bijagós Islands",
+  "MC": "Monte Carlo Casino", "AG": "Nelson's Dockyard", "VC": "Kingstown", "DM": "Boiling Lake"
+}
