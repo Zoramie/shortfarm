@@ -58,6 +58,7 @@ longform:
   # vide = ancienne rotation (ultimate | flags | countries | speed).
   theme: rotation
   rotation: [flags100, novowels100, capitals100, math100]   # 15/12 : + maths (1er sujet hors géo)
+  host: false               # 16/12 (Nils) : pas de présentatrice Maya pour l'instant (0 vue en 12 h)
 
 render:
   sec_per_question: 3.5     # écrasé par la stratégie
