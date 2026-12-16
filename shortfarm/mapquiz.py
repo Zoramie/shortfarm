@@ -173,9 +173,15 @@ def build_questions(seed: int) -> list[dict]:
             opts = [c] + quiz._distractors(c, 3, lvl, rnd)
             rnd.shuffle(opts)
             qs.append({"level": lvl, "code": c["cca2"], "answer": c["name"], "capital": c["capital"],
-                       "population": c["population"], "options": [o["name"] for o in opts], "codes": [o["cca2"] for o in opts],
+                       "population": c["population"], "options": [SHORT.get(o["name"], o["name"]) for o in opts], "codes": [o["cca2"] for o in opts],
                        "correct": [o["cca2"] for o in opts].index(c["cca2"])})
     return qs
+
+
+SHORT = {"Saint Vincent and the Grenadines": "St Vincent & Grenadines", "Saint Kitts and Nevis": "St Kitts & Nevis",
+         "Bosnia and Herzegovina": "Bosnia & Herzegovina", "Antigua and Barbuda": "Antigua & Barbuda",
+         "Trinidad and Tobago": "Trinidad & Tobago", "Central African Republic": "Central African Rep.",
+         "Democratic Republic of the Congo": "DR Congo", "Sao Tome and Principe": "São Tomé & Príncipe"}
 
 
 def _pop(n: int) -> str:
