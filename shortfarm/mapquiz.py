@@ -534,3 +534,92 @@ if __name__ == "__main__":
     ap.add_argument("--seed", type=int, default=16)
     a = ap.parse_args()
     make(Path(a.out), a.seed)
+
+
+def _banner_and_pills(im: Image.Image, pills_right: bool = True) -> None:
+    W, H = im.size
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, W, 170), fill=(226, 32, 40, 255))
+    d.rectangle((0, 170, W, 180), fill=(150, 10, 20, 255))
+    a, b = "GUESS THE COUNTRY ", "ON THE MAP"
+    f = fit_font(a + b, W - 40, 92)
+    x = (W - f.getlength(a + b)) / 2
+    d.text((x, 88), a, font=f, fill=WHITE, anchor="lm", stroke_width=6, stroke_fill=(90, 0, 0))
+    d.text((x + f.getlength(a), 88), b, font=f, fill=(255, 222, 0), anchor="lm", stroke_width=6,
+           stroke_fill=(90, 0, 0))
+    f2 = font(46, "Black")
+    labs = (("EASY", "easy"), ("→", None), ("IMPOSSIBLE", "impossible"))
+    total = sum(f2.getlength(l) + (54 if t else 50) for l, t in labs)
+    x = W - 30 - total if pills_right else 40
+    for lab, tr in labs:
+        w = f2.getlength(lab)
+        if tr:
+            d.rounded_rectangle((x, 636, x + w + 44, 694), 28, fill=(*TIER_COLOR[tr], 255), outline=WHITE, width=4)
+            d.text((x + 22 + w / 2, 665), lab, font=f2, fill=WHITE, anchor="mm")
+            x += w + 54
+        else:
+            d.text((x + 25, 663), lab, font=f2, fill=WHITE, anchor="mm", stroke_width=4, stroke_fill=INK)
+            x += 50
+
+
+def thumbnail_art(out: Path, art: Path, code: str = "PE") -> Path:
+    """Miniature avec un personnage de tableau célèbre (domaine public) qui réfléchit, posé dans l'océan."""
+    W, H = 1280, 720
+    mp, _ = draw_map(code, "medium", W, H - 180, TARGET, fx=0.66, fy=0.5)
+    im = Image.new("RGBA", (W, H), (*SEA, 255))
+    im.paste(mp, (0, 180))
+    fig = Image.open(art).convert("RGBA")
+    k = 560 / fig.height
+    fig = fig.resize((round(fig.width * k), 560), Image.LANCZOS)
+    im.alpha_composite(shadowed(fig, radius=12, offset=8), (-30, H - fig.height + 10))
+    # bulle de pensée « ? »
+    bub = Image.new("RGBA", (230, 230), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(bub)
+    bd.ellipse((10, 10, 220, 220), fill=(255, 222, 0, 255), outline=INK, width=8)
+    text_center(bd, (115, 120), "?", font(170, "Black"), fill=INK)
+    im.alpha_composite(shadowed(bub), (fig.width - 120, 200))
+    d = ImageDraw.Draw(im)
+    for r, (cx, cy) in ((26, (fig.width - 130, 430)), (16, (fig.width - 165, 475))):
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(255, 222, 0, 255), outline=INK, width=5)
+    _banner_and_pills(im, pills_right=True)
+    im.convert("RGB").save(out, quality=92)
+    return out
+
+
+def thumbnail_iq(out: Path, code: str = "PE") -> Path:
+    """Miniature « Low IQ → Chad » : 4 têtes dessinées maison (style mème, dessins originaux) sous les 4 niveaux."""
+    W, H = 1280, 720
+    mp, _ = draw_map(code, "medium", W, H - 180, TARGET, fx=0.5, fy=0.28)
+    im = Image.new("RGBA", (W, H), (*SEA, 255))
+    im.paste(mp, (0, 180))
+    art = DATA.parent / "assets" / "art"
+    labs = [("LOW IQ", "easy", "low"), ("NORMAL", "medium", "avg"), ("BIG BRAIN", "hard", "smart"),
+            ("CHAD", "impossible", "chad")]
+    size, gap = 270, 40
+    x0 = (W - (4 * size + 3 * gap)) // 2
+    f = font(40, "Black")
+    for i, (lab, tr, n) in enumerate(labs):
+        h = Image.open(art / f"iq_{n}.png").convert("RGBA")
+        h = h.crop(h.getbbox())
+        h = h.resize((round(h.width * size / h.height), size), Image.LANCZOS)
+        x = x0 + i * (size + gap)
+        im.alpha_composite(shadowed(h, radius=8, offset=5), (round(x + (size - h.width) / 2) - 8, H - size - 12))
+        d = ImageDraw.Draw(im)
+        w = f.getlength(lab) + 36
+        cx = x + size / 2
+        d.rounded_rectangle((cx - w / 2, H - size - 50, cx + w / 2, H - size), 24, fill=(*TIER_COLOR[tr], 255),
+                            outline=WHITE, width=4)
+        d.text((cx, H - size - 24), lab, font=f, fill=WHITE, anchor="mm")
+        if i < 3:
+            d.text((x + size + gap / 2, H - size / 2), "→", font=font(60, "Black"), fill=WHITE, anchor="mm",
+                   stroke_width=5, stroke_fill=INK)
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, W, 170), fill=(226, 32, 40, 255))
+    d.rectangle((0, 170, W, 180), fill=(150, 10, 20, 255))
+    a, b = "GUESS THE COUNTRY ", "ON THE MAP"
+    f = fit_font(a + b, W - 40, 92)
+    x = (W - f.getlength(a + b)) / 2
+    d.text((x, 88), a, font=f, fill=WHITE, anchor="lm", stroke_width=6, stroke_fill=(90, 0, 0))
+    d.text((x + f.getlength(a), 88), b, font=f, fill=(255, 222, 0), anchor="lm", stroke_width=6, stroke_fill=(90, 0, 0))
+    im.convert("RGB").save(out, quality=92)
+    return out
