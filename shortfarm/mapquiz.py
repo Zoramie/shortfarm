@@ -75,7 +75,11 @@ def _target_view(code: str, level: str, aspect: float) -> tuple[float, float, fl
     return cx, cy, span_x, span_x / aspect
 
 
-def draw_map(code: str, level: str, w: int, h: int, hl: tuple, fx: float = 0.5, fy: float = 0.5) -> tuple[Image.Image, tuple]:
+PASTEL = [(255, 205, 60), (255, 150, 70), (120, 200, 120), (150, 170, 255), (240, 140, 200), (90, 205, 210)]
+
+
+def draw_map(code: str, level: str, w: int, h: int, hl: tuple, fx: float = 0.5, fy: float = 0.5,
+             done: tuple = ()) -> tuple[Image.Image, tuple]:
     """Carte régionale w x h avec le pays `code` en couleur `hl`. Renvoie aussi la vue (lon0, lat0, lon1, lat1)."""
     cx, cy, sx, sy = _target_view(code, level, w / h)
     k = math.cos(math.radians(cy))
@@ -101,7 +105,8 @@ def draw_map(code: str, level: str, w: int, h: int, hl: tuple, fx: float = 0.5, 
         if c == code:
             target_px.append(poly)
         else:
-            d.polygon(poly, fill=LAND, outline=BORDER, width=max(2, ss + 1))
+            fill = PASTEL[done.index(c) % len(PASTEL)] if c in done else LAND
+            d.polygon(poly, fill=fill, outline=BORDER, width=max(2, ss + 1))
     for poly in target_px:
         d.polygon(poly, fill=hl, outline=BORDER, width=max(2, ss + 1))
     # petit pays : cercle de repère autour
@@ -164,7 +169,7 @@ def build_questions(seed: int) -> list[dict]:
             opts = [c] + quiz._distractors(c, 3, lvl, rnd)
             rnd.shuffle(opts)
             qs.append({"level": lvl, "code": c["cca2"], "answer": c["name"], "capital": c["capital"],
-                       "population": c["population"], "options": [o["name"] for o in opts],
+                       "population": c["population"], "options": [o["name"] for o in opts], "codes": [o["cca2"] for o in opts],
                        "correct": [o["cca2"] for o in opts].index(c["cca2"])})
     return qs
 
@@ -178,9 +183,9 @@ def _pop(n: int) -> str:
 
 
 # ---------- images ----------
-def _base(q: dict, i: int, n: int, hl: tuple) -> Image.Image:
+def _base(q: dict, i: int, n: int, hl: tuple, done: tuple = ()) -> Image.Image:
     lvl = q["level"]
-    mp, view = draw_map(q["code"], lvl, LW, LH - TOP, hl, fx=MAP_CX, fy=0.5)
+    mp, view = draw_map(q["code"], lvl, LW, LH - TOP, hl, fx=MAP_CX, fy=0.5, done=done)
     im = Image.new("RGBA", (LW, LH), (*SEA, 255))
     im.paste(mp, (0, TOP))
     d = ImageDraw.Draw(im)
@@ -214,7 +219,7 @@ def _base(q: dict, i: int, n: int, hl: tuple) -> Image.Image:
 RX0, RX1 = 1260, 1880  # colonne de droite
 
 
-def _choice(label: str, text: str, state: str) -> Image.Image:
+def _choice(label: str, text: str, state: str, code: str | None = None) -> Image.Image:
     """state : normal / right / wrong."""
     w, h = RX1 - RX0, 118
     im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -225,7 +230,16 @@ def _choice(label: str, text: str, state: str) -> Image.Image:
     d.ellipse((18, 18, h - 18, h - 18), fill=badge)
     text_center(d, (h / 2, h / 2 + 1), label, font(50, "Black"), fill=GREEN if state == "right" else WHITE)
     col = WHITE if state == "right" else (INK if state == "normal" else (190, 195, 215))
-    d.text((h + 10, h / 2), text, font=fit_font(text, w - h - 40, 54, "ExtraBold", min_size=28), fill=col,
+    tx = h + 10
+    if code:
+        fl = flag_img(code, 200, 140)
+        fl = fl.crop(fl.getbbox())
+        fl.thumbnail((104, 70), Image.LANCZOS)
+        if state == "wrong":
+            fl.putalpha(fl.getchannel("A").point(lambda a: a * 45 // 100))
+        im.alpha_composite(fl, (tx, (h - fl.height) // 2))
+        tx += fl.width + 22
+    d.text((tx, h / 2), text, font=fit_font(text, w - tx - 30, 54, "ExtraBold", min_size=26), fill=col,
            anchor="lm")
     return shadowed(im, radius=8, offset=5) if state != "wrong" else im
 
@@ -237,7 +251,7 @@ def _choices_layer(q: dict, reveal: bool) -> Image.Image:
     text_center(d, ((RX0 + RX1) / 2, 268), "in RED?", font(72, "Black"), fill=(255, 60, 60), stroke=7)
     for j, opt in enumerate(q["options"]):
         st = "normal" if not reveal else ("right" if j == q["correct"] else "wrong")
-        lay.alpha_composite(_choice("ABCD"[j], opt, st), (RX0 - 8, 330 + j * 138))
+        lay.alpha_composite(_choice("ABCD"[j], opt, st, q["codes"][j]), (RX0 - 8, 330 + j * 138))
     return lay
 
 
@@ -274,10 +288,10 @@ def _timer(im: Image.Image, t: float, dur: float) -> None:
 
 
 def render_q(job) -> str:
-    q, i, n, out = job
+    q, i, n, out, done = job
     think = THINK[q["level"]]
-    base_r = _base(q, i, n, TARGET)
-    base_g = _base(q, i, n, GREEN)
+    base_r = _base(q, i, n, TARGET, done)
+    base_g = _base(q, i, n, GREEN, done)
     ch = _choices_layer(q, False)
     think_bg = base_r.copy()
     think_bg.alpha_composite(ch)
@@ -381,7 +395,7 @@ def make(out_dir: Path, seed: int = 16) -> dict:
             chapters.append((0.0 if not chapters else t, f"Level {li + 1}: {q['level'].capitalize()}"))
             lvl_prev = q["level"]
         think = THINK[q["level"]]
-        order.append(("q", (q, i, n, str(seg / f"q{i:02d}.mp4"))))
+        order.append(("q", (q, i, n, str(seg / f"q{i:02d}.mp4"), tuple(x["code"] for x in qs[:i]))))
         events.append((t, "whoosh"))
         for s in range(int(think)):
             events.append((t + s, "tick2" if s >= think - 3 else "tick"))
