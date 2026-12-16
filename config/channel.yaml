@@ -42,7 +42,7 @@ cadence:
 
 # Vidéo longue TikTok (verticale ~90 s, > 1 min pour Creator Rewards) : 1/jour via Buffer
 tiktok_long:
-  enabled: true
+  enabled: false            # 16/12 (Nils) : arrêt de TikTok, on ne garde que YouTube. Remettre true pour relancer.
   questions_per_level: 4
   sec_per_question: 3.8
   level_end_seconds: 2.6
@@ -86,7 +86,7 @@ llm:
 # Republication TikTok via Buffer (compte connecté par Nils le 12/12). Actif seulement si le secret
 # BUFFER_API_KEY est passé au workflow. Les envois sont journalisés dans data/tiktok.csv.
 tiktok:
-  enabled: true
+  enabled: false            # 16/12 (Nils) : arrêt de toute publication TikTok (Shorts repris + TikTok long). Remettre true pour relancer.
   organization_id: "6b1adeb49160892ce579e5ea"
   channel_id: "6b1d1ab55ead0a865da6d019"
   mode: "shareNow"
