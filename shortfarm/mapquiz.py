@@ -16,11 +16,13 @@ from concurrent.futures import ProcessPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 from . import quiz
 from .atoz import FPS, YELLOW, _encode, _pill, _ts, _wav, card_frame, soundtrack
-from .config import OUT
+import json
+
+from .config import DATA, OUT
 from .render import (GREEN, INK, RED, TIER_COLOR, WHITE, ease_out_back, fit_font, flag_img, font, paste_center,
                      shadowed, text_center)
 from .render169 import LH, LW, background169
@@ -29,6 +31,8 @@ LEVELS = ["easy", "medium", "hard", "impossible"]
 PER_LEVEL = 15
 THINK = {"easy": 6.0, "medium": 7.0, "hard": 8.0, "impossible": 9.0}
 REVEAL = 3.5
+PHOTO = 4.0  # photo plein écran du pays après la révélation (si assets/photos/{CODE}.jpg existe)
+PHOTOS = DATA.parent / "assets" / "photos"
 ACCENT = (40, 170, 255)
 SEA = (166, 216, 250)
 LAND = (255, 255, 255)
@@ -287,6 +291,72 @@ def _timer(im: Image.Image, t: float, dur: float) -> None:
     text_center(d, (cx, y + 2), str(max(1, math.ceil(dur - t))), font(50, "Black"))
 
 
+@lru_cache(maxsize=1)
+def photo_credits() -> dict:
+    p = PHOTOS / "credits.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def has_photo(code: str) -> bool:
+    return code in photo_credits() and (PHOTOS / f"{code}.jpg").exists()
+
+
+def _photo_overlay(q: dict) -> Image.Image:
+    lay = Image.new("RGBA", (LW, LH), (0, 0, 0, 0))
+    # dégradé sombre en bas pour la légende
+    grad = Image.new("L", (1, 360))
+    grad.putdata([int(200 * (k / 359) ** 1.6) for k in range(360)])
+    lay.paste((0, 0, 0, 255), (0, LH - 360, LW, LH), grad.resize((LW, 360)))
+    d = ImageDraw.Draw(lay)
+    fl = flag_img(q["code"], 300, 200)
+    fl = fl.crop(fl.getbbox())
+    fl.thumbnail((190, 126), Image.LANCZOS)
+    lay.alpha_composite(shadowed(fl, radius=8, offset=5), (60, LH - 60 - fl.height - 10))
+    x = 60 + fl.width + 40
+    name = q["answer"].upper()
+    d.text((x, LH - 150), name, font=fit_font(name, LW - x - 420, 104, "Black", min_size=50), fill=WHITE,
+           anchor="ls", stroke_width=5, stroke_fill=INK)
+    c = photo_credits()[q["code"]]
+    d.text((x + 4, LH - 92), c["subject"], font=font(44, "Bold"), fill=(255, 222, 0), anchor="ls",
+           stroke_width=3, stroke_fill=INK)
+    cred = f"Photo: {c['author'] or 'Wikimedia Commons'} · {c['license'] or 'free licence'} · Wikimedia Commons"
+    d.text((LW - 30, LH - 30), cred, font=fit_font(cred, 900, 22, "Bold", min_size=14), fill=(235, 235, 235),
+           anchor="rs")
+    return lay
+
+
+def _cover_box(im: Image.Image, aspect: float) -> tuple:
+    if im.width / im.height > aspect:
+        w = im.height * aspect
+        return ((im.width - w) / 2, 0, (im.width + w) / 2, im.height)
+    h = im.width / aspect
+    return (0, (im.height - h) / 2, im.width, (im.height + h) / 2)
+
+
+def _photo_frames(q: dict, n: int):
+    """Générateur des n images de la photo (zoom lent 1.00 → 1.07)."""
+    im = Image.open(PHOTOS / f"{q['code']}.jpg").convert("RGB")
+    if im.width / im.height < 1.45:  # photo portrait ou carrée : posée sur un fond flou de la même photo
+        bg = im.resize((LW // 4, LH // 4), Image.BILINEAR, box=_cover_box(im, LW / LH))
+        bg = bg.filter(ImageFilter.GaussianBlur(14)).resize((LW, LH), Image.BILINEAR)
+        bg = Image.blend(bg, Image.new("RGB", (LW, LH), (0, 0, 0)), 0.35).convert("RGBA")
+        k = (LH - 80) / im.height
+        fg = im.resize((round(im.width * k), LH - 80), Image.LANCZOS).convert("RGBA")
+        bg.alpha_composite(shadowed(fg, radius=18, offset=10), ((LW - fg.width) // 2 - 18, 22))
+        im = bg.convert("RGB")
+    s0 = max(LW / im.width, LH / im.height) * 1.07
+    big = im.resize((round(im.width * s0), round(im.height * s0)), Image.LANCZOS)
+    ov = _photo_overlay(q)
+    for k in range(n):
+        z = 1.07 - 0.07 * (1 - k / max(1, n - 1))  # de 1.00 à 1.07 (zoom avant)
+        cw, ch = LW * 1.07 / z, LH * 1.07 / z
+        cw, ch = min(cw, big.width), min(ch, big.height)
+        x0, y0 = (big.width - cw) / 2, (big.height - ch) / 2
+        fr = big.resize((LW, LH), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch)).convert("RGBA")
+        fr.alpha_composite(ov)
+        yield fr
+
+
 def render_q(job) -> str:
     q, i, n, out, done = job
     think = THINK[q["level"]]
@@ -300,9 +370,18 @@ def render_q(job) -> str:
     rev.alpha_composite(_fact_layer(q))
     rev_b = rev.convert("RGB").tobytes()
     nt, nr = int(think * FPS), int(REVEAL * FPS)
+    npf = int(PHOTO * FPS) if has_photo(q["code"]) else 0
+    photo = _photo_frames(q, npf) if npf else None
+    rev_rgb = rev.convert("RGB")
     cache = {}
 
     def frame(k):
+        if k >= nt + nr:
+            fr = next(photo).convert("RGB")
+            j = k - nt - nr
+            if j < 8:
+                fr = Image.blend(rev_rgb, fr, (j + 1) / 8)
+            return fr.tobytes()
         if k < nt:
             t = k / FPS
             if t < 0.4:  # les réponses arrivent
@@ -321,7 +400,7 @@ def render_q(job) -> str:
             return cache[j]
         return rev_b
 
-    _encode(frame, nt + nr, Path(out))
+    _encode(frame, nt + nr + npf, Path(out))
     return out
 
 
@@ -401,6 +480,9 @@ def make(out_dir: Path, seed: int = 16) -> dict:
             events.append((t + s, "tick2" if s >= think - 3 else "tick"))
         events.append((t + think, "ding"))
         t += think + REVEAL
+        if has_photo(q["code"]):
+            events.append((t, "whoosh"))
+            t += PHOTO
     outro = [("HOW MANY DID", 120, WHITE), ("YOU GET?", 150, YELLOW), ("Comment your score! Subscribe for more", 56, WHITE)]
     order.append(("card", (outro, 6.0, ACCENT, str(seg / "outro.mp4"))))
     events.append((t, "whoosh"))
@@ -429,7 +511,8 @@ def make(out_dir: Path, seed: int = 16) -> dict:
             "impossible. Only 1% get all of level 4 right. Comment your score 👇\n\n"
             + "\n".join(f"{_ts(s)} {nm}" for s, nm in chapters)
             + "\n\nSubscribe for a new geography quiz every day!\n\n"
-              "Maps drawn from Natural Earth (public domain). Flags: public domain.\n\n"
+              "Maps drawn from Natural Earth (public domain). Flags: public domain. "
+              "Photos: Wikimedia Commons under free licences, author and licence shown on screen.\n\n"
               "#geographyquiz #guessthecountry #mapquiz #quiz")
     (out_dir / "youtube.txt").write_text(f"TITLE\n{title}\n\nDESCRIPTION\n{desc}\n\nTAGS\n"
                                          "guess the country on the map, map quiz, geography quiz, country quiz, "

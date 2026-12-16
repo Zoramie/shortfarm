@@ -55,17 +55,18 @@ def fetch(code: str, title: str) -> dict | None:
     if not fname or fname.lower().endswith((".svg", ".gif", ".png")):
         return None
     q = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo"
-         "&iiprop=url|extmetadata&iiurlwidth=1920&titles=" + urllib.parse.quote("File:" + fname))
+         "&iiprop=url|extmetadata&iiurlwidth=1920&iiurlheight=1920&titles=" + urllib.parse.quote("File:" + fname))
     info = next(iter(_json(q)["query"]["pages"].values())).get("imageinfo", [{}])[0]
     meta = info.get("extmetadata", {})
     lic = _strip(meta.get("LicenseShortName", {}).get("value", ""))
     if not lic or not info.get("thumburl"):
         return None  # pas de licence lisible = on ne l'utilise pas
     im = Image.open(io.BytesIO(_get(info["thumburl"]))).convert("RGB")
-    if im.width < 900 or im.width < im.height:  # trop petite ou portrait : mauvaise en plein écran 16:9
+    if max(im.width, im.height) < 900:  # trop petite pour du plein écran (les portraits sont posés sur fond flou)
         return None
-    if im.width > 1920:
-        im = im.resize((1920, round(im.height * 1920 / im.width)), Image.LANCZOS)
+    if im.width > 1920 or im.height > 1920:
+        k = 1920 / max(im.width, im.height)
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
     im.save(OUT / f"{code}.jpg", quality=86)
     return {"subject": page.get("title", title), "file": fname, "page": info.get("descriptionurl", ""),
             "author": _strip(meta.get("Artist", {}).get("value", ""))[:80], "license": lic,
