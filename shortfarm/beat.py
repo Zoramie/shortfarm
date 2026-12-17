@@ -296,13 +296,62 @@ def render(out: Path, seed: int = 7, n_levels: int = 5, sheet: Path | None = Non
     return total
 
 
+TITLE = "Can You Say the Country on Beat? Level 1 → 5 (Easy to Impossible)"
+DESCRIPTION = ("Say each country out loud on the beat! 🌍🥁 The tempo speeds up and the flags get harder at every "
+               "level, up to look-alike flags at Level 5. What level did you reach? Comment below 👇\n\n"
+               "#shorts #flagquiz #geography #sayitonbeat #quiz")
+TAGS = ["say the country on beat", "say it on beat", "flag quiz", "geography quiz", "guess the flag",
+        "easy to impossible", "quiz", "shorts"]
+REQUEST = DATA / "beat_request.json"
+LOG = DATA / "beat.csv"
+
+
+def publish_request() -> str | None:
+    """Publie la demande data/beat_request.json une seule fois (journal data/beat.csv). Renvoie l'id YouTube."""
+    import csv
+    from datetime import datetime, timezone
+
+    from . import ledger, youtube
+    from .config import load_config
+
+    req = json.loads(REQUEST.read_text(encoding="utf-8"))
+    done = list(csv.DictReader(open(LOG, encoding="utf-8"))) if LOG.exists() else []
+    if any(r["request_id"] == req["id"] for r in done):
+        print(f"[beat] demande {req['id']} déjà publiée")
+        return None
+    out = DATA.parent / "out" / f"beat-{req['id']}.mp4"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    total = render(out, req.get("seed", 7), req.get("levels", 5))
+    run_id = "beat-" + req["id"]
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    meta = {"title": req.get("title", TITLE), "description": req.get("description", DESCRIPTION),
+            "tags": req.get("tags", TAGS)}
+    ledger.log_video({"run_id": run_id, "created_at": now, "status": "rendered", "lang": "en", "quiz_type": "beat",
+                      "n_questions": 10 * 8, "title": meta["title"], "description": meta["description"],
+                      "tags": "|".join(meta["tags"]), "duration_s": round(total, 1), "music": "beat",
+                      "file": str(out)})
+    vid = youtube.upload({"run_id": run_id, "path": out, "meta": meta, "quiz_type": "beat"}, load_config())
+    new = not LOG.exists()
+    with open(LOG, "a", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=["request_id", "youtube_id", "published_at", "seed", "duration_s", "title"])
+        if new:
+            w.writeheader()
+        w.writerow({"request_id": req["id"], "youtube_id": vid, "published_at": now, "seed": req.get("seed", 7),
+                    "duration_s": round(total, 1), "title": meta["title"]})
+    return vid
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Short « Say the Country on Beat »")
     ap.add_argument("--out", default="beat.mp4")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--levels", type=int, default=5)
     ap.add_argument("--sheet")
+    ap.add_argument("--publish-request", action="store_true", help="rendre et publier data/beat_request.json")
     a = ap.parse_args(argv)
+    if a.publish_request:
+        publish_request()
+        return
     total = render(Path(a.out), a.seed, a.levels, Path(a.sheet) if a.sheet else None)
     print(f"[beat] {a.out} : {total:.1f} s")
 
