@@ -326,10 +326,7 @@ def publish_request() -> str | None:
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     meta = {"title": req.get("title", TITLE), "description": req.get("description", DESCRIPTION),
             "tags": req.get("tags", TAGS)}
-    ledger.log_video({"run_id": run_id, "created_at": now, "status": "rendered", "lang": "en", "quiz_type": "beat",
-                      "n_questions": 10 * 8, "title": meta["title"], "description": meta["description"],
-                      "tags": "|".join(meta["tags"]), "duration_s": round(total, 1), "music": "beat",
-                      "file": str(out)})
+    ledger.log_video({"run_id": run_id})  # ligne minimale (youtube.upload la met à jour) ; journal = data/beat.csv
     vid = youtube.upload({"run_id": run_id, "path": out, "meta": meta, "quiz_type": "beat"}, load_config())
     new = not LOG.exists()
     with open(LOG, "a", newline="", encoding="utf-8") as f:

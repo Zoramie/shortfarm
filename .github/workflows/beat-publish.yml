@@ -40,5 +40,5 @@ jobs:
         run: |
           git config user.name "shortfarm-bot"
           git config user.email "shortfarm-bot@users.noreply.github.com"
-          git add data/beat.csv data/videos.csv 2>/dev/null || true
+          git add data/beat.csv
           git diff --cached --quiet || (git commit -m "beat: publication $(date -u +%F)" && git pull --rebase && git push)
