@@ -183,6 +183,27 @@ def _math_distractors(ans: int, rnd: random.Random) -> list[int]:
     return cands[:3]
 
 
+# 17/12 : « Find the Odd One Out » (analyse de niche : puzzles visuels et « odd number » parmi les longues qui
+# montent). Une grille de caractères identiques, un seul différent. Paires choisies pour rester distinctes dans
+# la police de la chaîne (Montserrat) : pas de I / l, identiques à l'écran.
+ODD_PAIRS = {
+    "easy": [("X", "Y"), ("A", "V"), ("O", "C"), ("1", "7"), ("M", "W"), ("T", "L"), ("3", "8")],
+    "medium": [("E", "F"), ("P", "R"), ("M", "N"), ("V", "Y"), ("C", "G"), ("5", "6"), ("U", "V")],
+    "hard": [("O", "Q"), ("6", "9"), ("8", "B"), ("5", "S"), ("2", "Z"), ("E", "F"), ("C", "G")],
+    "impossible": [("O", "0"), ("8", "B"), ("O", "Q"), ("5", "S"), ("6", "9"), ("C", "G"), ("D", "O")],
+}
+ODD_GRID = {"easy": (6, 4), "medium": (9, 5), "hard": (12, 6), "impossible": (15, 8)}
+
+
+def odd_question(tier: str, rnd: random.Random) -> dict:
+    common, odd = rnd.choice(ODD_PAIRS[tier])
+    if rnd.random() < 0.5:  # on cherche tantôt l'un, tantôt l'autre
+        common, odd = odd, common
+    cols, rows = ODD_GRID[tier]
+    r, c = rnd.randrange(rows), rnd.randrange(cols)
+    return {"common": common, "odd": odd, "cols": cols, "rows": rows, "r": r, "c": c}
+
+
 def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lang: str) -> dict:
     tr = T(lang)
     name = lambda c: country_name(c, lang)  # noqa: E731
@@ -199,6 +220,20 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
             "visual": {"kind": "shape" if qtype == "shape" else qtype, "code": ans["cca2"],
                        "zoom_seed": rnd.random()},
             "options": opts, "answer": idx, "note": "",
+        }
+
+    if qtype == "odd_char":
+        for _ in range(50):
+            g = odd_question(tier, rnd)
+            key = f"{g['common']}{g['odd']}{g['r']}.{g['c']}"
+            if key not in used:
+                break
+        return {
+            "type": qtype, "tier": tier, "ids": [key], "answer_code": "",
+            "prompt": tr["q_odd"], "voice_q": tr["q_odd"], "voice_a": "",
+            "visual": {"kind": "oddgrid", "open": True, **g},
+            "options": [], "answer": 0, "note": "",
+            "fact": f"The odd one: {g['odd']} among the {g['common']}s · row {g['r'] + 1}, column {g['c'] + 1}",
         }
 
     if qtype == "math":
