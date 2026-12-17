@@ -20,6 +20,13 @@ strategy:
   title_styles: ["part", "challenge"]   # A/B : « … – Part N | Can You Get 5/5? » vs titre défi
   music_modes: ["synth"]                # 12/12 (Nils) : toujours de la musique -> mêmes Shorts sur YouTube et TikTok
   hook_styles: ["percent", "challenge", "speed", "levels"]
+  # 17/12 (Nils : « le hook et les 3 premières secondes sont le plus important ») : A/B de l'accroche.
+  # classic = bandeau actuel ; punch = défi géant lisible dès l'image 0, zoom caméra, impact sonore, échelle
+  # de difficulté, 1re réponse avant 3 s. Alternance stricte (pas de bandit) pour une comparaison propre ;
+  # mesure = « Ont continué de regarder » (Studio) + % moyen regardé à 48-72 h. Doctrine : coffre,
+  # Quiz Planet Geo/Projet/Hook et 3 premières secondes.md
+  hook_designs: ["classic", "punch"]
+  alternate: ["hook_design"]
   max_type_share: 0.4       # un format ne dépasse jamais 40 % des 10 dernières vidéos
   epsilon: 0.25             # part d'exploration une fois qu'on a des données
   min_samples: 3            # mesures minimum avant de faire confiance à une valeur
@@ -58,8 +65,13 @@ longform:
   # = meilleure vidéo de la chaîne), décliné en thèmes qui changent chaque jour. Un nom de thème = thème forcé ;
   # vide = ancienne rotation (ultimate | flags | countries | speed).
   theme: rotation
-  rotation: [flags100, novowels100, capitals100, math100]   # 15/12 : + maths (1er sujet hors géo)
+  rotation: [flags100, novowels100, capitals100, math100, odd80]   # 15/12 : + maths ; 17/12 : + « odd one out »
   host: false               # 16/12 (Nils) : pas de présentatrice Maya pour l'instant (0 vue en 12 h)
+
+hook:
+  punch:
+    q1_seconds: 2.0         # 1re question (facile) plus courte : 1re réponse vers 2 s au lieu de 3-3,5 s
+    hook_seconds: 2.0
 
 render:
   sec_per_question: 3.5     # écrasé par la stratégie

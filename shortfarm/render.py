@@ -246,6 +246,8 @@ def timeline(quiz: dict, cfg: dict, voice_lens: list[tuple[float, float]]) -> tu
     for i, q in enumerate(quiz["questions"]):
         vq, va = voice_lens[i]
         base = r["sec_per_question"] + (0.6 if q["type"] in ("odd_one_out", "higher_lower") else 0)
+        if i == 0 and r.get("q1_seconds"):  # accroche « punch » : 1re réponse avant 3 s (récompense rapide)
+            base = float(r["q1_seconds"]) + (0.4 if q["type"] in ("odd_one_out", "higher_lower") else 0)
         q_len = max(base, vq + 1.3)
         a_len = max(r["reveal_seconds"], va + 0.35)
         segs.append(Seg("question", t, q_len, a_len, i))
@@ -480,11 +482,12 @@ class Renderer:
         frac = min(1.0, t_in / seg.q_len)
         # 1re question : tout est déjà affiché dès l'image 0 (pas d'animation d'entrée, pas de carte d'accroche)
         t_anim = t_in + (2.0 if seg.idx == 0 else 0.0)
-        if seg.idx == 0 and t < self.cfg["render"]["hook_seconds"]:
+        punch = self.cfg["render"].get("hook_design") == "punch"
+        if seg.idx == 0 and t < self.cfg["render"]["hook_seconds"] and not punch:
             self.hook_banner(canvas, t)
-        else:
+        elif not (punch and seg.idx == 0 and revealed is None):
             self.header(d, seg.idx, q)
-        self.prompt(d, q["prompt"])
+        self.prompt(d, q["prompt"], y=432 if (punch and seg.idx == 0) else 400)
         self.visual(canvas, q, t_anim, frac, revealed)
         if q["visual"]["kind"] not in ("pair", "grid", "duel"):
             self.options(canvas, q, t_anim, revealed)
@@ -493,7 +496,60 @@ class Renderer:
                 self.timer_small(canvas, 1 - frac, seg.q_len - t_in)
             else:
                 self.timer(canvas, 1 - frac, seg.q_len - t_in)
+        if punch and seg.idx == 0:
+            if revealed is None:
+                self.hook_stamp(canvas, t_in)
+            canvas = self.punch_in(canvas, t_in)
         return canvas
+
+    # -- accroche « punch » (17/12, doctrine Hook : voir le coffre, Projet/Hook et 3 premières secondes) --
+    HOT = ("%", "IMPOSSIBLE", "INSANE", "FAIL", "SECOND", "ONLY", "NOBODY", "GENIUS")
+
+    def hook_stamp(self, canvas: Image.Image, t_in: float):
+        """Défi en très gros sur une ligne, lisible dès l'image 0 (pas d'entrée depuis le vide) + échelle de difficulté."""
+        text = self.hook.upper()
+        f = fit_font(text, W - 320, 74, min_size=54)
+        words = text.split()
+        widths = [f.getlength(w_ + " ") for w_ in words]
+        bw, bh = int(sum(widths) - f.getlength(" ")) + 90, int(f.size * 1.12) + 40
+        layer = Image.new("RGBA", (bw, bh), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(layer)
+        ld.rounded_rectangle((0, 0, bw - 1, bh - 1), 36, fill=WHITE, outline=(*self.accent, 255), width=8)
+        x = 45
+        for w_, wd in zip(words, widths):
+            hot = any(c.isdigit() for c in w_) or any(h in w_ for h in self.HOT)
+            ld.text((x, bh / 2 + 2), w_, font=f, fill=RED if hot else INK, anchor="lm")
+            x += wd
+        sc = 1.0 + 0.07 * (1 - ease_out(t_in / 0.22)) + 0.012 * math.sin(t_in * 9)
+        paste_center(canvas, shadowed(layer.rotate(-2, resample=Image.BICUBIC, expand=True)), W / 2 - 30,
+                     TOP + 45, sc)
+        self.ladder(canvas, TOP + 127, t_in)
+
+    def ladder(self, canvas: Image.Image, y: float, t_in: float):
+        """Promesse de progression : une case par question, couleur de son niveau (facile -> impossible)."""
+        d = ImageDraw.Draw(canvas)
+        n, gap = self.n, 14
+        cw = min(120, (W - 520 - gap * (n - 1)) / n)
+        x0 = W / 2 - 30 - (n * cw + (n - 1) * gap) / 2
+        for k, qq in enumerate(self.q["questions"]):
+            col = TIER_COLOR.get(qq.get("tier", "easy"), WHITE)
+            xa = x0 + k * (cw + gap)
+            on = k == 0 and int(t_in * 4) % 2 == 0
+            d.rounded_rectangle((xa, y - 14, xa + cw, y + 14), 14, fill=(*col, 255 if k == 0 else 150),
+                                outline=WHITE if on else None, width=4)
+        last = self.q["questions"][-1].get("tier", "hard")
+        lf = font(30, "Black")
+        d.text((x0 + n * cw + (n - 1) * gap + 22, y + 2), self.tr["tier_" + last], font=lf, anchor="lm",
+               fill=(*TIER_COLOR.get(last, WHITE), 255), stroke_width=4, stroke_fill=INK)
+
+    def punch_in(self, canvas: Image.Image, t_in: float) -> Image.Image:
+        """Mouvement dès l'image 0 : léger zoom caméra qui se pose en 0,4 s."""
+        z = 1.0 + 0.035 * (1 - ease_out(t_in / 0.4))
+        if z <= 1.001:
+            return canvas
+        cw, ch = int(W / z), int(H / z)
+        x0, y0 = (W - cw) // 2, (H - ch) // 2
+        return canvas.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.BILINEAR)
 
     def timer_small(self, canvas, frac_left, secs_left):
         d = ImageDraw.Draw(canvas)

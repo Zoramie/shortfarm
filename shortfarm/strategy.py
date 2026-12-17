@@ -21,6 +21,7 @@ DIMENSIONS = {
     "hook_style": "hook_styles",
     "title_style": "title_styles",
     "music": "music_modes",
+    "hook_design": "hook_designs",
 }
 
 
@@ -84,10 +85,16 @@ def choose(cfg: dict, seed: int | None = None) -> dict:
     max_share = s.get("max_type_share", 0.4)
     pick: dict = {"explored": []}
 
+    shorts = [v for v in ledger.videos() if v.get("quiz_type") not in ("long", "tiktok_long")]
     for dim, key in DIMENSIONS.items():
         if key not in s:
             continue
         options = list(s[key])
+        if dim in s.get("alternate", []):  # test A/B : alternance stricte, à partir de la 1re vidéo qui porte la variable
+            done = [v for v in shorts if v.get(dim)]
+            last = done[-1].get(dim) if done else None
+            pick[dim] = options[(options.index(last) + 1) % len(options)] if last in options else options[-1]
+            continue
         if dim == "quiz_type":  # jamais 3 fois le même format d'affilée (anti « gabarit »)
             if len(recent_types) == 2 and recent_types[0] == recent_types[1] and len(options) > 1:
                 options = [o for o in options if str(o) != recent_types[0]]
