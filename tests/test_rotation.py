@@ -1,4 +1,4 @@
-"""15/12 : Shorts à 2/jour, rotation des thèmes de la longue, quiz « sans voyelles »."""
+"""15/12 puis 17/12 : Shorts à 4/jour, rotation des thèmes de la longue, quiz « sans voyelles »."""
 import random
 from datetime import datetime, timezone
 from unittest import mock
@@ -12,16 +12,21 @@ def at(h, m=0, d=15):
     return datetime(2026, 12, d, h, m, tzinfo=timezone.utc)
 
 
-def test_two_shorts_per_day_from_config():
+def test_four_shorts_per_day_from_config():
+    """17/12 : 4 Shorts/jour, un toutes les 6 h (2, 8, 14, 20 h UTC) ; la longue ne compte pas."""
     cfg = load_config()
     rows = [{"published_at": at(14, 5).isoformat(), "quiz_type": "flag"},
             {"published_at": at(15, 0).isoformat(), "quiz_type": "long"}]
     with mock.patch.object(cadence.ledger, "videos", return_value=rows):
-        assert not cadence.shorts_allowed(cfg, at(16, 0))[0]  # 17h UTC n'est plus un créneau
-        assert cadence.shorts_allowed(cfg, at(23, 20))[0]     # 2e Short du jour (la longue ne compte pas)
-    rows.append({"published_at": at(23, 20).isoformat(), "quiz_type": "flag"})
+        assert not cadence.shorts_allowed(cfg, at(17, 0))[0]  # 17 h UTC n'est plus un créneau
+        assert cadence.shorts_allowed(cfg, at(20, 20))[0]
+    for t in (at(20, 20), at(2, 10, d=16), at(8, 10, d=16)):
+        with mock.patch.object(cadence.ledger, "videos", return_value=rows):
+            assert cadence.shorts_allowed(cfg, t)[0]
+        rows.append({"published_at": t.isoformat(), "quiz_type": "flag"})
     with mock.patch.object(cadence.ledger, "videos", return_value=rows):
-        assert not cadence.shorts_allowed(cfg, at(2, 10, d=16))[0]
+        assert not cadence.shorts_allowed(cfg, at(9, 0, d=16))[0]   # créneau de 8 h déjà servi
+        assert cadence.shorts_allowed(cfg, at(14, 10, d=16))[0]     # 3/4 sur 20 h glissantes
 
 
 def long_row(theme, title="t"):
@@ -59,7 +64,8 @@ def test_no_vowels_quiz():
 def test_long_due_even_without_short_slot():
     """15/12 : créneau Short sauté (3/2 sur 24 h) -> le ticker lance quand même la longue du jour."""
     cfg = load_config()
-    rows = [{"published_at": at(3, 10).isoformat(), "quiz_type": "flag"},
+    rows = [{"published_at": at(8, 10).isoformat(), "quiz_type": "flag"},
+            {"published_at": at(3, 10).isoformat(), "quiz_type": "flag"},
             {"published_at": at(2, 0).isoformat(), "quiz_type": "flag"},
             {"published_at": at(1, 0).isoformat(), "quiz_type": "flag"},
             {"published_at": at(3, 15, d=14).isoformat(), "quiz_type": "long"}]
@@ -82,12 +88,14 @@ def test_long_qc_failed_waits_6h():
 
 
 def test_shorts_cap_window_20h():
-    """Short publié en retard la veille (2 h UTC) : le créneau de 23 h du lendemain reste servi."""
+    """Short de 20 h publié en retard la veille (22 h 50) : le créneau de 20 h du lendemain reste servi."""
     cfg = load_config()
-    rows = [{"published_at": at(2, 0).isoformat(), "quiz_type": "flag"},
+    rows = [{"published_at": at(22, 50, d=14).isoformat(), "quiz_type": "flag"},
+            {"published_at": at(2, 0).isoformat(), "quiz_type": "flag"},
+            {"published_at": at(8, 30).isoformat(), "quiz_type": "flag"},
             {"published_at": at(14, 30).isoformat(), "quiz_type": "flag"}]
     with mock.patch.object(cadence.ledger, "videos", return_value=rows):
-        assert cadence.shorts_allowed(cfg, at(23, 10))[0]
+        assert cadence.shorts_allowed(cfg, at(20, 10))[0]
 def test_host_intro_only_for_themes_with_a_clip():
     import random
 
