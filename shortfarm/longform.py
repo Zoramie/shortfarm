@@ -545,7 +545,8 @@ def concat(parts: list[Path], video: Path, intro: Path | None = None, intro_lu: 
     timescale = int(v.get("time_base", "1/15360").split("/")[1])
     host = video.parent / "intro.mp4"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(intro),
-                    "-vf", f"scale={v.get('width', 1920)}:{v.get('height', 1080)},fps={num}/{den},format=yuv420p",
+                    "-vf", f"scale={v.get('width', 1920)}:{v.get('height', 1080)}:out_range=tv,fps={num}/{den},format=yuv420p",
+                    "-color_range", "tv",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-video_track_timescale", str(timescale),
                     "-af", f"loudnorm=I={target:.1f}:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
                     str(host)], check=True)
@@ -615,7 +616,8 @@ def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, se
            if sfx.exists() else "[1:a]volume=0.6[a]")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(fps), "-i", str(frames / "%04d.jpg"), *a_in,
                     "-filter_complex", mix, "-map", "0:v", "-map", "[a]", "-t", f"{seconds:.2f}",
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                    "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p", "-color_range", "tv",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "18",
                     "-c:a", "aac", "-ar", "48000", "-ac", "2", str(out)], check=True)
     shutil.rmtree(frames, ignore_errors=True)
     return out
