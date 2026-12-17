@@ -167,7 +167,7 @@ THEMES["odd80"] = {
              "brain test", "spot the difference", "eye test", "puzzle quiz", "easy medium hard impossible", "quiz"],
     "hashtags": "#oddoneout #puzzle #braintest #quiz",
 }
-ROTATION = ["flags100", "novowels100", "capitals100", "math100", "odd80"]
+ROTATION = ["flags100", "capitals100", "math100", "odd80"]  # 17/12 : sans voyelles retiré (225 vues à 41 h)
 
 
 def next_rotation_theme(rotation: list[str]) -> str:
