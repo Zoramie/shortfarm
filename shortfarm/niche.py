@@ -195,8 +195,10 @@ def _videos(yt, ids: list[str]) -> dict[str, dict]:
         r = yt.videos().list(part="snippet,statistics,contentDetails", id=",".join(ids[i:i + 50])).execute()
         for it in r.get("items", []):
             st, sn = it.get("statistics", {}), it["snippet"]
+            if sn.get("liveBroadcastContent", "none") != "none":  # direct ou à venir : pas comparable
+                continue
             out[it["id"]] = {"title": sn["title"], "channel": sn["channelTitle"], "channel_id": sn["channelId"],
-                             "published": sn["publishedAt"], "duration_s": _iso_secs(it["contentDetails"]["duration"]),
+                             "published": sn["publishedAt"], "duration_s": _iso_secs(it.get("contentDetails", {}).get("duration", "")),
                              "views": int(st.get("viewCount", 0)), "likes": int(st.get("likeCount", 0)),
                              "comments": int(st.get("commentCount", 0))}
     return out

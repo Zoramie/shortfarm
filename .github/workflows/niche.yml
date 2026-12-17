@@ -40,6 +40,7 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: |
+          set -o pipefail
           python -m shortfarm.niche --sheet data/niche/planche.jpg ${{ inputs.only && format('--only {0}', inputs.only) || '' }} | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Commit
         run: |
