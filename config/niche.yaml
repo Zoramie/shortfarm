@@ -1,0 +1,14 @@
+# Analyse de niche (python -m shortfarm.niche) : requêtes YouTube à balayer, par famille de quiz.
+# Chaque requête est cherchée en « longues » et en « Shorts », triée par vues, sur l'année et sur le mois.
+niches:
+  geo: ["guess the flag", "flag quiz", "guess the country", "geography quiz", "capital cities quiz",
+        "guess the country by map", "name a country a to z"]
+  culture_g: ["general knowledge quiz", "trivia quiz", "100 questions quiz", "only geniuses can answer",
+              "easy medium hard impossible quiz", "odd one out quiz"]
+  pop: ["guess the movie", "guess the logo", "guess the song", "guess the celebrity", "guess the food quiz",
+        "guess the animal quiz"]
+  gaming: ["guess the game", "video game quiz", "minecraft quiz", "pokemon quiz", "fortnite quiz"]
+  brain: ["riddles", "brain test", "math quiz", "spot the difference", "would you rather"]
+search_windows: [year, month]   # year = cette année, month = ce mois-ci
+max_channels: 220               # plafond de chaînes pour la ligne de base (≈ 2 unités API par chaîne)
+search_api_budget: 8            # requêtes search.list (100 unités) si le scraping ne renvoie rien

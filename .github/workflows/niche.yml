@@ -1,0 +1,49 @@
+name: Niche analysis  # analyse de niche facon BlowUp AI (outliers, score viral, formats, titres, durees)
+
+# Sans cron (piege des crons pousses par le bot) : lancement a la main, ou sur une PR qui touche l'analyse.
+# Resultats commites dans data/niche/ (videos.csv, report.md, planche.jpg).
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Famille a balayer seule (geo, culture_g, pop, gaming, brain) ; vide = tout"
+        required: false
+  pull_request:
+    paths:
+      - "shortfarm/niche.py"
+      - "config/niche.yaml"
+      - ".github/workflows/niche.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: niche-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
+jobs:
+  niche:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Analyse de niche
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python -m shortfarm.niche --sheet data/niche/planche.jpg ${{ inputs.only && format('--only {0}', inputs.only) || '' }} | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit
+        run: |
+          git config user.name "shortfarm-bot"
+          git config user.email "shortfarm-bot@users.noreply.github.com"
+          git add data/niche
+          git diff --cached --quiet || (git commit -m "niche: analyse du $(date -u +%F)" && git pull --rebase && git push)
