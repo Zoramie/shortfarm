@@ -9,6 +9,11 @@ niches:
         "guess the animal quiz"]
   gaming: ["guess the game", "video game quiz", "minecraft quiz", "pokemon quiz", "fortnite quiz"]
   brain: ["riddles", "brain test", "math quiz", "spot the difference", "would you rather"]
+  sujets_longs: ["history quiz", "science quiz", "space quiz", "human body quiz", "football quiz", "nba quiz",
+                 "anime quiz", "harry potter quiz", "marvel quiz", "disney quiz", "christmas quiz", "car logo quiz",
+                 "true or false quiz", "guess the price", "guess the age", "real or fake quiz", "mythology quiz",
+                 "spelling quiz", "brawl stars quiz", "roblox quiz", "guess the youtuber", "geography higher or lower",
+                 "guess the country by its shape", "landmarks quiz", "us states quiz"]
 search_windows: [year, month]   # year = cette année, month = ce mois-ci
 max_channels: 220               # plafond de chaînes pour la ligne de base (≈ 2 unités API par chaîne)
 search_api_budget: 8            # requêtes search.list (100 unités) si le scraping ne renvoie rien

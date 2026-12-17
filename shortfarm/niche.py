@@ -393,6 +393,21 @@ def report(rows: list[dict]) -> str:
                           f"{new / old:.1f}" if new and old else "—", _med(r["viral"] for r in l)])
         out += _table(["format", "n", "outlier médian", "≥ x3", "vues/h méd.", "vues méd.", "élan", "score méd."],
                       sorted(lines, key=lambda l: -(l[7] or 0))) + [""]
+        out += ["### Sujets (requêtes)", "", "Une ligne par requête : ce que donne le sujet chez tous les créateurs "
+                "(récent = publié il y a moins de 90 jours).", ""]
+        qs = defaultdict(list)
+        for r in grp:
+            qs[r.get("query", "")].append(r)
+        lines = []
+        for q, l in qs.items():
+            if len(l) < 4:
+                continue
+            rec = [r for r in l if r["age_days"] < 90]
+            lines.append([q, len(l), _f(_med(r["views"] for r in l)), _f(_med(r["outlier"] for r in l)),
+                          _f(_med(r["vph"] for r in l)), f"{len(rec)}", _f(_med(r["views"] for r in rec)),
+                          _med(r["viral"] for r in l)])
+        out += _table(["sujet", "n", "vues méd.", "outlier méd.", "vues/h méd.", "récents", "vues méd. récents",
+                       "score méd."], sorted(lines, key=lambda l: -(l[7] or 0))) + [""]
         out += ["### Durées", ""]
         lines = []
         for lo, hi, name in buckets:
