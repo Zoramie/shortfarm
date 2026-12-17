@@ -12,7 +12,7 @@ from . import ledger
 
 FIELDS = [
     "youtube_id", "url", "published_at", "publish_hour_utc", "age_h", "quiz_type", "n_questions",
-    "sec_per_question", "hook_style", "duration_s", "title", "views", "views_24h", "views_48h",
+    "sec_per_question", "hook_style", "hook_design", "duration_s", "title", "views", "views_24h", "views_48h",
     "likes", "comments", "like_rate_pct", "avg_view_pct", "avg_view_duration_s", "subs_gained",
     "shares", "n_snapshots", "last_fetch",
 ]
@@ -57,7 +57,7 @@ def rows() -> list[dict]:
             "youtube_id": vid, "url": f"https://youtube.com/shorts/{vid}", "published_at": pa,
             "publish_hour_utc": pub.hour, "age_h": round((now - pub).total_seconds() / 3600, 1),
             "quiz_type": v.get("quiz_type"), "n_questions": v.get("n_questions"),
-            "sec_per_question": v.get("sec_per_question"), "hook_style": v.get("hook_style"),
+            "sec_per_question": v.get("sec_per_question"), "hook_style": v.get("hook_style"), "hook_design": v.get("hook_design") or "classic",
             "duration_s": v.get("duration_s"), "title": v.get("title"), "views": views,
             "views_24h": _views_at(snaps, pub, 24), "views_48h": _views_at(snaps, pub, 48),
             "likes": likes, "comments": last.get("comments", ""),

@@ -142,3 +142,27 @@ def test_odd_grid_has_exactly_one_odd_character():
             assert v["common"] != v["odd"]
             assert 0 <= v["r"] < v["rows"] and 0 <= v["c"] < v["cols"]
             assert {v["common"], v["odd"]} != {"I", "l"}
+
+
+def test_hook_design_alternates():
+    """17/12 : A/B de l'accroche en alternance stricte (classic / punch)."""
+    from shortfarm import strategy
+
+    cfg = load_config()
+    base = [{"quiz_type": "flag", "published_at": "2026-12-16T14:00:00+00:00"}]
+    with mock.patch.object(strategy.ledger, "videos", return_value=base), \
+            mock.patch.object(strategy, "scored_videos", return_value=[]):
+        assert strategy.choose(cfg, 1)["hook_design"] == "punch"  # 1re vidéo du test = nouvelle version
+    rows = base + [{"quiz_type": "capital", "hook_design": "punch"}, {"quiz_type": "long"}]
+    with mock.patch.object(strategy.ledger, "videos", return_value=rows), \
+            mock.patch.object(strategy, "scored_videos", return_value=[]):
+        assert strategy.choose(cfg, 2)["hook_design"] == "classic"
+
+
+def test_punch_hooks_are_short():
+    from shortfarm.metadata import HOOKS_PUNCH, make_hook
+
+    for style in HOOKS_PUNCH:
+        for seed in range(20):
+            h = make_hook(style, 5, 3.0, random.Random(seed), design="punch")
+            assert len(h.split()) <= 6 and len(h) <= 20, h

@@ -13,6 +13,7 @@ VIDEO_FIELDS = [
     "run_id", "created_at", "status", "youtube_id", "lang", "quiz_type", "n_questions",
     "sec_per_question", "hook_style", "hook", "title", "description", "tags", "duration_s",
     "quiz_hash", "answers", "tts_engine", "publish_slot", "published_at", "file", "title_style", "music", "part",
+    "hook_design",
 ]
 STAT_FIELDS = [
     "fetched_at", "youtube_id", "views", "likes", "comments", "avg_view_duration_s",
