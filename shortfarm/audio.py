@@ -48,6 +48,16 @@ def whoosh() -> np.ndarray:
     return 0.35 * noise * shape
 
 
+def impact() -> np.ndarray:
+    """Coup sourd + claquement à l'image 0 (accroche « punch ») : le son démarre fort, sans montée."""
+    n = int(0.45 * SR)
+    t = np.arange(n) / SR
+    f = 95 * np.exp(-t * 7) + 45  # chute de hauteur = « boum »
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR).astype(np.float32) * _env(n, 7)
+    click = np.random.default_rng(3).standard_normal(n).astype(np.float32) * _env(n, 60)
+    return 0.9 * body + 0.25 * click
+
+
 def ding() -> np.ndarray:
     n = int(0.7 * SR)
     t = np.arange(n) / SR

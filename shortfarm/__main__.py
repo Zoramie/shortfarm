@@ -16,6 +16,7 @@ def main() -> None:
         s.add_argument("--questions", dest="n_questions", type=int)
         s.add_argument("--seconds", dest="sec_per_question", type=float)
         s.add_argument("--hook", dest="hook_style")
+        s.add_argument("--design", dest="hook_design", choices=["classic", "punch"], help="accroche (A/B du 17/12)")
         s.add_argument("--seed", type=int)
         s.add_argument("--count", type=int, default=1)
         s.add_argument("--config")
@@ -58,7 +59,7 @@ def main() -> None:
 
             upload(longform.make_long(cfg), cfg)
             return
-        ov = {k: getattr(a, k) for k in ("quiz_type", "n_questions", "sec_per_question", "hook_style")}
+        ov = {k: getattr(a, k) for k in ("quiz_type", "n_questions", "sec_per_question", "hook_style", "hook_design")}
         count = a.count
         if a.cmd == "publish" and not a.quiz_type:
             # le run peut venir du ticker pour la longue / le TikTok long seulement : pas de Short hors créneau
