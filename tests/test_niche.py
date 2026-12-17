@@ -18,3 +18,14 @@ def test_formats_and_score():
     niche.score(rows)
     assert rows[-1]["outlier"] == 5.0 and rows[-1]["viral"] > rows[0]["viral"]
     assert "Shorts" in niche.report(rows)
+
+
+def test_beat_plan():
+    from shortfarm import beat
+
+    segs = beat.plan(7)
+    total = segs[-1].t0 + segs[-1].dur
+    assert 80 < total < 120  # Short long : 1 min 20 - 2 min
+    plays = [s for s in segs if s.kind == "play"]
+    assert len(plays) == 10 and all(len(s.codes) == 8 for s in plays)
+    assert len(set(plays[-1].codes)) == 8  # niveau Impossible : 8 drapeaux différents
