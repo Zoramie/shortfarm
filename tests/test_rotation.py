@@ -128,3 +128,17 @@ def test_country_fact_shows_data_year():
 
     fact = country_fact({"type": "flag", "answer_code": "FR"})
     assert "Capital: Paris" in fact and "Population:" in fact and "(20" in fact
+
+
+def test_odd_grid_has_exactly_one_odd_character():
+    import random
+
+    from shortfarm.quiz import make_question
+
+    rnd = random.Random(3)
+    for tier in ("easy", "medium", "hard", "impossible"):
+        for _ in range(100):
+            v = make_question("odd_char", tier, rnd, set(), "en")["visual"]
+            assert v["common"] != v["odd"]
+            assert 0 <= v["r"] < v["rows"] and 0 <= v["c"] < v["cols"]
+            assert {v["common"], v["odd"]} != {"I", "l"}

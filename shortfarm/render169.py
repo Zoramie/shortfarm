@@ -22,6 +22,32 @@ LX = 560                   # centre du panneau visuel (gauche)
 RX0, RX1 = 1070, 1840      # panneau question/réponses (droite)
 
 
+@lru_cache(maxsize=8)
+def _oddgrid(common: str, odd: str, cols: int, rows: int, r: int, c: int, revealed: bool, w: int, h: int,
+             shadow: bool):
+    card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(card)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 40, fill=(255, 255, 255, 245))
+    pad = 40
+    cw, ch = (w - 2 * pad) / cols, (h - 2 * pad) / rows
+    f = font(int(min(cw, ch) * 0.78), "Bold")
+    for i in range(rows):
+        for j in range(cols):
+            x, y = pad + (j + 0.5) * cw, pad + (i + 0.5) * ch
+            is_odd = (i, j) == (r, c)
+            if is_odd and revealed:
+                rad = min(cw, ch) * 0.52
+                d.ellipse((x - rad, y - rad, x + rad, y + rad), fill=(46, 204, 113, 255))
+            d.text((x, y), odd if is_odd else common, font=f, anchor="mm",
+                   fill=(255, 255, 255) if is_odd and revealed else (20, 22, 40))
+    return shadowed(card) if shadow else card
+
+
+def oddgrid_img(v: dict, revealed: bool, w: int = 1700, h: int = 650, shadow: bool = False) -> Image.Image:
+    """Grille « trouve l'intrus » (thème odd100) : dessinée une fois par question puis réutilisée (cache)."""
+    return _oddgrid(v["common"], v["odd"], v["cols"], v["rows"], v["r"], v["c"], revealed, w, h, shadow)
+
+
 @lru_cache(maxsize=4)
 def background169(accent: tuple) -> Image.Image:
     bh = 1400
@@ -194,6 +220,8 @@ class LandscapeRenderer(Renderer):
             paste_center(canvas, img, LX, cy, pop)
         elif v["kind"] == "word":
             self.word(canvas, v, pop, revealed)
+        elif v["kind"] == "oddgrid":
+            paste_center(canvas, oddgrid_img(v, revealed is not None, shadow=True), LW / 2, 598, pop)
         elif v["kind"] == "pair":
             self.pair(canvas, q, t_in, revealed)
         elif v["kind"] == "grid":
