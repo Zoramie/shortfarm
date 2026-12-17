@@ -22,30 +22,45 @@ LX = 560                   # centre du panneau visuel (gauche)
 RX0, RX1 = 1070, 1840      # panneau question/réponses (droite)
 
 
+# 17/12 (comparaison avec le leader Quiz Blitz, 174 k vues en 6 j) : caractères gros, gras et en couleur qui
+# remplissent la carte, au lieu de petits caractères noirs perdus dans le blanc.
+ODD_INK = [(230, 57, 70), (29, 110, 230), (245, 130, 0), (130, 60, 220), (0, 150, 110), (220, 40, 140)]
+
+
 @lru_cache(maxsize=8)
 def _oddgrid(common: str, odd: str, cols: int, rows: int, r: int, c: int, revealed: bool, w: int, h: int,
-             shadow: bool):
+             shadow: bool, pop: bool = False):
     card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(card)
     d.rounded_rectangle((0, 0, w - 1, h - 1), 40, fill=(255, 255, 255, 245))
-    pad = 40
+    pad = 30
     cw, ch = (w - 2 * pad) / cols, (h - 2 * pad) / rows
-    f = font(int(min(cw, ch) * 0.78), "Bold")
+    ink = ODD_INK[(ord(common) + ord(odd)) % len(ODD_INK)]
+    edge = tuple(int(x * 0.55) for x in ink)
+    f = font(int(min(cw * 1.05, ch * 0.92)), "Black")
+    sw = max(2, int(f.size / 28))
     for i in range(rows):
         for j in range(cols):
             x, y = pad + (j + 0.5) * cw, pad + (i + 0.5) * ch
             is_odd = (i, j) == (r, c)
             if is_odd and revealed:
-                rad = min(cw, ch) * 0.52
+                rad = min(cw, ch) * 0.55
                 d.ellipse((x - rad, y - rad, x + rad, y + rad), fill=(46, 204, 113, 255))
-            d.text((x, y), odd if is_odd else common, font=f, anchor="mm",
-                   fill=(255, 255, 255) if is_odd and revealed else (20, 22, 40))
+            if is_odd and revealed:
+                fill, stroke = (255, 255, 255), (20, 110, 60)
+            elif is_odd and pop:  # miniature seulement : l'intrus saute aux yeux (code des leaders)
+                fill, stroke = (255, 210, 0), (150, 90, 0)
+            else:
+                fill, stroke = ink, edge
+            d.text((x, y + f.size * 0.03), odd if is_odd else common, font=f, anchor="mm", fill=fill,
+                   stroke_width=sw, stroke_fill=stroke)
     return shadowed(card) if shadow else card
 
 
-def oddgrid_img(v: dict, revealed: bool, w: int = 1700, h: int = 650, shadow: bool = False) -> Image.Image:
-    """Grille « trouve l'intrus » (thème odd100) : dessinée une fois par question puis réutilisée (cache)."""
-    return _oddgrid(v["common"], v["odd"], v["cols"], v["rows"], v["r"], v["c"], revealed, w, h, shadow)
+def oddgrid_img(v: dict, revealed: bool, w: int = 1700, h: int = 650, shadow: bool = False,
+                pop: bool = False) -> Image.Image:
+    """Grille « trouve l'intrus » (thème odd80) : dessinée une fois par question puis réutilisée (cache)."""
+    return _oddgrid(v["common"], v["odd"], v["cols"], v["rows"], v["r"], v["c"], revealed, w, h, shadow, pop)
 
 
 @lru_cache(maxsize=4)

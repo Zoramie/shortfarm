@@ -7,8 +7,10 @@ comptent pour le Programme Partenaire (4 000 h). Lancée automatiquement après 
 from __future__ import annotations
 
 import json
+import math
 import os
 import random
+import shutil
 import subprocess
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -148,11 +150,13 @@ THEMES["math100"] = {
 THEMES["odd80"] = {
     "levels": LEVELS, "qtype": "odd_char", "per_round": 20, "sec": 6.0, "level_sec": [5.0, 7.0, 9.0, 11.0],
     "facts": False,
-    "titles": ["Find the Odd One Out 🔍 | {n} Levels, Easy to Impossible",
-               "Can You Find the Odd Letter? 🔍 {n} Levels from Easy to Impossible",
-               "Find the Odd Number & Letter 🔍 | Only 1% Finish All {n} Levels"],
-    "hook": "{n} LEVELS · FIND THE ODD ONE OUT!",
-    "hero": ("FIND THE", "ODD ONE"),
+    # 17/12 : « {n} puzzles » et pas « {n} levels » (la vidéo affiche « Level 1/4 » : deux nombres de niveaux = confus)
+    "titles": ["Find the Odd One Out 🔍 | {n} Puzzles, Easy to Impossible",
+               "Can You Find the Odd Letter? 🔍 Only 1% Solve All {n}",
+               "Find the Odd Number & Letter 🔍 | 99% Fail Level 4"],
+    "hook": "{n} PUZZLES · FIND THE ODD ONE OUT!",
+    "teaser": "ONLY 1% CAN FIND IT",
+    "hero": ("FIND THE", "ODD ONE OUT"),
     "what": "find the one different letter or number hidden in the grid, from easy to impossible",
     "intro": ("Find the odd one out! {n} levels in 4 stages: Easy, Medium, Hard and Impossible. "
               "One letter or number is different in each grid: spot it before the timer runs out. "
@@ -358,7 +362,7 @@ def _thumbnail_hero(questions: list[dict], headline: list[str], out: Path) -> Pa
     if v.get("kind") == "oddgrid":  # grille « trouve l'intrus » en grand (niveau 1, sans la réponse)
         from .render169 import oddgrid_img
 
-        card = oddgrid_img(v, False, card_w, card_h)
+        card = oddgrid_img(v, False, card_w, card_h, pop=True)
     elif v.get("kind") == "word":
         text = v["text"].replace("  ", " ")
         f = fit_font(text, card_w - 80, 210 if open_q else 150, min_size=60)
@@ -510,7 +514,7 @@ def _media_duration(path: Path) -> float:
     return float(out.strip())
 
 
-def concat(parts: list[Path], video: Path, intro: Path | None = None) -> Path:
+def concat(parts: list[Path], video: Path, intro: Path | None = None, intro_lu: float = 1.0) -> Path:
     """Assemble les manches (vidéo copiée) et règle le volume du quiz à -14 LUFS + limiteur.
 
     intro : clip de la présentatrice placé en tête. Il est réencodé aux réglages des manches (taille, i/s, base de
@@ -535,13 +539,14 @@ def concat(parts: list[Path], video: Path, intro: Path | None = None) -> Path:
     quiz = video.parent / "quiz.mp4"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-c:v", "copy", *audio, str(quiz)], check=True)
     raw.unlink()
-    target = min(-12.0, (loudness(quiz) or -15.0) + 1.0)  # le limiteur laisse le quiz un peu sous -14
+    target = min(-12.0, (loudness(quiz) or -15.0) + intro_lu)  # le limiteur laisse le quiz un peu sous -14
     v = _probe_stream(parts[0], "v:0", "width,height,r_frame_rate,time_base")
     num, den = (int(x) for x in v.get("r_frame_rate", "30/1").split("/"))
     timescale = int(v.get("time_base", "1/15360").split("/")[1])
     host = video.parent / "intro.mp4"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(intro),
-                    "-vf", f"scale={v.get('width', 1920)}:{v.get('height', 1080)},fps={num}/{den},format=yuv420p",
+                    "-vf", f"scale={v.get('width', 1920)}:{v.get('height', 1080)}:out_range=tv,fps={num}/{den},format=yuv420p",
+                    "-color_range", "tv",
                     "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-video_track_timescale", str(timescale),
                     "-af", f"loudnorm=I={target:.1f}:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
                     str(host)], check=True)
@@ -550,6 +555,72 @@ def concat(parts: list[Path], video: Path, intro: Path | None = None) -> Path:
                     "-movflags", "+faststart", str(video)], check=True)
     quiz.unlink()
     return video
+
+
+def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, seconds: float = 3.6) -> Path | None:
+    """Ouverture « cold open » (17/12, règle Nils : les 10 premières secondes doivent dire pourquoi on est là).
+
+    Avant le niveau 1, on montre 3,6 s une énigme du dernier niveau, sans la réponse : « ONLY 1% CAN SOLVE THIS »
+    en haut, « IT'S IN LEVEL 4 · CAN YOU GET THERE? » en bas, tic-tac + whoosh. Le spectateur sait tout de suite ce
+    qu'il va faire et a une raison de rester jusqu'au bout (il retrouvera cette énigme au niveau 4).
+    """
+    from .render import Seg, fit_font, font, shadowed
+    from .render169 import LW, LH, LandscapeRenderer
+
+    qs = quiz["questions"]
+    if not qs:
+        return None
+    q_idx = len(qs) // 2
+    r = LandscapeRenderer(quiz, cfg, "", [], 0.0)
+    seg = Seg("question", 0.0, sec, 3.5, q_idx)
+    t_f = max(cfg["render"].get("hook_seconds", 1.8) + 0.1, sec * 0.35)
+    base = r.question_frame(seg, t_f).convert("RGBA")
+    # on retire l'en-tête (pastilles niveau/question) et le bas (minuteur, points) : place aux 2 bandeaux
+    from .render169 import bg169
+
+    bg = bg169(r.accent, t_f).convert("RGBA")
+    base.paste(bg.crop((0, 0, LW, 165)), (0, 0))
+    base.paste(bg.crop((0, 978, LW, LH)), (0, 978))
+    lvl = (quiz.get("round") or {}).get("n", 4)
+
+    def banner(text, fill, ink, size):
+        f = fit_font(text, LW - 260, size, min_size=48)
+        lay = Image.new("RGBA", (int(f.getlength(text)) + 110, size + 52), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(lay)
+        ld.rounded_rectangle((0, 0, lay.width - 1, lay.height - 1), 34, fill=fill, outline=(255, 255, 255, 255), width=5)
+        ld.text((lay.width / 2, lay.height / 2 + 2), text, font=f, fill=ink, anchor="mm")
+        return shadowed(lay, radius=12, offset=6)
+
+    top = banner(top_text, (226, 32, 40, 255), (255, 255, 255), 84)
+    bottom = banner(f"IT'S IN LEVEL {lvl} · CAN YOU GET THERE?", (255, 222, 0, 255), (20, 22, 40), 44)
+    fps = int(cfg["render"].get("fps", 30))
+    n = int(seconds * fps)
+    frames = work / "teaser_frames"
+    frames.mkdir(exist_ok=True)
+    for k in range(n):
+        t = k / fps
+        im = base.copy()
+        for lay, y, t0 in ((top, 86, 0.0), (bottom, LH - 52, 0.45)):
+            a = min(1.0, max(0.0, (t - t0) / 0.3))
+            if a <= 0:
+                continue
+            sc = (0.6 + 0.4 * a) * (1 + 0.015 * math.sin(t * 7)) if lay is top else 0.85 + 0.15 * a
+            L = lay.resize((max(1, int(lay.width * sc)), max(1, int(lay.height * sc))), Image.BICUBIC)
+            im.alpha_composite(L, (int(LW / 2 - L.width / 2), int(y - L.height / 2)))
+        im.convert("RGB").save(frames / f"{k:04d}.jpg", quality=92)
+    out = work / "teaser.mp4"
+    sfx = ROOT / "assets" / "sfx" / "transition.mp3"
+    tick = "aevalsrc='0.5*sin(2*PI*1800*t)*exp(-70*mod(t\\,0.5))':s=48000:d=%.2f" % seconds
+    a_in = ["-f", "lavfi", "-i", tick] + (["-i", str(sfx)] if sfx.exists() else [])
+    mix = ("[1:a]volume=0.6[t];[2:a]atrim=0:%.2f,apad[s];[t][s]amix=inputs=2:duration=first:normalize=0[a]" % seconds
+           if sfx.exists() else "[1:a]volume=0.6[a]")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(fps), "-i", str(frames / "%04d.jpg"), *a_in,
+                    "-filter_complex", mix, "-map", "0:v", "-map", "[a]", "-t", f"{seconds:.2f}",
+                    "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p", "-color_range", "tv",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+                    "-c:a", "aac", "-ar", "48000", "-ac", "2", str(out)], check=True)
+    shutil.rmtree(frames, ignore_errors=True)
+    return out
 
 
 def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, preview: bool = False) -> dict:
@@ -601,12 +672,21 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     # 15/12 (Nils) : la présentatrice Maya ouvre la vidéo quand un clip existe pour ce thème (test : un seul clip,
     # « sans voyelles », rien de plus à générer). Visage et voix synthétiques : déclarés à YouTube à l'envoi.
     intro_clip = host_clip(theme, "intro", rnd) if lf.get("host", True) else None
-    video = concat(parts, work / "long.mp4", intro=intro_clip)
-    if intro_clip:
+    teaser = None
+    if not intro_clip and "levels" in th and quizzes and lf.get("teaser", True):
+        try:  # 17/12 : ouverture sur une énigme du dernier niveau (pourquoi rester), voir make_teaser
+            last_sec = float((th.get("level_sec") or [th.get("sec", 5.0)])[-1])
+            teaser = make_teaser(quizzes[-1], cfg, work, last_sec, th.get("teaser", "ONLY 1% GET THIS ONE RIGHT"))
+        except Exception as e:
+            print(f"[long] ouverture ignorée : {e}")
+    video = concat(parts, work / "long.mp4", intro=intro_clip or teaser, intro_lu=1.0 if intro_clip else -1.0)
+    if intro_clip or teaser:
         d = _media_duration(work / "intro.mp4")
-        chapters = [(0.0, "Intro")] + [(s0 + d, name) for s0, name in chapters]
+        chapters = [(s0 + d, name) for s0, name in chapters]
+        # clip présentatrice = chapitre « Intro » ; ouverture de 3,6 s = rattachée au niveau 1 (chapitre >= 10 s)
+        chapters = ([(0.0, "Intro")] + chapters) if intro_clip else ([(0.0, chapters[0][1])] + chapters[1:])
         t += d
-        print(f"[long] intro présentatrice : {intro_clip.name} ({d:.1f}s)")
+        print(f"[long] ouverture : {(intro_clip or teaser).name} ({d:.1f}s)")
     week = sum(1 for v in ledger.videos() if v.get("quiz_type") == LONG_TYPE) + 1
     sec = cfg["render"]["sec_per_question"]
     title = pick_title(th, rnd, n=n_total, s=f"{sec:g}")
