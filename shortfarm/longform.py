@@ -855,15 +855,24 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
                               "general knowledge", "countries quiz", "guess the flag"]
     thumb = None
     try:
-        if th.get("hero") and quizzes:
+        if lf.get("thumbs_v2", True) and quizzes:
+            # 18/12 (Nils : « nos miniatures ne cliquent pas ») : 3 styles par longue, A envoyée, B et C pour le
+            # test A/B de Studio (docs/miniatures.md). Si aucun style ne convient, on retombe sur l'ancien.
+            from .thumbs import make_variants
+
+            try:
+                thumb = make_variants(theme, th, quizzes, n_total, work)[0]
+            except Exception as e:
+                print(f"[long] miniatures v2 ignorées : {e}")
+        if thumb is None and th.get("hero") and quizzes:
             # grille « intrus » : on montre un niveau 2 (le niveau 1 est trop évident pour donner envie de cliquer)
             lvl = th.get("thumb_level", 1 if th.get("qtype") == "odd_char" else 0)
             src = quizzes[min(lvl, len(quizzes) - 1)]
             thumb = _thumbnail_hero(src["questions"], list(th["hero"]), work / "thumb.jpg")
-        elif th.get("thumb"):
+        elif thumb is None and th.get("thumb"):
             thumb = _thumbnail_grid([c for c in codes if c], [x.format(n=n_total) for x in th["thumb"]],
                                     work / "thumb.jpg")
-        else:
+        elif thumb is None:
             thumb = _thumbnail([c for c in codes if c], n_total, work / "thumb.jpg")
     except Exception as e:
         print(f"[long] miniature ignorée : {e}")
