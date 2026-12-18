@@ -204,6 +204,12 @@ def odd_question(tier: str, rnd: random.Random) -> dict:
     return {"common": common, "odd": odd, "cols": cols, "rows": rows, "r": r, "c": c}
 
 
+def _giveaway(c: dict) -> bool:
+    """Capitale qui donne le pays (Luxembourg, Mexico City, Kuwait City, Tunis…) : question sans intérêt."""
+    a, b = c["capital"].lower().replace(" city", ""), c["name"].lower()
+    return a[:5] == b[:5] or c["cca2"] in ("DZ", "BR")
+
+
 def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lang: str) -> dict:
     tr = T(lang)
     name = lambda c: country_name(c, lang)  # noqa: E731
@@ -280,6 +286,34 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
             "voice_a": tr["a_plain"].format(ans["capital"]),
             "visual": {"kind": "flag_label", "code": ans["cca2"], "label": name(ans)},
             "options": opts, "answer": idx, "note": "",
+        }
+
+    if qtype == "flag_capital":  # 18/12 (« How Smart Are You? ») : le drapeau seul, sans le nom, il faut la capitale
+        pool = [c for c in _pool(tier, used) if c["capital"] and not _giveaway(c)]
+        ans = rnd.choice(pool)
+        wrong = [c for c in _distractors(ans, 6, tier, rnd) if c["capital"] and c["capital"] != ans["capital"]][:3]
+        opts, idx = _mc(ans["capital"], [c["capital"] for c in wrong], rnd)
+        return {
+            "type": qtype, "tier": tier, "ids": [ans["cca2"]], "answer_code": ans["cca2"],
+            "prompt": tr["q_flag_capital"], "voice_q": tr["q_flag_capital"],
+            "voice_a": tr["a_plain"].format(ans["capital"]),
+            "visual": {"kind": "flag", "code": ans["cca2"]},
+            "options": opts, "answer": idx, "note": "",
+        }
+
+    if qtype == "capital_flag":  # la capitale, puis 4 drapeaux qui se ressemblent, sans les noms
+        pool = [c for c in _pool(tier, used) if c["capital"] and not _giveaway(c)]
+        ans = rnd.choice(pool)
+        wrong = _distractors(ans, 3, tier, rnd, by="flag")
+        group = wrong + [ans]
+        rnd.shuffle(group)
+        return {
+            "type": qtype, "tier": tier, "ids": [ans["cca2"]], "answer_code": ans["cca2"],
+            "prompt": tr["q_capital_flag"].format(ans["capital"]),
+            "voice_q": tr["q_capital_flag"].format(ans["capital"]),
+            "voice_a": tr["a_country"].format(name(ans)),
+            "visual": {"kind": "grid", "codes": [c["cca2"] for c in group], "hide": True},
+            "options": [name(c) for c in group], "answer": group.index(ans), "note": "",
         }
 
     if qtype in ("missing_letters", "first_two_letters", "no_vowels"):

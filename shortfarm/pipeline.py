@@ -78,6 +78,17 @@ def render_quiz(quiz: dict, hook: str, cfg: dict, seed: int, work: Path, name: s
     segs, total = timeline(quiz, cfg, lens)
 
     mix = audio.Mixer(total)
+    if cfg["render"].get("sound") == "pro":  # 18/12 : longues sans bruitages gadgets (voir audio.pro_bed)
+        for seg, (vq, va) in zip(segs, voices):
+            mix.add(vq, seg.start + 0.15, 1.0, is_voice=True)
+            mix.add(audio.reveal_chime(), seg.start + seg.q_len, 1.0)
+            mix.add(va, seg.start + seg.q_len + 0.12, 1.0, is_voice=True)
+        mix.buf += float(cfg["render"].get("music_volume", 0.5)) * audio.pro_bed(
+            len(mix.buf) / audio.SR, seed, int(cfg["render"].get("energy", 0)))[: len(mix.buf)]
+        wav = mix.write(work / "audio.wav", total)
+        video = work / name
+        (renderer or Renderer)(quiz, cfg, hook, segs, total).render(wav, video)
+        return video, total
     if cfg["render"].get("hook_design") == "punch":
         mix.add(audio.impact(), 0.0, 1.0)
     for seg, (vq, va) in zip(segs, voices):
