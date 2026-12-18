@@ -539,7 +539,8 @@ def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lan
                   renderer: str = "landscape", tiers: list[str] | None = None, names: list[str] | None = None,
                   hooks: list[str] | None = None, label: str | None = None, avoid_recent: bool = True,
                   quizzes_out: list | None = None, secs: list[float] | None = None, facts: bool = False,
-                  sources: str | None = None, tier_labels: dict | None = None):
+                  sources: str | None = None, tier_labels: dict | None = None,
+                  reveals: list[float] | None = None):
     """Construit et rend chaque manche (en parallèle). Renvoie (fichiers, chapitres, codes pays, durée)."""
     jobs, seen = [], set()
     for i, qtype in enumerate(rounds):
@@ -568,8 +569,9 @@ def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lan
         rcfg = json.loads(json.dumps(cfg))
         rcfg["render"]["energy"] = min(3, round(3 * i / max(1, len(rounds) - 1)))  # la musique monte de niveau en niveau
         if secs:  # timer propre au niveau (15/12 : plus de temps quand la question devient dure)
-            rcfg = json.loads(json.dumps(cfg))
             rcfg["render"]["sec_per_question"] = float(secs[i])
+        if reveals:  # 18/12 : réponse plus courte au niveau Easy (rétention : on arrive plus vite au difficile)
+            rcfg["render"]["reveal_seconds"] = float(reveals[i])
         rd = work / f"r{i:02d}"
         rd.mkdir(exist_ok=True)
         jobs.append((quiz, hooks[i] if hooks else f"Round {i + 1}: {name}", rcfg, seed + i, rd, renderer))
@@ -849,15 +851,29 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     if "levels" in th:  # format « niveaux » : un seul type de question, difficulté imposée par niveau
         rounds = list(th.get("qtypes") or [th["qtype"]] * len(th["levels"]))
         sizes = [n_q] * len(rounds)
+        reveals = None
+        # 18/12 (rétention, data/retention_long.csv) : sur Guess 100 Flags, 36 % des spectateurs sont partis à 30 s,
+        # 52 % à 1 min et 66 % à 2 min, tous pendant le niveau Easy (25 drapeaux faciles x 8 s ≈ 3,5 min), alors que
+        # 90 % des vues viennent des vidéos suggérées des leaders : ces gens veulent du défi. Easy raccourci (60 %
+        # des questions, réponse 2 s), les questions retirées vont aux niveaux Hard / Impossible ; total inchangé.
+        split = lf.get("level_split", [0.6, 1.0, 1.2, 1.2])
+        if split and len(split) == len(rounds) and not questions:
+            raw = [n_q * f for f in split]
+            sizes = [max(4, round(x)) for x in raw]
+            sizes[-1] += n_q * len(rounds) - sum(sizes)
+            er = lf.get("easy_reveal", 2.0)
+            base = float(cfg["render"].get("reveal_seconds", 3.5))
+            reveals = [min(base, float(er))] + [base] * (len(rounds) - 1) if er else None
         n_total = sum(sizes)
         names = [name for name, _ in th["levels"]]
         hooks = [th["hook"].format(n=n_total)] + [f"Level {k + 1}: {nm}" for k, nm in enumerate(names)][1:]
-        print(f"[long] thème {theme} : {len(rounds)} niveaux x {n_q}")
+        print(f"[long] thème {theme} : {len(rounds)} niveaux, {sizes} questions, réponse {reveals or 'standard'}")
         parts, chapters, codes, t = render_rounds(rounds, sizes, cfg, seed, lang, work,
                                                   tiers=[tr for _, tr in th["levels"]], names=names, hooks=hooks,
                                                   label="LEVEL", avoid_recent=False, quizzes_out=quizzes,
                                                   secs=th.get("level_sec"), facts=th.get("facts", True),
-                                                  sources=th.get("sources"), tier_labels=th.get("tier_labels"))
+                                                  sources=th.get("sources"), tier_labels=th.get("tier_labels"),
+                                                  reveals=reveals)
         # chapitres lisibles et cherchables (« Level 1 – Easy Flags (1-25) »)
         chapters = [(s0, f"Level {k + 1} – {names[k]} {ROUND_NAME[rounds[k]]} ({sum(sizes[:k]) + 1}-{sum(sizes[:k + 1])})")
                     for k, (s0, _) in enumerate(chapters)]
