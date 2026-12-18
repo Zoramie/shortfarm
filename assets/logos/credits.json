@@ -145,17 +145,12 @@
  },
  "mercedes-benz": {
   "name": "Mercedes-Benz",
-  "crop": [
-   0,
-   0,
-   0.2,
-   1
-  ],
-  "file": "Mercedes-Benz Logo 2010.svg",
-  "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Logo_2010.svg",
+  "crop": null,
+  "file": "Mercedes-Benz Star 2022.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Star_2022.svg",
   "license": "Public domain",
-  "w": 280,
-  "h": 355
+  "w": 1000,
+  "h": 1000
  },
  "toyota": {
   "name": "Toyota",
@@ -172,13 +167,13 @@
    0,
    0,
    1,
-   0.72
+   0.77
   ],
   "file": "Target logo.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Target_logo.svg",
   "license": "Public domain",
   "w": 949,
-  "h": 917
+  "h": 949
  },
  "xbox": {
   "name": "Xbox",
@@ -418,13 +413,13 @@
    0,
    0,
    1,
-   0.27
+   0.3
   ],
   "file": "Pizza Hut classic logo.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Pizza_Hut_classic_logo.svg",
   "license": "Public domain",
-  "w": 1320,
-  "h": 302
+  "w": 1400,
+  "h": 335
  },
  "steam": {
   "name": "Steam",
@@ -441,13 +436,13 @@
    0,
    0,
    1,
-   0.62
+   0.69
   ],
   "file": "Atari Official 2012 Logo.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Atari_Official_2012_Logo.svg",
   "license": "Public domain",
   "w": 1273,
-  "h": 868
+  "h": 966
  },
  "ubisoft": {
   "name": "Ubisoft",
@@ -613,13 +608,13 @@
   "crop": [
    0,
    0,
-   0.2,
+   0.24,
    1
   ],
   "file": "Lexus.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Lexus.svg",
   "license": "Public domain",
-  "w": 242,
+  "w": 298,
   "h": 230
  },
  "infiniti": {
@@ -670,13 +665,13 @@
    0,
    0,
    1,
-   0.55
+   0.66
   ],
   "file": "Cadillac Logo 2021.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Cadillac_Logo_2021.svg",
   "license": "Public domain",
   "w": 1006,
-  "h": 315
+  "h": 378
  },
  "koenigsegg": {
   "name": "Koenigsegg",
@@ -719,5 +714,414 @@
   "license": "Public domain",
   "w": 420,
   "h": 254
+ },
+ "youtube": {
+  "name": "YouTube",
+  "crop": null,
+  "file": "YouTube full-color icon (2017).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:YouTube_full-color_icon_(2017).svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 701
+ },
+ "tiktok": {
+  "name": "TikTok",
+  "crop": null,
+  "file": "Ionicons logo-tiktok.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ionicons_logo-tiktok.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 1000
+ },
+ "microsoft": {
+  "name": "Microsoft",
+  "crop": [
+   0,
+   0,
+   0.21,
+   1
+  ],
+  "file": "Microsoft logo (2012).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Microsoft_logo_(2012).svg",
+  "license": "Public domain",
+  "w": 294,
+  "h": 299
+ },
+ "android": {
+  "name": "Android",
+  "crop": null,
+  "file": "Android robot head.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Android_robot_head.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 561
+ },
+ "twitch": {
+  "name": "Twitch",
+  "crop": null,
+  "file": "Twitch Glitch Logo Purple.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Twitch_Glitch_Logo_Purple.svg",
+  "license": "Public domain",
+  "w": 857,
+  "h": 1000
+ },
+ "firefox": {
+  "name": "Firefox",
+  "crop": null,
+  "file": "Firefox logo, 2019.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Firefox_logo,_2019.svg",
+  "license": "MPL 2",
+  "w": 1000,
+  "h": 1000
+ },
+ "slack": {
+  "name": "Slack",
+  "crop": null,
+  "file": "Slack icon 2019.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Slack_icon_2019.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 1000
+ },
+ "lacoste": {
+  "name": "Lacoste",
+  "crop": [
+   0.79,
+   0,
+   1,
+   1
+  ],
+  "file": "Logo Lacoste 2026.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo_Lacoste_2026.svg",
+  "license": "Public domain",
+  "w": 294,
+  "h": 249
+ },
+ "github": {
+  "name": "GitHub",
+  "crop": null,
+  "file": "Octicons-mark-github.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Octicons-mark-github.svg",
+  "license": "MIT",
+  "w": 1000,
+  "h": 1000
+ },
+ "polestar": {
+  "name": "Polestar",
+  "crop": null,
+  "file": "Polestar logo 2020.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Polestar_logo_2020.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 924
+ },
+ "smart": {
+  "name": "Smart",
+  "crop": [
+   0,
+   0,
+   1,
+   0.68
+  ],
+  "file": "Smart 2022.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Smart_2022.svg",
+  "license": "Public domain",
+  "w": 1028,
+  "h": 952
+ },
+ "asics": {
+  "name": "Asics",
+  "crop": [
+   0,
+   0,
+   0.3,
+   1
+  ],
+  "file": "Asics Logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Asics_Logo.svg",
+  "license": "Public domain",
+  "w": 395,
+  "h": 442
+ },
+ "umbro": {
+  "name": "Umbro",
+  "crop": [
+   0,
+   0,
+   1,
+   0.66
+  ],
+  "file": "Umbro 2024 logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Umbro_2024_logo.svg",
+  "license": "Public domain",
+  "w": 1378,
+  "h": 588
+ },
+ "converse": {
+  "name": "Converse",
+  "crop": [
+   0,
+   0,
+   1,
+   0.72
+  ],
+  "file": "Converse logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Converse_logo.svg",
+  "license": "Public domain",
+  "w": 794,
+  "h": 678
+ },
+ "mizuno": {
+  "name": "Mizuno",
+  "crop": [
+   0,
+   0,
+   1,
+   0.55
+  ],
+  "file": "MIZUNO logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:MIZUNO_logo.svg",
+  "license": "Public domain",
+  "w": 1352,
+  "h": 423
+ },
+ "gucci": {
+  "name": "Gucci",
+  "crop": null,
+  "file": "1960s Gucci Logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:1960s_Gucci_Logo.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 691
+ },
+ "louis-vuitton": {
+  "name": "Louis Vuitton",
+  "crop": null,
+  "file": "LV Monogram.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:LV_Monogram.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 991
+ },
+ "rolex": {
+  "name": "Rolex",
+  "crop": [
+   0,
+   0,
+   1,
+   0.45
+  ],
+  "file": "Logo da Rolex.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo_da_Rolex.png",
+  "license": "Public domain",
+  "w": 392,
+  "h": 351
+ },
+ "lufthansa": {
+  "name": "Lufthansa",
+  "crop": null,
+  "file": "Lufthansa Logo 2018 crane.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lufthansa_Logo_2018_crane.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 1000
+ },
+ "olympics": {
+  "name": "Olympics",
+  "crop": null,
+  "file": "Olympic rings without rims.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Olympic_rings_without_rims.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 462
+ },
+ "red-cross": {
+  "name": "Red Cross",
+  "crop": [
+   0,
+   0,
+   0.33,
+   1
+  ],
+  "file": "Red Cross, Red Crescent, Red Crystal logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_Cross,_Red_Crescent,_Red_Crystal_logo.svg",
+  "license": "Public domain",
+  "w": 436,
+  "h": 441
+ },
+ "wikipedia": {
+  "name": "Wikipedia",
+  "crop": null,
+  "file": "Wikipedia-logo-v2.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wikipedia-logo-v2.svg",
+  "license": "CC BY-SA 3.0",
+  "w": 1000,
+  "h": 913
+ },
+ "pok-mon": {
+  "name": "Pokémon",
+  "crop": null,
+  "file": "Poké Ball icon.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pok%C3%A9_Ball_icon.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 998
+ },
+ "walmart": {
+  "name": "Walmart",
+  "crop": null,
+  "file": "Walmart spark (2025).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Walmart_spark_(2025).svg",
+  "license": "Public domain",
+  "w": 887,
+  "h": 1000
+ },
+ "amd": {
+  "name": "AMD",
+  "crop": [
+   0.8,
+   0,
+   1,
+   1
+  ],
+  "file": "AMD Logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:AMD_Logo.svg",
+  "license": "Public domain",
+  "w": 280,
+  "h": 334
+ },
+ "nvidia": {
+  "name": "Nvidia",
+  "crop": [
+   0,
+   0,
+   0.28,
+   1
+  ],
+  "file": "NVIDIA logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg",
+  "license": "Apache License 2.0",
+  "w": 389,
+  "h": 257
+ },
+ "xiaomi": {
+  "name": "Xiaomi",
+  "crop": null,
+  "file": "Xiaomi logo (2021-).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Xiaomi_logo_(2021-).svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 1000
+ },
+ "hp": {
+  "name": "HP",
+  "crop": null,
+  "file": "HP logo 2012.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:HP_logo_2012.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 1000
+ },
+ "philips": {
+  "name": "Philips",
+  "crop": [
+   0,
+   0.2,
+   1,
+   1
+  ],
+  "file": "Philips shield (2013).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Philips_shield_(2013).svg",
+  "license": "Public domain",
+  "w": 1099,
+  "h": 1120
+ },
+ "adobe": {
+  "name": "Adobe",
+  "crop": [
+   0,
+   0,
+   0.3,
+   1
+  ],
+  "file": "Adobe Corporate logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Adobe_Corporate_logo.svg",
+  "license": "Public domain",
+  "w": 420,
+  "h": 369
+ },
+ "cisco": {
+  "name": "Cisco",
+  "crop": [
+   0,
+   0,
+   1,
+   0.55
+  ],
+  "file": "Cisco logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cisco_logo.svg",
+  "license": "Public domain",
+  "w": 1400,
+  "h": 387
+ },
+ "openai": {
+  "name": "OpenAI",
+  "crop": [
+   0,
+   0,
+   0.28,
+   1
+  ],
+  "file": "OpenAI Blossom and wordmark combination 2025.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:OpenAI_Blossom_and_wordmark_combination_2025.svg",
+  "license": "Public domain",
+  "w": 385,
+  "h": 380
+ },
+ "tripadvisor": {
+  "name": "Tripadvisor",
+  "crop": null,
+  "file": "Tripadvisor-logo-circle-owl-icon-black-green.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tripadvisor-logo-circle-owl-icon-black-green.svg",
+  "license": "CC0",
+  "w": 1000,
+  "h": 1000
+ },
+ "arby-s": {
+  "name": "Arby's",
+  "crop": [
+   0,
+   0,
+   1,
+   0.36
+  ],
+  "file": "Arby's logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Arby%27s_logo.svg",
+  "license": "Public domain",
+  "w": 609,
+  "h": 432
+ },
+ "dairy-queen": {
+  "name": "Dairy Queen",
+  "crop": null,
+  "file": "Dairy Queen logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dairy_Queen_logo.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 652
+ },
+ "baskin-robbins": {
+  "name": "Baskin-Robbins",
+  "crop": [
+   0,
+   0,
+   1,
+   0.78
+  ],
+  "file": "Baskin-Robbins logo 2022.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Baskin-Robbins_logo_2022.svg",
+  "license": "Public domain",
+  "w": 1351,
+  "h": 616
  }
 }

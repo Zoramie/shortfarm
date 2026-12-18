@@ -1366,7 +1366,17 @@
   "arby-s": "1964",
   "dairy-queen": "1940",
   "baskin-robbins": "1945",
-  "krispy-kreme": "1937"
+  "krispy-kreme": "1937",
+  "youtube": "2005",
+  "tiktok": "2016",
+  "microsoft": "1975",
+  "android": "2008",
+  "pok-mon": "",
+  "waze": "2010",
+  "nestl": "1866",
+  "nutella": "1964",
+  "chick-fil-a": "1946",
+  "tim-hortons": "1964"
  },
  "twitch": [
   {
@@ -4359,6 +4369,79 @@
    "license": "CC BY-SA 4.0",
    "w": 600,
    "h": 208
+  }
+ ],
+ "waze": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Waze logo.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Waze_logo.png",
+   "license": "Public domain",
+   "w": 389,
+   "h": 107
+  },
+  {
+   "i": 1,
+   "crop": null,
+   "file": "Waze logo.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Waze_logo.jpg",
+   "license": "CC BY-SA 3.0",
+   "w": 600,
+   "h": 194
+  },
+  {
+   "i": 2,
+   "crop": null,
+   "file": "Waze logo 2022.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Waze_logo_2022.png",
+   "license": "Public domain",
+   "w": 600,
+   "h": 173
+  }
+ ],
+ "nestl": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Nestlé textlogo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Nestl%C3%A9_textlogo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 165
+  }
+ ],
+ "nutella": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Logo Nutella.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_Nutella.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 176
+  }
+ ],
+ "chick-fil-a": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Chick-fil-A Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chick-fil-A_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 272
+  }
+ ],
+ "tim-hortons": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Tim Hortons Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tim_Hortons_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 115
   }
  ]
 }
