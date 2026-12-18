@@ -1,0 +1,1142 @@
+[
+{
+"name": "Lion",
+"wiki": "Lion",
+"tier": "easy",
+"group": "bigcat",
+"cls": "Mammal",
+"region": "Africa"
+},
+{
+"name": "Tiger",
+"wiki": "Tiger",
+"tier": "easy",
+"group": "bigcat",
+"cls": "Mammal",
+"region": "Asia"
+},
+{
+"name": "Elephant",
+"wiki": "African bush elephant",
+"tier": "easy",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Africa"
+},
+{
+"name": "Giraffe",
+"wiki": "Giraffe",
+"tier": "easy",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Africa"
+},
+{
+"name": "Zebra",
+"wiki": "Plains zebra",
+"tier": "easy",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Africa"
+},
+{
+"name": "Giant Panda",
+"wiki": "Giant panda",
+"tier": "easy",
+"group": "bear",
+"cls": "Mammal",
+"region": "China"
+},
+{
+"name": "Kangaroo",
+"wiki": "Red kangaroo",
+"tier": "easy",
+"group": "marsupial",
+"cls": "Mammal",
+"region": "Australia"
+},
+{
+"name": "Koala",
+"wiki": "Koala",
+"tier": "easy",
+"group": "marsupial",
+"cls": "Mammal",
+"region": "Australia"
+},
+{
+"name": "Polar Bear",
+"wiki": "Polar bear",
+"tier": "easy",
+"group": "bear",
+"cls": "Mammal",
+"region": "Arctic"
+},
+{
+"name": "Brown Bear",
+"wiki": "Brown bear",
+"tier": "easy",
+"group": "bear",
+"cls": "Mammal",
+"region": "Northern Hemisphere"
+},
+{
+"name": "Camel",
+"wiki": "Dromedary",
+"tier": "easy",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Middle East & Africa"
+},
+{
+"name": "Horse",
+"wiki": "Horse",
+"tier": "easy",
+"group": "farm",
+"cls": "Mammal",
+"region": "Worldwide"
+},
+{
+"name": "Cow",
+"wiki": "Cattle",
+"tier": "easy",
+"group": "farm",
+"cls": "Mammal",
+"region": "Worldwide"
+},
+{
+"name": "Pig",
+"wiki": "Domestic pig",
+"tier": "easy",
+"group": "farm",
+"cls": "Mammal",
+"region": "Worldwide"
+},
+{
+"name": "Sheep",
+"wiki": "Sheep",
+"tier": "easy",
+"group": "farm",
+"cls": "Mammal",
+"region": "Worldwide"
+},
+{
+"name": "Goat",
+"wiki": "Goat",
+"tier": "easy",
+"group": "farm",
+"cls": "Mammal",
+"region": "Worldwide"
+},
+{
+"name": "Rabbit",
+"wiki": "European rabbit",
+"tier": "easy",
+"group": "rodent",
+"cls": "Mammal",
+"region": "Europe"
+},
+{
+"name": "Owl",
+"wiki": "Barn owl",
+"tier": "easy",
+"group": "bird",
+"cls": "Bird",
+"region": "Worldwide"
+},
+{
+"name": "Flamingo",
+"wiki": "American flamingo",
+"tier": "easy",
+"group": "bird",
+"cls": "Bird",
+"region": "Americas"
+},
+{
+"name": "Penguin",
+"wiki": "Emperor penguin",
+"tier": "easy",
+"group": "bird",
+"cls": "Bird",
+"region": "Antarctica"
+},
+{
+"name": "Dolphin",
+"wiki": "Common bottlenose dolphin",
+"tier": "easy",
+"group": "sea",
+"cls": "Mammal",
+"region": "Oceans"
+},
+{
+"name": "Shark",
+"wiki": "Great white shark",
+"tier": "easy",
+"group": "sea",
+"cls": "Fish",
+"region": "Oceans"
+},
+{
+"name": "Crocodile",
+"wiki": "Nile crocodile",
+"tier": "easy",
+"group": "reptile",
+"cls": "Reptile",
+"region": "Africa"
+},
+{
+"name": "Hippo",
+"wiki": "Hippopotamus",
+"tier": "easy",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Africa"
+},
+{
+"name": "Rhino",
+"wiki": "White rhinoceros",
+"tier": "easy",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Africa"
+},
+{
+"name": "Gorilla",
+"wiki": "Western gorilla",
+"tier": "easy",
+"group": "primate",
+"cls": "Mammal",
+"region": "Africa"
+},
+{
+"name": "Squirrel",
+"wiki": "Red squirrel",
+"tier": "easy",
+"group": "rodent",
+"cls": "Mammal",
+"region": "Europe & Asia"
+},
+{
+"name": "Fox",
+"wiki": "Red fox",
+"tier": "easy",
+"group": "canid",
+"cls": "Mammal",
+"region": "Northern Hemisphere"
+},
+{
+"name": "Wolf",
+"wiki": "Wolf",
+"tier": "easy",
+"group": "canid",
+"cls": "Mammal",
+"region": "Northern Hemisphere"
+},
+{
+"name": "Deer",
+"wiki": "Red deer",
+"tier": "easy",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Europe"
+},
+{
+"name": "Parrot",
+"wiki": "Scarlet macaw",
+"tier": "easy",
+"group": "bird",
+"cls": "Bird",
+"region": "South America"
+},
+{
+"name": "Peacock",
+"wiki": "Indian peafowl",
+"tier": "easy",
+"group": "bird",
+"cls": "Bird",
+"region": "India"
+},
+{
+"name": "Sea Turtle",
+"wiki": "Green sea turtle",
+"tier": "easy",
+"group": "reptile",
+"cls": "Reptile",
+"region": "Oceans"
+},
+{
+"name": "Frog",
+"wiki": "Common frog",
+"tier": "easy",
+"group": "amphibian",
+"cls": "Amphibian",
+"region": "Europe"
+},
+{
+"name": "Butterfly",
+"wiki": "Monarch butterfly",
+"tier": "easy",
+"group": "insect",
+"cls": "Insect",
+"region": "North America"
+},
+{
+"name": "Honey Bee",
+"wiki": "Western honey bee",
+"tier": "easy",
+"group": "insect",
+"cls": "Insect",
+"region": "Worldwide"
+},
+{
+"name": "Duck",
+"wiki": "Mallard",
+"tier": "easy",
+"group": "bird",
+"cls": "Bird",
+"region": "Northern Hemisphere"
+},
+{
+"name": "Cheetah",
+"wiki": "Cheetah",
+"tier": "medium",
+"group": "bigcat",
+"cls": "Mammal",
+"region": "Africa"
+},
+{
+"name": "Leopard",
+"wiki": "Leopard",
+"tier": "medium",
+"group": "bigcat",
+"cls": "Mammal",
+"region": "Africa & Asia"
+},
+{
+"name": "Jaguar",
+"wiki": "Jaguar",
+"tier": "medium",
+"group": "bigcat",
+"cls": "Mammal",
+"region": "Americas"
+},
+{
+"name": "Hyena",
+"wiki": "Spotted hyena",
+"tier": "medium",
+"group": "canid",
+"cls": "Mammal",
+"region": "Africa"
+},
+{
+"name": "Meerkat",
+"wiki": "Meerkat",
+"tier": "medium",
+"group": "small",
+"cls": "Mammal",
+"region": "Southern Africa"
+},
+{
+"name": "Sloth",
+"wiki": "Brown-throated sloth",
+"tier": "medium",
+"group": "small",
+"cls": "Mammal",
+"region": "South America"
+},
+{
+"name": "Hedgehog",
+"wiki": "European hedgehog",
+"tier": "medium",
+"group": "small",
+"cls": "Mammal",
+"region": "Europe"
+},
+{
+"name": "Raccoon",
+"wiki": "Raccoon",
+"tier": "medium",
+"group": "small",
+"cls": "Mammal",
+"region": "North America"
+},
+{
+"name": "Skunk",
+"wiki": "Striped skunk",
+"tier": "medium",
+"group": "small",
+"cls": "Mammal",
+"region": "North America"
+},
+{
+"name": "Beaver",
+"wiki": "North American beaver",
+"tier": "medium",
+"group": "rodent",
+"cls": "Mammal",
+"region": "North America"
+},
+{
+"name": "Sea Otter",
+"wiki": "Sea otter",
+"tier": "medium",
+"group": "sea",
+"cls": "Mammal",
+"region": "North Pacific"
+},
+{
+"name": "Walrus",
+"wiki": "Walrus",
+"tier": "medium",
+"group": "sea",
+"cls": "Mammal",
+"region": "Arctic"
+},
+{
+"name": "Seal",
+"wiki": "Harbor seal",
+"tier": "medium",
+"group": "sea",
+"cls": "Mammal",
+"region": "Northern oceans"
+},
+{
+"name": "Orca",
+"wiki": "Orca",
+"tier": "medium",
+"group": "sea",
+"cls": "Mammal",
+"region": "Oceans"
+},
+{
+"name": "Moose",
+"wiki": "Moose",
+"tier": "medium",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Northern Hemisphere"
+},
+{
+"name": "Bison",
+"wiki": "American bison",
+"tier": "medium",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "North America"
+},
+{
+"name": "Ostrich",
+"wiki": "Common ostrich",
+"tier": "medium",
+"group": "bird",
+"cls": "Bird",
+"region": "Africa"
+},
+{
+"name": "Toucan",
+"wiki": "Toco toucan",
+"tier": "medium",
+"group": "bird",
+"cls": "Bird",
+"region": "South America"
+},
+{
+"name": "Pelican",
+"wiki": "Brown pelican",
+"tier": "medium",
+"group": "bird",
+"cls": "Bird",
+"region": "Americas"
+},
+{
+"name": "Bald Eagle",
+"wiki": "Bald eagle",
+"tier": "medium",
+"group": "bird",
+"cls": "Bird",
+"region": "North America"
+},
+{
+"name": "Chameleon",
+"wiki": "Panther chameleon",
+"tier": "medium",
+"group": "reptile",
+"cls": "Reptile",
+"region": "Madagascar"
+},
+{
+"name": "Iguana",
+"wiki": "Green iguana",
+"tier": "medium",
+"group": "reptile",
+"cls": "Reptile",
+"region": "Americas",
+"skip": true
+},
+{
+"name": "Octopus",
+"wiki": "Common octopus",
+"tier": "medium",
+"group": "sea",
+"cls": "Mollusc",
+"region": "Oceans"
+},
+{
+"name": "Seahorse",
+"wiki": "Seahorse",
+"tier": "medium",
+"group": "sea",
+"cls": "Fish",
+"region": "Oceans"
+},
+{
+"name": "Red Panda",
+"wiki": "Red panda",
+"tier": "hard",
+"group": "small",
+"cls": "Mammal",
+"region": "Himalayas"
+},
+{
+"name": "Lemur",
+"wiki": "Ring-tailed lemur",
+"tier": "medium",
+"group": "primate",
+"cls": "Mammal",
+"region": "Madagascar"
+},
+{
+"name": "Orangutan",
+"wiki": "Bornean orangutan",
+"tier": "medium",
+"group": "primate",
+"cls": "Mammal",
+"region": "Borneo"
+},
+{
+"name": "Chimpanzee",
+"wiki": "Chimpanzee",
+"tier": "medium",
+"group": "primate",
+"cls": "Mammal",
+"region": "Africa"
+},
+{
+"name": "Armadillo",
+"wiki": "Nine-banded armadillo",
+"tier": "hard",
+"group": "small",
+"cls": "Mammal",
+"region": "Americas"
+},
+{
+"name": "Porcupine",
+"wiki": "North American porcupine",
+"tier": "hard",
+"group": "rodent",
+"cls": "Mammal",
+"region": "North America"
+},
+{
+"name": "Alpaca",
+"wiki": "Alpaca",
+"tier": "medium",
+"group": "farm",
+"cls": "Mammal",
+"region": "South America"
+},
+{
+"name": "Llama",
+"wiki": "Llama",
+"tier": "medium",
+"group": "farm",
+"cls": "Mammal",
+"region": "South America"
+},
+{
+"name": "Hummingbird",
+"wiki": "Ruby-throated hummingbird",
+"tier": "hard",
+"group": "bird",
+"cls": "Bird",
+"region": "North America"
+},
+{
+"name": "Platypus",
+"wiki": "Platypus",
+"tier": "hard",
+"group": "marsupial",
+"cls": "Mammal",
+"region": "Australia"
+},
+{
+"name": "Swan",
+"wiki": "Mute swan",
+"tier": "medium",
+"group": "bird",
+"cls": "Bird",
+"region": "Europe & Asia"
+},
+{
+"name": "Okapi",
+"wiki": "Okapi",
+"tier": "hard",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Central Africa"
+},
+{
+"name": "Tapir",
+"wiki": "Malayan tapir",
+"tier": "hard",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Southeast Asia"
+},
+{
+"name": "Capybara",
+"wiki": "Capybara",
+"tier": "hard",
+"group": "rodent",
+"cls": "Mammal",
+"region": "South America"
+},
+{
+"name": "Pangolin",
+"wiki": "Ground pangolin",
+"tier": "hard",
+"group": "small",
+"cls": "Mammal",
+"region": "Africa"
+},
+{
+"name": "Anteater",
+"wiki": "Giant anteater",
+"tier": "hard",
+"group": "small",
+"cls": "Mammal",
+"region": "South America"
+},
+{
+"name": "Wombat",
+"wiki": "Common wombat",
+"tier": "hard",
+"group": "marsupial",
+"cls": "Mammal",
+"region": "Australia"
+},
+{
+"name": "Tasmanian Devil",
+"wiki": "Tasmanian devil",
+"tier": "hard",
+"group": "marsupial",
+"cls": "Mammal",
+"region": "Tasmania"
+},
+{
+"name": "Quokka",
+"wiki": "Quokka",
+"tier": "hard",
+"group": "marsupial",
+"cls": "Mammal",
+"region": "Australia"
+},
+{
+"name": "Narwhal",
+"wiki": "Narwhal",
+"tier": "hard",
+"group": "sea",
+"cls": "Mammal",
+"region": "Arctic",
+"skip": true
+},
+{
+"name": "Manatee",
+"wiki": "West Indian manatee",
+"tier": "hard",
+"group": "sea",
+"cls": "Mammal",
+"region": "Caribbean"
+},
+{
+"name": "Komodo Dragon",
+"wiki": "Komodo dragon",
+"tier": "hard",
+"group": "reptile",
+"cls": "Reptile",
+"region": "Indonesia"
+},
+{
+"name": "Axolotl",
+"wiki": "Axolotl",
+"tier": "hard",
+"group": "amphibian",
+"cls": "Amphibian",
+"region": "Mexico"
+},
+{
+"name": "Gila Monster",
+"wiki": "Gila monster",
+"tier": "impossible",
+"group": "reptile",
+"cls": "Reptile",
+"region": "North America"
+},
+{
+"name": "Snow Leopard",
+"wiki": "Snow leopard",
+"tier": "hard",
+"group": "bigcat",
+"cls": "Mammal",
+"region": "Central Asia"
+},
+{
+"name": "Caracal",
+"wiki": "Caracal",
+"tier": "hard",
+"group": "bigcat",
+"cls": "Mammal",
+"region": "Africa & Asia"
+},
+{
+"name": "Serval",
+"wiki": "Serval",
+"tier": "hard",
+"group": "bigcat",
+"cls": "Mammal",
+"region": "Africa"
+},
+{
+"name": "Fennec Fox",
+"wiki": "Fennec fox",
+"tier": "hard",
+"group": "canid",
+"cls": "Mammal",
+"region": "Sahara"
+},
+{
+"name": "Arctic Fox",
+"wiki": "Arctic fox",
+"tier": "hard",
+"group": "canid",
+"cls": "Mammal",
+"region": "Arctic"
+},
+{
+"name": "Wolverine",
+"wiki": "Wolverine",
+"tier": "impossible",
+"group": "small",
+"cls": "Mammal",
+"region": "Northern Hemisphere"
+},
+{
+"name": "Honey Badger",
+"wiki": "Honey badger",
+"tier": "hard",
+"group": "small",
+"cls": "Mammal",
+"region": "Africa & Asia"
+},
+{
+"name": "Mandrill",
+"wiki": "Mandrill",
+"tier": "hard",
+"group": "primate",
+"cls": "Mammal",
+"region": "Central Africa"
+},
+{
+"name": "Proboscis Monkey",
+"wiki": "Proboscis monkey",
+"tier": "hard",
+"group": "primate",
+"cls": "Mammal",
+"region": "Borneo"
+},
+{
+"name": "Kiwi",
+"wiki": "North Island brown kiwi",
+"tier": "hard",
+"group": "bird",
+"cls": "Bird",
+"region": "New Zealand"
+},
+{
+"name": "Cassowary",
+"wiki": "Southern cassowary",
+"tier": "hard",
+"group": "bird",
+"cls": "Bird",
+"region": "Australia & New Guinea"
+},
+{
+"name": "Shoebill",
+"wiki": "Shoebill",
+"tier": "hard",
+"group": "bird",
+"cls": "Bird",
+"region": "Africa"
+},
+{
+"name": "Puffin",
+"wiki": "Atlantic puffin",
+"tier": "hard",
+"group": "bird",
+"cls": "Bird",
+"region": "North Atlantic"
+},
+{
+"name": "Secretary Bird",
+"wiki": "Secretarybird",
+"tier": "impossible",
+"group": "bird",
+"cls": "Bird",
+"region": "Africa"
+},
+{
+"name": "Blue-footed Booby",
+"wiki": "Blue-footed booby",
+"tier": "hard",
+"group": "bird",
+"cls": "Bird",
+"region": "Galápagos"
+},
+{
+"name": "Manta Ray",
+"wiki": "Giant oceanic manta ray",
+"tier": "hard",
+"group": "sea",
+"cls": "Fish",
+"region": "Oceans"
+},
+{
+"name": "Hammerhead Shark",
+"wiki": "Great hammerhead",
+"tier": "hard",
+"group": "sea",
+"cls": "Fish",
+"region": "Oceans"
+},
+{
+"name": "Pufferfish",
+"wiki": "Tetraodontidae",
+"tier": "hard",
+"group": "sea",
+"cls": "Fish",
+"region": "Oceans"
+},
+{
+"name": "Clownfish",
+"wiki": "Ocellaris clownfish",
+"tier": "hard",
+"group": "sea",
+"cls": "Fish",
+"region": "Indo-Pacific"
+},
+{
+"name": "Mantis Shrimp",
+"wiki": "Peacock mantis shrimp",
+"tier": "impossible",
+"group": "sea",
+"cls": "Crustacean",
+"region": "Indo-Pacific"
+},
+{
+"name": "Warthog",
+"wiki": "Common warthog",
+"tier": "hard",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Africa"
+},
+{
+"name": "Gibbon",
+"wiki": "Lar gibbon",
+"tier": "hard",
+"group": "primate",
+"cls": "Mammal",
+"region": "Southeast Asia"
+},
+{
+"name": "Aye-aye",
+"wiki": "Aye-aye",
+"tier": "impossible",
+"group": "primate",
+"cls": "Mammal",
+"region": "Madagascar"
+},
+{
+"name": "Saiga",
+"wiki": "Saiga antelope",
+"tier": "impossible",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Central Asia"
+},
+{
+"name": "Fossa",
+"wiki": "Fossa (animal)",
+"tier": "impossible",
+"group": "small",
+"cls": "Mammal",
+"region": "Madagascar"
+},
+{
+"name": "Markhor",
+"wiki": "Markhor",
+"tier": "impossible",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Central Asia"
+},
+{
+"name": "Dik-dik",
+"wiki": "Kirk's dik-dik",
+"tier": "impossible",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "East Africa"
+},
+{
+"name": "Gerenuk",
+"wiki": "Gerenuk",
+"tier": "impossible",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "East Africa"
+},
+{
+"name": "Babirusa",
+"wiki": "North Sulawesi babirusa",
+"tier": "impossible",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Indonesia"
+},
+{
+"name": "Tarsier",
+"wiki": "Philippine tarsier",
+"tier": "impossible",
+"group": "primate",
+"cls": "Mammal",
+"region": "Philippines"
+},
+{
+"name": "Slow Loris",
+"wiki": "Sunda slow loris",
+"tier": "impossible",
+"group": "primate",
+"cls": "Mammal",
+"region": "Southeast Asia"
+},
+{
+"name": "Binturong",
+"wiki": "Binturong",
+"tier": "impossible",
+"group": "small",
+"cls": "Mammal",
+"region": "Southeast Asia"
+},
+{
+"name": "Kinkajou",
+"wiki": "Kinkajou",
+"tier": "impossible",
+"group": "small",
+"cls": "Mammal",
+"region": "Central & South America"
+},
+{
+"name": "Coati",
+"wiki": "South American coati",
+"tier": "impossible",
+"group": "small",
+"cls": "Mammal",
+"region": "South America"
+},
+{
+"name": "Numbat",
+"wiki": "Numbat",
+"tier": "impossible",
+"group": "marsupial",
+"cls": "Mammal",
+"region": "Australia"
+},
+{
+"name": "Echidna",
+"wiki": "Short-beaked echidna",
+"tier": "impossible",
+"group": "marsupial",
+"cls": "Mammal",
+"region": "Australia"
+},
+{
+"name": "Sugar Glider",
+"wiki": "Sugar glider",
+"tier": "impossible",
+"group": "marsupial",
+"cls": "Mammal",
+"region": "Australia"
+},
+{
+"name": "Takin",
+"wiki": "Takin",
+"tier": "impossible",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Himalayas",
+"skip": true
+},
+{
+"name": "Bongo",
+"wiki": "Bongo (antelope)",
+"tier": "impossible",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Central Africa"
+},
+{
+"name": "Pronghorn",
+"wiki": "Pronghorn",
+"tier": "impossible",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "North America"
+},
+{
+"name": "Frilled Lizard",
+"wiki": "Frill-necked lizard",
+"tier": "impossible",
+"group": "reptile",
+"cls": "Reptile",
+"region": "Australia"
+},
+{
+"name": "Thorny Devil",
+"wiki": "Thorny devil",
+"tier": "impossible",
+"group": "reptile",
+"cls": "Reptile",
+"region": "Australia"
+},
+{
+"name": "Hoatzin",
+"wiki": "Hoatzin",
+"tier": "impossible",
+"group": "bird",
+"cls": "Bird",
+"region": "South America"
+},
+{
+"name": "Kakapo",
+"wiki": "Kākāpō",
+"tier": "impossible",
+"group": "bird",
+"cls": "Bird",
+"region": "New Zealand"
+},
+{
+"name": "Quetzal",
+"wiki": "Resplendent quetzal",
+"tier": "impossible",
+"group": "bird",
+"cls": "Bird",
+"region": "Central America",
+"skip": true
+},
+{
+"name": "Lyrebird",
+"wiki": "Superb lyrebird",
+"tier": "impossible",
+"group": "bird",
+"cls": "Bird",
+"region": "Australia"
+},
+{
+"name": "Maned Wolf",
+"wiki": "Maned wolf",
+"tier": "impossible",
+"group": "canid",
+"cls": "Mammal",
+"region": "South America"
+},
+{
+"name": "Tufted Deer",
+"wiki": "Tufted deer",
+"tier": "impossible",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "China"
+},
+{
+"name": "Gharial",
+"wiki": "Gharial",
+"tier": "impossible",
+"group": "reptile",
+"cls": "Reptile",
+"region": "India"
+},
+{
+"name": "Matamata",
+"wiki": "Mata mata",
+"tier": "impossible",
+"group": "reptile",
+"cls": "Reptile",
+"region": "South America"
+},
+{
+"name": "Leafy Seadragon",
+"wiki": "Leafy seadragon",
+"tier": "impossible",
+"group": "sea",
+"cls": "Fish",
+"region": "Australia"
+},
+{
+"name": "Olm",
+"wiki": "Olm",
+"tier": "impossible",
+"group": "amphibian",
+"cls": "Amphibian",
+"region": "Balkans"
+},
+{
+"name": "Colugo",
+"wiki": "Sunda flying lemur",
+"tier": "impossible",
+"group": "small",
+"cls": "Mammal",
+"region": "Southeast Asia"
+},
+{
+"name": "Solenodon",
+"wiki": "Hispaniolan solenodon",
+"tier": "impossible",
+"group": "small",
+"cls": "Mammal",
+"region": "Hispaniola"
+},
+{
+"name": "Bush Dog",
+"wiki": "Bush dog",
+"tier": "impossible",
+"group": "canid",
+"cls": "Mammal",
+"region": "South America"
+},
+{
+"name": "Quoll",
+"wiki": "Spotted-tailed quoll",
+"tier": "impossible",
+"group": "marsupial",
+"cls": "Mammal",
+"region": "Australia"
+},
+{
+"name": "Potoo",
+"wiki": "Great potoo",
+"tier": "impossible",
+"group": "bird",
+"cls": "Bird",
+"region": "South America"
+}
+]

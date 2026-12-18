@@ -63,6 +63,32 @@ def oddgrid_img(v: dict, revealed: bool, w: int = 1700, h: int = 650, shadow: bo
     return _oddgrid(v["common"], v["odd"], v["cols"], v["rows"], v["r"], v["c"], revealed, w, h, shadow, pop)
 
 
+@lru_cache(maxsize=8)
+def photo_card(name: str, w: int, h: int, radius: int = 30, border: int = 8, shadow: bool = True) -> Image.Image:
+    """Photo recadrée (cover) en carte arrondie à bord blanc et ombre portée."""
+    from .config import ROOT
+
+    im = Image.open(ROOT / "assets" / "animals" / f"{name}.jpg").convert("RGB")
+    iw, ih = w - 2 * border, h - 2 * border
+    k = max(iw / im.width, ih / im.height)
+    cov = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    x0, y0 = (cov.width - iw) // 2, max(0, int((cov.height - ih) * 0.3))  # un peu vers le haut : la tête reste
+    cov = cov.crop((x0, y0, x0 + iw, y0 + ih))
+    if im.width / im.height < 1.2:  # photo en hauteur (girafe, pingouin) : entière, sur la même photo floutée
+        bg = cov.resize((iw // 8, ih // 8)).filter(ImageFilter.GaussianBlur(4)).resize((iw, ih), Image.BICUBIC)
+        k = ih / im.height
+        fit = im.resize((round(im.width * k), ih), Image.LANCZOS)
+        bg.paste(fit, ((iw - fit.width) // 2, 0))
+        cov = bg
+    im = cov
+    card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(card).rounded_rectangle((0, 0, w - 1, h - 1), radius, fill=(255, 255, 255, 255))
+    m = Image.new("L", (iw, ih), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, iw - 1, ih - 1), radius - border, fill=255)
+    card.paste(im, (border, border), m)
+    return shadowed(card, radius=14, offset=8) if shadow else card
+
+
 @lru_cache(maxsize=4)
 def background169(accent: tuple) -> Image.Image:
     bh = 1400
@@ -257,6 +283,11 @@ class LandscapeRenderer(Renderer):
                 img = flag_img(v["code"], 820, 520)
                 sc = 1 + 0.05 * math.sin(min(1, revealed / 0.3) * math.pi)
             paste_center(canvas, img, LX, cy, sc)
+        elif v["kind"] == "photo":  # 18/12 : vraie photo (animaux), crédit de l'auteur sous l'image
+            sc = pop if revealed is None else 1 + 0.04 * math.sin(min(1, revealed / 0.3) * math.pi)
+            paste_center(canvas, photo_card(v["file"], 860, 580), LX, cy - 10, sc)
+            text_center(ImageDraw.Draw(canvas), (LX, cy + 318), v.get("credit", ""), font(22, "SemiBold"),
+                        fill=(235, 235, 240), stroke=3)
         elif v["kind"] == "shape":
             img = shape_img(v["code"], 800, 560, GREEN if revealed is not None else self.accent)
             paste_center(canvas, img, LX, cy, pop)
