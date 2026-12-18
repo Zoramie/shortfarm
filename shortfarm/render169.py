@@ -87,7 +87,30 @@ def background169(accent: tuple) -> Image.Image:
     return bg
 
 
-def bg169(accent: tuple, t: float) -> Image.Image:
+@lru_cache(maxsize=2)
+def decor169(name: str, dim: float) -> Image.Image:
+    """Décor photo du thème (18/12, Nils : salle de géo, bureau de prof de maths…), 10 % plus grand que l'image
+    pour pouvoir glisser lentement. Bords assombris (vignette) pour que les cartes et textes restent lisibles."""
+    from .config import ROOT
+
+    im = Image.open(ROOT / "assets" / "decor" / name).convert("RGB")
+    W, H = int(LW * 1.1), int(LH * 1.1)
+    im = im.resize((W, H), Image.LANCZOS) if im.size != (W, H) else im
+    mask = Image.new("L", (W // 8, H // 8), 0)
+    md = ImageDraw.Draw(mask)
+    md.ellipse((-W // 40, -H // 40, W // 8 + W // 40, H // 8 + H // 40), fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(W // 60)).resize((W, H), Image.BICUBIC)
+    dark = Image.new("RGB", (W, H), (0, 0, 0))
+    vign = Image.composite(im, Image.blend(im, dark, 0.55), mask)
+    return Image.blend(vign, dark, 1 - dim).convert("RGBA")
+
+
+def bg169(accent: tuple, t: float, decor: dict | None = None) -> Image.Image:
+    if decor:  # image animée : la caméra glisse lentement sur le décor (~3 px/s), sans redimensionner
+        bg = decor169(decor["file"], float(decor.get("dim", 1.0)))
+        ox = int((math.sin(t * 0.045) * 0.5 + 0.5) * (bg.width - LW))
+        oy = int((math.cos(t * 0.033) * 0.5 + 0.5) * (bg.height - LH))
+        return bg.crop((ox, oy, ox + LW, oy + LH)).copy()
     bg = background169(accent)
     off = int((math.sin(t * 0.3) * 0.5 + 0.5) * (bg.height - LH))
     return bg.crop((0, off, LW, off + LH)).copy()
@@ -152,8 +175,12 @@ class LandscapeRenderer(Renderer):
             cx, y = (RX0 + RX1) / 2, 230
         lh = f.size * 1.12
         y0 = y - (len(lines) - 1) * lh / 2
+        ink = (self.cfg["render"].get("decor") or {}).get("ink")  # décor clair (feuille) : texte à l'encre
         for k, line in enumerate(lines):
-            text_center(d, (cx, y0 + k * lh), line, f, stroke=6)
+            if ink:
+                text_center(d, (cx, y0 + k * lh), line, f, fill=tuple(ink))
+            else:
+                text_center(d, (cx, y0 + k * lh), line, f, stroke=6)
 
     def timer(self, canvas, frac_left, secs_left):
         d = ImageDraw.Draw(canvas)
@@ -364,7 +391,7 @@ class LandscapeRenderer(Renderer):
     def question_frame(self, seg: Seg, t: float) -> Image.Image:
         q = self.q["questions"][seg.idx]
         self._cur = q
-        canvas = bg169(self.accent, t)
+        canvas = bg169(self.accent, t, self.cfg["render"].get("decor"))
         d = ImageDraw.Draw(canvas)
         t_in = t - seg.start
         revealed = None if t_in < seg.q_len else t_in - seg.q_len
@@ -395,7 +422,7 @@ class LandscapeRenderer(Renderer):
 
     # -- fin de manche --
     def end_frame(self, seg: Seg, t: float) -> Image.Image:
-        canvas = bg169(self.accent, t)
+        canvas = bg169(self.accent, t, self.cfg["render"].get("decor"))
         d = ImageDraw.Draw(canvas)
         te = t - seg.start
         r = self.rnd

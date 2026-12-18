@@ -71,7 +71,7 @@ THEMES = {
 # « Impossible » (on reste pour voir le dernier niveau), 100 questions, compteur 37/100 toujours visible.
 LEVELS = [("Easy", "easy"), ("Medium", "medium"), ("Hard", "hard"), ("Impossible", "impossible")]
 THEMES["flags100"] = {
-    "levels": LEVELS, "qtype": "flag", "per_round": 25, "sec": 5.0,
+    "levels": LEVELS, "decor": {"file": "classroom_board.jpg"}, "qtype": "flag", "per_round": 25, "sec": 5.0,
     "titles": ["Guess 100 Flags in 5 Seconds 🚩 | Easy, Medium, Hard, Impossible"],
     "hook": "{n} FLAGS · CAN YOU GET THEM ALL?",
     "thumb": ("GUESS", "{n} FLAGS"),
@@ -112,7 +112,7 @@ THEMES["novowels100"] = {
     "hashtags": "#geographyquiz #guessthecountry #quiz #trivia",
 }
 THEMES["capitals100"] = {
-    "levels": LEVELS, "qtype": "capital", "per_round": 25, "sec": 6.0,
+    "levels": LEVELS, "decor": {"file": "classroom_board.jpg"}, "qtype": "capital", "per_round": 25, "sec": 6.0,
     "titles": ["Guess 100 Capital Cities in {s} Seconds 🏛️ | Easy, Medium, Hard, Impossible",
                "Capital Cities Quiz: Can You Get All {n}? 🏛️ (Easy to Impossible)",
                "Guess the Capital City 🏛️ | {n} Countries from Easy to Impossible"],
@@ -129,7 +129,7 @@ THEMES["capitals100"] = {
 # 15/12 (Nils : plusieurs sujets, qualité pro, jamais d'emoji) : 1er thème hors géo = calcul mental Easy → Impossible
 # (benchmark 2026 : Quiz Blitz 7,7 M, 3,1 M en 2026, 923 k en 8 jours en déc.). Réponses calculées = exactes.
 THEMES["math100"] = {
-    "levels": LEVELS, "qtype": "math", "per_round": 25, "sec": 6.0, "level_sec": [4.0, 5.0, 6.0, 8.0],
+    "levels": LEVELS, "decor": {"file": "math_desk.jpg", "dim": 0.9, "ink": [22, 30, 70]}, "qtype": "math", "per_round": 25, "sec": 6.0, "level_sec": [4.0, 5.0, 6.0, 8.0],
     "facts": False,
     "titles": ["Math Quiz: {n} Questions 🧮 | Easy, Medium, Hard, Impossible",
                "Can You Solve All {n}? 🧮 Mental Math Quiz from Easy to Impossible",
@@ -173,7 +173,7 @@ THEMES["odd80"] = {
 # pays → capitale, drapeau seul → capitale, capitale → lequel des 4 drapeaux (sosies, sans les noms).
 THEMES["smart80"] = {
     "levels": [("Easy", "easy"), ("Medium", "medium"), ("Hard", "hard"), ("Genius", "impossible")],
-    "qtype": "flag", "qtypes": ["flag", "capital", "flag_capital", "capital_flag"],
+    "qtype": "flag", "qtypes": ["flag", "capital", "flag_capital", "capital_flag"], "decor": {"file": "classroom_board.jpg"},
     "per_round": 20, "sec": 6.0, "level_sec": [5.0, 6.0, 7.0, 8.0], "reveal": 3.0,
     "tier_labels": {"impossible": "GENIUS"},
     "titles": ["How Smart Are You? 🧠 Flags & Capitals Quiz | {n} Questions, Easy to Genius",
@@ -664,7 +664,7 @@ def make_outro(th: dict, cfg: dict, work: Path, n_total: int, seconds: float = 8
     colors = [(46, 204, 113), (241, 196, 15), (231, 76, 60), (155, 89, 182)]
     for k in range(int(seconds * fps)):
         t = k / fps
-        im = bg169((255, 196, 0), t).convert("RGBA")
+        im = bg169((255, 196, 0), t, cfg["render"].get("decor")).convert("RGBA")
         d = ImageDraw.Draw(im)
         f = font(96, "Black")
         d.text((LW / 2, 150), "HOW SMART ARE YOU?", font=f, fill=(255, 255, 255), anchor="mm",
@@ -720,7 +720,7 @@ def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, se
     # on retire l'en-tête (pastilles niveau/question) et le bas (minuteur, points) : place aux 2 bandeaux
     from .render169 import bg169
 
-    bg = bg169(r.accent, t_f).convert("RGBA")
+    bg = bg169(r.accent, t_f, cfg["render"].get("decor")).convert("RGBA")
     base.paste(bg.crop((0, 0, LW, 165)), (0, 0))
     base.paste(bg.crop((0, 935, LW, LH)), (0, 935))
     lvl = (quiz.get("round") or {}).get("n", 4)
@@ -776,6 +776,8 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     if "levels" in th:  # 15/12 (standards des leaders) : la réponse reste ~3,5 s au lieu de 1,3 s, avec une info
         cfg["render"]["reveal_seconds"] = float(th.get("reveal") or lf.get("reveal_seconds", 3.5))
     cfg["render"]["sound"] = lf.get("sound", "pro")  # 18/12 (Nils) : plus de bruitages gadgets dans les longues
+    if th.get("decor") and lf.get("decor", True):  # 18/12 (Nils) : un vrai décor par sujet de quiz
+        cfg["render"]["decor"] = th["decor"]
     lang = cfg["channel"]["language"]
     run_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + ("-preview" if preview else "-long")
     work = OUT / run_id
