@@ -232,10 +232,10 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
         from .animals import available, credit_line
 
         zoo = available()
-        pool = [a for a in zoo if a["tier"] == tier and a["slug"] not in used] or \
-               [a for a in zoo if a["slug"] not in used]
-        ans = rnd.choice(pool)
         order = ["easy", "medium", "hard", "impossible"]
+        free = [a for a in zoo if a["slug"] not in used]
+        d0 = min(abs(order.index(a["tier"]) - order.index(tier)) for a in free)  # niveau voisin si le sien est vide
+        ans = rnd.choice([a for a in free if abs(order.index(a["tier"]) - order.index(tier)) == d0])
         near = lambda a: abs(order.index(a["tier"]) - order.index(ans["tier"]))  # noqa: E731
         same = [a for a in zoo if a["group"] == ans["group"] and a["slug"] != ans["slug"]]
         rnd.shuffle(same)
@@ -250,6 +250,30 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
             "prompt": tr["q_animal"], "voice_q": tr["q_animal"], "voice_a": ans["name"],
             "visual": {"kind": "photo", "file": ans["slug"], "credit": credit_line(ans["credit"])},
             "options": opts, "answer": idx, "note": "", "animal_fact": f"{ans['cls']} · {ans['region']}",
+        }
+
+    if qtype == "logo":  # 18/12 : « Guess 100 Logos » (symboles sans le nom écrit, Easy → Impossible)
+        from .logos import available, credit_line, fact
+
+        brands = available()
+        order = ["easy", "medium", "hard", "impossible"]
+        free = [b for b in brands if b["slug"] not in used]
+        d0 = min(abs(order.index(b["tier"]) - order.index(tier)) for b in free)  # niveau voisin si le sien est vide
+        ans = rnd.choice([b for b in free if abs(order.index(b["tier"]) - order.index(tier)) == d0])
+        near = lambda b: abs(order.index(b["tier"]) - order.index(ans["tier"]))  # noqa: E731
+        same = [b for b in brands if b["group"] == ans["group"] and b["slug"] != ans["slug"]]
+        rnd.shuffle(same)
+        same.sort(key=near)  # même secteur (autos, fast-food…) et notoriété voisine : pas de réponse évidente
+        rest = [b for b in brands if b not in same and b["slug"] != ans["slug"]]
+        rnd.shuffle(rest)
+        rest.sort(key=near)
+        wrong = (same[:3] + rest)[:3]
+        opts, idx = _mc(ans["name"], [b["name"] for b in wrong], rnd)
+        return {
+            "type": "logo", "tier": tier, "ids": [ans["slug"]], "answer_code": ans["slug"],
+            "prompt": tr["q_logo"], "voice_q": tr["q_logo"], "voice_a": ans["name"],
+            "visual": {"kind": "logo", "file": ans["slug"], "credit": credit_line(ans["credit"])},
+            "options": opts, "answer": idx, "note": "", "animal_fact": fact(ans),
         }
 
     if qtype == "odd_char":

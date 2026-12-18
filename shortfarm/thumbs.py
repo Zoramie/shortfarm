@@ -224,6 +224,34 @@ def v_animal(q: dict) -> Image.Image:
     return im
 
 
+def pick_logo(quizzes: list[dict]) -> dict | None:
+    """Un logo de niveau Hard (sinon Medium) : connu, mais on hésite (le clic vient de « je le connais… c'est quoi déjà ? »)."""
+    qs = [q for q in _all_q(quizzes) if q.get("type") == "logo"]
+    mid = [q for q in qs if q.get("tier") == "hard"] or [q for q in qs if q.get("tier") == "medium"] or qs
+    if not mid:
+        return None
+    k = sum(ord(ch) for q in qs for ch in q.get("answer_code", ""))
+    return mid[k % len(mid)]
+
+
+def v_logo(q: dict) -> Image.Image:
+    """« WHAT LOGO IS THIS? » : un grand logo-symbole sur carte blanche, 3 marques du même secteur (18/12, logos100)."""
+    from .render169 import logo_card
+
+    im = background((255, 170, 30), (200, 60, 10))
+    banner(im, "WHAT LOGO", "IS THIS?")
+    lg = logo_card(q["visual"]["file"], 640, 440, radius=26, shadow=False, pad=0.12)
+    im.alpha_composite(card(lg, pad=12), (14, 178))
+    opts = list(q["options"])
+    ans = opts[q["answer"]]
+    wrong = [o for i, o in enumerate(opts) if i != q["answer"]][:2]
+    three = [wrong[0], ans, wrong[1]]  # la bonne au milieu, jamais en premier
+    for i, t in enumerate(three):
+        im.alpha_composite(pill(t, "ABC"[i], 540, 128), (706, 182 + i * 146))
+    sticker(im, ["ONLY 1% KNOW IT"], 1000, 666, angle=-4, size=40)
+    return im
+
+
 def v_capital_trap(code: str, hook=("99% GET", "THIS WRONG")) -> Image.Image:
     from .quiz import countries
 
@@ -385,6 +413,10 @@ def _teaser_img(quizzes: list[dict]) -> Image.Image | None:
             from .render169 import photo_card
 
             return photo_card(v["file"], 430, 280, radius=14, border=5, shadow=False)
+        if v.get("kind") == "logo":
+            from .render169 import logo_card
+
+            return logo_card(v["file"], 430, 280, radius=14, shadow=False)
         if v.get("kind") == "word" and v.get("text"):
             b = Image.new("RGBA", (430, 200), (255, 255, 255, 255))
             ImageDraw.Draw(b).text((215, 100), v["text"], font=fit_font(v["text"], 400, 90, min_size=40), fill=INK,
@@ -419,6 +451,10 @@ def make_variants(theme: str, th: dict, quizzes: list[dict], n_total: int, work:
         q = pick_animal(quizzes)
         if q:
             out.append(("photo", v_animal(q)))
+    if "logo" in qtypes:
+        q = pick_logo(quizzes)
+        if q:
+            out.append(("logo", v_logo(q)))
     if "odd_char" in qtypes:
         lvl = quizzes[min(1, len(quizzes) - 1)]["questions"][0]["visual"]
         out.append(("geant", v_odd_giant(lvl)))

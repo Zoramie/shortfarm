@@ -3,7 +3,7 @@ from __future__ import annotations
 
 STRINGS = {
     "en": {
-        "q_animal": "Guess the animal!", "q_flag": "Guess the country!", "q_flag_voice": "Which country is this flag?",
+        "q_animal": "Guess the animal!", "q_logo": "Guess the logo!", "q_flag": "Guess the country!", "q_flag_voice": "Which country is this flag?",
         "q_shape": "Guess the country by its shape!", "q_shape_voice": "Which country has this shape?",
         "q_zoom": "Zoomed flag: which country?", "q_zoom_voice": "Can you guess this zoomed flag?",
         "q_capital": "What is the capital of {}?", "q_flag_capital": "What is the capital of this country?",
@@ -27,7 +27,7 @@ STRINGS = {
         "sources": "Data: Natural Earth · mledoze/countries · public-domain flags",
     },
     "fr": {
-        "q_animal": "Devine l'animal !", "q_flag": "Devine le pays !", "q_flag_voice": "Quel pays a ce drapeau ?",
+        "q_animal": "Devine l'animal !", "q_logo": "Devine le logo !", "q_flag": "Devine le pays !", "q_flag_voice": "Quel pays a ce drapeau ?",
         "q_shape": "Devine le pays par sa forme !", "q_shape_voice": "Quel pays a cette forme ?",
         "q_zoom": "Drapeau zoomé : quel pays ?", "q_zoom_voice": "Devine ce drapeau zoomé !",
         "q_capital": "Quelle est la capitale : {} ?", "q_flag_capital": "Quelle est la capitale de ce pays ?",

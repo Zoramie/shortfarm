@@ -205,3 +205,20 @@ def test_animal_questions():
         assert len(set(names)) == 25
         for q in quiz["questions"]:
             assert len(set(q["options"])) == 4 and q["visual"]["credit"].startswith("Photo:")
+
+
+def test_logo_questions():
+    """logos100 : les 100 logos choisis (symboles sans nom) suffisent pour 15/25/30/30, 4 réponses distinctes."""
+    from shortfarm.logos import available
+    from shortfarm.quiz import build_quiz
+
+    brands = available()
+    assert len(brands) >= 100
+    seen: set = set()
+    for tier, n in (("easy", 15), ("medium", 25), ("hard", 30), ("impossible", 30)):
+        quiz = build_quiz("logo", n, "en", 3, tier=tier, exclude=seen, avoid_recent=False)
+        codes = [q["answer_code"] for q in quiz["questions"]]
+        assert len(set(codes)) == n and not set(codes) & seen
+        seen.update(codes)
+        for q in quiz["questions"]:
+            assert len(set(q["options"])) == 4 and q["visual"]["kind"] == "logo" and q["animal_fact"]

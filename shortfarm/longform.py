@@ -25,7 +25,7 @@ from .metadata import TOPIC
 from .quiz import build_quiz, hard_tier_plan
 
 ROUND_NAME = {
-    "animal": "Animals", "flag": "Flags", "flag_zoom": "Zoomed Flags", "shape": "Country Shapes", "capital": "Capitals",
+    "animal": "Animals", "logo": "Logos", "flag": "Flags", "flag_zoom": "Zoomed Flags", "shape": "Country Shapes", "capital": "Capitals",
     "higher_lower": "Higher or Lower", "odd_one_out": "Odd One Out", "real_flag": "Real or Fake Flag",
     "missing_letters": "Missing Letters", "first_two_letters": "First Letters", "bigger_country": "Bigger Country",
     "no_vowels": "Countries",
@@ -219,14 +219,38 @@ THEMES["animals100"] = {
     "hashtags": "#animalquiz #guesstheanimal #animals #quiz",
 }
 
-ROTATION = ["animals100", "flags100", "capitals100", "math100", "odd80", "smart80"]  # 17/12 : sans voyelles retiré (225 vues à 41 h)
+# 18/12 (choix Nils : « Oui, faire les logos »). Benchmark du 18/12 : « Guess the Logo in 3 Seconds! 100 Logos Quiz
+# Easy → Impossible » 1,66 M vues en 4 mois, « Guess the Logo in 5 Seconds! 100 Famous Logos » 1,16 M en 3 mois.
+# Seulement des SYMBOLES sans le nom de la marque écrit (sinon le jeu est donné), fichiers Commons (Wikidata).
+THEMES["logos100"] = {
+    "levels": LEVELS, "qtype": "logo", "per_round": 25, "sec": 4.0, "level_sec": [3.0, 4.0, 4.0, 5.0],
+    "reveal": 3.0, "decor": {"file": "design_studio_logos.jpg"},
+    "titles": ["Guess the Logo in 3 Seconds 🔍 | 100 Famous Logos | Easy, Medium, Hard, Impossible",
+               "Logo Quiz: Can You Name All {n} Logos? 🧠 (Easy to Impossible)",
+               "Guess 100 Logos Without the Name 👀 | Easy to Impossible"],
+    "hook": "{n} LOGOS · NO NAMES · CAN YOU GET THEM ALL?",
+    "teaser": "ONLY 1% KNOW THIS LOGO",
+    "thumb": ("GUESS", "{n} LOGOS"),
+    "hero": ("GUESS THE", "LOGO"),
+    "what": "guess 100 famous brand logos without their name, from easy to impossible",
+    "intro": ("Guess the logo! {n} famous logos without their name, in 4 levels: Easy, Medium, Hard and Impossible. "
+              "Say the brand before the timer ends, keep count of your score and comment it below 👇"),
+    "credits": ("Logos: Wikimedia Commons files (public domain or free licenses). All trademarks belong to their "
+                "owners; this quiz is not affiliated with or endorsed by any brand."),
+    "tags": ["logo quiz", "guess the logo", "logos quiz", "guess 100 logos", "brand quiz", "guess the brand",
+             "easy medium hard impossible", "quiz", "trivia", "car logos", "app logos", "logo challenge"],
+    "hashtags": "#logoquiz #guessthelogo #brands #quiz",
+}
+
+ROTATION = ["animals100", "logos100", "flags100", "capitals100", "math100", "odd80", "smart80"]  # 17/12 : sans voyelles retiré (225 vues à 41 h)
 
 
 def next_rotation_theme(rotation: list[str]) -> str:
     """Thème suivant le dernier thème publié dans la rotation (premier de la liste sinon)."""
     rotation = [t for t in rotation if t in THEMES] or ROTATION
+    gone = ledger.deleted_ids()
     last = [v.get("hook_style", "").removeprefix("theme:") for v in ledger.videos()
-            if v.get("quiz_type") == LONG_TYPE and v.get("published_at")]
+            if v.get("quiz_type") == LONG_TYPE and v.get("published_at") and v.get("youtube_id") not in gone]
     last = [t for t in last if t in rotation]
     if not last:
         return rotation[0]
@@ -235,7 +259,9 @@ def next_rotation_theme(rotation: list[str]) -> str:
 
 def pick_title(th: dict, rnd: random.Random, **fmt) -> str:
     """Titre jamais identique au titre de la longue précédente (deux vidéos au même titre se font concurrence)."""
-    prev = {v.get("title", "") for v in ledger.videos() if v.get("quiz_type") == LONG_TYPE}
+    gone = ledger.deleted_ids()
+    prev = {v.get("title", "") for v in ledger.videos()
+            if v.get("quiz_type") == LONG_TYPE and v.get("youtube_id") not in gone}
     titles = [t.format(**fmt) for t in th["titles"]]
     fresh = [t for t in titles if t not in prev] or titles
     return rnd.choice(fresh)
@@ -419,6 +445,10 @@ def _thumbnail_hero(questions: list[dict], headline: list[str], out: Path) -> Pa
         from .render169 import photo_card
 
         card = photo_card(v["file"], card_w, card_h, radius=36, border=10, shadow=False)
+    elif v.get("kind") == "logo":  # logo-symbole entier sur la carte blanche
+        from .render169 import logo_card
+
+        card = logo_card(v["file"], card_w, card_h, radius=36, shadow=False, pad=0.12)
     elif v.get("kind") == "word":
         text = v["text"].replace("  ", " ")
         f = fit_font(text, card_w - 80, 210 if open_q else 150, min_size=60)
@@ -512,7 +542,8 @@ def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lan
                   renderer: str = "landscape", tiers: list[str] | None = None, names: list[str] | None = None,
                   hooks: list[str] | None = None, label: str | None = None, avoid_recent: bool = True,
                   quizzes_out: list | None = None, secs: list[float] | None = None, facts: bool = False,
-                  sources: str | None = None, tier_labels: dict | None = None):
+                  sources: str | None = None, tier_labels: dict | None = None,
+                  reveals: list[float] | None = None):
     """Construit et rend chaque manche (en parallèle). Renvoie (fichiers, chapitres, codes pays, durée)."""
     jobs, seen = [], set()
     for i, qtype in enumerate(rounds):
@@ -541,8 +572,9 @@ def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lan
         rcfg = json.loads(json.dumps(cfg))
         rcfg["render"]["energy"] = min(3, round(3 * i / max(1, len(rounds) - 1)))  # la musique monte de niveau en niveau
         if secs:  # timer propre au niveau (15/12 : plus de temps quand la question devient dure)
-            rcfg = json.loads(json.dumps(cfg))
             rcfg["render"]["sec_per_question"] = float(secs[i])
+        if reveals:  # 18/12 : réponse plus courte au niveau Easy (rétention : on arrive plus vite au difficile)
+            rcfg["render"]["reveal_seconds"] = float(reveals[i])
         rd = work / f"r{i:02d}"
         rd.mkdir(exist_ok=True)
         jobs.append((quiz, hooks[i] if hooks else f"Round {i + 1}: {name}", rcfg, seed + i, rd, renderer))
@@ -822,15 +854,33 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     if "levels" in th:  # format « niveaux » : un seul type de question, difficulté imposée par niveau
         rounds = list(th.get("qtypes") or [th["qtype"]] * len(th["levels"]))
         sizes = [n_q] * len(rounds)
+        reveals, secs = None, th.get("level_sec")
+        # 18/12 (rétention, data/retention_long.csv) : sur Guess 100 Flags, 36 % des spectateurs sont partis à 30 s,
+        # 52 % à 1 min et 66 % à 2 min, tous pendant le niveau Easy (25 drapeaux faciles x 8 s ≈ 3,5 min), alors que
+        # 90 % des vues viennent des vidéos suggérées des leaders : ces gens veulent du défi. Easy raccourci (60 %
+        # des questions, réponse 2 s), les questions retirées vont aux niveaux Hard / Impossible ; total inchangé.
+        split = lf.get("level_split", [0.6, 1.0, 1.2, 1.2])
+        if split and len(split) == len(rounds) and n_q >= 10:  # pas sur les aperçus rapides (2 questions)
+            raw = [n_q * f for f in split]
+            sizes = [max(4, round(x)) for x in raw]
+            sizes[-1] += n_q * len(rounds) - sum(sizes)
+            er = lf.get("easy_reveal", 2.0)
+            base = float(cfg["render"].get("reveal_seconds", 3.5))
+            reveals = [min(base, float(er))] + [base] * (len(rounds) - 1) if er else None
+            cap = lf.get("easy_sec_max", 4.0)  # timer Easy plafonné (les leaders : « in 3 seconds »)
+            if cap:
+                secs = [float(x) for x in (th.get("level_sec") or [cfg["render"]["sec_per_question"]] * len(rounds))]
+                secs[0] = min(secs[0], float(cap))
         n_total = sum(sizes)
         names = [name for name, _ in th["levels"]]
         hooks = [th["hook"].format(n=n_total)] + [f"Level {k + 1}: {nm}" for k, nm in enumerate(names)][1:]
-        print(f"[long] thème {theme} : {len(rounds)} niveaux x {n_q}")
+        print(f"[long] thème {theme} : {len(rounds)} niveaux, {sizes} questions, réponse {reveals or 'standard'}")
         parts, chapters, codes, t = render_rounds(rounds, sizes, cfg, seed, lang, work,
                                                   tiers=[tr for _, tr in th["levels"]], names=names, hooks=hooks,
                                                   label="LEVEL", avoid_recent=False, quizzes_out=quizzes,
-                                                  secs=th.get("level_sec"), facts=th.get("facts", True),
-                                                  sources=th.get("sources"), tier_labels=th.get("tier_labels"))
+                                                  secs=secs, facts=th.get("facts", True),
+                                                  sources=th.get("sources"), tier_labels=th.get("tier_labels"),
+                                                  reveals=reveals)
         # chapitres lisibles et cherchables (« Level 1 – Easy Flags (1-25) »)
         chapters = [(s0, f"Level {k + 1} – {names[k]} {ROUND_NAME[rounds[k]]} ({sum(sizes[:k]) + 1}-{sum(sizes[:k + 1])})")
                     for k, (s0, _) in enumerate(chapters)]
@@ -847,7 +897,7 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     # 18/12 (Nils) : une phrase en anglais dite par une voix ElevenLabs (Elodie) ouvre les longues à niveaux.
     # Une seule phrase pour l'instant : « Only geniuses make it to level four. Can you? » (toutes ont 4 niveaux).
     hook_voice = ROOT / "assets" / "voice" / th.get("hook_voice", "hook_genius.mp3")
-    if not lf.get("hook_voice", True) or len(th.get("levels", [])) != 4 or not hook_voice.exists():
+    if not lf.get("hook_voice", False) or len(th.get("levels", [])) != 4 or not hook_voice.exists():
         hook_voice = None
     if not intro_clip and "levels" in th and quizzes and lf.get("teaser", True):
         try:  # 17/12 : ouverture sur une énigme du dernier niveau (pourquoi rester), voir make_teaser
