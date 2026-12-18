@@ -248,8 +248,9 @@ ROTATION = ["animals100", "logos100", "flags100", "capitals100", "math100", "odd
 def next_rotation_theme(rotation: list[str]) -> str:
     """Thème suivant le dernier thème publié dans la rotation (premier de la liste sinon)."""
     rotation = [t for t in rotation if t in THEMES] or ROTATION
+    gone = ledger.deleted_ids()
     last = [v.get("hook_style", "").removeprefix("theme:") for v in ledger.videos()
-            if v.get("quiz_type") == LONG_TYPE and v.get("published_at")]
+            if v.get("quiz_type") == LONG_TYPE and v.get("published_at") and v.get("youtube_id") not in gone]
     last = [t for t in last if t in rotation]
     if not last:
         return rotation[0]
@@ -258,7 +259,9 @@ def next_rotation_theme(rotation: list[str]) -> str:
 
 def pick_title(th: dict, rnd: random.Random, **fmt) -> str:
     """Titre jamais identique au titre de la longue précédente (deux vidéos au même titre se font concurrence)."""
-    prev = {v.get("title", "") for v in ledger.videos() if v.get("quiz_type") == LONG_TYPE}
+    gone = ledger.deleted_ids()
+    prev = {v.get("title", "") for v in ledger.videos()
+            if v.get("quiz_type") == LONG_TYPE and v.get("youtube_id") not in gone}
     titles = [t.format(**fmt) for t in th["titles"]]
     fresh = [t for t in titles if t not in prev] or titles
     return rnd.choice(fresh)
