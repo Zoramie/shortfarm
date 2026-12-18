@@ -894,7 +894,7 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     # 18/12 (Nils) : une phrase en anglais dite par une voix ElevenLabs (Elodie) ouvre les longues à niveaux.
     # Une seule phrase pour l'instant : « Only geniuses make it to level four. Can you? » (toutes ont 4 niveaux).
     hook_voice = ROOT / "assets" / "voice" / th.get("hook_voice", "hook_genius.mp3")
-    if not lf.get("hook_voice", True) or len(th.get("levels", [])) != 4 or not hook_voice.exists():
+    if not lf.get("hook_voice", False) or len(th.get("levels", [])) != 4 or not hook_voice.exists():
         hook_voice = None
     if not intro_clip and "levels" in th and quizzes and lf.get("teaser", True):
         try:  # 17/12 : ouverture sur une énigme du dernier niveau (pourquoi rester), voir make_teaser

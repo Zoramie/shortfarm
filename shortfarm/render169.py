@@ -153,10 +153,10 @@ def decor169(name: str, dim: float) -> Image.Image:
 
 
 def bg169(accent: tuple, t: float, decor: dict | None = None) -> Image.Image:
-    if decor:  # image animée : la caméra glisse lentement sur le décor (~3 px/s), sans redimensionner
+    if decor:  # 18/12 (Nils) : décor fixe. Le travelling lent avançait par sauts d'un pixel et repartait à chaque
+        # question (décalage visible) : on cadre le centre de l'image, sans mouvement.
         bg = decor169(decor["file"], float(decor.get("dim", 1.0)))
-        ox = int((math.sin(t * 0.045) * 0.5 + 0.5) * (bg.width - LW))
-        oy = int((math.cos(t * 0.033) * 0.5 + 0.5) * (bg.height - LH))
+        ox, oy = (bg.width - LW) // 2, (bg.height - LH) // 2
         return bg.crop((ox, oy, ox + LW, oy + LH)).copy()
     bg = background169(accent)
     off = int((math.sin(t * 0.3) * 0.5 + 0.5) * (bg.height - LH))
