@@ -1024,5 +1024,95 @@
   "license": "CC BY-SA 4.0",
   "w": 1600,
   "h": 1200
+ },
+ "hyena": {
+  "name": "Hyena",
+  "file": "Spotted_hyena_(Crocuta_crocuta).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spotted_hyena_(Crocuta_crocuta).jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 858
+ },
+ "moose": {
+  "name": "Moose",
+  "file": "Alaska_moose.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Alaska_moose.jpg",
+  "author": "Paxson Woelber",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "chameleon": {
+  "name": "Chameleon",
+  "file": "Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "tapir": {
+  "name": "Tapir",
+  "file": "Schabrackentapir_Tapirus_indicus_Tiergarten-Nuernberg-1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Schabrackentapir_Tapirus_indicus_Tiergarten-Nuernberg-1.jpg",
+  "author": "Rufus46",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1114
+ },
+ "quokka": {
+  "name": "Quokka",
+  "file": "Setonix_brachyurus_on_Rottnest_Island_1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Setonix_brachyurus_on_Rottnest_Island_1.jpg",
+  "author": "Christophe95",
+  "license": "CC BY-SA 4.0",
+  "w": 1154,
+  "h": 1600
+ },
+ "snow-leopard": {
+  "name": "Snow Leopard",
+  "file": "Irbis4.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Irbis4.JPG",
+  "author": "Irbis1983",
+  "license": "Public domain",
+  "w": 1575,
+  "h": 1181
+ },
+ "honey-badger": {
+  "name": "Honey Badger",
+  "file": "Honey_Badger.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Honey_Badger.jpg",
+  "author": "Sumeet Moghe",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 900
+ },
+ "saiga": {
+  "name": "Saiga",
+  "file": "Saiga_antelope_at_the_Stepnoi_Sanctuary.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Saiga_antelope_at_the_Stepnoi_Sanctuary.jpg",
+  "author": "Andrey Giljov",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1357
+ },
+ "numbat": {
+  "name": "Numbat",
+  "file": "Numbat,_Dryandra_Woodland,_Western_Australia.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Numbat,_Dryandra_Woodland,_Western_Australia.jpg",
+  "author": "JJ Harrison",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 993
+ },
+ "frilled-lizard": {
+  "name": "Frilled Lizard",
+  "file": "Frill-necked_Lizard_(Chlamydosaurus_kingii)_(8692622586).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Frill-necked_Lizard_(Chlamydosaurus_kingii)_(8692622586).jpg",
+  "author": "Matt from Melbourne, Australia",
+  "license": "CC BY 2.0",
+  "w": 1600,
+  "h": 1067
  }
 }
