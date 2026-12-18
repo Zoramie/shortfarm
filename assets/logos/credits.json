@@ -1,1 +1,146 @@
-{}
+{
+ "apple": {
+  "name": "Apple",
+  "file": "Apple logo black.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Apple_logo_black.svg",
+  "license": "Public domain",
+  "w": 814,
+  "h": 1000
+ },
+ "nike": {
+  "name": "Nike",
+  "file": "Logo NIKE.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo_NIKE.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 357
+ },
+ "mcdonald-s": {
+  "name": "McDonald's",
+  "file": "McDonald's Golden Arches.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:McDonald%27s_Golden_Arches.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 875
+ },
+ "twitter": {
+  "name": "Twitter",
+  "file": "Logo of Twitter.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Logo_of_Twitter.svg",
+  "license": "Apache License 2.0",
+  "w": 1000,
+  "h": 823
+ },
+ "instagram": {
+  "name": "Instagram",
+  "file": "Instagram logo 2022.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Instagram_logo_2022.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 1000
+ },
+ "facebook": {
+  "name": "Facebook",
+  "file": "2023 Facebook icon.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:2023_Facebook_icon.svg",
+  "license": "Public domain",
+  "w": 999,
+  "h": 1000
+ },
+ "whatsapp": {
+  "name": "WhatsApp",
+  "file": "WhatsApp.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:WhatsApp.svg",
+  "license": "Public domain",
+  "w": 998,
+  "h": 1000
+ },
+ "spotify": {
+  "name": "Spotify",
+  "file": "Spotify logo without text.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spotify_logo_without_text.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 1000
+ },
+ "netflix": {
+  "name": "Netflix",
+  "file": "Netflix 2016 N logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Netflix_2016_N_logo.svg",
+  "license": "Public domain",
+  "w": 551,
+  "h": 1000
+ },
+ "windows": {
+  "name": "Windows",
+  "file": "Windows logo - 2021.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Windows_logo_-_2021.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 1000
+ },
+ "audi": {
+  "name": "Audi",
+  "file": "Audi-Logo 2016.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Audi-Logo_2016.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 353
+ },
+ "volkswagen": {
+  "name": "Volkswagen",
+  "file": "Volkswagen logo 2019.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Volkswagen_logo_2019.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 1000
+ },
+ "adidas": {
+  "name": "Adidas",
+  "file": "Adidas 2022 logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Adidas_2022_logo.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 594
+ },
+ "amazon": {
+  "name": "Amazon",
+  "file": "Amazon icon.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Amazon_icon.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 1000
+ },
+ "playstation": {
+  "name": "PlayStation",
+  "file": "Font Awesome 5 brands playstation.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Font_Awesome_5_brands_playstation.svg",
+  "license": "CC BY 4.0",
+  "w": 1000,
+  "h": 889
+ },
+ "pinterest": {
+  "name": "Pinterest",
+  "file": "Pinterest.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pinterest.svg",
+  "license": "CC BY-SA 4.0",
+  "w": 1000,
+  "h": 1000
+ },
+ "telegram": {
+  "name": "Telegram",
+  "file": "Telegram 2019 Logo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Telegram_2019_Logo.svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 1000
+ },
+ "google-chrome": {
+  "name": "Google Chrome",
+  "file": "Google Chrome icon (February 2022).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Google_Chrome_icon_(February_2022).svg",
+  "license": "Public domain",
+  "w": 1000,
+  "h": 1000
+ }
+}

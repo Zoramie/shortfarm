@@ -213,6 +213,22 @@
    "license": "Public domain",
    "w": 600,
    "h": 251
+  },
+  {
+   "i": 10,
+   "file": "YouTube full-color icon (2017).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:YouTube_full-color_icon_(2017).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 421
+  },
+  {
+   "i": 11,
+   "file": "YouTube social red squircle (2017).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:YouTube_social_red_squircle_(2017).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
   }
  ],
  "snapchat": [],
@@ -224,6 +240,14 @@
    "license": "Public domain",
    "w": 600,
    "h": 136
+  },
+  {
+   "i": 10,
+   "file": "Ionicons logo-tiktok.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ionicons_logo-tiktok.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
   }
  ],
  "whatsapp": [
@@ -446,6 +470,22 @@
    "license": "Public domain",
    "w": 600,
    "h": 92
+  },
+  {
+   "i": 10,
+   "file": "Android robot.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Android_robot.svg",
+   "license": "CC BY 3.0",
+   "w": 511,
+   "h": 600
+  },
+  {
+   "i": 11,
+   "file": "Android robot head.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Android_robot_head.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 337
   }
  ],
  "mercedes-benz": [
@@ -456,6 +496,30 @@
    "license": "Public domain",
    "w": 600,
    "h": 152
+  },
+  {
+   "i": 10,
+   "file": "Mercedes-Benz Star 2022.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Star_2022.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 11,
+   "file": "Mercedes-Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Logo.svg",
+   "license": "CC BY-SA 4.0",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 12,
+   "file": "Mercedes-Benz free logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_free_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
   }
  ],
  "audi": [
@@ -854,6 +918,22 @@
    "license": "CC BY-SA 4.0",
    "w": 600,
    "h": 169
+  },
+  {
+   "i": 10,
+   "file": "Xbox one logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Xbox_one_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 11,
+   "file": "XBOX logo 2012.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:XBOX_logo_2012.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 182
   }
  ],
  "nintendo": [
@@ -1176,7 +1256,81 @@
   "lancia": "1906",
   "dacia": "0060",
   "suzuki": "1909",
-  "daihatsu": "1907"
+  "daihatsu": "1907",
+  "apple": "1976",
+  "nike": "1964",
+  "mcdonald-s": "1940",
+  "twitter": "2006",
+  "instagram": "2010",
+  "facebook": "2004",
+  "whatsapp": "2009",
+  "spotify": "2006",
+  "netflix": "2007",
+  "windows": "1985",
+  "audi": "1909",
+  "volkswagen": "1937",
+  "adidas": "1924",
+  "amazon": "1994",
+  "playstation": "",
+  "pinterest": "2010",
+  "telegram": "2013",
+  "google-chrome": "",
+  "marvel": "1939",
+  "github": "2007",
+  "volvo": "1927",
+  "fiat": "1899",
+  "pagani": "1998",
+  "genesis": "2015",
+  "polestar": "1996",
+  "mini": "1969",
+  "smart": "1994",
+  "asics": "1949",
+  "fila": "1911",
+  "umbro": "1920",
+  "kappa": "1916",
+  "converse": "1910",
+  "vans": "1966",
+  "mizuno": "1906",
+  "le-coq-sportif": "1882",
+  "ralph-lauren": "1967",
+  "chanel": "1899",
+  "gucci": "1921",
+  "louis-vuitton": "1854",
+  "versace": "1978",
+  "herm-s": "1837",
+  "rolex": "1905",
+  "lufthansa": "1926",
+  "wwf": "1961",
+  "olympics": "1896",
+  "wikipedia": "2001",
+  "nasa": "1958",
+  "paramount": "1912",
+  "universal": "1912",
+  "columbia": "1918",
+  "20th-century-studios": "1935",
+  "hbo": "1972",
+  "hulu": "2007",
+  "ikea": "1943",
+  "walmart": "1962",
+  "costco": "1983",
+  "home-depot": "1978",
+  "ebay": "1995",
+  "amd": "1969",
+  "nvidia": "1993",
+  "samsung": "1938",
+  "sony": "1946",
+  "huawei": "1987",
+  "xiaomi": "2010",
+  "hp": "1939",
+  "dell": "2016",
+  "lenovo": "1984",
+  "ibm": "1911",
+  "canon": "1937",
+  "nikon": "1917",
+  "panasonic": "1918",
+  "philips": "1891",
+  "toshiba": "1939",
+  "oracle": "1977"
  },
  "twitch": [
   {
@@ -1209,6 +1363,14 @@
    "page": "https://commons.wikimedia.org/wiki/File:Twitch_icon_2012.svg",
    "license": "Public domain",
    "w": 527,
+   "h": 600
+  },
+  {
+   "i": 10,
+   "file": "Twitch Glitch Logo Purple.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Twitch_Glitch_Logo_Purple.svg",
+   "license": "Public domain",
+   "w": 514,
    "h": 600
   }
  ],
@@ -2777,6 +2939,901 @@
    "license": "Public domain",
    "w": 600,
    "h": 109
+  }
+ ],
+ "_missing": [
+  "Starbucks Corporation Logo 2011.svg",
+  "Starbucks Logo ab Januar 2011.svg",
+  "Snapchat logo.svg",
+  "Microsoft logo (2012) - modified.svg",
+  "Shell logo.svg",
+  "Royal Dutch Shell.svg",
+  "Target bullseye-logo.svg",
+  "Discord Color Black.svg",
+  "Discord logo.svg",
+  "Safari browser logo.svg"
+ ],
+ "marvel": [
+  {
+   "i": 0,
+   "file": "Marvel Comics 2024 logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Marvel_Comics_2024_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 134
+  }
+ ],
+ "github": [
+  {
+   "i": 0,
+   "file": "GitHub logo 2013.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:GitHub_logo_2013.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 171
+  },
+  {
+   "i": 1,
+   "file": "Octicons-mark-github.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Octicons-mark-github.svg",
+   "license": "MIT",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 2,
+   "file": "Github logo svg.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Github_logo_svg.svg",
+   "license": "CC BY-SA 4.0",
+   "w": 600,
+   "h": 600
+  }
+ ],
+ "volvo": [
+  {
+   "i": 0,
+   "file": "Volvo Trucks Logo.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Volvo_Trucks_Logo.png",
+   "license": "Public domain",
+   "w": 250,
+   "h": 250
+  },
+  {
+   "i": 1,
+   "file": "Volvo-Iron-Mark-Black.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Volvo-Iron-Mark-Black.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  }
+ ],
+ "fiat": [
+  {
+   "i": 0,
+   "file": "FIAT logo (2020).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:FIAT_logo_(2020).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 454
+  },
+  {
+   "i": 1,
+   "file": "Fiat Automobiles logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fiat_Automobiles_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 2,
+   "file": "Fiat logo 1968.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fiat_logo_1968.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 130
+  },
+  {
+   "i": 3,
+   "file": "FIAT logo coloured.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:FIAT_logo_coloured.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 454
+  }
+ ],
+ "pagani": [
+  {
+   "i": 0,
+   "file": "IMGPAGANI25.png",
+   "page": "https://commons.wikimedia.org/wiki/File:IMGPAGANI25.png",
+   "license": "CC BY 4.0",
+   "w": 600,
+   "h": 338
+  }
+ ],
+ "genesis": [
+  {
+   "i": 0,
+   "file": "Genesis G90 3.5T RS4 Savile Silver (30).jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Genesis_G90_3.5T_RS4_Savile_Silver_(30).jpg",
+   "license": "CC BY-SA 4.0",
+   "w": 600,
+   "h": 450
+  }
+ ],
+ "polestar": [
+  {
+   "i": 0,
+   "file": "Polestar logo 2020.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Polestar_logo_2020.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 554
+  }
+ ],
+ "mini": [
+  {
+   "i": 0,
+   "file": "MINI logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:MINI_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 264
+  }
+ ],
+ "smart": [
+  {
+   "i": 0,
+   "file": "Smart.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Smart.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 140
+  },
+  {
+   "i": 1,
+   "file": "Smart 2022.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Smart_2022.svg",
+   "license": "Public domain",
+   "w": 440,
+   "h": 600
+  }
+ ],
+ "asics": [
+  {
+   "i": 0,
+   "file": "Asics Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Asics_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 211
+  }
+ ],
+ "fila": [
+  {
+   "i": 0,
+   "file": "Fila logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fila_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 204
+  }
+ ],
+ "umbro": [
+  {
+   "i": 0,
+   "file": "Umbro 2024 logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Umbro_2024_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 389
+  }
+ ],
+ "kappa": [
+  {
+   "i": 0,
+   "file": "Kappa logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kappa_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 139
+  }
+ ],
+ "converse": [
+  {
+   "i": 0,
+   "file": "Converse logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Converse_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 403
+  },
+  {
+   "i": 1,
+   "file": "Converse 2003 logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Converse_2003_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 369
+  }
+ ],
+ "vans": [
+  {
+   "i": 0,
+   "file": "Vans company logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Vans_company_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 268
+  }
+ ],
+ "mizuno": [
+  {
+   "i": 0,
+   "file": "MIZUNO logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:MIZUNO_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 331
+  }
+ ],
+ "le-coq-sportif": [
+  {
+   "i": 0,
+   "file": "Le coq sportif wordmark 2026.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Le_coq_sportif_wordmark_2026.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 99
+  }
+ ],
+ "ralph-lauren": [
+  {
+   "i": 0,
+   "file": "Ralph Lauren logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ralph_Lauren_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 44
+  }
+ ],
+ "chanel": [
+  {
+   "i": 0,
+   "file": "Chanel logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chanel_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 101
+  }
+ ],
+ "gucci": [
+  {
+   "i": 0,
+   "file": "Gucci logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Gucci_logo.svg",
+   "license": "Public domain",
+   "w": 584,
+   "h": 600
+  },
+  {
+   "i": 1,
+   "file": "1960s Gucci Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:1960s_Gucci_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 415
+  }
+ ],
+ "louis-vuitton": [
+  {
+   "i": 0,
+   "file": "Louis Vuitton logo and wordmark.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Louis_Vuitton_logo_and_wordmark.svg",
+   "license": "Public domain",
+   "w": 492,
+   "h": 600
+  },
+  {
+   "i": 1,
+   "file": "Louis Vuitton logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Louis_Vuitton_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 66
+  },
+  {
+   "i": 2,
+   "file": "LV Monogram.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:LV_Monogram.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 594
+  }
+ ],
+ "versace": [
+  {
+   "i": 0,
+   "file": "Versace old logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Versace_old_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 133
+  }
+ ],
+ "herm-s": [
+  {
+   "i": 0,
+   "file": "Hermes wordmark.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hermes_wordmark.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 106
+  }
+ ],
+ "rolex": [
+  {
+   "i": 0,
+   "file": "Logo da Rolex.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_da_Rolex.png",
+   "license": "Public domain",
+   "w": 600,
+   "h": 338
+  }
+ ],
+ "lufthansa": [
+  {
+   "i": 0,
+   "file": "Lufthansa Logo 2018.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lufthansa_Logo_2018.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 106
+  },
+  {
+   "i": 1,
+   "file": "Lufthansa-Logo 1964.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lufthansa-Logo_1964.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 132
+  },
+  {
+   "i": 2,
+   "file": "Lufthansa Logo 2018 crane.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lufthansa_Logo_2018_crane.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  }
+ ],
+ "wwf": [
+  {
+   "i": 0,
+   "file": "WWF logo (Text only).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:WWF_logo_(Text_only).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 253
+  }
+ ],
+ "olympics": [
+  {
+   "i": 0,
+   "file": "Olympic rings without rims.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Olympic_rings_without_rims.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 278
+  },
+  {
+   "i": 1,
+   "file": "Olympic Rings Icon.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Olympic_Rings_Icon.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 275
+  }
+ ],
+ "wikipedia": [
+  {
+   "i": 0,
+   "file": "Wikipedia-logo-v2.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Wikipedia-logo-v2.svg",
+   "license": "CC BY-SA 3.0",
+   "w": 600,
+   "h": 548
+  },
+  {
+   "i": 1,
+   "file": "Wikipedia wordmark.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Wikipedia_wordmark.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 102
+  },
+  {
+   "i": 2,
+   "file": "Old version of the Wikipedia logo used until 2010 (big, English).png",
+   "page": "https://commons.wikimedia.org/wiki/File:Old_version_of_the_Wikipedia_logo_used_until_2010_(big,_English).png",
+   "license": "CC BY-SA 3.0",
+   "w": 490,
+   "h": 600
+  },
+  {
+   "i": 3,
+   "file": "Wiki logo The Cunctator.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Wiki_logo_The_Cunctator.png",
+   "license": "CC BY-SA 3.0",
+   "w": 135,
+   "h": 133
+  }
+ ],
+ "nasa": [
+  {
+   "i": 0,
+   "file": "NASA logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:NASA_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 502
+  },
+  {
+   "i": 1,
+   "file": "NASA Worm logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:NASA_Worm_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 168
+  }
+ ],
+ "paramount": [
+  {
+   "i": 0,
+   "file": "Paramount Pictures 2022 (Blue).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Paramount_Pictures_2022_(Blue).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 484
+  },
+  {
+   "i": 1,
+   "file": "Paramount Pictures 2011.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Paramount_Pictures_2011.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 183
+  },
+  {
+   "i": 2,
+   "file": "Paramount Pictures Corporation logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Paramount_Pictures_Corporation_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 472
+  },
+  {
+   "i": 3,
+   "file": "Paramount Pictures Logo 2025.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Paramount_Pictures_Logo_2025.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 469
+  }
+ ],
+ "universal": [
+  {
+   "i": 0,
+   "file": "Universal Pictures 2021 (Blue).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Universal_Pictures_2021_(Blue).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 368
+  }
+ ],
+ "columbia": [
+  {
+   "i": 0,
+   "file": "Columbia Pictures.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Columbia_Pictures.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 162
+  }
+ ],
+ "lionsgate": [],
+ "20th-century-studios": [
+  {
+   "i": 0,
+   "file": "20th Century Studios (2021).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:20th_Century_Studios_(2021).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 194
+  },
+  {
+   "i": 1,
+   "file": "20th Century Studios.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:20th_Century_Studios.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 498
+  }
+ ],
+ "hbo": [
+  {
+   "i": 0,
+   "file": "HBO logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:HBO_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 248
+  }
+ ],
+ "hulu": [
+  {
+   "i": 0,
+   "file": "Hulu logo (2007).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hulu_logo_(2007).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 198
+  },
+  {
+   "i": 1,
+   "file": "Hulu logo (2014).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hulu_logo_(2014).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 198
+  },
+  {
+   "i": 2,
+   "file": "Hulu logo (2018).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hulu_logo_(2018).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 198
+  },
+  {
+   "i": 3,
+   "file": "Hulu logo (2017).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hulu_logo_(2017).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 198
+  }
+ ],
+ "pok-mon": [
+  {
+   "i": 0,
+   "file": "International Pokémon logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:International_Pok%C3%A9mon_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 221
+  },
+  {
+   "i": 1,
+   "file": "Poké Ball icon.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pok%C3%A9_Ball_icon.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 599
+  }
+ ],
+ "ikea": [
+  {
+   "i": 0,
+   "file": "Ikea logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Ikea_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 240
+  }
+ ],
+ "walmart": [
+  {
+   "i": 0,
+   "file": "Walmart logo (2025).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Walmart_logo_(2025).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 114
+  },
+  {
+   "i": 1,
+   "file": "Walmart wordmark (2008).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Walmart_wordmark_(2008).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 116
+  },
+  {
+   "i": 2,
+   "file": "Walmart spark (2025).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Walmart_spark_(2025).svg",
+   "license": "Public domain",
+   "w": 532,
+   "h": 600
+  }
+ ],
+ "costco": [
+  {
+   "i": 0,
+   "file": "Costco Wholesale logo 2010-10-26.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Costco_Wholesale_logo_2010-10-26.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 177
+  }
+ ],
+ "home-depot": [
+  {
+   "i": 0,
+   "file": "The Home Depot logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Home_Depot_logo.svg",
+   "license": "Public domain",
+   "w": 597,
+   "h": 600
+  }
+ ],
+ "ebay": [
+  {
+   "i": 0,
+   "file": "EBay logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:EBay_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 241
+  },
+  {
+   "i": 1,
+   "file": "EBay former logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:EBay_former_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 250
+  }
+ ],
+ "amd": [
+  {
+   "i": 0,
+   "file": "AMD Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:AMD_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 143
+  }
+ ],
+ "nvidia": [
+  {
+   "i": 0,
+   "file": "NVIDIA logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:NVIDIA_logo.svg",
+   "license": "Apache License 2.0",
+   "w": 600,
+   "h": 110
+  }
+ ],
+ "samsung": [
+  {
+   "i": 0,
+   "file": "Samsung-old.gif",
+   "page": "https://commons.wikimedia.org/wiki/File:Samsung-old.gif",
+   "license": "Public domain",
+   "w": 180,
+   "h": 35
+  },
+  {
+   "i": 1,
+   "file": "Past samsung.PNG",
+   "page": "https://commons.wikimedia.org/wiki/File:Past_samsung.PNG",
+   "license": "Public domain",
+   "w": 129,
+   "h": 173
+  },
+  {
+   "i": 2,
+   "file": "Samsung Black icon.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Samsung_Black_icon.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 92
+  },
+  {
+   "i": 3,
+   "file": "Past(1969-79) samsung logo.PNG",
+   "page": "https://commons.wikimedia.org/wiki/File:Past(1969-79)_samsung_logo.PNG",
+   "license": "Public domain",
+   "w": 247,
+   "h": 96
+  }
+ ],
+ "sony": [
+  {
+   "i": 0,
+   "file": "Sony Group logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sony_Group_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 107
+  }
+ ],
+ "huawei": [
+  {
+   "i": 0,
+   "file": "Huawei wordmark.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Huawei_wordmark.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 98
+  },
+  {
+   "i": 1,
+   "file": "Huawei wordmark 2019.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Huawei_wordmark_2019.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 103
+  }
+ ],
+ "xiaomi": [
+  {
+   "i": 0,
+   "file": "Xiaomi logo (2021-).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Xiaomi_logo_(2021-).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  }
+ ],
+ "hp": [
+  {
+   "i": 0,
+   "file": "HP logo 2012.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:HP_logo_2012.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 1,
+   "file": "HP logo 2009.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:HP_logo_2009.svg",
+   "license": "CC BY-SA 4.0",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 2,
+   "file": "HP logo 2008.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:HP_logo_2008.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 3,
+   "file": "Hewlett-Packard logo 1979 blue.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Hewlett-Packard_logo_1979_blue.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 118
+  }
+ ],
+ "dell": [
+  {
+   "i": 0,
+   "file": "Dell logo 2016.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dell_logo_2016.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  }
+ ],
+ "lenovo": [
+  {
+   "i": 0,
+   "file": "Lenovo Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lenovo_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 70
+  },
+  {
+   "i": 1,
+   "file": "Lenovo logo (2015 onwards) 2.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lenovo_logo_(2015_onwards)_2.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 121
+  }
+ ],
+ "ibm": [
+  {
+   "i": 0,
+   "file": "IBM logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:IBM_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 224
+  },
+  {
+   "i": 1,
+   "file": "IBM Logo 1956 1972.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:IBM_Logo_1956_1972.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 239
+  },
+  {
+   "i": 2,
+   "file": "IBM Logo 1947 1956.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:IBM_Logo_1947_1956.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 252
+  }
+ ],
+ "canon": [
+  {
+   "i": 0,
+   "file": "Canon wordmark.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Canon_wordmark.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 126
+  }
+ ],
+ "nikon": [
+  {
+   "i": 0,
+   "file": "Nikon Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Nikon_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  }
+ ],
+ "panasonic": [
+  {
+   "i": 0,
+   "file": "Panasonic Group logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Panasonic_Group_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 92
+  }
+ ],
+ "philips": [
+  {
+   "i": 0,
+   "file": "Philips shield (2013).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Philips_shield_(2013).svg",
+   "license": "Public domain",
+   "w": 471,
+   "h": 600
+  }
+ ],
+ "toshiba": [
+  {
+   "i": 0,
+   "file": "Toshiba logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Toshiba_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 92
+  }
+ ],
+ "oracle": [
+  {
+   "i": 0,
+   "file": "Oracle logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Oracle_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 78
   }
  ]
 }
