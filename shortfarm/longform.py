@@ -598,8 +598,11 @@ def concat(parts: list[Path], video: Path, intro: Path | None = None, intro_lu: 
 
 
 def _encode_frames(frames: Path, out: Path, fps: int, seconds: float, cfg: dict, work: Path, seed: int,
-                   energy: int = 3) -> None:
-    """Images JPEG + son → MP4 (yuv420p plage TV, sinon le QC refuse). Son pro = fond musical seul (18/12)."""
+                   energy: int = 3, voice: Path | None = None, voice_at: float = 0.15) -> None:
+    """Images JPEG + son → MP4 (yuv420p plage TV, sinon le QC refuse). Son pro = fond musical seul (18/12).
+
+    voice : phrase parlée posée à `voice_at` s sur le fond, musique baissée dessous (accroche des longues, 18/12).
+    """
     if cfg["render"].get("sound") == "pro":
         import wave
 
@@ -610,6 +613,22 @@ def _encode_frames(frames: Path, out: Path, fps: int, seconds: float, cfg: dict,
         a = audio.pro_bed(seconds, seed, energy)
         n = int(0.4 * audio.SR)
         a[-n:] *= np.linspace(1, 0, n, dtype=np.float32)
+        if voice is not None:
+            from .tts import decode
+
+            v = decode(voice)
+            v = v / (np.max(np.abs(v)) or 1.0) * 0.95
+            i0 = int(voice_at * audio.SR)
+            v = v[: max(0, len(a) - i0)]
+            duck = np.ones_like(a)
+            r = int(0.12 * audio.SR)  # la musique descend à 25 % sous la voix, fondus de 0,12 s
+            lo, hi = max(0, i0 - r), min(len(a), i0 + len(v) + r)
+            duck[lo:hi] = 0.25
+            duck[lo:i0] = np.linspace(1, 0.25, i0 - lo, dtype=np.float32)
+            duck[i0 + len(v):hi] = np.linspace(0.25, 1, hi - i0 - len(v), dtype=np.float32)
+            a = a / (np.max(np.abs(a)) or 1.0) * 0.5 * duck
+            a[i0:i0 + len(v)] += v
+            a = np.clip(a, -1, 1)
         wav = work / f"{out.stem}.wav"
         with wave.open(str(wav), "wb") as w:
             w.setnchannels(1)
@@ -677,7 +696,8 @@ def make_outro(th: dict, cfg: dict, work: Path, n_total: int, seconds: float = 8
     return out
 
 
-def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, seconds: float = 3.6) -> Path | None:
+def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, seconds: float = 3.6,
+                voice: Path | None = None) -> Path | None:
     """Ouverture « cold open » (17/12, règle Nils : les 10 premières secondes doivent dire pourquoi on est là).
 
     Avant le niveau 1, on montre 3,6 s une énigme du dernier niveau, sans la réponse : « ONLY 1% CAN SOLVE THIS »
@@ -690,6 +710,8 @@ def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, se
     qs = quiz["questions"]
     if not qs:
         return None
+    if voice is not None:  # 18/12 (Nils) : voix d'accroche ElevenLabs, l'image reste le temps de la phrase
+        seconds = max(seconds, _media_duration(voice) + 0.15 + 0.45)
     q_idx = len(qs) // 2
     r = LandscapeRenderer(quiz, cfg, "", [], 0.0)
     seg = Seg("question", 0.0, sec, 3.5, q_idx)
@@ -729,7 +751,7 @@ def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, se
             im.alpha_composite(L, (int(LW / 2 - L.width / 2), int(y - L.height / 2)))
         im.convert("RGB").save(frames / f"{k:04d}.jpg", quality=92)
     out = work / "teaser.mp4"
-    _encode_frames(frames, out, fps, seconds, cfg, work, seed=7)
+    _encode_frames(frames, out, fps, seconds, cfg, work, seed=7, voice=voice)
     shutil.rmtree(frames, ignore_errors=True)
     return out
 
@@ -785,10 +807,16 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     # « sans voyelles », rien de plus à générer). Visage et voix synthétiques : déclarés à YouTube à l'envoi.
     intro_clip = host_clip(theme, "intro", rnd) if lf.get("host", True) else None
     teaser = None
+    # 18/12 (Nils) : une phrase en anglais dite par une voix ElevenLabs (Elodie) ouvre les longues à niveaux.
+    # Une seule phrase pour l'instant : « Only geniuses make it to level four. Can you? » (toutes ont 4 niveaux).
+    hook_voice = ROOT / "assets" / "voice" / th.get("hook_voice", "hook_genius.mp3")
+    if not lf.get("hook_voice", True) or len(th.get("levels", [])) != 4 or not hook_voice.exists():
+        hook_voice = None
     if not intro_clip and "levels" in th and quizzes and lf.get("teaser", True):
         try:  # 17/12 : ouverture sur une énigme du dernier niveau (pourquoi rester), voir make_teaser
             last_sec = float((th.get("level_sec") or [th.get("sec", 5.0)])[-1])
-            teaser = make_teaser(quizzes[-1], cfg, work, last_sec, th.get("teaser", "ONLY 1% GET THIS ONE RIGHT"))
+            teaser = make_teaser(quizzes[-1], cfg, work, last_sec, th.get("teaser", "ONLY 1% GET THIS ONE RIGHT"),
+                                 voice=hook_voice)
         except Exception as e:
             print(f"[long] ouverture ignorée : {e}")
     outro = None
@@ -797,7 +825,8 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
             outro = make_outro(th, cfg, work, n_total)
         except Exception as e:
             print(f"[long] écran de score ignoré : {e}")
-    video = concat(parts, work / "long.mp4", intro=intro_clip or teaser, intro_lu=1.0 if intro_clip else -1.0,
+    video = concat(parts, work / "long.mp4", intro=intro_clip or teaser,
+                   intro_lu=1.0 if intro_clip or (teaser and hook_voice) else -1.0,
                    outro=outro)
     if outro:
         t += _media_duration(work / "outro_fit.mp4")
@@ -854,4 +883,5 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     print(f"[long] {video} ({t / 60:.1f} min) — {title}")
     if not rep["ok"] and not preview:
         raise RuntimeError(f"contrôle qualité refusé, compilation non publiée : {rep['errors']}")
-    return {**row, "path": Path(video), "thumb": thumb, "qc": rep, "meta": meta, "synthetic": bool(intro_clip)}
+    return {**row, "path": Path(video), "thumb": thumb, "qc": rep, "meta": meta,
+            "synthetic": bool(intro_clip or (teaser and hook_voice))}
