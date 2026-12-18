@@ -857,7 +857,7 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
         # 90 % des vues viennent des vidéos suggérées des leaders : ces gens veulent du défi. Easy raccourci (60 %
         # des questions, réponse 2 s), les questions retirées vont aux niveaux Hard / Impossible ; total inchangé.
         split = lf.get("level_split", [0.6, 1.0, 1.2, 1.2])
-        if split and len(split) == len(rounds) and not questions:
+        if split and len(split) == len(rounds) and n_q >= 10:  # pas sur les aperçus rapides (2 questions)
             raw = [n_q * f for f in split]
             sizes = [max(4, round(x)) for x in raw]
             sizes[-1] += n_q * len(rounds) - sum(sizes)
