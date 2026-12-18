@@ -252,6 +252,30 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
             "options": opts, "answer": idx, "note": "", "animal_fact": f"{ans['cls']} · {ans['region']}",
         }
 
+    if qtype == "logo":  # 18/12 : « Guess 100 Logos » (symboles sans le nom écrit, Easy → Impossible)
+        from .logos import available, credit_line, fact
+
+        brands = available()
+        pool = [b for b in brands if b["tier"] == tier and b["slug"] not in used] or \
+               [b for b in brands if b["slug"] not in used]
+        ans = rnd.choice(pool)
+        order = ["easy", "medium", "hard", "impossible"]
+        near = lambda b: abs(order.index(b["tier"]) - order.index(ans["tier"]))  # noqa: E731
+        same = [b for b in brands if b["group"] == ans["group"] and b["slug"] != ans["slug"]]
+        rnd.shuffle(same)
+        same.sort(key=near)  # même secteur (autos, fast-food…) et notoriété voisine : pas de réponse évidente
+        rest = [b for b in brands if b not in same and b["slug"] != ans["slug"]]
+        rnd.shuffle(rest)
+        rest.sort(key=near)
+        wrong = (same[:3] + rest)[:3]
+        opts, idx = _mc(ans["name"], [b["name"] for b in wrong], rnd)
+        return {
+            "type": "logo", "tier": tier, "ids": [ans["slug"]], "answer_code": ans["slug"],
+            "prompt": tr["q_logo"], "voice_q": tr["q_logo"], "voice_a": ans["name"],
+            "visual": {"kind": "logo", "file": ans["slug"], "credit": credit_line(ans["credit"])},
+            "options": opts, "answer": idx, "note": "", "animal_fact": fact(ans),
+        }
+
     if qtype == "odd_char":
         for _ in range(50):
             g = odd_question(tier, rnd)

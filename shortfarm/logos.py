@@ -49,16 +49,28 @@ def available() -> list[dict]:
             and (OUT / f"{slug(b['name'])}.png").exists()]
 
 
+GROUP = {"tech": "Tech", "car": "Car brand", "food": "Food & drinks", "retail": "Retail", "social": "App",
+         "sport": "Sportswear", "games": "Gaming", "media": "Media"}
+
+
+def fact(b: dict) -> str:
+    """Info sous la réponse : secteur + année de création (Wikidata P571)."""
+    kp = OUT / "candidates.json"
+    years = json.loads(kp.read_text(encoding="utf-8")).get("_years", {}) if kp.exists() else {}
+    y = b.get("founded") or years.get(slug(b["name"]), "")
+    return GROUP.get(b["group"], b["group"].title()) + (f" · founded {y}" if y else "")
+
+
 def credit_line(c: dict) -> str:
     return f"Logo: Wikimedia Commons · {c.get('license', '')} · ™ its owner"
 
 
-def _files(wiki: str) -> list[str]:
+def _files(wiki: str) -> tuple[list[str], str]:
     q = ("https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageprops"
          "&ppprop=wikibase_item&titles=" + urllib.parse.quote(wiki))
     qid = next(iter(_json(q)["query"]["pages"].values())).get("pageprops", {}).get("wikibase_item")
     if not qid:
-        return []
+        return [], ""
     ent = _json("https://www.wikidata.org/wiki/Special:EntityData/" + qid + ".json")["entities"]
     claims = next(iter(ent.values())).get("claims", {})
     out = []
@@ -67,13 +79,28 @@ def _files(wiki: str) -> list[str]:
             v = c.get("mainsnak", {}).get("datavalue", {}).get("value")
             if isinstance(v, str) and v not in out:
                 out.append(v)
+    year = ""  # P571 = date de création (pour l'info sous la réponse)
+    for c in claims.get("P571", [])[:1]:
+        t = c.get("mainsnak", {}).get("datavalue", {}).get("value", {}).get("time", "")
+        year = t[1:5] if len(t) > 5 else ""
+    return out, year
+
+
+def _infos(fnames: list[str], width: int) -> dict:
+    """Une seule requête Commons pour tous les fichiers d'une marque (la limite de débit compte les requêtes)."""
+    q = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo"
+         f"&iiprop=url|extmetadata&iiurlwidth={width}&titles="
+         + urllib.parse.quote("|".join("File:" + f for f in fnames)))
+    pages = _json(q)["query"]["pages"].values()
+    out = {}
+    for p in pages:
+        info = p.get("imageinfo", [{}])[0]
+        out[p.get("title", "").removeprefix("File:").replace(" ", "_")] = info
     return out
 
 
-def _render(fname: str, path, width: int = 800) -> dict | None:
-    q = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo"
-         f"&iiprop=url|extmetadata&iiurlwidth={width}&titles=" + urllib.parse.quote("File:" + fname))
-    info = next(iter(_json(q)["query"]["pages"].values())).get("imageinfo", [{}])[0]
+def _render(fname: str, path, width: int = 800, info: dict | None = None) -> dict | None:
+    info = info if info is not None else _infos([fname], width).get(fname.replace(" ", "_"), {})
     meta = info.get("extmetadata", {})
     url = info.get("thumburl") or info.get("url")
     if not url:
@@ -101,6 +128,9 @@ def main() -> None:
         s = slug(b["name"])
         try:
             if b.get("pick") and not b.get("skip"):
+                if s not in cand.get("_years", {}) and not b.get("founded"):
+                    year = _files(b["wiki"])[1]
+                    cand.setdefault("_years", {})[s] = year
                 if cr.get(s, {}).get("file") != b["pick"] or not (OUT / f"{s}.png").exists():
                     c = _render(b["pick"], OUT / f"{s}.png", 1000)
                     if c:
@@ -108,21 +138,23 @@ def main() -> None:
                         print(f"[logos] {b['name']} choisi : {b['pick']}")
                         time.sleep(1.0)
                 continue
-            if s in cand or b.get("skip"):
+            if (s in cand and cand[s]) or b.get("skip"):
                 continue
-            files, got = _files(b["wiki"]), []
+            (files, year), got = _files(b["wiki"]), []
+            infos = _infos(files[:4], 600) if files else {}
             for i, f in enumerate(files[:4]):
-                c = _render(f, CAND / f"{s}__{i}.png", 600)
+                c = _render(f, CAND / f"{s}__{i}.png", 600, infos.get(f.replace(" ", "_"), {}))
                 if c:
                     got.append({"i": i, **c})
-                time.sleep(0.8)
             cand[s] = got
+            if year:
+                cand.setdefault("_years", {})[s] = year
             print(f"[logos] {b['name']}: {len(got)} candidat(s)")
         except Exception as e:  # un logo manquant ne bloque pas les autres
             print(f"[logos] {b['name']}: {e}")
         kpath.write_text(json.dumps(cand, ensure_ascii=False, indent=1), encoding="utf-8")
         (OUT / "credits.json").write_text(json.dumps(cr, ensure_ascii=False, indent=1), encoding="utf-8")
-        time.sleep(0.8)
+        time.sleep(0.5)
     kpath.write_text(json.dumps(cand, ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "credits.json").write_text(json.dumps(cr, ensure_ascii=False, indent=1), encoding="utf-8")
 

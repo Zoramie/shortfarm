@@ -25,7 +25,7 @@ from .metadata import TOPIC
 from .quiz import build_quiz, hard_tier_plan
 
 ROUND_NAME = {
-    "animal": "Animals", "flag": "Flags", "flag_zoom": "Zoomed Flags", "shape": "Country Shapes", "capital": "Capitals",
+    "animal": "Animals", "logo": "Logos", "flag": "Flags", "flag_zoom": "Zoomed Flags", "shape": "Country Shapes", "capital": "Capitals",
     "higher_lower": "Higher or Lower", "odd_one_out": "Odd One Out", "real_flag": "Real or Fake Flag",
     "missing_letters": "Missing Letters", "first_two_letters": "First Letters", "bigger_country": "Bigger Country",
     "no_vowels": "Countries",
@@ -217,6 +217,29 @@ THEMES["animals100"] = {
              "easy medium hard impossible", "quiz", "trivia", "wild animals", "animal names", "kids quiz",
              "nature quiz"],
     "hashtags": "#animalquiz #guesstheanimal #animals #quiz",
+}
+
+# 18/12 (choix Nils : « Oui, faire les logos »). Benchmark du 18/12 : « Guess the Logo in 3 Seconds! 100 Logos Quiz
+# Easy → Impossible » 1,66 M vues en 4 mois, « Guess the Logo in 5 Seconds! 100 Famous Logos » 1,16 M en 3 mois.
+# Seulement des SYMBOLES sans le nom de la marque écrit (sinon le jeu est donné), fichiers Commons (Wikidata).
+THEMES["logos100"] = {
+    "levels": LEVELS, "qtype": "logo", "per_round": 25, "sec": 4.0, "level_sec": [3.0, 4.0, 4.0, 5.0],
+    "reveal": 3.0, "decor": {"file": "design_studio_logos.jpg"},
+    "titles": ["Guess the Logo in 3 Seconds 🔍 | 100 Famous Logos | Easy, Medium, Hard, Impossible",
+               "Logo Quiz: Can You Name All {n} Logos? 🧠 (Easy to Impossible)",
+               "Guess 100 Logos Without the Name 👀 | Easy to Impossible"],
+    "hook": "{n} LOGOS · NO NAMES · CAN YOU GET THEM ALL?",
+    "teaser": "ONLY 1% KNOW THIS LOGO",
+    "thumb": ("GUESS", "{n} LOGOS"),
+    "hero": ("GUESS THE", "LOGO"),
+    "what": "guess 100 famous brand logos without their name, from easy to impossible",
+    "intro": ("Guess the logo! {n} famous logos without their name, in 4 levels: Easy, Medium, Hard and Impossible. "
+              "Say the brand before the timer ends, keep count of your score and comment it below 👇"),
+    "credits": ("Logos: Wikimedia Commons files (public domain or free licenses). All trademarks belong to their "
+                "owners; this quiz is not affiliated with or endorsed by any brand."),
+    "tags": ["logo quiz", "guess the logo", "logos quiz", "guess 100 logos", "brand quiz", "guess the brand",
+             "easy medium hard impossible", "quiz", "trivia", "car logos", "app logos", "logo challenge"],
+    "hashtags": "#logoquiz #guessthelogo #brands #quiz",
 }
 
 ROTATION = ["animals100", "flags100", "capitals100", "math100", "odd80", "smart80"]  # 17/12 : sans voyelles retiré (225 vues à 41 h)
@@ -419,6 +442,10 @@ def _thumbnail_hero(questions: list[dict], headline: list[str], out: Path) -> Pa
         from .render169 import photo_card
 
         card = photo_card(v["file"], card_w, card_h, radius=36, border=10, shadow=False)
+    elif v.get("kind") == "logo":  # logo-symbole entier sur la carte blanche
+        from .render169 import logo_card
+
+        card = logo_card(v["file"], card_w, card_h, radius=36, shadow=False, pad=0.12)
     elif v.get("kind") == "word":
         text = v["text"].replace("  ", " ")
         f = fit_font(text, card_w - 80, 210 if open_q else 150, min_size=60)

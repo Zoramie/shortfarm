@@ -89,6 +89,27 @@ def photo_card(name: str, w: int, h: int, radius: int = 30, border: int = 8, sha
     return shadowed(card, radius=14, offset=8) if shadow else card
 
 
+@lru_cache(maxsize=8)
+def logo_card(name: str, w: int, h: int, radius: int = 30, border: int = 0, shadow: bool = True,
+              pad: float = 0.14) -> Image.Image:
+    """Logo-symbole (PNG transparent Commons) centré entier sur une carte blanche arrondie à ombre portée."""
+    from .config import ROOT
+
+    lg = Image.open(ROOT / "assets" / "logos" / f"{name}.png").convert("RGBA")
+    bb = lg.getbbox()  # on rogne le vide autour du symbole
+    if bb:
+        lg = lg.crop(bb)
+    iw, ih = int(w * (1 - 2 * pad)), int(h * (1 - 2 * pad))
+    k = min(iw / lg.width, ih / lg.height)
+    lg = lg.resize((max(1, round(lg.width * k)), max(1, round(lg.height * k))), Image.LANCZOS)
+    card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(card).rounded_rectangle((0, 0, w - 1, h - 1), radius, fill=(255, 255, 255, 255))
+    if border:
+        ImageDraw.Draw(card).rounded_rectangle((0, 0, w - 1, h - 1), radius, outline=(225, 228, 236), width=border)
+    card.alpha_composite(lg, ((w - lg.width) // 2, (h - lg.height) // 2))
+    return shadowed(card, radius=14, offset=8) if shadow else card
+
+
 @lru_cache(maxsize=4)
 def background169(accent: tuple) -> Image.Image:
     bh = 1400
@@ -287,6 +308,11 @@ class LandscapeRenderer(Renderer):
             sc = pop if revealed is None else 1 + 0.04 * math.sin(min(1, revealed / 0.3) * math.pi)
             paste_center(canvas, photo_card(v["file"], 860, 580), LX, cy - 10, sc)
             text_center(ImageDraw.Draw(canvas), (LX, cy + 318), v.get("credit", ""), font(22, "SemiBold"),
+                        fill=(235, 235, 240), stroke=3)
+        elif v["kind"] == "logo":  # 18/12 : logo-symbole sur carte blanche, mention de marque sous la carte
+            sc = pop if revealed is None else 1 + 0.04 * math.sin(min(1, revealed / 0.3) * math.pi)
+            paste_center(canvas, logo_card(v["file"], 760, 560), LX, cy - 10, sc)
+            text_center(ImageDraw.Draw(canvas), (LX, cy + 308), v.get("credit", ""), font(22, "SemiBold"),
                         fill=(235, 235, 240), stroke=3)
         elif v["kind"] == "shape":
             img = shape_img(v["code"], 800, 560, GREEN if revealed is not None else self.accent)
