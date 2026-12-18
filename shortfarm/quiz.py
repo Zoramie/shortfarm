@@ -232,10 +232,10 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
         from .animals import available, credit_line
 
         zoo = available()
-        pool = [a for a in zoo if a["tier"] == tier and a["slug"] not in used] or \
-               [a for a in zoo if a["slug"] not in used]
-        ans = rnd.choice(pool)
         order = ["easy", "medium", "hard", "impossible"]
+        free = [a for a in zoo if a["slug"] not in used]
+        d0 = min(abs(order.index(a["tier"]) - order.index(tier)) for a in free)  # niveau voisin si le sien est vide
+        ans = rnd.choice([a for a in free if abs(order.index(a["tier"]) - order.index(tier)) == d0])
         near = lambda a: abs(order.index(a["tier"]) - order.index(ans["tier"]))  # noqa: E731
         same = [a for a in zoo if a["group"] == ans["group"] and a["slug"] != ans["slug"]]
         rnd.shuffle(same)
@@ -256,10 +256,10 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
         from .logos import available, credit_line, fact
 
         brands = available()
-        pool = [b for b in brands if b["tier"] == tier and b["slug"] not in used] or \
-               [b for b in brands if b["slug"] not in used]
-        ans = rnd.choice(pool)
         order = ["easy", "medium", "hard", "impossible"]
+        free = [b for b in brands if b["slug"] not in used]
+        d0 = min(abs(order.index(b["tier"]) - order.index(tier)) for b in free)  # niveau voisin si le sien est vide
+        ans = rnd.choice([b for b in free if abs(order.index(b["tier"]) - order.index(tier)) == d0])
         near = lambda b: abs(order.index(b["tier"]) - order.index(ans["tier"]))  # noqa: E731
         same = [b for b in brands if b["group"] == ans["group"] and b["slug"] != ans["slug"]]
         rnd.shuffle(same)

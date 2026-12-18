@@ -225,9 +225,9 @@ def v_animal(q: dict) -> Image.Image:
 
 
 def pick_logo(quizzes: list[dict]) -> dict | None:
-    """Un logo de niveau Medium/Hard : connu, mais on hésite (le clic vient de « je le connais… c'est quoi déjà ? »)."""
+    """Un logo de niveau Hard (sinon Medium) : connu, mais on hésite (le clic vient de « je le connais… c'est quoi déjà ? »)."""
     qs = [q for q in _all_q(quizzes) if q.get("type") == "logo"]
-    mid = [q for q in qs if q.get("tier") in ("medium", "hard")] or qs
+    mid = [q for q in qs if q.get("tier") == "hard"] or [q for q in qs if q.get("tier") == "medium"] or qs
     if not mid:
         return None
     k = sum(ord(ch) for q in qs for ch in q.get("answer_code", ""))
