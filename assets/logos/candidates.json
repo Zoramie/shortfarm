@@ -1,0 +1,1094 @@
+{
+ "apple": [
+  {
+   "i": 0,
+   "file": "Apple logo black.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Apple_logo_black.svg",
+   "license": "Public domain",
+   "w": 488,
+   "h": 600
+  },
+  {
+   "i": 1,
+   "file": "Apple logo white.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Apple_logo_white.svg",
+   "license": "Public domain",
+   "w": 505,
+   "h": 600
+  }
+ ],
+ "nike": [
+  {
+   "i": 0,
+   "file": "Logo NIKE.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_NIKE.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 214
+  },
+  {
+   "i": 1,
+   "file": "Nike logo 1978.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Nike_logo_1978.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 313
+  },
+  {
+   "i": 2,
+   "file": "Air Jordan.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Air_Jordan.jpg",
+   "license": "CC BY-SA 4.0",
+   "w": 576,
+   "h": 576
+  }
+ ],
+ "mcdonald-s": [
+  {
+   "i": 0,
+   "file": "McDonald's with slogan 2020.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:McDonald%27s_with_slogan_2020.svg",
+   "license": "Public domain",
+   "w": 432,
+   "h": 600
+  },
+  {
+   "i": 1,
+   "file": "McDonald’s grün logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:McDonald%E2%80%99s_gr%C3%BCn_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 465
+  },
+  {
+   "i": 2,
+   "file": "McDonald's Golden Arches.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:McDonald%27s_Golden_Arches.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 525
+  },
+  {
+   "i": 3,
+   "file": "McDonald's logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:McDonald%27s_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 455
+  }
+ ],
+ "starbucks": [
+  {
+   "i": 0,
+   "file": "Starbucks coffee wordmark.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Starbucks_coffee_wordmark.png",
+   "license": "Public domain",
+   "w": 578,
+   "h": 63
+  }
+ ],
+ "twitter": [
+  {
+   "i": 0,
+   "file": "X logo 2023 original.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:X_logo_2023_original.svg",
+   "license": "Public domain",
+   "w": 599,
+   "h": 600
+  },
+  {
+   "i": 1,
+   "file": "X logo 2023.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:X_logo_2023.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 542
+  },
+  {
+   "i": 2,
+   "file": "Logo of Twitter.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_of_Twitter.svg",
+   "license": "Apache License 2.0",
+   "w": 600,
+   "h": 494
+  }
+ ],
+ "instagram": [
+  {
+   "i": 0,
+   "file": "Instagram logo 2022.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Instagram_logo_2022.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 1,
+   "file": "Instagram logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Instagram_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 214
+  },
+  {
+   "i": 2,
+   "file": "Instagram wordmark (2026).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Instagram_wordmark_(2026).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 133
+  },
+  {
+   "i": 3,
+   "file": "Instagram wordmark 2015.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Instagram_wordmark_2015.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 171
+  }
+ ],
+ "facebook": [
+  {
+   "i": 0,
+   "file": "2023 Facebook icon.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:2023_Facebook_icon.svg",
+   "license": "Public domain",
+   "w": 599,
+   "h": 600
+  },
+  {
+   "i": 1,
+   "file": "2021 Facebook icon.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:2021_Facebook_icon.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 2,
+   "file": "F icon.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:F_icon.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 3,
+   "file": "Facebook logo and wordmark.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Facebook_logo_and_wordmark.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 88
+  }
+ ],
+ "youtube": [
+  {
+   "i": 0,
+   "file": "Logo of YouTube (2006-2011).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_of_YouTube_(2006-2011).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 239
+  },
+  {
+   "i": 1,
+   "file": "Logo of YouTube (2011-2013).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_of_YouTube_(2011-2013).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 239
+  },
+  {
+   "i": 2,
+   "file": "Logo of YouTube (2013-2015).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_of_YouTube_(2013-2015).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 251
+  },
+  {
+   "i": 3,
+   "file": "Logo of YouTube (2015-2017).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_of_YouTube_(2015-2017).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 251
+  }
+ ],
+ "snapchat": [],
+ "tiktok": [
+  {
+   "i": 0,
+   "file": "Tiktok logo text.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tiktok_logo_text.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 136
+  }
+ ],
+ "whatsapp": [
+  {
+   "i": 0,
+   "file": "WhatsApp.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:WhatsApp.svg",
+   "license": "Public domain",
+   "w": 599,
+   "h": 600
+  },
+  {
+   "i": 1,
+   "file": "WhatsApp Logo green.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:WhatsApp_Logo_green.svg",
+   "license": "Public domain",
+   "w": 596,
+   "h": 600
+  }
+ ],
+ "spotify": [
+  {
+   "i": 0,
+   "file": "Spotify logo with text.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Spotify_logo_with_text.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 181
+  },
+  {
+   "i": 1,
+   "file": "Spotify logo 2008–2012.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Spotify_logo_2008%E2%80%932012.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 2,
+   "file": "2024 Spotify Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:2024_Spotify_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 144
+  },
+  {
+   "i": 3,
+   "file": "Spotify logo without text.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Spotify_logo_without_text.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  }
+ ],
+ "netflix": [
+  {
+   "i": 0,
+   "file": "Netflix logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Netflix_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 279
+  },
+  {
+   "i": 1,
+   "file": "Netflix 2015 logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Netflix_2015_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 162
+  },
+  {
+   "i": 2,
+   "file": "Netflix icon.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Netflix_icon.svg",
+   "license": "Public domain",
+   "w": 599,
+   "h": 600
+  },
+  {
+   "i": 3,
+   "file": "Netflix 2016 N logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Netflix_2016_N_logo.svg",
+   "license": "Public domain",
+   "w": 331,
+   "h": 600
+  }
+ ],
+ "google": [
+  {
+   "i": 0,
+   "file": "Google 2026 logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Google_2026_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 182
+  },
+  {
+   "i": 1,
+   "file": "Google 2015 logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Google_2015_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 203
+  },
+  {
+   "i": 2,
+   "file": "Google2013logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Google2013logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 208
+  },
+  {
+   "i": 3,
+   "file": "Google logo (2010-2013).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Google_logo_(2010-2013).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 224
+  }
+ ],
+ "microsoft": [
+  {
+   "i": 0,
+   "file": "Microsoft logo (1980).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Microsoft_logo_(1980).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 120
+  },
+  {
+   "i": 1,
+   "file": "Microsoft logo (1982).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Microsoft_logo_(1982).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 86
+  },
+  {
+   "i": 2,
+   "file": "Microsoft logo (1987).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Microsoft_logo_(1987).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 100
+  },
+  {
+   "i": 3,
+   "file": "Microsoft logo (2012).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Microsoft_logo_(2012).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 128
+  }
+ ],
+ "windows": [
+  {
+   "i": 0,
+   "file": "Windows logo and wordmark - 2012–2015.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Windows_logo_and_wordmark_-_2012%E2%80%932015.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 131
+  },
+  {
+   "i": 1,
+   "file": "Windows logo and wordmark - 2021.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Windows_logo_and_wordmark_-_2021.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 127
+  },
+  {
+   "i": 2,
+   "file": "Windows logo - 2012.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Windows_logo_-_2012.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 3,
+   "file": "Windows logo - 2021.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Windows_logo_-_2021.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  }
+ ],
+ "android": [
+  {
+   "i": 0,
+   "file": "Android logo (2007-2014).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Android_logo_(2007-2014).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 84
+  },
+  {
+   "i": 1,
+   "file": "Android Logo (2014-2015).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Android_Logo_(2014-2015).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 126
+  },
+  {
+   "i": 2,
+   "file": "Android logo (2015-2019).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Android_logo_(2015-2019).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 134
+  },
+  {
+   "i": 3,
+   "file": "Android logo (2019-2023).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Android_logo_(2019-2023).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 92
+  }
+ ],
+ "mercedes-benz": [
+  {
+   "i": 0,
+   "file": "Mercedes-Benz Logo 2010.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Mercedes-Benz_Logo_2010.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 152
+  }
+ ],
+ "audi": [
+  {
+   "i": 0,
+   "file": "Audi-Logo 2016.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Audi-Logo_2016.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 212
+  },
+  {
+   "i": 1,
+   "file": "Audi logo detail.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Audi_logo_detail.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 312
+  },
+  {
+   "i": 2,
+   "file": "Audi.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Audi.png",
+   "license": "Public domain",
+   "w": 600,
+   "h": 339
+  },
+  {
+   "i": 3,
+   "file": "2808 audi logo nuevo th 2.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:2808_audi_logo_nuevo_th_2.jpg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 375
+  }
+ ],
+ "bmw": [
+  {
+   "i": 0,
+   "file": "BMW logo (gray).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_logo_(gray).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 1,
+   "file": "Logo BMW Group 2021.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_BMW_Group_2021.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 313
+  },
+  {
+   "i": 2,
+   "file": "BMW.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 3,
+   "file": "BMW 1970-1989 Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:BMW_1970-1989_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  }
+ ],
+ "toyota": [
+  {
+   "i": 0,
+   "file": "Registered trademark img 06.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Registered_trademark_img_06.png",
+   "license": "Public domain",
+   "w": 380,
+   "h": 72
+  },
+  {
+   "i": 1,
+   "file": "Toyota Symbol.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Toyota_Symbol.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 387
+  },
+  {
+   "i": 2,
+   "file": "Toyota logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Toyota_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 106
+  },
+  {
+   "i": 3,
+   "file": "Toyota.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Toyota.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 99
+  }
+ ],
+ "volkswagen": [
+  {
+   "i": 0,
+   "file": "Volkswagen logo 2019.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Volkswagen_logo_2019.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 1,
+   "file": "Volkswagen logo.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Volkswagen_logo.png",
+   "license": "Public domain",
+   "w": 425,
+   "h": 440
+  },
+  {
+   "i": 2,
+   "file": "VW logo 2000.png",
+   "page": "https://commons.wikimedia.org/wiki/File:VW_logo_2000.png",
+   "license": "Public domain",
+   "w": 113,
+   "h": 112
+  },
+  {
+   "i": 3,
+   "file": "VW logo 1937 to 1939.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:VW_logo_1937_to_1939.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  }
+ ],
+ "adidas": [
+  {
+   "i": 0,
+   "file": "Adidas 2022 logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Adidas_2022_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 356
+  }
+ ],
+ "puma": [
+  {
+   "i": 0,
+   "file": "Puma-logo-(text).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Puma-logo-(text).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 187
+  }
+ ],
+ "pepsi": [
+  {
+   "i": 0,
+   "file": "Pepsi 2023.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pepsi_2023.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 1,
+   "file": "Pepsi-Cola 1950 (Wordmark).png",
+   "page": "https://commons.wikimedia.org/wiki/File:Pepsi-Cola_1950_(Wordmark).png",
+   "license": "CC BY-SA 4.0",
+   "w": 600,
+   "h": 391
+  }
+ ],
+ "coca-cola": [
+  {
+   "i": 0,
+   "file": "Coca-Cola logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Coca-Cola_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 189
+  }
+ ],
+ "burger-king": [
+  {
+   "i": 0,
+   "file": "Burger King 2020.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Burger_King_2020.svg",
+   "license": "Public domain",
+   "w": 551,
+   "h": 600
+  },
+  {
+   "i": 1,
+   "file": "Burger King logo (1994–1999).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Burger_King_logo_(1994%E2%80%931999).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 582
+  },
+  {
+   "i": 2,
+   "file": "Burger King 1969 logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Burger_King_1969_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 558
+  },
+  {
+   "i": 3,
+   "file": "Burger King logo (1999–2020).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Burger_King_logo_(1999%E2%80%932020).svg",
+   "license": "Public domain",
+   "w": 593,
+   "h": 600
+  }
+ ],
+ "kfc": [
+  {
+   "i": 0,
+   "file": "Kfc textlogo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kfc_textlogo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 178
+  },
+  {
+   "i": 1,
+   "file": "KFC logo wordmark.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:KFC_logo_wordmark.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 463
+  },
+  {
+   "i": 2,
+   "file": "KFC 2026 (wordmark).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:KFC_2026_(wordmark).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 188
+  }
+ ],
+ "shell": [
+  {
+   "i": 0,
+   "file": "Shell wordmark 2019.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Shell_wordmark_2019.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 239
+  },
+  {
+   "i": 1,
+   "file": "Shell logo 1948.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Shell_logo_1948.png",
+   "license": "Public domain",
+   "w": 326,
+   "h": 331
+  },
+  {
+   "i": 2,
+   "file": "Shell oil cropped 2.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Shell_oil_cropped_2.png",
+   "license": "Copyrighted free use",
+   "w": 188,
+   "h": 194
+  }
+ ],
+ "target": [
+  {
+   "i": 0,
+   "file": "Target logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Target_logo.svg",
+   "license": "Public domain",
+   "w": 451,
+   "h": 600
+  },
+  {
+   "i": 1,
+   "file": "Target logo (1968).png",
+   "page": "https://commons.wikimedia.org/wiki/File:Target_logo_(1968).png",
+   "license": "Public domain",
+   "w": 535,
+   "h": 535
+  },
+  {
+   "i": 2,
+   "file": "Target old logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Target_old_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 132
+  },
+  {
+   "i": 3,
+   "file": "Target (2018).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Target_(2018).svg",
+   "license": "Public domain",
+   "w": 430,
+   "h": 600
+  }
+ ],
+ "amazon": [
+  {
+   "i": 0,
+   "file": "Amazon logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Amazon_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 181
+  },
+  {
+   "i": 1,
+   "file": "Amazon 2024.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Amazon_2024.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 201
+  },
+  {
+   "i": 2,
+   "file": "Amazon shopping smile logo-app.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Amazon_shopping_smile_logo-app.svg",
+   "license": "CC BY-SA 4.0",
+   "w": 600,
+   "h": 126
+  },
+  {
+   "i": 3,
+   "file": "Amazon icon.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Amazon_icon.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  }
+ ],
+ "playstation": [
+  {
+   "i": 0,
+   "file": "PlayStation logo and wordmark.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:PlayStation_logo_and_wordmark.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 109
+  },
+  {
+   "i": 1,
+   "file": "Font Awesome 5 brands playstation.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Font_Awesome_5_brands_playstation.svg",
+   "license": "CC BY 4.0",
+   "w": 600,
+   "h": 534
+  },
+  {
+   "i": 2,
+   "file": "Playstation logo colour.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Playstation_logo_colour.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 456
+  }
+ ],
+ "xbox": [
+  {
+   "i": 0,
+   "file": "Xbox logo (2019).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Xbox_logo_(2019).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 478
+  },
+  {
+   "i": 1,
+   "file": "Xbox 2019 Green.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Xbox_2019_Green.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 478
+  },
+  {
+   "i": 2,
+   "file": "Xbox 2019 horizontal.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Xbox_2019_horizontal.svg",
+   "license": "CC BY-SA 4.0",
+   "w": 600,
+   "h": 176
+  },
+  {
+   "i": 3,
+   "file": "Xbox 2019-wordmark.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Xbox_2019-wordmark.svg",
+   "license": "CC BY-SA 4.0",
+   "w": 600,
+   "h": 169
+  }
+ ],
+ "nintendo": [
+  {
+   "i": 0,
+   "file": "Nintendo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Nintendo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 200
+  },
+  {
+   "i": 1,
+   "file": "Nintendo.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Nintendo.png",
+   "license": "Public domain",
+   "w": 411,
+   "h": 129
+  },
+  {
+   "i": 2,
+   "file": "Nintendo - 1960.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Nintendo_-_1960.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 450
+  },
+  {
+   "i": 3,
+   "file": "Nintendo - 1967.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Nintendo_-_1967.png",
+   "license": "Public domain",
+   "w": 600,
+   "h": 148
+  }
+ ],
+ "lego": [
+  {
+   "i": 0,
+   "file": "LEGO logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:LEGO_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  }
+ ],
+ "disney": [
+  {
+   "i": 0,
+   "file": "The Walt Disney Company Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Walt_Disney_Company_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 91
+  },
+  {
+   "i": 1,
+   "file": "The Walt Disney company logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Walt_Disney_company_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 311
+  },
+  {
+   "i": 2,
+   "file": "The Walt Disney Company 2024.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:The_Walt_Disney_Company_2024.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 172
+  }
+ ],
+ "discord": [
+  {
+   "i": 0,
+   "file": "Discord colour textlogo (2021).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Discord_colour_textlogo_(2021).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 96
+  },
+  {
+   "i": 1,
+   "file": "Discord Color Text Logo (2015-2021).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Discord_Color_Text_Logo_(2015-2021).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 112
+  },
+  {
+   "i": 2,
+   "file": "Discord White Text Logo (2015-2021).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Discord_White_Text_Logo_(2015-2021).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 112
+  },
+  {
+   "i": 3,
+   "file": "Discord white D.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Discord_white_D.svg",
+   "license": "Public domain",
+   "w": 456,
+   "h": 600
+  }
+ ],
+ "reddit": [
+  {
+   "i": 0,
+   "file": "Reddit logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Reddit_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 191
+  },
+  {
+   "i": 1,
+   "file": "Reddit wordmark.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Reddit_wordmark.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 174
+  }
+ ],
+ "pinterest": [
+  {
+   "i": 0,
+   "file": "Pinterest Logo 3.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pinterest_Logo_3.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 111
+  },
+  {
+   "i": 1,
+   "file": "Pinterest Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pinterest_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 152
+  },
+  {
+   "i": 2,
+   "file": "Pinterest logo.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Pinterest_logo.png",
+   "license": "Public domain",
+   "w": 600,
+   "h": 152
+  },
+  {
+   "i": 3,
+   "file": "Pinterest.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Pinterest.svg",
+   "license": "CC BY-SA 4.0",
+   "w": 600,
+   "h": 600
+  }
+ ],
+ "telegram": [
+  {
+   "i": 0,
+   "file": "Telegram 2019 Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Telegram_2019_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 1,
+   "file": "Telegram 2019 simple logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Telegram_2019_simple_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  }
+ ],
+ "linkedin": [
+  {
+   "i": 0,
+   "file": "LinkedIn Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:LinkedIn_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 164
+  },
+  {
+   "i": 1,
+   "file": "LinkedIn 2021.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:LinkedIn_2021.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 150
+  },
+  {
+   "i": 2,
+   "file": "LinkedIn icon.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:LinkedIn_icon.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  }
+ ],
+ "google-chrome": [
+  {
+   "i": 0,
+   "file": "Google Chrome icon (February 2022).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Google_Chrome_icon_(February_2022).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 1,
+   "file": "Google Chrome icon (March 2011).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Google_Chrome_icon_(March_2011).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  },
+  {
+   "i": 2,
+   "file": "Google logo (pre-2010) and Chrome wordmark.png",
+   "page": "https://commons.wikimedia.org/wiki/File:Google_logo_(pre-2010)_and_Chrome_wordmark.png",
+   "license": "Public domain",
+   "w": 195,
+   "h": 37
+  },
+  {
+   "i": 3,
+   "file": "Google Chrome icon (September 2014).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Google_Chrome_icon_(September_2014).svg",
+   "license": "Public domain",
+   "w": 599,
+   "h": 600
+  }
+ ],
+ "safari": []
+}
