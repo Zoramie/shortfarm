@@ -10,6 +10,10 @@ on:
 permissions:
   contents: write
 
+concurrency:  # un seul passage à la fois (deux passages se marchent dessus au moment du commit)
+  group: logo-images
+  cancel-in-progress: false
+
 jobs:
   logos:
     runs-on: ubuntu-latest
