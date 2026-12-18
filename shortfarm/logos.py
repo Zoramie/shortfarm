@@ -138,8 +138,23 @@ def main() -> None:
                         print(f"[logos] {b['name']} choisi : {b['pick']}")
                         time.sleep(1.0)
                 continue
-            if (s in cand and cand[s]) or b.get("skip"):
+            if b.get("skip"):
                 continue
+            have = {c["file"] for c in cand.get(s, [])}
+            extra = [f for f in b.get("extra", []) if f not in have and f not in cand.get("_missing", [])]
+            if s in cand and cand[s] and not extra:
+                continue
+            if extra:  # fichiers Commons proposés à la main (symbole seul) : candidats 10, 11…
+                infos, n0 = _infos(extra, 600), 10 + len([c for c in cand.get(s, []) if c["i"] >= 10])
+                for j, f in enumerate(extra):
+                    c = _render(f, CAND / f"{s}__{n0 + j}.png", 600, infos.get(f.replace(" ", "_"), {}))
+                    if c:
+                        cand.setdefault(s, []).append({"i": n0 + j, **c})
+                    else:
+                        cand.setdefault("_missing", []).append(f)
+                print(f"[logos] {b['name']}: fichiers proposés {extra}")
+                if s in cand and any(c["i"] < 10 for c in cand[s]):
+                    continue
             (files, year), got = _files(b["wiki"]), []
             infos = _infos(files[:4], 600) if files else {}
             for i, f in enumerate(files[:4]):

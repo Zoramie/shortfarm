@@ -1,1370 +1,1455 @@
 [
-{
-"name": "Apple",
-"wiki": "Apple Inc.",
-"group": "tech",
-"tier": "easy"
-},
-{
-"name": "Nike",
-"wiki": "Nike, Inc.",
-"group": "sport",
-"tier": "easy"
-},
-{
-"name": "McDonald's",
-"wiki": "McDonald's",
-"group": "food",
-"tier": "easy"
-},
-{
-"name": "Starbucks",
-"wiki": "Starbucks",
-"group": "food",
-"tier": "easy"
-},
-{
-"name": "Twitter",
-"wiki": "Twitter",
-"group": "social",
-"tier": "easy"
-},
-{
-"name": "Instagram",
-"wiki": "Instagram",
-"group": "social",
-"tier": "easy"
-},
-{
-"name": "Facebook",
-"wiki": "Facebook",
-"group": "social",
-"tier": "easy"
-},
-{
-"name": "YouTube",
-"wiki": "YouTube",
-"group": "social",
-"tier": "easy"
-},
-{
-"name": "Snapchat",
-"wiki": "Snapchat",
-"group": "social",
-"tier": "easy"
-},
-{
-"name": "TikTok",
-"wiki": "TikTok",
-"group": "social",
-"tier": "easy"
-},
-{
-"name": "WhatsApp",
-"wiki": "WhatsApp",
-"group": "social",
-"tier": "easy"
-},
-{
-"name": "Spotify",
-"wiki": "Spotify",
-"group": "tech",
-"tier": "easy"
-},
-{
-"name": "Netflix",
-"wiki": "Netflix",
-"group": "tech",
-"tier": "easy"
-},
-{
-"name": "Google",
-"wiki": "Google",
-"group": "tech",
-"tier": "easy"
-},
-{
-"name": "Microsoft",
-"wiki": "Microsoft",
-"group": "tech",
-"tier": "easy"
-},
-{
-"name": "Windows",
-"wiki": "Microsoft Windows",
-"group": "tech",
-"tier": "easy"
-},
-{
-"name": "Android",
-"wiki": "Android (operating system)",
-"group": "tech",
-"tier": "easy"
-},
-{
-"name": "Mercedes-Benz",
-"wiki": "Mercedes-Benz",
-"group": "car",
-"tier": "easy"
-},
-{
-"name": "Audi",
-"wiki": "Audi",
-"group": "car",
-"tier": "easy"
-},
-{
-"name": "BMW",
-"wiki": "BMW",
-"group": "car",
-"tier": "easy"
-},
-{
-"name": "Toyota",
-"wiki": "Toyota",
-"group": "car",
-"tier": "easy"
-},
-{
-"name": "Volkswagen",
-"wiki": "Volkswagen",
-"group": "car",
-"tier": "easy"
-},
-{
-"name": "Adidas",
-"wiki": "Adidas",
-"group": "sport",
-"tier": "easy"
-},
-{
-"name": "Puma",
-"wiki": "Puma (brand)",
-"group": "sport",
-"tier": "easy"
-},
-{
-"name": "Pepsi",
-"wiki": "Pepsi",
-"group": "food",
-"tier": "easy"
-},
-{
-"name": "Coca-Cola",
-"wiki": "Coca-Cola",
-"group": "food",
-"tier": "easy"
-},
-{
-"name": "Burger King",
-"wiki": "Burger King",
-"group": "food",
-"tier": "easy"
-},
-{
-"name": "KFC",
-"wiki": "KFC",
-"group": "food",
-"tier": "easy"
-},
-{
-"name": "Shell",
-"wiki": "Shell plc",
-"group": "retail",
-"tier": "easy"
-},
-{
-"name": "Target",
-"wiki": "Target Corporation",
-"group": "retail",
-"tier": "easy"
-},
-{
-"name": "Amazon",
-"wiki": "Amazon (company)",
-"group": "retail",
-"tier": "easy"
-},
-{
-"name": "PlayStation",
-"wiki": "PlayStation",
-"group": "games",
-"tier": "easy"
-},
-{
-"name": "Xbox",
-"wiki": "Xbox",
-"group": "games",
-"tier": "easy"
-},
-{
-"name": "Nintendo",
-"wiki": "Nintendo",
-"group": "games",
-"tier": "easy"
-},
-{
-"name": "Lego",
-"wiki": "Lego",
-"group": "games",
-"tier": "easy"
-},
-{
-"name": "Disney",
-"wiki": "The Walt Disney Company",
-"group": "media",
-"tier": "easy"
-},
-{
-"name": "Discord",
-"wiki": "Discord",
-"group": "social",
-"tier": "medium"
-},
-{
-"name": "Reddit",
-"wiki": "Reddit",
-"group": "social",
-"tier": "medium"
-},
-{
-"name": "Pinterest",
-"wiki": "Pinterest",
-"group": "social",
-"tier": "medium"
-},
-{
-"name": "Twitch",
-"wiki": "Twitch (service)",
-"group": "social",
-"tier": "medium"
-},
-{
-"name": "Telegram",
-"wiki": "Telegram (software)",
-"group": "social",
-"tier": "medium"
-},
-{
-"name": "LinkedIn",
-"wiki": "LinkedIn",
-"group": "social",
-"tier": "medium"
-},
-{
-"name": "Firefox",
-"wiki": "Firefox",
-"group": "tech",
-"tier": "medium"
-},
-{
-"name": "Google Chrome",
-"wiki": "Google Chrome",
-"group": "tech",
-"tier": "medium"
-},
-{
-"name": "Safari",
-"wiki": "Safari (web browser)",
-"group": "tech",
-"tier": "medium"
-},
-{
-"name": "Slack",
-"wiki": "Slack (software)",
-"group": "tech",
-"tier": "medium"
-},
-{
-"name": "Dropbox",
-"wiki": "Dropbox",
-"group": "tech",
-"tier": "medium"
-},
-{
-"name": "Airbnb",
-"wiki": "Airbnb",
-"group": "tech",
-"tier": "medium"
-},
-{
-"name": "Uber",
-"wiki": "Uber",
-"group": "tech",
-"tier": "medium"
-},
-{
-"name": "PayPal",
-"wiki": "PayPal",
-"group": "tech",
-"tier": "medium"
-},
-{
-"name": "Visa",
-"wiki": "Visa Inc.",
-"group": "retail",
-"tier": "medium"
-},
-{
-"name": "Mastercard",
-"wiki": "Mastercard",
-"group": "retail",
-"tier": "medium"
-},
-{
-"name": "Ferrari",
-"wiki": "Ferrari",
-"group": "car",
-"tier": "medium"
-},
-{
-"name": "Lamborghini",
-"wiki": "Lamborghini",
-"group": "car",
-"tier": "medium"
-},
-{
-"name": "Porsche",
-"wiki": "Porsche",
-"group": "car",
-"tier": "medium"
-},
-{
-"name": "Tesla",
-"wiki": "Tesla, Inc.",
-"group": "car",
-"tier": "medium"
-},
-{
-"name": "Honda",
-"wiki": "Honda",
-"group": "car",
-"tier": "medium"
-},
-{
-"name": "Hyundai",
-"wiki": "Hyundai Motor Company",
-"group": "car",
-"tier": "medium"
-},
-{
-"name": "Mitsubishi",
-"wiki": "Mitsubishi Motors",
-"group": "car",
-"tier": "medium"
-},
-{
-"name": "Subaru",
-"wiki": "Subaru",
-"group": "car",
-"tier": "medium"
-},
-{
-"name": "Mazda",
-"wiki": "Mazda",
-"group": "car",
-"tier": "medium"
-},
-{
-"name": "Chevrolet",
-"wiki": "Chevrolet",
-"group": "car",
-"tier": "medium"
-},
-{
-"name": "Renault",
-"wiki": "Renault",
-"group": "car",
-"tier": "medium"
-},
-{
-"name": "Peugeot",
-"wiki": "Peugeot",
-"group": "car",
-"tier": "medium"
-},
-{
-"name": "Jaguar",
-"wiki": "Jaguar Cars",
-"group": "car",
-"tier": "medium"
-},
-{
-"name": "Under Armour",
-"wiki": "Under Armour",
-"group": "sport",
-"tier": "medium"
-},
-{
-"name": "Jordan",
-"wiki": "Air Jordan",
-"group": "sport",
-"tier": "medium"
-},
-{
-"name": "Reebok",
-"wiki": "Reebok",
-"group": "sport",
-"tier": "medium"
-},
-{
-"name": "New Balance",
-"wiki": "New Balance",
-"group": "sport",
-"tier": "medium"
-},
-{
-"name": "The North Face",
-"wiki": "The North Face",
-"group": "sport",
-"tier": "medium"
-},
-{
-"name": "Lacoste",
-"wiki": "Lacoste",
-"group": "retail",
-"tier": "medium"
-},
-{
-"name": "Domino's",
-"wiki": "Domino's",
-"group": "food",
-"tier": "medium"
-},
-{
-"name": "Subway",
-"wiki": "Subway (restaurant)",
-"group": "food",
-"tier": "medium"
-},
-{
-"name": "Dunkin'",
-"wiki": "Dunkin' Donuts",
-"group": "food",
-"tier": "medium"
-},
-{
-"name": "Taco Bell",
-"wiki": "Taco Bell",
-"group": "food",
-"tier": "medium"
-},
-{
-"name": "Wendy's",
-"wiki": "Wendy's",
-"group": "food",
-"tier": "medium"
-},
-{
-"name": "Red Bull",
-"wiki": "Red Bull",
-"group": "food",
-"tier": "medium"
-},
-{
-"name": "Pizza Hut",
-"wiki": "Pizza Hut",
-"group": "food",
-"tier": "medium"
-},
-{
-"name": "Pringles",
-"wiki": "Pringles",
-"group": "food",
-"tier": "medium"
-},
-{
-"name": "Michelin",
-"wiki": "Michelin",
-"group": "retail",
-"tier": "medium"
-},
-{
-"name": "Warner Bros.",
-"wiki": "Warner Bros.",
-"group": "media",
-"tier": "medium"
-},
-{
-"name": "Pixar",
-"wiki": "Pixar",
-"group": "media",
-"tier": "medium"
-},
-{
-"name": "DreamWorks",
-"wiki": "DreamWorks Pictures",
-"group": "media",
-"tier": "medium"
-},
-{
-"name": "Marvel",
-"wiki": "Marvel Comics",
-"group": "media",
-"tier": "medium"
-},
-{
-"name": "Sega",
-"wiki": "Sega",
-"group": "games",
-"tier": "medium"
-},
-{
-"name": "Steam",
-"wiki": "Steam (service)",
-"group": "games",
-"tier": "medium"
-},
-{
-"name": "Epic Games",
-"wiki": "Epic Games",
-"group": "games",
-"tier": "medium"
-},
-{
-"name": "Roblox",
-"wiki": "Roblox",
-"group": "games",
-"tier": "medium"
-},
-{
-"name": "Minecraft",
-"wiki": "Minecraft",
-"group": "games",
-"tier": "medium"
-},
-{
-"name": "Atari",
-"wiki": "Atari",
-"group": "games",
-"tier": "medium"
-},
-{
-"name": "Ubisoft",
-"wiki": "Ubisoft",
-"group": "games",
-"tier": "hard"
-},
-{
-"name": "Valve",
-"wiki": "Valve Corporation",
-"group": "games",
-"tier": "hard"
-},
-{
-"name": "Rockstar Games",
-"wiki": "Rockstar Games",
-"group": "games",
-"tier": "hard"
-},
-{
-"name": "Electronic Arts",
-"wiki": "Electronic Arts",
-"group": "games",
-"tier": "hard"
-},
-{
-"name": "Blizzard",
-"wiki": "Blizzard Entertainment",
-"group": "games",
-"tier": "hard"
-},
-{
-"name": "Bluetooth",
-"wiki": "Bluetooth",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "Wi-Fi",
-"wiki": "Wi-Fi",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "USB",
-"wiki": "USB",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "Linux",
-"wiki": "Linux",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "GitHub",
-"wiki": "GitHub",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "Python",
-"wiki": "Python (programming language)",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "Mozilla",
-"wiki": "Mozilla",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "Opera",
-"wiki": "Opera (web browser)",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "VLC",
-"wiki": "VLC media player",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "Skype",
-"wiki": "Skype",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "Shazam",
-"wiki": "Shazam (application)",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "Tinder",
-"wiki": "Tinder (app)",
-"group": "social",
-"tier": "hard"
-},
-{
-"name": "Signal",
-"wiki": "Signal (software)",
-"group": "social",
-"tier": "hard"
-},
-{
-"name": "Vimeo",
-"wiki": "Vimeo",
-"group": "social",
-"tier": "hard"
-},
-{
-"name": "Tumblr",
-"wiki": "Tumblr",
-"group": "social",
-"tier": "hard"
-},
-{
-"name": "WeChat",
-"wiki": "WeChat",
-"group": "social",
-"tier": "hard"
-},
-{
-"name": "Mastodon",
-"wiki": "Mastodon (social network)",
-"group": "social",
-"tier": "hard"
-},
-{
-"name": "Citroën",
-"wiki": "Citroën",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Alfa Romeo",
-"wiki": "Alfa Romeo",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Maserati",
-"wiki": "Maserati",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Bentley",
-"wiki": "Bentley",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Rolls-Royce",
-"wiki": "Rolls-Royce Motor Cars",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Aston Martin",
-"wiki": "Aston Martin",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Bugatti",
-"wiki": "Bugatti Automobiles",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Lexus",
-"wiki": "Lexus",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Infiniti",
-"wiki": "Infiniti",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Volvo",
-"wiki": "Volvo Cars",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Škoda",
-"wiki": "Škoda Auto",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Seat",
-"wiki": "SEAT",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Opel",
-"wiki": "Opel",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Kia",
-"wiki": "Kia",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Nissan",
-"wiki": "Nissan",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Fiat",
-"wiki": "Fiat Automobiles",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Dodge",
-"wiki": "Dodge",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Jeep",
-"wiki": "Jeep",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Cadillac",
-"wiki": "Cadillac",
-"group": "car",
-"tier": "hard"
-},
-{
-"name": "Lotus",
-"wiki": "Lotus Cars",
-"group": "car",
-"tier": "impossible"
-},
-{
-"name": "Koenigsegg",
-"wiki": "Koenigsegg",
-"group": "car",
-"tier": "impossible"
-},
-{
-"name": "Pagani",
-"wiki": "Pagani (company)",
-"group": "car",
-"tier": "impossible"
-},
-{
-"name": "McLaren",
-"wiki": "McLaren Automotive",
-"group": "car",
-"tier": "impossible"
-},
-{
-"name": "Lancia",
-"wiki": "Lancia",
-"group": "car",
-"tier": "impossible"
-},
-{
-"name": "Dacia",
-"wiki": "Dacia",
-"group": "car",
-"tier": "impossible"
-},
-{
-"name": "Suzuki",
-"wiki": "Suzuki",
-"group": "car",
-"tier": "impossible"
-},
-{
-"name": "Daihatsu",
-"wiki": "Daihatsu",
-"group": "car",
-"tier": "impossible"
-},
-{
-"name": "Genesis",
-"wiki": "Genesis Motor",
-"group": "car",
-"tier": "impossible"
-},
-{
-"name": "Polestar",
-"wiki": "Polestar",
-"group": "car",
-"tier": "impossible"
-},
-{
-"name": "Abarth",
-"wiki": "Abarth",
-"group": "car",
-"tier": "impossible"
-},
-{
-"name": "Mini",
-"wiki": "Mini (marque)",
-"group": "car",
-"tier": "impossible"
-},
-{
-"name": "Smart",
-"wiki": "Smart (marque)",
-"group": "car",
-"tier": "impossible"
-},
-{
-"name": "Asics",
-"wiki": "Asics",
-"group": "sport",
-"tier": "impossible"
-},
-{
-"name": "Fila",
-"wiki": "Fila (company)",
-"group": "sport",
-"tier": "impossible"
-},
-{
-"name": "Umbro",
-"wiki": "Umbro",
-"group": "sport",
-"tier": "impossible"
-},
-{
-"name": "Kappa",
-"wiki": "Kappa (company)",
-"group": "sport",
-"tier": "impossible"
-},
-{
-"name": "Converse",
-"wiki": "Converse (shoe company)",
-"group": "sport",
-"tier": "impossible"
-},
-{
-"name": "Vans",
-"wiki": "Vans",
-"group": "sport",
-"tier": "impossible"
-},
-{
-"name": "Mizuno",
-"wiki": "Mizuno",
-"group": "sport",
-"tier": "impossible"
-},
-{
-"name": "Le Coq Sportif",
-"wiki": "Le Coq Sportif",
-"group": "sport",
-"tier": "impossible"
-},
-{
-"name": "Patagonia",
-"wiki": "Patagonia, Inc.",
-"group": "retail",
-"tier": "impossible"
-},
-{
-"name": "Ralph Lauren",
-"wiki": "Ralph Lauren Corporation",
-"group": "retail",
-"tier": "impossible"
-},
-{
-"name": "Chanel",
-"wiki": "Chanel",
-"group": "retail",
-"tier": "impossible"
-},
-{
-"name": "Gucci",
-"wiki": "Gucci",
-"group": "retail",
-"tier": "impossible"
-},
-{
-"name": "Louis Vuitton",
-"wiki": "Louis Vuitton",
-"group": "retail",
-"tier": "impossible"
-},
-{
-"name": "Versace",
-"wiki": "Versace",
-"group": "retail",
-"tier": "impossible"
-},
-{
-"name": "Hermès",
-"wiki": "Hermès",
-"group": "retail",
-"tier": "impossible"
-},
-{
-"name": "Rolex",
-"wiki": "Rolex",
-"group": "retail",
-"tier": "impossible"
-},
-{
-"name": "Lufthansa",
-"wiki": "Lufthansa",
-"group": "retail",
-"tier": "impossible"
-},
-{
-"name": "WWF",
-"wiki": "World Wide Fund for Nature",
-"group": "media",
-"tier": "hard"
-},
-{
-"name": "Olympics",
-"wiki": "Olympic Games",
-"group": "media",
-"tier": "hard"
-},
-{
-"name": "Red Cross",
-"wiki": "International Red Cross and Red Crescent Movement",
-"group": "media",
-"tier": "hard"
-},
-{
-"name": "Wikipedia",
-"wiki": "Wikipedia",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "NASA",
-"wiki": "NASA",
-"group": "media",
-"tier": "hard"
-},
-{
-"name": "Paramount",
-"wiki": "Paramount Pictures",
-"group": "media",
-"tier": "hard"
-},
-{
-"name": "Universal",
-"wiki": "Universal Pictures",
-"group": "media",
-"tier": "hard"
-},
-{
-"name": "Columbia",
-"wiki": "Columbia Pictures",
-"group": "media",
-"tier": "impossible"
-},
-{
-"name": "Lionsgate",
-"wiki": "Lionsgate",
-"group": "media",
-"tier": "impossible"
-},
-{
-"name": "20th Century Studios",
-"wiki": "20th Century Studios",
-"group": "media",
-"tier": "hard"
-},
-{
-"name": "HBO",
-"wiki": "HBO",
-"group": "media",
-"tier": "hard"
-},
-{
-"name": "Hulu",
-"wiki": "Hulu",
-"group": "media",
-"tier": "hard"
-},
-{
-"name": "Pokémon",
-"wiki": "Pokémon",
-"group": "games",
-"tier": "medium"
-},
-{
-"name": "Ikea",
-"wiki": "IKEA",
-"group": "retail",
-"tier": "medium"
-},
-{
-"name": "Walmart",
-"wiki": "Walmart",
-"group": "retail",
-"tier": "medium"
-},
-{
-"name": "Costco",
-"wiki": "Costco",
-"group": "retail",
-"tier": "hard"
-},
-{
-"name": "Home Depot",
-"wiki": "The Home Depot",
-"group": "retail",
-"tier": "hard"
-},
-{
-"name": "eBay",
-"wiki": "eBay",
-"group": "retail",
-"tier": "medium"
-},
-{
-"name": "Intel",
-"wiki": "Intel",
-"group": "tech",
-"tier": "medium"
-},
-{
-"name": "AMD",
-"wiki": "AMD",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "Nvidia",
-"wiki": "Nvidia",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "Samsung",
-"wiki": "Samsung",
-"group": "tech",
-"tier": "medium"
-},
-{
-"name": "Sony",
-"wiki": "Sony",
-"group": "tech",
-"tier": "medium"
-},
-{
-"name": "Huawei",
-"wiki": "Huawei",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "Xiaomi",
-"wiki": "Xiaomi",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "HP",
-"wiki": "Hewlett-Packard",
-"group": "tech",
-"tier": "medium"
-},
-{
-"name": "Dell",
-"wiki": "Dell",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "Lenovo",
-"wiki": "Lenovo",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "IBM",
-"wiki": "IBM",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "Canon",
-"wiki": "Canon Inc.",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "Nikon",
-"wiki": "Nikon",
-"group": "tech",
-"tier": "impossible"
-},
-{
-"name": "Panasonic",
-"wiki": "Panasonic",
-"group": "tech",
-"tier": "impossible"
-},
-{
-"name": "Philips",
-"wiki": "Philips",
-"group": "tech",
-"tier": "impossible"
-},
-{
-"name": "Toshiba",
-"wiki": "Toshiba",
-"group": "tech",
-"tier": "impossible"
-},
-{
-"name": "Adobe",
-"wiki": "Adobe Inc.",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "Oracle",
-"wiki": "Oracle Corporation",
-"group": "tech",
-"tier": "impossible"
-},
-{
-"name": "Cisco",
-"wiki": "Cisco",
-"group": "tech",
-"tier": "impossible"
-},
-{
-"name": "Zoom",
-"wiki": "Zoom Video Communications",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "OpenAI",
-"wiki": "OpenAI",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "Duolingo",
-"wiki": "Duolingo",
-"group": "tech",
-"tier": "medium"
-},
-{
-"name": "Waze",
-"wiki": "Waze",
-"group": "tech",
-"tier": "hard"
-},
-{
-"name": "Tripadvisor",
-"wiki": "Tripadvisor",
-"group": "tech",
-"tier": "impossible"
-},
-{
-"name": "Booking.com",
-"wiki": "Booking.com",
-"group": "tech",
-"tier": "impossible"
-},
-{
-"name": "Chupa Chups",
-"wiki": "Chupa Chups",
-"group": "food",
-"tier": "impossible"
-},
-{
-"name": "Haribo",
-"wiki": "Haribo",
-"group": "food",
-"tier": "hard"
-},
-{
-"name": "Kellogg's",
-"wiki": "Kellogg's",
-"group": "food",
-"tier": "hard"
-},
-{
-"name": "Nestlé",
-"wiki": "Nestlé",
-"group": "food",
-"tier": "impossible"
-},
-{
-"name": "Danone",
-"wiki": "Danone",
-"group": "food",
-"tier": "impossible"
-},
-{
-"name": "Heinz",
-"wiki": "Heinz",
-"group": "food",
-"tier": "hard"
-},
-{
-"name": "Lay's",
-"wiki": "Lay's",
-"group": "food",
-"tier": "medium"
-},
-{
-"name": "M&M's",
-"wiki": "M&M's",
-"group": "food",
-"tier": "medium"
-},
-{
-"name": "Oreo",
-"wiki": "Oreo",
-"group": "food",
-"tier": "medium"
-},
-{
-"name": "Doritos",
-"wiki": "Doritos",
-"group": "food",
-"tier": "medium"
-},
-{
-"name": "Nutella",
-"wiki": "Nutella",
-"group": "food",
-"tier": "medium"
-},
-{
-"name": "Kinder",
-"wiki": "Kinder (brand)",
-"group": "food",
-"tier": "hard"
-},
-{
-"name": "Monster Energy",
-"wiki": "Monster Energy",
-"group": "food",
-"tier": "medium"
-},
-{
-"name": "Sprite",
-"wiki": "Sprite (drink)",
-"group": "food",
-"tier": "medium"
-},
-{
-"name": "Fanta",
-"wiki": "Fanta",
-"group": "food",
-"tier": "medium"
-},
-{
-"name": "Dr Pepper",
-"wiki": "Dr Pepper",
-"group": "food",
-"tier": "hard"
-},
-{
-"name": "Chick-fil-A",
-"wiki": "Chick-fil-A",
-"group": "food",
-"tier": "hard"
-},
-{
-"name": "Popeyes",
-"wiki": "Popeyes",
-"group": "food",
-"tier": "hard"
-},
-{
-"name": "Chipotle",
-"wiki": "Chipotle Mexican Grill",
-"group": "food",
-"tier": "hard"
-},
-{
-"name": "Arby's",
-"wiki": "Arby's",
-"group": "food",
-"tier": "impossible"
-},
-{
-"name": "Dairy Queen",
-"wiki": "Dairy Queen",
-"group": "food",
-"tier": "impossible"
-},
-{
-"name": "Baskin-Robbins",
-"wiki": "Baskin-Robbins",
-"group": "food",
-"tier": "impossible"
-},
-{
-"name": "Krispy Kreme",
-"wiki": "Krispy Kreme",
-"group": "food",
-"tier": "impossible"
-},
-{
-"name": "Tim Hortons",
-"wiki": "Tim Hortons",
-"group": "food",
-"tier": "impossible"
-}
+ {
+  "name": "Apple",
+  "wiki": "Apple Inc.",
+  "group": "tech",
+  "tier": "easy",
+  "pick": "Apple logo black.svg"
+ },
+ {
+  "name": "Nike",
+  "wiki": "Nike, Inc.",
+  "group": "sport",
+  "tier": "easy",
+  "pick": "Logo NIKE.svg"
+ },
+ {
+  "name": "McDonald's",
+  "wiki": "McDonald's",
+  "group": "food",
+  "tier": "easy",
+  "pick": "McDonald's Golden Arches.svg"
+ },
+ {
+  "name": "Starbucks",
+  "wiki": "Starbucks",
+  "group": "food",
+  "tier": "easy",
+  "extra": [
+   "Starbucks Corporation Logo 2011.svg",
+   "Starbucks Logo ab Januar 2011.svg"
+  ]
+ },
+ {
+  "name": "Twitter",
+  "wiki": "Twitter",
+  "group": "social",
+  "tier": "easy",
+  "pick": "Logo of Twitter.svg"
+ },
+ {
+  "name": "Instagram",
+  "wiki": "Instagram",
+  "group": "social",
+  "tier": "easy",
+  "pick": "Instagram logo 2022.svg"
+ },
+ {
+  "name": "Facebook",
+  "wiki": "Facebook",
+  "group": "social",
+  "tier": "easy",
+  "pick": "2023 Facebook icon.svg"
+ },
+ {
+  "name": "YouTube",
+  "wiki": "YouTube",
+  "group": "social",
+  "tier": "easy",
+  "extra": [
+   "YouTube full-color icon (2017).svg",
+   "YouTube social red squircle (2017).svg"
+  ]
+ },
+ {
+  "name": "Snapchat",
+  "wiki": "Snapchat",
+  "group": "social",
+  "tier": "easy",
+  "extra": [
+   "Snapchat logo.svg"
+  ]
+ },
+ {
+  "name": "TikTok",
+  "wiki": "TikTok",
+  "group": "social",
+  "tier": "easy",
+  "extra": [
+   "Ionicons logo-tiktok.svg"
+  ]
+ },
+ {
+  "name": "WhatsApp",
+  "wiki": "WhatsApp",
+  "group": "social",
+  "tier": "easy",
+  "pick": "WhatsApp.svg"
+ },
+ {
+  "name": "Spotify",
+  "wiki": "Spotify",
+  "group": "tech",
+  "tier": "easy",
+  "pick": "Spotify logo without text.svg"
+ },
+ {
+  "name": "Netflix",
+  "wiki": "Netflix",
+  "group": "tech",
+  "tier": "easy",
+  "pick": "Netflix 2016 N logo.svg"
+ },
+ {
+  "name": "Google",
+  "wiki": "Google",
+  "group": "tech",
+  "tier": "easy",
+  "skip": true
+ },
+ {
+  "name": "Microsoft",
+  "wiki": "Microsoft",
+  "group": "tech",
+  "tier": "easy",
+  "extra": [
+   "Microsoft logo (2012) - modified.svg"
+  ]
+ },
+ {
+  "name": "Windows",
+  "wiki": "Microsoft Windows",
+  "group": "tech",
+  "tier": "easy",
+  "pick": "Windows logo - 2021.svg"
+ },
+ {
+  "name": "Android",
+  "wiki": "Android (operating system)",
+  "group": "tech",
+  "tier": "easy",
+  "extra": [
+   "Android robot.svg",
+   "Android robot head.svg"
+  ]
+ },
+ {
+  "name": "Mercedes-Benz",
+  "wiki": "Mercedes-Benz",
+  "group": "car",
+  "tier": "easy",
+  "extra": [
+   "Mercedes-Benz Star 2022.svg",
+   "Mercedes-Logo.svg",
+   "Mercedes-Benz free logo.svg"
+  ]
+ },
+ {
+  "name": "Audi",
+  "wiki": "Audi",
+  "group": "car",
+  "tier": "easy",
+  "pick": "Audi-Logo 2016.svg"
+ },
+ {
+  "name": "BMW",
+  "wiki": "BMW",
+  "group": "car",
+  "tier": "easy",
+  "skip": true
+ },
+ {
+  "name": "Toyota",
+  "wiki": "Toyota",
+  "group": "car",
+  "tier": "easy",
+  "pick": "Toyota Symbol.svg"
+ },
+ {
+  "name": "Volkswagen",
+  "wiki": "Volkswagen",
+  "group": "car",
+  "tier": "easy",
+  "pick": "Volkswagen logo 2019.svg"
+ },
+ {
+  "name": "Adidas",
+  "wiki": "Adidas",
+  "group": "sport",
+  "tier": "easy",
+  "pick": "Adidas 2022 logo.svg"
+ },
+ {
+  "name": "Puma",
+  "wiki": "Puma (brand)",
+  "group": "sport",
+  "tier": "easy",
+  "skip": true
+ },
+ {
+  "name": "Pepsi",
+  "wiki": "Pepsi",
+  "group": "food",
+  "tier": "easy",
+  "skip": true
+ },
+ {
+  "name": "Coca-Cola",
+  "wiki": "Coca-Cola",
+  "group": "food",
+  "tier": "easy",
+  "skip": true
+ },
+ {
+  "name": "Burger King",
+  "wiki": "Burger King",
+  "group": "food",
+  "tier": "easy",
+  "skip": true
+ },
+ {
+  "name": "KFC",
+  "wiki": "KFC",
+  "group": "food",
+  "tier": "easy",
+  "skip": true
+ },
+ {
+  "name": "Shell",
+  "wiki": "Shell plc",
+  "group": "retail",
+  "tier": "easy",
+  "extra": [
+   "Shell logo.svg",
+   "Royal Dutch Shell.svg"
+  ]
+ },
+ {
+  "name": "Target",
+  "wiki": "Target Corporation",
+  "group": "retail",
+  "tier": "easy",
+  "extra": [
+   "Target bullseye-logo.svg",
+   "Target logo.svg"
+  ]
+ },
+ {
+  "name": "Amazon",
+  "wiki": "Amazon (company)",
+  "group": "retail",
+  "tier": "easy",
+  "pick": "Amazon icon.svg"
+ },
+ {
+  "name": "PlayStation",
+  "wiki": "PlayStation",
+  "group": "games",
+  "tier": "easy",
+  "pick": "Font Awesome 5 brands playstation.svg"
+ },
+ {
+  "name": "Xbox",
+  "wiki": "Xbox",
+  "group": "games",
+  "tier": "easy",
+  "extra": [
+   "Xbox one logo.svg",
+   "XBOX logo 2012.svg"
+  ]
+ },
+ {
+  "name": "Nintendo",
+  "wiki": "Nintendo",
+  "group": "games",
+  "tier": "easy",
+  "skip": true
+ },
+ {
+  "name": "Lego",
+  "wiki": "Lego",
+  "group": "games",
+  "tier": "easy",
+  "skip": true
+ },
+ {
+  "name": "Disney",
+  "wiki": "The Walt Disney Company",
+  "group": "media",
+  "tier": "easy",
+  "skip": true
+ },
+ {
+  "name": "Discord",
+  "wiki": "Discord",
+  "group": "social",
+  "tier": "medium",
+  "extra": [
+   "Discord Color Black.svg",
+   "Discord logo.svg"
+  ]
+ },
+ {
+  "name": "Reddit",
+  "wiki": "Reddit",
+  "group": "social",
+  "tier": "medium",
+  "skip": true
+ },
+ {
+  "name": "Pinterest",
+  "wiki": "Pinterest",
+  "group": "social",
+  "tier": "medium",
+  "pick": "Pinterest.svg"
+ },
+ {
+  "name": "Twitch",
+  "wiki": "Twitch (service)",
+  "group": "social",
+  "tier": "medium",
+  "extra": [
+   "Twitch Glitch Logo Purple.svg"
+  ]
+ },
+ {
+  "name": "Telegram",
+  "wiki": "Telegram (software)",
+  "group": "social",
+  "tier": "medium",
+  "pick": "Telegram 2019 Logo.svg"
+ },
+ {
+  "name": "LinkedIn",
+  "wiki": "LinkedIn",
+  "group": "social",
+  "tier": "medium",
+  "skip": true
+ },
+ {
+  "name": "Firefox",
+  "wiki": "Firefox",
+  "group": "tech",
+  "tier": "medium",
+  "extra": [
+   "Firefox logo, 2019.svg"
+  ]
+ },
+ {
+  "name": "Google Chrome",
+  "wiki": "Google Chrome",
+  "group": "tech",
+  "tier": "medium",
+  "pick": "Google Chrome icon (February 2022).svg"
+ },
+ {
+  "name": "Safari",
+  "wiki": "Safari (web browser)",
+  "group": "tech",
+  "tier": "medium",
+  "extra": [
+   "Safari browser logo.svg"
+  ]
+ },
+ {
+  "name": "Slack",
+  "wiki": "Slack (software)",
+  "group": "tech",
+  "tier": "medium",
+  "extra": [
+   "Slack icon 2019.svg"
+  ]
+ },
+ {
+  "name": "Dropbox",
+  "wiki": "Dropbox",
+  "group": "tech",
+  "tier": "medium"
+ },
+ {
+  "name": "Airbnb",
+  "wiki": "Airbnb",
+  "group": "tech",
+  "tier": "medium"
+ },
+ {
+  "name": "Uber",
+  "wiki": "Uber",
+  "group": "tech",
+  "tier": "medium"
+ },
+ {
+  "name": "PayPal",
+  "wiki": "PayPal",
+  "group": "tech",
+  "tier": "medium"
+ },
+ {
+  "name": "Visa",
+  "wiki": "Visa Inc.",
+  "group": "retail",
+  "tier": "medium"
+ },
+ {
+  "name": "Mastercard",
+  "wiki": "Mastercard",
+  "group": "retail",
+  "tier": "medium"
+ },
+ {
+  "name": "Ferrari",
+  "wiki": "Ferrari",
+  "group": "car",
+  "tier": "medium"
+ },
+ {
+  "name": "Lamborghini",
+  "wiki": "Lamborghini",
+  "group": "car",
+  "tier": "medium"
+ },
+ {
+  "name": "Porsche",
+  "wiki": "Porsche",
+  "group": "car",
+  "tier": "medium"
+ },
+ {
+  "name": "Tesla",
+  "wiki": "Tesla, Inc.",
+  "group": "car",
+  "tier": "medium"
+ },
+ {
+  "name": "Honda",
+  "wiki": "Honda",
+  "group": "car",
+  "tier": "medium"
+ },
+ {
+  "name": "Hyundai",
+  "wiki": "Hyundai Motor Company",
+  "group": "car",
+  "tier": "medium"
+ },
+ {
+  "name": "Mitsubishi",
+  "wiki": "Mitsubishi Motors",
+  "group": "car",
+  "tier": "medium"
+ },
+ {
+  "name": "Subaru",
+  "wiki": "Subaru",
+  "group": "car",
+  "tier": "medium"
+ },
+ {
+  "name": "Mazda",
+  "wiki": "Mazda",
+  "group": "car",
+  "tier": "medium"
+ },
+ {
+  "name": "Chevrolet",
+  "wiki": "Chevrolet",
+  "group": "car",
+  "tier": "medium"
+ },
+ {
+  "name": "Renault",
+  "wiki": "Renault",
+  "group": "car",
+  "tier": "medium"
+ },
+ {
+  "name": "Peugeot",
+  "wiki": "Peugeot",
+  "group": "car",
+  "tier": "medium"
+ },
+ {
+  "name": "Jaguar",
+  "wiki": "Jaguar Cars",
+  "group": "car",
+  "tier": "medium"
+ },
+ {
+  "name": "Under Armour",
+  "wiki": "Under Armour",
+  "group": "sport",
+  "tier": "medium"
+ },
+ {
+  "name": "Jordan",
+  "wiki": "Air Jordan",
+  "group": "sport",
+  "tier": "medium"
+ },
+ {
+  "name": "Reebok",
+  "wiki": "Reebok",
+  "group": "sport",
+  "tier": "medium"
+ },
+ {
+  "name": "New Balance",
+  "wiki": "New Balance",
+  "group": "sport",
+  "tier": "medium"
+ },
+ {
+  "name": "The North Face",
+  "wiki": "The North Face",
+  "group": "sport",
+  "tier": "medium"
+ },
+ {
+  "name": "Lacoste",
+  "wiki": "Lacoste",
+  "group": "retail",
+  "tier": "medium"
+ },
+ {
+  "name": "Domino's",
+  "wiki": "Domino's",
+  "group": "food",
+  "tier": "medium"
+ },
+ {
+  "name": "Subway",
+  "wiki": "Subway (restaurant)",
+  "group": "food",
+  "tier": "medium"
+ },
+ {
+  "name": "Dunkin'",
+  "wiki": "Dunkin' Donuts",
+  "group": "food",
+  "tier": "medium"
+ },
+ {
+  "name": "Taco Bell",
+  "wiki": "Taco Bell",
+  "group": "food",
+  "tier": "medium"
+ },
+ {
+  "name": "Wendy's",
+  "wiki": "Wendy's",
+  "group": "food",
+  "tier": "medium"
+ },
+ {
+  "name": "Red Bull",
+  "wiki": "Red Bull",
+  "group": "food",
+  "tier": "medium"
+ },
+ {
+  "name": "Pizza Hut",
+  "wiki": "Pizza Hut",
+  "group": "food",
+  "tier": "medium"
+ },
+ {
+  "name": "Pringles",
+  "wiki": "Pringles",
+  "group": "food",
+  "tier": "medium"
+ },
+ {
+  "name": "Michelin",
+  "wiki": "Michelin",
+  "group": "retail",
+  "tier": "medium"
+ },
+ {
+  "name": "Warner Bros.",
+  "wiki": "Warner Bros.",
+  "group": "media",
+  "tier": "medium"
+ },
+ {
+  "name": "Pixar",
+  "wiki": "Pixar",
+  "group": "media",
+  "tier": "medium"
+ },
+ {
+  "name": "DreamWorks",
+  "wiki": "DreamWorks Pictures",
+  "group": "media",
+  "tier": "medium"
+ },
+ {
+  "name": "Marvel",
+  "wiki": "Marvel Comics",
+  "group": "media",
+  "tier": "medium"
+ },
+ {
+  "name": "Sega",
+  "wiki": "Sega",
+  "group": "games",
+  "tier": "medium"
+ },
+ {
+  "name": "Steam",
+  "wiki": "Steam (service)",
+  "group": "games",
+  "tier": "medium"
+ },
+ {
+  "name": "Epic Games",
+  "wiki": "Epic Games",
+  "group": "games",
+  "tier": "medium"
+ },
+ {
+  "name": "Roblox",
+  "wiki": "Roblox",
+  "group": "games",
+  "tier": "medium"
+ },
+ {
+  "name": "Minecraft",
+  "wiki": "Minecraft",
+  "group": "games",
+  "tier": "medium"
+ },
+ {
+  "name": "Atari",
+  "wiki": "Atari",
+  "group": "games",
+  "tier": "medium"
+ },
+ {
+  "name": "Ubisoft",
+  "wiki": "Ubisoft",
+  "group": "games",
+  "tier": "hard"
+ },
+ {
+  "name": "Valve",
+  "wiki": "Valve Corporation",
+  "group": "games",
+  "tier": "hard"
+ },
+ {
+  "name": "Rockstar Games",
+  "wiki": "Rockstar Games",
+  "group": "games",
+  "tier": "hard"
+ },
+ {
+  "name": "Electronic Arts",
+  "wiki": "Electronic Arts",
+  "group": "games",
+  "tier": "hard"
+ },
+ {
+  "name": "Blizzard",
+  "wiki": "Blizzard Entertainment",
+  "group": "games",
+  "tier": "hard"
+ },
+ {
+  "name": "Bluetooth",
+  "wiki": "Bluetooth",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "Wi-Fi",
+  "wiki": "Wi-Fi",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "USB",
+  "wiki": "USB",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "Linux",
+  "wiki": "Linux",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "GitHub",
+  "wiki": "GitHub",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "Python",
+  "wiki": "Python (programming language)",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "Mozilla",
+  "wiki": "Mozilla",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "Opera",
+  "wiki": "Opera (web browser)",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "VLC",
+  "wiki": "VLC media player",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "Skype",
+  "wiki": "Skype",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "Shazam",
+  "wiki": "Shazam (application)",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "Tinder",
+  "wiki": "Tinder (app)",
+  "group": "social",
+  "tier": "hard"
+ },
+ {
+  "name": "Signal",
+  "wiki": "Signal (software)",
+  "group": "social",
+  "tier": "hard"
+ },
+ {
+  "name": "Vimeo",
+  "wiki": "Vimeo",
+  "group": "social",
+  "tier": "hard"
+ },
+ {
+  "name": "Tumblr",
+  "wiki": "Tumblr",
+  "group": "social",
+  "tier": "hard"
+ },
+ {
+  "name": "WeChat",
+  "wiki": "WeChat",
+  "group": "social",
+  "tier": "hard"
+ },
+ {
+  "name": "Mastodon",
+  "wiki": "Mastodon (social network)",
+  "group": "social",
+  "tier": "hard"
+ },
+ {
+  "name": "Citroën",
+  "wiki": "Citroën",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Alfa Romeo",
+  "wiki": "Alfa Romeo",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Maserati",
+  "wiki": "Maserati",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Bentley",
+  "wiki": "Bentley",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Rolls-Royce",
+  "wiki": "Rolls-Royce Motor Cars",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Aston Martin",
+  "wiki": "Aston Martin",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Bugatti",
+  "wiki": "Bugatti Automobiles",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Lexus",
+  "wiki": "Lexus",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Infiniti",
+  "wiki": "Infiniti",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Volvo",
+  "wiki": "Volvo Cars",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Škoda",
+  "wiki": "Škoda Auto",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Seat",
+  "wiki": "SEAT",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Opel",
+  "wiki": "Opel",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Kia",
+  "wiki": "Kia",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Nissan",
+  "wiki": "Nissan",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Fiat",
+  "wiki": "Fiat Automobiles",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Dodge",
+  "wiki": "Dodge",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Jeep",
+  "wiki": "Jeep",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Cadillac",
+  "wiki": "Cadillac",
+  "group": "car",
+  "tier": "hard"
+ },
+ {
+  "name": "Lotus",
+  "wiki": "Lotus Cars",
+  "group": "car",
+  "tier": "impossible"
+ },
+ {
+  "name": "Koenigsegg",
+  "wiki": "Koenigsegg",
+  "group": "car",
+  "tier": "impossible"
+ },
+ {
+  "name": "Pagani",
+  "wiki": "Pagani (company)",
+  "group": "car",
+  "tier": "impossible"
+ },
+ {
+  "name": "McLaren",
+  "wiki": "McLaren Automotive",
+  "group": "car",
+  "tier": "impossible"
+ },
+ {
+  "name": "Lancia",
+  "wiki": "Lancia",
+  "group": "car",
+  "tier": "impossible"
+ },
+ {
+  "name": "Dacia",
+  "wiki": "Dacia",
+  "group": "car",
+  "tier": "impossible"
+ },
+ {
+  "name": "Suzuki",
+  "wiki": "Suzuki",
+  "group": "car",
+  "tier": "impossible"
+ },
+ {
+  "name": "Daihatsu",
+  "wiki": "Daihatsu",
+  "group": "car",
+  "tier": "impossible"
+ },
+ {
+  "name": "Genesis",
+  "wiki": "Genesis Motor",
+  "group": "car",
+  "tier": "impossible"
+ },
+ {
+  "name": "Polestar",
+  "wiki": "Polestar",
+  "group": "car",
+  "tier": "impossible"
+ },
+ {
+  "name": "Abarth",
+  "wiki": "Abarth",
+  "group": "car",
+  "tier": "impossible"
+ },
+ {
+  "name": "Mini",
+  "wiki": "Mini (marque)",
+  "group": "car",
+  "tier": "impossible"
+ },
+ {
+  "name": "Smart",
+  "wiki": "Smart (marque)",
+  "group": "car",
+  "tier": "impossible"
+ },
+ {
+  "name": "Asics",
+  "wiki": "Asics",
+  "group": "sport",
+  "tier": "impossible"
+ },
+ {
+  "name": "Fila",
+  "wiki": "Fila (company)",
+  "group": "sport",
+  "tier": "impossible"
+ },
+ {
+  "name": "Umbro",
+  "wiki": "Umbro",
+  "group": "sport",
+  "tier": "impossible"
+ },
+ {
+  "name": "Kappa",
+  "wiki": "Kappa (company)",
+  "group": "sport",
+  "tier": "impossible"
+ },
+ {
+  "name": "Converse",
+  "wiki": "Converse (shoe company)",
+  "group": "sport",
+  "tier": "impossible"
+ },
+ {
+  "name": "Vans",
+  "wiki": "Vans",
+  "group": "sport",
+  "tier": "impossible"
+ },
+ {
+  "name": "Mizuno",
+  "wiki": "Mizuno",
+  "group": "sport",
+  "tier": "impossible"
+ },
+ {
+  "name": "Le Coq Sportif",
+  "wiki": "Le Coq Sportif",
+  "group": "sport",
+  "tier": "impossible"
+ },
+ {
+  "name": "Patagonia",
+  "wiki": "Patagonia, Inc.",
+  "group": "retail",
+  "tier": "impossible"
+ },
+ {
+  "name": "Ralph Lauren",
+  "wiki": "Ralph Lauren Corporation",
+  "group": "retail",
+  "tier": "impossible"
+ },
+ {
+  "name": "Chanel",
+  "wiki": "Chanel",
+  "group": "retail",
+  "tier": "impossible"
+ },
+ {
+  "name": "Gucci",
+  "wiki": "Gucci",
+  "group": "retail",
+  "tier": "impossible"
+ },
+ {
+  "name": "Louis Vuitton",
+  "wiki": "Louis Vuitton",
+  "group": "retail",
+  "tier": "impossible"
+ },
+ {
+  "name": "Versace",
+  "wiki": "Versace",
+  "group": "retail",
+  "tier": "impossible"
+ },
+ {
+  "name": "Hermès",
+  "wiki": "Hermès",
+  "group": "retail",
+  "tier": "impossible"
+ },
+ {
+  "name": "Rolex",
+  "wiki": "Rolex",
+  "group": "retail",
+  "tier": "impossible"
+ },
+ {
+  "name": "Lufthansa",
+  "wiki": "Lufthansa",
+  "group": "retail",
+  "tier": "impossible"
+ },
+ {
+  "name": "WWF",
+  "wiki": "World Wide Fund for Nature",
+  "group": "media",
+  "tier": "hard"
+ },
+ {
+  "name": "Olympics",
+  "wiki": "Olympic Games",
+  "group": "media",
+  "tier": "hard"
+ },
+ {
+  "name": "Red Cross",
+  "wiki": "International Red Cross and Red Crescent Movement",
+  "group": "media",
+  "tier": "hard"
+ },
+ {
+  "name": "Wikipedia",
+  "wiki": "Wikipedia",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "NASA",
+  "wiki": "NASA",
+  "group": "media",
+  "tier": "hard"
+ },
+ {
+  "name": "Paramount",
+  "wiki": "Paramount Pictures",
+  "group": "media",
+  "tier": "hard"
+ },
+ {
+  "name": "Universal",
+  "wiki": "Universal Pictures",
+  "group": "media",
+  "tier": "hard"
+ },
+ {
+  "name": "Columbia",
+  "wiki": "Columbia Pictures",
+  "group": "media",
+  "tier": "impossible"
+ },
+ {
+  "name": "Lionsgate",
+  "wiki": "Lionsgate",
+  "group": "media",
+  "tier": "impossible"
+ },
+ {
+  "name": "20th Century Studios",
+  "wiki": "20th Century Studios",
+  "group": "media",
+  "tier": "hard"
+ },
+ {
+  "name": "HBO",
+  "wiki": "HBO",
+  "group": "media",
+  "tier": "hard"
+ },
+ {
+  "name": "Hulu",
+  "wiki": "Hulu",
+  "group": "media",
+  "tier": "hard"
+ },
+ {
+  "name": "Pokémon",
+  "wiki": "Pokémon",
+  "group": "games",
+  "tier": "medium"
+ },
+ {
+  "name": "Ikea",
+  "wiki": "IKEA",
+  "group": "retail",
+  "tier": "medium"
+ },
+ {
+  "name": "Walmart",
+  "wiki": "Walmart",
+  "group": "retail",
+  "tier": "medium"
+ },
+ {
+  "name": "Costco",
+  "wiki": "Costco",
+  "group": "retail",
+  "tier": "hard"
+ },
+ {
+  "name": "Home Depot",
+  "wiki": "The Home Depot",
+  "group": "retail",
+  "tier": "hard"
+ },
+ {
+  "name": "eBay",
+  "wiki": "eBay",
+  "group": "retail",
+  "tier": "medium"
+ },
+ {
+  "name": "Intel",
+  "wiki": "Intel",
+  "group": "tech",
+  "tier": "medium"
+ },
+ {
+  "name": "AMD",
+  "wiki": "AMD",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "Nvidia",
+  "wiki": "Nvidia",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "Samsung",
+  "wiki": "Samsung",
+  "group": "tech",
+  "tier": "medium"
+ },
+ {
+  "name": "Sony",
+  "wiki": "Sony",
+  "group": "tech",
+  "tier": "medium"
+ },
+ {
+  "name": "Huawei",
+  "wiki": "Huawei",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "Xiaomi",
+  "wiki": "Xiaomi",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "HP",
+  "wiki": "Hewlett-Packard",
+  "group": "tech",
+  "tier": "medium"
+ },
+ {
+  "name": "Dell",
+  "wiki": "Dell",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "Lenovo",
+  "wiki": "Lenovo",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "IBM",
+  "wiki": "IBM",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "Canon",
+  "wiki": "Canon Inc.",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "Nikon",
+  "wiki": "Nikon",
+  "group": "tech",
+  "tier": "impossible"
+ },
+ {
+  "name": "Panasonic",
+  "wiki": "Panasonic",
+  "group": "tech",
+  "tier": "impossible"
+ },
+ {
+  "name": "Philips",
+  "wiki": "Philips",
+  "group": "tech",
+  "tier": "impossible"
+ },
+ {
+  "name": "Toshiba",
+  "wiki": "Toshiba",
+  "group": "tech",
+  "tier": "impossible"
+ },
+ {
+  "name": "Adobe",
+  "wiki": "Adobe Inc.",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "Oracle",
+  "wiki": "Oracle Corporation",
+  "group": "tech",
+  "tier": "impossible"
+ },
+ {
+  "name": "Cisco",
+  "wiki": "Cisco",
+  "group": "tech",
+  "tier": "impossible"
+ },
+ {
+  "name": "Zoom",
+  "wiki": "Zoom Video Communications",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "OpenAI",
+  "wiki": "OpenAI",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "Duolingo",
+  "wiki": "Duolingo",
+  "group": "tech",
+  "tier": "medium"
+ },
+ {
+  "name": "Waze",
+  "wiki": "Waze",
+  "group": "tech",
+  "tier": "hard"
+ },
+ {
+  "name": "Tripadvisor",
+  "wiki": "Tripadvisor",
+  "group": "tech",
+  "tier": "impossible"
+ },
+ {
+  "name": "Booking.com",
+  "wiki": "Booking.com",
+  "group": "tech",
+  "tier": "impossible"
+ },
+ {
+  "name": "Chupa Chups",
+  "wiki": "Chupa Chups",
+  "group": "food",
+  "tier": "impossible"
+ },
+ {
+  "name": "Haribo",
+  "wiki": "Haribo",
+  "group": "food",
+  "tier": "hard"
+ },
+ {
+  "name": "Kellogg's",
+  "wiki": "Kellogg's",
+  "group": "food",
+  "tier": "hard"
+ },
+ {
+  "name": "Nestlé",
+  "wiki": "Nestlé",
+  "group": "food",
+  "tier": "impossible"
+ },
+ {
+  "name": "Danone",
+  "wiki": "Danone",
+  "group": "food",
+  "tier": "impossible"
+ },
+ {
+  "name": "Heinz",
+  "wiki": "Heinz",
+  "group": "food",
+  "tier": "hard"
+ },
+ {
+  "name": "Lay's",
+  "wiki": "Lay's",
+  "group": "food",
+  "tier": "medium"
+ },
+ {
+  "name": "M&M's",
+  "wiki": "M&M's",
+  "group": "food",
+  "tier": "medium"
+ },
+ {
+  "name": "Oreo",
+  "wiki": "Oreo",
+  "group": "food",
+  "tier": "medium"
+ },
+ {
+  "name": "Doritos",
+  "wiki": "Doritos",
+  "group": "food",
+  "tier": "medium"
+ },
+ {
+  "name": "Nutella",
+  "wiki": "Nutella",
+  "group": "food",
+  "tier": "medium"
+ },
+ {
+  "name": "Kinder",
+  "wiki": "Kinder (brand)",
+  "group": "food",
+  "tier": "hard"
+ },
+ {
+  "name": "Monster Energy",
+  "wiki": "Monster Energy",
+  "group": "food",
+  "tier": "medium"
+ },
+ {
+  "name": "Sprite",
+  "wiki": "Sprite (drink)",
+  "group": "food",
+  "tier": "medium"
+ },
+ {
+  "name": "Fanta",
+  "wiki": "Fanta",
+  "group": "food",
+  "tier": "medium"
+ },
+ {
+  "name": "Dr Pepper",
+  "wiki": "Dr Pepper",
+  "group": "food",
+  "tier": "hard"
+ },
+ {
+  "name": "Chick-fil-A",
+  "wiki": "Chick-fil-A",
+  "group": "food",
+  "tier": "hard"
+ },
+ {
+  "name": "Popeyes",
+  "wiki": "Popeyes",
+  "group": "food",
+  "tier": "hard"
+ },
+ {
+  "name": "Chipotle",
+  "wiki": "Chipotle Mexican Grill",
+  "group": "food",
+  "tier": "hard"
+ },
+ {
+  "name": "Arby's",
+  "wiki": "Arby's",
+  "group": "food",
+  "tier": "impossible"
+ },
+ {
+  "name": "Dairy Queen",
+  "wiki": "Dairy Queen",
+  "group": "food",
+  "tier": "impossible"
+ },
+ {
+  "name": "Baskin-Robbins",
+  "wiki": "Baskin-Robbins",
+  "group": "food",
+  "tier": "impossible"
+ },
+ {
+  "name": "Krispy Kreme",
+  "wiki": "Krispy Kreme",
+  "group": "food",
+  "tier": "impossible"
+ },
+ {
+  "name": "Tim Hortons",
+  "wiki": "Tim Hortons",
+  "group": "food",
+  "tier": "impossible"
+ }
 ]
