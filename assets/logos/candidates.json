@@ -1330,7 +1330,43 @@
   "panasonic": "1918",
   "philips": "1891",
   "toshiba": "1939",
-  "oracle": "1977"
+  "oracle": "1977",
+  "mercedes-benz": "1926",
+  "toyota": "1937",
+  "target": "1902",
+  "xbox": "",
+  "steam": "",
+  "bluetooth": "",
+  "abarth": "1949",
+  "patagonia": "1972",
+  "red-cross": "1863",
+  "intel": "1968",
+  "adobe": "1982",
+  "cisco": "1984",
+  "zoom": "2011",
+  "openai": "2015",
+  "tripadvisor": "2000",
+  "booking-com": "1996",
+  "chupa-chups": "1958",
+  "haribo": "1920",
+  "kellogg-s": "1906",
+  "danone": "1919",
+  "heinz": "1869",
+  "lay-s": "1934",
+  "mandm-s": "1941",
+  "oreo": "1912",
+  "doritos": "1964",
+  "kinder": "1968",
+  "monster-energy": "2002",
+  "sprite": "1961",
+  "fanta": "1940",
+  "dr-pepper": "1885",
+  "popeyes": "1972",
+  "chipotle": "1993",
+  "arby-s": "1964",
+  "dairy-queen": "1940",
+  "baskin-robbins": "1945",
+  "krispy-kreme": "1937"
  },
  "twitch": [
   {
@@ -3834,6 +3870,495 @@
    "license": "Public domain",
    "w": 600,
    "h": 78
+  }
+ ],
+ "abarth": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Abarth logo - London, UK - DSC05173.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Abarth_logo_-_London,_UK_-_DSC05173.jpg",
+   "license": "CC0",
+   "w": 600,
+   "h": 436
+  }
+ ],
+ "patagonia": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Patagonia (Unternehmen) logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Patagonia_(Unternehmen)_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 118
+  }
+ ],
+ "red-cross": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Red Cross, Red Crescent, Red Crystal logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Red_Cross,_Red_Crescent,_Red_Crystal_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 197
+  },
+  {
+   "i": 1,
+   "crop": null,
+   "file": "Movement-6-4.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Movement-6-4.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 400
+  }
+ ],
+ "intel": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Intel logo (1968-2006).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Intel_logo_(1968-2006).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 304
+  },
+  {
+   "i": 1,
+   "crop": null,
+   "file": "Intel logo (2006-2020).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Intel_logo_(2006-2020).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 396
+  },
+  {
+   "i": 2,
+   "crop": null,
+   "file": "Intel logo (2020, dark blue).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Intel_logo_(2020,_dark_blue).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 237
+  },
+  {
+   "i": 3,
+   "crop": null,
+   "file": "Intel logo (2020, light blue).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Intel_logo_(2020,_light_blue).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 237
+  }
+ ],
+ "adobe": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Adobe Logo 1982.gif",
+   "page": "https://commons.wikimedia.org/wiki/File:Adobe_Logo_1982.gif",
+   "license": "Public domain",
+   "w": 318,
+   "h": 99
+  },
+  {
+   "i": 1,
+   "crop": null,
+   "file": "Adobe logo and wordmark (2017).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Adobe_logo_and_wordmark_(2017).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 152
+  },
+  {
+   "i": 2,
+   "crop": null,
+   "file": "Adobe Corporate logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Adobe_Corporate_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 158
+  },
+  {
+   "i": 3,
+   "crop": null,
+   "file": "Adobe Corporate wordmark.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Adobe_Corporate_wordmark.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 152
+  }
+ ],
+ "cisco": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Cisco logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cisco_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 317
+  },
+  {
+   "i": 1,
+   "crop": null,
+   "file": "Cisco logo blue 2016.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Cisco_logo_blue_2016.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 317
+  }
+ ],
+ "zoom": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Zoom Communications Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Zoom_Communications_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 135
+  }
+ ],
+ "openai": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "OpenAI logo 2025 (wordmark).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:OpenAI_logo_2025_(wordmark).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 162
+  },
+  {
+   "i": 1,
+   "crop": null,
+   "file": "OpenAI Blossom and wordmark combination 2025.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:OpenAI_Blossom_and_wordmark_combination_2025.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 163
+  }
+ ],
+ "duolingo": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Duolingo logo (2019).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Duolingo_logo_(2019).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 141
+  },
+  {
+   "i": 1,
+   "crop": null,
+   "file": "Duolingo logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Duolingo_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 153
+  }
+ ],
+ "tripadvisor": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Tripadvisor 2025 Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tripadvisor_2025_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 92
+  },
+  {
+   "i": 1,
+   "crop": null,
+   "file": "TripAdvisor older Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:TripAdvisor_older_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 92
+  },
+  {
+   "i": 2,
+   "crop": null,
+   "file": "TripAdvisor Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:TripAdvisor_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 128
+  },
+  {
+   "i": 3,
+   "crop": null,
+   "file": "Tripadvisor-logo-circle-owl-icon-black-green.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Tripadvisor-logo-circle-owl-icon-black-green.svg",
+   "license": "CC0",
+   "w": 600,
+   "h": 600
+  }
+ ],
+ "booking-com": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Booking.com Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Booking.com_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 100
+  }
+ ],
+ "chupa-chups": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Chupa Chups logo (NO R).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Chupa_Chups_logo_(NO_R).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 600
+  }
+ ],
+ "haribo": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Haribo Logo 2024.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Haribo_Logo_2024.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 186
+  }
+ ],
+ "kellogg-s": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Kellogg's-Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kellogg%27s-Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 210
+  }
+ ],
+ "danone": [],
+ "heinz": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "H. J. Heinz Company - Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:H._J._Heinz_Company_-_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 248
+  }
+ ],
+ "lay-s": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Lay's 2025.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lay%27s_2025.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 553
+  },
+  {
+   "i": 1,
+   "crop": null,
+   "file": "Lay's logo 2019.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Lay%27s_logo_2019.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 563
+  }
+ ],
+ "mandm-s": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "M&M's logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:M%26M%27s_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 252
+  },
+  {
+   "i": 1,
+   "crop": null,
+   "file": "M&M's 2019.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:M%26M%27s_2019.svg",
+   "license": "CC BY-SA 4.0",
+   "w": 600,
+   "h": 262
+  },
+  {
+   "i": 2,
+   "crop": null,
+   "file": "M&M's 2022.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:M%26M%27s_2022.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 197
+  }
+ ],
+ "oreo": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Oreo 2026.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Oreo_2026.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 218
+  },
+  {
+   "i": 1,
+   "crop": null,
+   "file": "Oreo logo (2001–2026).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Oreo_logo_(2001%E2%80%932026).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 231
+  },
+  {
+   "i": 2,
+   "crop": null,
+   "file": "Logo Oreo alt.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo_Oreo_alt.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 269
+  }
+ ],
+ "doritos": [],
+ "kinder": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Kinder (Wortmarke) logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Kinder_(Wortmarke)_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 197
+  }
+ ],
+ "monster-energy": [],
+ "sprite": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Sprite 2022.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sprite_2022.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 228
+  },
+  {
+   "i": 1,
+   "crop": null,
+   "file": "Sprite Logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sprite_Logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 424
+  },
+  {
+   "i": 2,
+   "crop": null,
+   "file": "Sprite 2026.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Sprite_2026.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 247
+  }
+ ],
+ "fanta": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Fanta 2023.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fanta_2023.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 429
+  },
+  {
+   "i": 1,
+   "crop": null,
+   "file": "Fanta logo (2018).png",
+   "page": "https://commons.wikimedia.org/wiki/File:Fanta_logo_(2018).png",
+   "license": "Public domain",
+   "w": 600,
+   "h": 462
+  },
+  {
+   "i": 2,
+   "crop": null,
+   "file": "Fanta logo (2009).svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Fanta_logo_(2009).svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 486
+  }
+ ],
+ "dr-pepper": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Dr Pepper trade mark 1910.jpg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dr_Pepper_trade_mark_1910.jpg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 300
+  }
+ ],
+ "popeyes": [],
+ "chipotle": [],
+ "arby-s": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Arby's logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Arby%27s_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 514
+  }
+ ],
+ "dairy-queen": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Dairy Queen logo.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Dairy_Queen_logo.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 391
+  }
+ ],
+ "baskin-robbins": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Baskin-Robbins logo 2022.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Baskin-Robbins_logo_2022.svg",
+   "license": "Public domain",
+   "w": 600,
+   "h": 339
+  }
+ ],
+ "krispy-kreme": [
+  {
+   "i": 0,
+   "crop": null,
+   "file": "Logo.KrispyKreme.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:Logo.KrispyKreme.svg",
+   "license": "CC BY-SA 4.0",
+   "w": 600,
+   "h": 208
   }
  ]
 }
