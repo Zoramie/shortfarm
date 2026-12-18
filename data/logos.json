@@ -142,6 +142,13 @@
    "Mercedes-Benz Star 2022.svg",
    "Mercedes-Logo.svg",
    "Mercedes-Benz free logo.svg"
+  ],
+  "pick": "Mercedes-Benz Logo 2010.svg",
+  "crop": [
+   0,
+   0,
+   0.2,
+   1
   ]
  },
  {
@@ -232,6 +239,13 @@
   "extra": [
    "Target bullseye-logo.svg",
    "Target logo.svg"
+  ],
+  "pick": "Target logo.svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.72
   ]
  },
  {
@@ -256,6 +270,13 @@
   "extra": [
    "Xbox one logo.svg",
    "XBOX logo 2012.svg"
+  ],
+  "pick": "Xbox logo (2019).svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.55
   ]
  },
  {
@@ -364,109 +385,181 @@
   "name": "Dropbox",
   "wiki": "Dropbox",
   "group": "tech",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "Dropbox logo 2017.svg",
+  "crop": [
+   0,
+   0,
+   0.2,
+   1
+  ]
  },
  {
   "name": "Airbnb",
   "wiki": "Airbnb",
   "group": "tech",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "Airbnb Logo Bélo.svg",
+  "crop": [
+   0,
+   0,
+   0.2,
+   1
+  ]
  },
  {
   "name": "Uber",
   "wiki": "Uber",
   "group": "tech",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "PayPal",
   "wiki": "PayPal",
   "group": "tech",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "PayPal.svg",
+  "crop": [
+   0,
+   0,
+   0.2,
+   1
+  ]
  },
  {
   "name": "Visa",
   "wiki": "Visa Inc.",
   "group": "retail",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Mastercard",
   "wiki": "Mastercard",
   "group": "retail",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "Mastercard 2019 logo.svg"
  },
  {
   "name": "Ferrari",
   "wiki": "Ferrari",
   "group": "car",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Lamborghini",
   "wiki": "Lamborghini",
   "group": "car",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Porsche",
   "wiki": "Porsche",
   "group": "car",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Tesla",
   "wiki": "Tesla, Inc.",
   "group": "car",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "Tesla Motors.svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.8
+  ]
  },
  {
   "name": "Honda",
   "wiki": "Honda",
   "group": "car",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "Honda.svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.8
+  ]
  },
  {
   "name": "Hyundai",
   "wiki": "Hyundai Motor Company",
   "group": "car",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "Hyundai symbol.svg"
  },
  {
   "name": "Mitsubishi",
   "wiki": "Mitsubishi Motors",
   "group": "car",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "Mitsubishi motors new logo.svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.62
+  ]
  },
  {
   "name": "Subaru",
   "wiki": "Subaru",
   "group": "car",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "Subaru logo (transparent).svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.62
+  ]
  },
  {
   "name": "Mazda",
   "wiki": "Mazda",
   "group": "car",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "Mazda logo 2024 (vertical).svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.72
+  ]
  },
  {
   "name": "Chevrolet",
   "wiki": "Chevrolet",
   "group": "car",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "Chevrolet simple logo.svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.62
+  ]
  },
  {
   "name": "Renault",
   "wiki": "Renault",
   "group": "car",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Peugeot",
   "wiki": "Peugeot",
   "group": "car",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Jaguar",
@@ -478,91 +571,136 @@
   "name": "Under Armour",
   "wiki": "Under Armour",
   "group": "sport",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "Under armour logo.svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.7
+  ]
  },
  {
   "name": "Jordan",
   "wiki": "Air Jordan",
   "group": "sport",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "Air Jordan.jpg"
  },
  {
   "name": "Reebok",
   "wiki": "Reebok",
   "group": "sport",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "Reebok red logo.svg"
  },
  {
   "name": "New Balance",
   "wiki": "New Balance",
   "group": "sport",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "New Balance logo.svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.6
+  ]
  },
  {
   "name": "The North Face",
   "wiki": "The North Face",
   "group": "sport",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Lacoste",
   "wiki": "Lacoste",
   "group": "retail",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Domino's",
   "wiki": "Domino's",
   "group": "food",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "Domino's 2025.svg",
+  "crop": [
+   0,
+   0,
+   0.2,
+   1
+  ]
  },
  {
   "name": "Subway",
   "wiki": "Subway (restaurant)",
   "group": "food",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Dunkin'",
   "wiki": "Dunkin' Donuts",
   "group": "food",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Taco Bell",
   "wiki": "Taco Bell",
   "group": "food",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "1984TacoBellSign.svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.35
+  ]
  },
  {
   "name": "Wendy's",
   "wiki": "Wendy's",
   "group": "food",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Red Bull",
   "wiki": "Red Bull",
   "group": "food",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Pizza Hut",
   "wiki": "Pizza Hut",
   "group": "food",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "Pizza Hut classic logo.svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.27
+  ]
  },
  {
   "name": "Pringles",
   "wiki": "Pringles",
   "group": "food",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Michelin",
   "wiki": "Michelin",
   "group": "retail",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Warner Bros.",
@@ -574,13 +712,15 @@
   "name": "Pixar",
   "wiki": "Pixar",
   "group": "media",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "DreamWorks",
   "wiki": "DreamWorks Pictures",
   "group": "media",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Marvel",
@@ -592,91 +732,124 @@
   "name": "Sega",
   "wiki": "Sega",
   "group": "games",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Steam",
   "wiki": "Steam (service)",
   "group": "games",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "Steam icon logo.svg"
  },
  {
   "name": "Epic Games",
   "wiki": "Epic Games",
   "group": "games",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Roblox",
   "wiki": "Roblox",
   "group": "games",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Minecraft",
   "wiki": "Minecraft",
   "group": "games",
-  "tier": "medium"
+  "tier": "medium",
+  "skip": true
  },
  {
   "name": "Atari",
   "wiki": "Atari",
   "group": "games",
-  "tier": "medium"
+  "tier": "medium",
+  "pick": "Atari Official 2012 Logo.svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.62
+  ]
  },
  {
   "name": "Ubisoft",
   "wiki": "Ubisoft",
   "group": "games",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Ubisoft logo.svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.72
+  ]
  },
  {
   "name": "Valve",
   "wiki": "Valve Corporation",
   "group": "games",
-  "tier": "hard"
+  "tier": "hard",
+  "skip": true
  },
  {
   "name": "Rockstar Games",
   "wiki": "Rockstar Games",
   "group": "games",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Rockstar Games Logo.svg"
  },
  {
   "name": "Electronic Arts",
   "wiki": "Electronic Arts",
   "group": "games",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Electronic Arts logo black.svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.7
+  ]
  },
  {
   "name": "Blizzard",
   "wiki": "Blizzard Entertainment",
   "group": "games",
-  "tier": "hard"
+  "tier": "hard",
+  "skip": true
  },
  {
   "name": "Bluetooth",
   "wiki": "Bluetooth",
   "group": "tech",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Ic bluetooth 48px.svg"
  },
  {
   "name": "Wi-Fi",
   "wiki": "Wi-Fi",
   "group": "tech",
-  "tier": "hard"
+  "tier": "hard",
+  "skip": true
  },
  {
   "name": "USB",
   "wiki": "USB",
   "group": "tech",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "USB icon.svg"
  },
  {
   "name": "Linux",
   "wiki": "Linux",
   "group": "tech",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Tux.svg"
  },
  {
   "name": "GitHub",
@@ -688,31 +861,36 @@
   "name": "Python",
   "wiki": "Python (programming language)",
   "group": "tech",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Python-logo-notext.svg"
  },
  {
   "name": "Mozilla",
   "wiki": "Mozilla",
   "group": "tech",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Mozilla dinosaur head logo.png"
  },
  {
   "name": "Opera",
   "wiki": "Opera (web browser)",
   "group": "tech",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Opera 2026 icon.svg"
  },
  {
   "name": "VLC",
   "wiki": "VLC media player",
   "group": "tech",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "VLC Icon.svg"
  },
  {
   "name": "Skype",
   "wiki": "Skype",
   "group": "tech",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Skype logo (2019–present).svg"
  },
  {
   "name": "Shazam",
@@ -724,25 +902,29 @@
   "name": "Tinder",
   "wiki": "Tinder (app)",
   "group": "social",
-  "tier": "hard"
+  "tier": "hard",
+  "skip": true
  },
  {
   "name": "Signal",
   "wiki": "Signal (software)",
   "group": "social",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Signal-Logo-Ultramarine (2024).svg"
  },
  {
   "name": "Vimeo",
   "wiki": "Vimeo",
   "group": "social",
-  "tier": "hard"
+  "tier": "hard",
+  "skip": true
  },
  {
   "name": "Tumblr",
   "wiki": "Tumblr",
   "group": "social",
-  "tier": "hard"
+  "tier": "hard",
+  "skip": true
  },
  {
   "name": "WeChat",
@@ -754,61 +936,89 @@
   "name": "Mastodon",
   "wiki": "Mastodon (social network)",
   "group": "social",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Mastodon Logotype (Simple).svg"
  },
  {
   "name": "Citroën",
   "wiki": "Citroën",
   "group": "car",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Logo-citroen-1919.png"
  },
  {
   "name": "Alfa Romeo",
   "wiki": "Alfa Romeo",
   "group": "car",
-  "tier": "hard"
+  "tier": "hard",
+  "skip": true
  },
  {
   "name": "Maserati",
   "wiki": "Maserati",
   "group": "car",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Maserati logo 2.svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.5
+  ]
  },
  {
   "name": "Bentley",
   "wiki": "Bentley",
   "group": "car",
-  "tier": "hard"
+  "tier": "hard",
+  "skip": true
  },
  {
   "name": "Rolls-Royce",
   "wiki": "Rolls-Royce Motor Cars",
   "group": "car",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Rolls-Royce Motor Cars logo.svg"
  },
  {
   "name": "Aston Martin",
   "wiki": "Aston Martin",
   "group": "car",
-  "tier": "hard"
+  "tier": "hard",
+  "skip": true
  },
  {
   "name": "Bugatti",
   "wiki": "Bugatti Automobiles",
   "group": "car",
-  "tier": "hard"
+  "tier": "hard",
+  "skip": true
  },
  {
   "name": "Lexus",
   "wiki": "Lexus",
   "group": "car",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Lexus.svg",
+  "crop": [
+   0,
+   0,
+   0.2,
+   1
+  ]
  },
  {
   "name": "Infiniti",
   "wiki": "Infiniti",
   "group": "car",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Infiniti logo 2023.svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.55
+  ]
  },
  {
   "name": "Volvo",
@@ -820,31 +1030,48 @@
   "name": "Škoda",
   "wiki": "Škoda Auto",
   "group": "car",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Škoda nieuw.png",
+  "crop": [
+   0,
+   0,
+   1,
+   0.68
+  ]
  },
  {
   "name": "Seat",
   "wiki": "SEAT",
   "group": "car",
-  "tier": "hard"
+  "tier": "hard",
+  "skip": true
  },
  {
   "name": "Opel",
   "wiki": "Opel",
   "group": "car",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Opel Logo 2021.svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.75
+  ]
  },
  {
   "name": "Kia",
   "wiki": "Kia",
   "group": "car",
-  "tier": "hard"
+  "tier": "hard",
+  "skip": true
  },
  {
   "name": "Nissan",
   "wiki": "Nissan",
   "group": "car",
-  "tier": "hard"
+  "tier": "hard",
+  "skip": true
  },
  {
   "name": "Fiat",
@@ -856,31 +1083,48 @@
   "name": "Dodge",
   "wiki": "Dodge",
   "group": "car",
-  "tier": "hard"
+  "tier": "hard",
+  "skip": true
  },
  {
   "name": "Jeep",
   "wiki": "Jeep",
   "group": "car",
-  "tier": "hard"
+  "tier": "hard",
+  "skip": true
  },
  {
   "name": "Cadillac",
   "wiki": "Cadillac",
   "group": "car",
-  "tier": "hard"
+  "tier": "hard",
+  "pick": "Cadillac Logo 2021.svg",
+  "crop": [
+   0,
+   0,
+   1,
+   0.55
+  ]
  },
  {
   "name": "Lotus",
   "wiki": "Lotus Cars",
   "group": "car",
-  "tier": "impossible"
+  "tier": "impossible",
+  "skip": true
  },
  {
   "name": "Koenigsegg",
   "wiki": "Koenigsegg",
   "group": "car",
-  "tier": "impossible"
+  "tier": "impossible",
+  "pick": "Koenigsegg-logo-1994-2048x2048.png",
+  "crop": [
+   0,
+   0,
+   1,
+   0.8
+  ]
  },
  {
   "name": "Pagani",
@@ -892,13 +1136,15 @@
   "name": "McLaren",
   "wiki": "McLaren Automotive",
   "group": "car",
-  "tier": "impossible"
+  "tier": "impossible",
+  "skip": true
  },
  {
   "name": "Lancia",
   "wiki": "Lancia",
   "group": "car",
-  "tier": "impossible"
+  "tier": "impossible",
+  "skip": true
  },
  {
   "name": "Dacia",
@@ -910,13 +1156,27 @@
   "name": "Suzuki",
   "wiki": "Suzuki",
   "group": "car",
-  "tier": "impossible"
+  "tier": "impossible",
+  "pick": "Suzuki logo 2025.svg",
+  "crop": [
+   0,
+   0,
+   0.2,
+   1
+  ]
  },
  {
   "name": "Daihatsu",
   "wiki": "Daihatsu",
   "group": "car",
-  "tier": "impossible"
+  "tier": "impossible",
+  "pick": "Daihatsu logo 1998.svg",
+  "crop": [
+   0,
+   0,
+   0.3,
+   1
+  ]
  },
  {
   "name": "Genesis",

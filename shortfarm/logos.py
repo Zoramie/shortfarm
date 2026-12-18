@@ -99,7 +99,7 @@ def _infos(fnames: list[str], width: int) -> dict:
     return out
 
 
-def _render(fname: str, path, width: int = 800, info: dict | None = None) -> dict | None:
+def _render(fname: str, path, width: int = 800, info: dict | None = None, crop=None) -> dict | None:
     info = info if info is not None else _infos([fname], width).get(fname.replace(" ", "_"), {})
     meta = info.get("extmetadata", {})
     url = info.get("thumburl") or info.get("url")
@@ -109,8 +109,13 @@ def _render(fname: str, path, width: int = 800, info: dict | None = None) -> dic
     k = min(1.0, width / max(im.width, im.height))
     if k < 1:
         im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    if crop:  # "crop": [g, h, d, b] en fractions : on garde le symbole, sans le nom écrit à côté
+        im = im.crop((round(crop[0] * im.width), round(crop[1] * im.height),
+                      round(crop[2] * im.width), round(crop[3] * im.height)))
+        bb = im.getbbox()
+        im = im.crop(bb) if bb else im
     im.save(path)
-    return {"file": fname, "page": info.get("descriptionurl", ""),
+    return {"crop": crop, "file": fname, "page": info.get("descriptionurl", ""),
             "license": _strip(meta.get("LicenseShortName", {}).get("value", "")) or "see Commons",
             "w": im.width, "h": im.height}
 
@@ -131,8 +136,9 @@ def main() -> None:
                 if s not in cand.get("_years", {}) and not b.get("founded"):
                     year = _files(b["wiki"])[1]
                     cand.setdefault("_years", {})[s] = year
-                if cr.get(s, {}).get("file") != b["pick"] or not (OUT / f"{s}.png").exists():
-                    c = _render(b["pick"], OUT / f"{s}.png", 1000)
+                if cr.get(s, {}).get("file") != b["pick"] or cr[s].get("crop") != b.get("crop") \
+                        or not (OUT / f"{s}.png").exists():
+                    c = _render(b["pick"], OUT / f"{s}.png", 1400 if b.get("crop") else 1000, crop=b.get("crop"))
                     if c:
                         cr[s] = {"name": b["name"], **c}
                         print(f"[logos] {b['name']} choisi : {b['pick']}")
