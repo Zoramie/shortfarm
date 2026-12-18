@@ -19,9 +19,12 @@ Lis d'abord `docs/miniatures.md` (doctrine, chiffres de départ, 7 règles). Ava
    l'œil ? Est-ce que je sais la réponse sans cliquer (si oui, c'est raté) ? Le texte se lit-il à 360 px ?
    Passe les 7 règles une par une. Si une miniature échoue, corrige `shortfarm/thumbs.py` (pas l'image à la main),
    relance les tests (`pytest -q tests/test_thumbs.py`) et ouvre une PR.
-4. Dans Studio (Chrome « Browser 1 », compte de la chaîne, authuser=2) : vidéo > Détails > Miniature >
-   « Tests A/B », envoie A, B et C. Pour envoyer un fichier : générer l'image dans la page (canvas via
-   javascript_tool) et l'injecter dans l'input[type=file] ; les data: URL sont bloquées.
+4. Dans Studio (Chrome « Browser 1 ») : vidéo > Détails > bouton « Tests A/B » sous le titre > onglet
+   « Miniature uniquement » (3 emplacements, le 1er = miniature actuelle). Pour envoyer les images : pousse-les dans
+   `docs/miniatures/` de la branche, puis dans la page Studio `fetch('https://raw.githubusercontent.com/Zoramie/
+   shortfarm/<branche>/docs/miniatures/<fichier>.jpg')` → `File` → `DataTransfer` → `input[type=file]` du dialogue
+   (chercher dans les shadow roots) + événement `change`. « Démarrer le test », puis « Enregistrer » en haut, recharger
+   et vérifier « En cours d'exécution » sous la miniature.
 5. Ajoute une ligne à `data/thumb_tests.csv` (date, vidéo, styles testés).
 
 ## À 48 h et à la fin de chaque test
