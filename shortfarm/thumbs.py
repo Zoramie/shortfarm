@@ -192,6 +192,38 @@ def pick_math_trap(quizzes: list[dict]) -> dict | None:
 
 # ---------- les 3 styles ----------
 
+def pick_animal(quizzes: list[dict]) -> dict | None:
+    """Un animal de niveau Hard (on hésite, mais on a envie de savoir), photo en paysage de préférence."""
+    from .animals import available
+
+    land = {a["slug"]: a["credit"].get("w", 1) / max(1, a["credit"].get("h", 1)) for a in available()}
+    qs = [q for q in _all_q(quizzes) if q.get("type") == "animal"]
+    hard = [q for q in qs if q.get("tier") == "hard" and land.get(q["answer_code"], 0) >= 1.25] or \
+           [q for q in qs if q.get("tier") in ("hard", "medium")] or qs
+    if not hard:
+        return None
+    k = sum(ord(ch) for q in qs for ch in q.get("answer_code", ""))
+    return hard[k % len(hard)]
+
+
+def v_animal(q: dict) -> Image.Image:
+    """« WHAT ANIMAL IS THIS? » : une grande vraie photo, 3 réponses de la même famille (18/12, animals100)."""
+    from .render169 import photo_card
+
+    im = background((40, 170, 90), (8, 70, 40))
+    banner(im, "WHAT ANIMAL", "IS THIS?")
+    ph = photo_card(q["visual"]["file"], 640, 440, radius=26, border=0, shadow=False)
+    im.alpha_composite(card(ph, pad=12), (14, 178))
+    opts = list(q["options"])
+    ans = opts[q["answer"]]
+    wrong = [o for i, o in enumerate(opts) if i != q["answer"]][:2]
+    three = [wrong[0], ans, wrong[1]]  # la bonne au milieu, jamais en premier
+    for i, t in enumerate(three):
+        im.alpha_composite(pill(t, "ABC"[i], 540, 128), (706, 182 + i * 146))
+    sticker(im, ["ONLY 1% KNOW IT"], 1000, 666, angle=-4, size=40)
+    return im
+
+
 def v_capital_trap(code: str, hook=("99% GET", "THIS WRONG")) -> Image.Image:
     from .quiz import countries
 
@@ -349,6 +381,10 @@ def _teaser_img(quizzes: list[dict]) -> Image.Image | None:
             return flag_img(v["code"], 430, 250, radius=12, border=4)
         if v.get("kind") == "grid":
             return flag_img(v["codes"][0], 430, 250, radius=12, border=4)
+        if v.get("kind") == "photo":
+            from .render169 import photo_card
+
+            return photo_card(v["file"], 430, 280, radius=14, border=5, shadow=False)
         if v.get("kind") == "word" and v.get("text"):
             b = Image.new("RGBA", (430, 200), (255, 255, 255, 255))
             ImageDraw.Draw(b).text((215, 100), v["text"], font=fit_font(v["text"], 400, 90, min_size=40), fill=INK,
@@ -379,6 +415,10 @@ def make_variants(theme: str, th: dict, quizzes: list[dict], n_total: int, work:
         q = pick_word(quizzes)
         if q:
             out.append(("mot", v_word_trap(q)))
+    if "animal" in qtypes:
+        q = pick_animal(quizzes)
+        if q:
+            out.append(("photo", v_animal(q)))
     if "odd_char" in qtypes:
         lvl = quizzes[min(1, len(quizzes) - 1)]["questions"][0]["visual"]
         out.append(("geant", v_odd_giant(lvl)))

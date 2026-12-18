@@ -190,3 +190,18 @@ def test_smart80_question_types():
     v = q["visual"]
     assert v["kind"] == "grid" and v["hide"] and len(set(v["codes"])) == 4
     assert v["codes"][q["answer"]] == q["answer_code"]
+
+
+def test_animal_questions():
+    """animals100 : 25 animaux par niveau avec photo et crédit, 4 réponses distinctes, la bonne dedans."""
+    from shortfarm.animals import available
+    from shortfarm.quiz import build_quiz
+
+    zoo = available()
+    for tier in ("easy", "medium", "hard", "impossible"):
+        assert sum(a["tier"] == tier for a in zoo) >= 25
+        quiz = build_quiz("animal", 25, "en", 7, tier=tier, avoid_recent=False)
+        names = [q["options"][q["answer"]] for q in quiz["questions"]]
+        assert len(set(names)) == 25
+        for q in quiz["questions"]:
+            assert len(set(q["options"])) == 4 and q["visual"]["credit"].startswith("Photo:")

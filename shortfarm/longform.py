@@ -25,7 +25,7 @@ from .metadata import TOPIC
 from .quiz import build_quiz, hard_tier_plan
 
 ROUND_NAME = {
-    "flag": "Flags", "flag_zoom": "Zoomed Flags", "shape": "Country Shapes", "capital": "Capitals",
+    "animal": "Animals", "flag": "Flags", "flag_zoom": "Zoomed Flags", "shape": "Country Shapes", "capital": "Capitals",
     "higher_lower": "Higher or Lower", "odd_one_out": "Odd One Out", "real_flag": "Real or Fake Flag",
     "missing_letters": "Missing Letters", "first_two_letters": "First Letters", "bigger_country": "Bigger Country",
     "no_vowels": "Countries",
@@ -195,7 +195,31 @@ THEMES["smart80"] = {
              "general knowledge", "iq test"],
     "hashtags": "#geographyquiz #flags #capitals #quiz",
 }
-ROTATION = ["flags100", "capitals100", "math100", "odd80", "smart80"]  # 17/12 : sans voyelles retiré (225 vues à 41 h)
+# 18/12 (Nils : élargir au-delà de la géo, quiz visuels grand public pour un public jeune et américain, sur le
+# modèle 100 Flags). Benchmark (Recherches.md) : Quiz Blitz « Guess 120 Animals in 3 Seconds | Easy, Medium, Hard,
+# Impossible » 27 M vues, « 100 Sea Animals » 6,5 M, QuizMelt « 150 Animals » 652 k en 2026. Vraies photos
+# Wikimedia (licences libres, auteur crédité à l'écran), 4 réponses, la famille de l'animal dans les pièges.
+THEMES["animals100"] = {
+    "levels": LEVELS, "qtype": "animal", "per_round": 25, "sec": 5.0, "level_sec": [4.0, 4.0, 5.0, 5.0],
+    "reveal": 3.0, "decor": {"file": "explorer_animals.jpg"},
+    "titles": ["Guess 100 Animals in 5 Seconds 🦁 | Easy, Medium, Hard, Impossible",
+               "Animal Quiz: Can You Name All {n} Animals? 🐾 (Easy to Impossible)",
+               "Guess the Animal 🦁 | {n} Animals from Easy to Impossible"],
+    "hook": "{n} ANIMALS · CAN YOU NAME THEM ALL?",
+    "teaser": "ONLY 1% KNOW THIS ANIMAL",
+    "thumb": ("GUESS", "{n} ANIMALS"),
+    "hero": ("GUESS THE", "ANIMAL"),
+    "what": "guess 100 animals from their photo, from easy to impossible",
+    "intro": ("Guess the animal! {n} real animal photos in 4 levels: Easy, Medium, Hard and Impossible. "
+              "Say the name before the timer ends, keep count of your score and comment it below 👇"),
+    "credits": "Photos: Wikimedia Commons, free licenses (author and license shown on screen under each photo).",
+    "tags": ["animal quiz", "guess the animal", "animals quiz", "guess 100 animals", "animal trivia",
+             "easy medium hard impossible", "quiz", "trivia", "wild animals", "animal names", "kids quiz",
+             "nature quiz"],
+    "hashtags": "#animalquiz #guesstheanimal #animals #quiz",
+}
+
+ROTATION = ["animals100", "flags100", "capitals100", "math100", "odd80", "smart80"]  # 17/12 : sans voyelles retiré (225 vues à 41 h)
 
 
 def next_rotation_theme(rotation: list[str]) -> str:
@@ -391,6 +415,10 @@ def _thumbnail_hero(questions: list[dict], headline: list[str], out: Path) -> Pa
         from .render169 import oddgrid_img
 
         card = oddgrid_img(v, False, card_w, card_h, pop=True)
+    elif v.get("kind") == "photo":  # vraie photo (animaux) plein cadre dans la carte
+        from .render169 import photo_card
+
+        card = photo_card(v["file"], card_w, card_h, radius=36, border=10, shadow=False)
     elif v.get("kind") == "word":
         text = v["text"].replace("  ", " ")
         f = fit_font(text, card_w - 80, 210 if open_q else 150, min_size=60)
@@ -449,6 +477,8 @@ def country_fact(q: dict) -> str:
     """Info affichée sous la réponse, tirée des données du pays (année des chiffres toujours affichée)."""
     from .quiz import countries
 
+    if q.get("animal_fact"):
+        return q["animal_fact"]
     c = next((x for x in countries() if x["cca2"] == q.get("answer_code")), None)
     if not c:
         return ""
@@ -722,7 +752,7 @@ def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, se
 
     bg = bg169(r.accent, t_f, cfg["render"].get("decor")).convert("RGBA")
     base.paste(bg.crop((0, 0, LW, 165)), (0, 0))
-    base.paste(bg.crop((0, 935, LW, LH)), (0, 935))
+    base.paste(bg.crop((0, 900, LW, LH)), (0, 900))
     lvl = (quiz.get("round") or {}).get("n", 4)
 
     def banner(text, fill, ink, size):

@@ -31,6 +31,23 @@ def animals() -> list[dict]:
     return json.loads((DATA / "animals.json").read_text(encoding="utf-8"))
 
 
+def credits() -> dict:
+    p = OUT / "credits.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def available() -> list[dict]:
+    """Animaux dont la photo est là (téléchargée et relue), avec son crédit."""
+    cr = credits()
+    return [{**a, "slug": slug(a["name"]), "credit": cr[slug(a["name"])]} for a in animals()
+            if slug(a["name"]) in cr and (OUT / f"{slug(a['name'])}.jpg").exists() and not a.get("skip")]
+
+
+def credit_line(c: dict) -> str:
+    author = re.sub(r"\s+", " ", c.get("author") or "unknown").strip()
+    return f"Photo: {author[:40]} · {c.get('license', '')} · Wikimedia Commons"
+
+
 def _fetch(a: dict) -> dict | None:
     fname = a.get("file")
     if not fname:
@@ -61,7 +78,11 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     cpath = OUT / "credits.json"
     credits = json.loads(cpath.read_text(encoding="utf-8")) if cpath.exists() else {}
+    t_end = time.time() + 17 * 60  # budget par passage : on enregistre ce qui est fait, le passage suivant reprend
     for a in animals():
+        if time.time() > t_end:
+            print("[animals] budget de temps atteint : relancer le workflow pour la suite")
+            break
         s = slug(a["name"])
         done = s in credits and (OUT / f"{s}.jpg").exists()
         if done and credits[s].get("file") == (a.get("file") or credits[s]["file"]):
@@ -74,6 +95,7 @@ def main() -> None:
         if c:
             credits[s] = c
             print(f"[animals] {a['name']} OK {c['file']} ({c['license']})")
+            cpath.write_text(json.dumps(credits, ensure_ascii=False, indent=1), encoding="utf-8")
         else:
             print(f"[animals] {a['name']}: pas d'image utilisable")
         time.sleep(1.2)

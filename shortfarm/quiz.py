@@ -228,6 +228,30 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
             "options": opts, "answer": idx, "note": "",
         }
 
+    if qtype == "animal":  # 18/12 : « Guess 100 Animals » (vraies photos Wikimedia, Easy → Impossible)
+        from .animals import available, credit_line
+
+        zoo = available()
+        pool = [a for a in zoo if a["tier"] == tier and a["slug"] not in used] or \
+               [a for a in zoo if a["slug"] not in used]
+        ans = rnd.choice(pool)
+        order = ["easy", "medium", "hard", "impossible"]
+        near = lambda a: abs(order.index(a["tier"]) - order.index(ans["tier"]))  # noqa: E731
+        same = [a for a in zoo if a["group"] == ans["group"] and a["slug"] != ans["slug"]]
+        rnd.shuffle(same)
+        same.sort(key=near)  # même famille (gros félins, oiseaux…) et difficulté voisine : pas de réponse évidente
+        rest = [a for a in zoo if a not in same and a["slug"] != ans["slug"]]
+        rnd.shuffle(rest)
+        rest.sort(key=near)
+        wrong = (same[:3] + rest)[:3]
+        opts, idx = _mc(ans["name"], [a["name"] for a in wrong], rnd)
+        return {
+            "type": "animal", "tier": tier, "ids": [ans["slug"]], "answer_code": ans["slug"],
+            "prompt": tr["q_animal"], "voice_q": tr["q_animal"], "voice_a": ans["name"],
+            "visual": {"kind": "photo", "file": ans["slug"], "credit": credit_line(ans["credit"])},
+            "options": opts, "answer": idx, "note": "", "animal_fact": f"{ans['cls']} · {ans['region']}",
+        }
+
     if qtype == "odd_char":
         for _ in range(50):
             g = odd_question(tier, rnd)

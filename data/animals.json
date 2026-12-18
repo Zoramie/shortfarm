@@ -469,7 +469,8 @@
 "tier": "medium",
 "group": "reptile",
 "cls": "Reptile",
-"region": "Americas"
+"region": "Americas",
+"skip": true
 },
 {
 "name": "Octopus",
@@ -490,7 +491,7 @@
 {
 "name": "Red Panda",
 "wiki": "Red panda",
-"tier": "medium",
+"tier": "hard",
 "group": "small",
 "cls": "Mammal",
 "region": "Himalayas"
@@ -522,7 +523,7 @@
 {
 "name": "Armadillo",
 "wiki": "Nine-banded armadillo",
-"tier": "medium",
+"tier": "hard",
 "group": "small",
 "cls": "Mammal",
 "region": "Americas"
@@ -530,7 +531,7 @@
 {
 "name": "Porcupine",
 "wiki": "North American porcupine",
-"tier": "medium",
+"tier": "hard",
 "group": "rodent",
 "cls": "Mammal",
 "region": "North America"
@@ -554,7 +555,7 @@
 {
 "name": "Hummingbird",
 "wiki": "Ruby-throated hummingbird",
-"tier": "medium",
+"tier": "hard",
 "group": "bird",
 "cls": "Bird",
 "region": "North America"
@@ -562,7 +563,7 @@
 {
 "name": "Platypus",
 "wiki": "Platypus",
-"tier": "medium",
+"tier": "hard",
 "group": "marsupial",
 "cls": "Mammal",
 "region": "Australia"
@@ -645,7 +646,8 @@
 "tier": "hard",
 "group": "sea",
 "cls": "Mammal",
-"region": "Arctic"
+"region": "Arctic",
+"skip": true
 },
 {
 "name": "Manatee",
@@ -674,7 +676,7 @@
 {
 "name": "Gila Monster",
 "wiki": "Gila monster",
-"tier": "hard",
+"tier": "impossible",
 "group": "reptile",
 "cls": "Reptile",
 "region": "North America"
@@ -722,7 +724,7 @@
 {
 "name": "Wolverine",
 "wiki": "Wolverine",
-"tier": "hard",
+"tier": "impossible",
 "group": "small",
 "cls": "Mammal",
 "region": "Northern Hemisphere"
@@ -786,7 +788,7 @@
 {
 "name": "Secretary Bird",
 "wiki": "Secretarybird",
-"tier": "hard",
+"tier": "impossible",
 "group": "bird",
 "cls": "Bird",
 "region": "Africa"
@@ -834,7 +836,7 @@
 {
 "name": "Mantis Shrimp",
 "wiki": "Peacock mantis shrimp",
-"tier": "hard",
+"tier": "impossible",
 "group": "sea",
 "cls": "Crustacean",
 "region": "Indo-Pacific"
@@ -981,7 +983,8 @@
 "tier": "impossible",
 "group": "ungulate",
 "cls": "Mammal",
-"region": "Himalayas"
+"region": "Himalayas",
+"skip": true
 },
 {
 "name": "Bongo",
@@ -1037,7 +1040,8 @@
 "tier": "impossible",
 "group": "bird",
 "cls": "Bird",
-"region": "Central America"
+"region": "Central America",
+"skip": true
 },
 {
 "name": "Lyrebird",
