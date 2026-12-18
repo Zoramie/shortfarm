@@ -1,0 +1,31 @@
+name: Fetch animal photos  # photos Wikimedia de la longue « Guess 100 Animals » (le conteneur de dev est bridé)
+
+on:
+  pull_request:
+    paths:
+      - "data/animals.json"
+      - "shortfarm/animals.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow pyyaml
+      - run: python -m shortfarm.animals
+      - name: Commit photos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/animals
+          git diff --cached --quiet || (git commit -m "animaux : photos Wikimedia de la longue" && git push)
