@@ -851,7 +851,7 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     if "levels" in th:  # format « niveaux » : un seul type de question, difficulté imposée par niveau
         rounds = list(th.get("qtypes") or [th["qtype"]] * len(th["levels"]))
         sizes = [n_q] * len(rounds)
-        reveals = None
+        reveals, secs = None, th.get("level_sec")
         # 18/12 (rétention, data/retention_long.csv) : sur Guess 100 Flags, 36 % des spectateurs sont partis à 30 s,
         # 52 % à 1 min et 66 % à 2 min, tous pendant le niveau Easy (25 drapeaux faciles x 8 s ≈ 3,5 min), alors que
         # 90 % des vues viennent des vidéos suggérées des leaders : ces gens veulent du défi. Easy raccourci (60 %
@@ -864,6 +864,10 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
             er = lf.get("easy_reveal", 2.0)
             base = float(cfg["render"].get("reveal_seconds", 3.5))
             reveals = [min(base, float(er))] + [base] * (len(rounds) - 1) if er else None
+            cap = lf.get("easy_sec_max", 4.0)  # timer Easy plafonné (les leaders : « in 3 seconds »)
+            if cap:
+                secs = [float(x) for x in (th.get("level_sec") or [cfg["render"]["sec_per_question"]] * len(rounds))]
+                secs[0] = min(secs[0], float(cap))
         n_total = sum(sizes)
         names = [name for name, _ in th["levels"]]
         hooks = [th["hook"].format(n=n_total)] + [f"Level {k + 1}: {nm}" for k, nm in enumerate(names)][1:]
@@ -871,7 +875,7 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
         parts, chapters, codes, t = render_rounds(rounds, sizes, cfg, seed, lang, work,
                                                   tiers=[tr for _, tr in th["levels"]], names=names, hooks=hooks,
                                                   label="LEVEL", avoid_recent=False, quizzes_out=quizzes,
-                                                  secs=th.get("level_sec"), facts=th.get("facts", True),
+                                                  secs=secs, facts=th.get("facts", True),
                                                   sources=th.get("sources"), tier_labels=th.get("tier_labels"),
                                                   reveals=reveals)
         # chapitres lisibles et cherchables (« Level 1 – Easy Flags (1-25) »)
