@@ -71,7 +71,7 @@ THEMES = {
 # « Impossible » (on reste pour voir le dernier niveau), 100 questions, compteur 37/100 toujours visible.
 LEVELS = [("Easy", "easy"), ("Medium", "medium"), ("Hard", "hard"), ("Impossible", "impossible")]
 THEMES["flags100"] = {
-    "levels": LEVELS, "decor": {"file": "classroom_board.jpg"}, "qtype": "flag", "per_round": 25, "sec": 5.0,
+    "levels": LEVELS, "decor": {"file": "classroom_flags.jpg"}, "qtype": "flag", "per_round": 25, "sec": 5.0,
     "titles": ["Guess 100 Flags in 5 Seconds 🚩 | Easy, Medium, Hard, Impossible"],
     "hook": "{n} FLAGS · CAN YOU GET THEM ALL?",
     "thumb": ("GUESS", "{n} FLAGS"),
@@ -112,7 +112,7 @@ THEMES["novowels100"] = {
     "hashtags": "#geographyquiz #guessthecountry #quiz #trivia",
 }
 THEMES["capitals100"] = {
-    "levels": LEVELS, "decor": {"file": "classroom_board.jpg"}, "qtype": "capital", "per_round": 25, "sec": 6.0,
+    "levels": LEVELS, "decor": {"file": "classroom_capitals.jpg"}, "qtype": "capital", "per_round": 25, "sec": 6.0,
     "titles": ["Guess 100 Capital Cities in {s} Seconds 🏛️ | Easy, Medium, Hard, Impossible",
                "Capital Cities Quiz: Can You Get All {n}? 🏛️ (Easy to Impossible)",
                "Guess the Capital City 🏛️ | {n} Countries from Easy to Impossible"],
@@ -173,7 +173,7 @@ THEMES["odd80"] = {
 # pays → capitale, drapeau seul → capitale, capitale → lequel des 4 drapeaux (sosies, sans les noms).
 THEMES["smart80"] = {
     "levels": [("Easy", "easy"), ("Medium", "medium"), ("Hard", "hard"), ("Genius", "impossible")],
-    "qtype": "flag", "qtypes": ["flag", "capital", "flag_capital", "capital_flag"], "decor": {"file": "classroom_board.jpg"},
+    "qtype": "flag", "qtypes": ["flag", "capital", "flag_capital", "capital_flag"], "decor": {"file": "classroom_flags.jpg"},
     "per_round": 20, "sec": 6.0, "level_sec": [5.0, 6.0, 7.0, 8.0], "reveal": 3.0,
     "tier_labels": {"impossible": "GENIUS"},
     "titles": ["How Smart Are You? 🧠 Flags & Capitals Quiz | {n} Questions, Easy to Genius",
@@ -776,8 +776,13 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     if "levels" in th:  # 15/12 (standards des leaders) : la réponse reste ~3,5 s au lieu de 1,3 s, avec une info
         cfg["render"]["reveal_seconds"] = float(th.get("reveal") or lf.get("reveal_seconds", 3.5))
     cfg["render"]["sound"] = lf.get("sound", "pro")  # 18/12 (Nils) : plus de bruitages gadgets dans les longues
-    if th.get("decor") and lf.get("decor", True):  # 18/12 (Nils) : un vrai décor par sujet de quiz
+    # 18/12 (Nils) : un vrai décor photo par sujet de quiz (assets/decor/). Règle : un décor est généré en très
+    # haute qualité (ElevenLabs, Seedream) seulement quand on crée un nouveau sujet qui ne peut réutiliser aucun
+    # décor existant ; les vidéos suivantes du même sujet le réutilisent automatiquement.
+    if th.get("decor") and lf.get("decor", True):
         cfg["render"]["decor"] = th["decor"]
+    elif "levels" in th:
+        print(f"[long] thème {theme} sans décor : fond par défaut (générer un décor pour ce sujet)")
     lang = cfg["channel"]["language"]
     run_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + ("-preview" if preview else "-long")
     work = OUT / run_id
