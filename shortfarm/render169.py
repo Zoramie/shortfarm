@@ -115,7 +115,7 @@ class LandscapeRenderer(Renderer):
         w = int(f.getlength(qn)) + 60
         d.rounded_rectangle((x, TOPB, x + w, TOPB + 66), 33, fill=(255, 255, 255, 235))
         text_center(d, (x + w / 2, TOPB + 34), qn, f, fill=INK)
-        tier = self.tr["tier_" + q["tier"]]
+        tier = q.get("tier_label") or self.tr["tier_" + q["tier"]]
         tw = int(f.getlength(tier)) + 60
         d.rounded_rectangle((LW - 60 - tw, TOPB, LW - 60, TOPB + 66), 33, fill=(*TIER_COLOR[q["tier"]], 255))
         text_center(d, (LW - 60 - tw / 2, TOPB + 34), tier, f)
@@ -302,6 +302,20 @@ class LandscapeRenderer(Renderer):
     def grid(self, canvas, q, t_in, revealed):
         d = ImageDraw.Draw(canvas)
         v = q["visual"]
+        if v.get("hide"):  # 18/12 : 4 drapeaux sosies sans nom, en 2 x 2 et en grand (sinon trop petits pour juger)
+            for k, code in enumerate(v["codes"]):
+                cx, cy = LW / 2 + (-390 if k % 2 == 0 else 390), 425 + (k // 2) * 350
+                dim = revealed is not None and k != q["answer"]
+                sc = ease_out_back((t_in - 0.08 * k) / 0.3)
+                if revealed is not None and k == q["answer"]:
+                    sc *= 1 + 0.06 * math.sin(min(1, revealed / 0.35) * math.pi)
+                paste_center(canvas, flag_img(code, 540, 320), cx, cy, sc, alpha=0.35 if dim else 1)
+                bx = cx - 300
+                d.ellipse((bx - 38, cy - 38, bx + 38, cy + 38), fill=(*self.accent, 255), outline=WHITE, width=5)
+                text_center(d, (bx, cy + 1), "ABCD"[k], font(44, "Black"), fill=INK)
+                if revealed is not None and k == q["answer"]:  # le nom du pays est dans l'info sous la réponse
+                    canvas.alpha_composite(check_icon(84), (int(cx + 220), int(cy - 200)))
+            return
         n = len(v["codes"])
         step = (LW - 240) / n
         for k, code in enumerate(v["codes"]):
@@ -311,9 +325,11 @@ class LandscapeRenderer(Renderer):
             if revealed is not None and k == q["answer"]:
                 sc *= 1 + 0.07 * math.sin(min(1, revealed / 0.35) * math.pi)
             paste_center(canvas, flag_img(code, int(step) - 60, 260), cx, cy, sc, alpha=0.4 if dim else 1)
-            lines, f = wrap(q["options"][k], int(step) - 40, 46, "ExtraBold")
-            for j, line in enumerate(lines):
-                text_center(d, (cx, cy + 200 + j * 50), line, f, fill=WHITE if not dim else (150, 150, 170), stroke=5)
+            if not (v.get("hide") and revealed is None):  # drapeaux sans nom : les noms n'apparaissent qu'à la réponse
+                lines, f = wrap(q["options"][k], int(step) - 40, 46, "ExtraBold")
+                for j, line in enumerate(lines):
+                    text_center(d, (cx, cy + 200 + j * 50), line, f, fill=WHITE if not dim else (150, 150, 170),
+                                stroke=5)
             d.ellipse((cx - 32, cy - 220, cx + 32, cy - 156), fill=(*self.accent, 255), outline=WHITE, width=4)
             text_center(d, (cx, cy - 187), "ABCD"[k], font(36, "Black"), fill=INK)
             if revealed is not None and k == q["answer"]:

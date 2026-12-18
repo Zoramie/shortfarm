@@ -31,6 +31,7 @@ ROUND_NAME = {
     "no_vowels": "Countries",
     "math": "Math",
     "odd_char": "Odd One Out",
+    "flag_capital": "Flag → Capital", "capital_flag": "Capital → Flag",
 }
 ROUNDS = ["flag", "capital", "odd_one_out", "higher_lower", "flag_zoom", "real_flag", "capital", "flag"]
 LONG_TYPE = "long"
@@ -167,7 +168,34 @@ THEMES["odd80"] = {
              "brain test", "spot the difference", "eye test", "puzzle quiz", "easy medium hard impossible", "quiz"],
     "hashtags": "#oddoneout #puzzle #braintest #quiz",
 }
-ROTATION = ["flags100", "capitals100", "math100", "odd80"]  # 17/12 : sans voyelles retiré (225 vues à 41 h)
+# 18/12 (Nils) : « How Smart Are You? Flags & Capitals », pour des gens malins, dynamique, qualité pro, sans
+# bruitages gadgets. Un type de question différent par niveau, du plus simple au plus dur : drapeau → pays,
+# pays → capitale, drapeau seul → capitale, capitale → lequel des 4 drapeaux (sosies, sans les noms).
+THEMES["smart80"] = {
+    "levels": [("Easy", "easy"), ("Medium", "medium"), ("Hard", "hard"), ("Genius", "impossible")],
+    "qtype": "flag", "qtypes": ["flag", "capital", "flag_capital", "capital_flag"],
+    "per_round": 20, "sec": 6.0, "level_sec": [5.0, 6.0, 7.0, 8.0], "reveal": 3.0,
+    "tier_labels": {"impossible": "GENIUS"},
+    "titles": ["How Smart Are You? 🧠 Flags & Capitals Quiz | {n} Questions, Easy to Genius",
+               "How Smart Are You? 🧠 {n} Flags & Capitals Questions | Only Geniuses Finish",
+               "Flags & Capitals: How Smart Are You? 🧠 {n} Questions from Easy to Genius"],
+    "hook": "HOW SMART ARE YOU? · {n} QUESTIONS",
+    "teaser": "ONLY GENIUSES GET THIS ONE",
+    "hero": ("HOW SMART", "ARE YOU?"), "thumb_level": 2,
+    "verdict": [("0–30", "BEGINNER"), ("31–50", "SMART"), ("51–65", "EXPERT"), ("66–80", "GENIUS 🧠")],
+    "what": "flags and capitals in 4 levels, from easy to genius",
+    "intro": ("How smart are you? {n} flags & capitals questions in 4 levels: Easy, Medium, Hard and Genius. "
+              "Level 1: name the country from its flag. Level 2: name the capital. Level 3: name the capital from "
+              "the flag alone. Level 4: pick the right flag for the capital, with no names. "
+              "Count your points and comment your score 👇"),
+    "credits": "Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.",
+    "sources": "Natural Earth · mledoze/countries (ODbL) · public-domain flags",
+    "tags": ["how smart are you", "flags and capitals quiz", "geography quiz", "flag quiz", "capital cities quiz",
+             "guess the flag", "guess the capital", "countries quiz", "easy medium hard genius", "quiz", "trivia",
+             "general knowledge", "iq test"],
+    "hashtags": "#geographyquiz #flags #capitals #quiz",
+}
+ROTATION = ["flags100", "capitals100", "math100", "odd80", "smart80"]  # 17/12 : sans voyelles retiré (225 vues à 41 h)
 
 
 def next_rotation_theme(rotation: list[str]) -> str:
@@ -425,11 +453,13 @@ def country_fact(q: dict) -> str:
     if not c:
         return ""
     parts = []
-    if q.get("type") != "capital" and c.get("capital"):
+    if q.get("type") in ("flag_capital", "capital_flag"):  # la réponse ne dit pas le pays : on le nomme
+        parts.append(c["name"])
+    if q.get("type") not in ("capital", "flag_capital", "capital_flag") and c.get("capital"):
         parts.append(f"Capital: {c['capital']}")
     if c.get("population"):
         parts.append(f"Population: {_people(int(c['population']))} ({c['pop_year']})")
-    if q.get("type") == "capital" and c.get("area_km2"):
+    if q.get("type") in ("capital", "flag_capital") and c.get("area_km2"):
         parts.append(f"Area: {int(c['area_km2']):,} km²")
     if c.get("subregion") or c.get("region"):
         parts.append(c.get("subregion") or c["region"])
@@ -452,7 +482,7 @@ def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lan
                   renderer: str = "landscape", tiers: list[str] | None = None, names: list[str] | None = None,
                   hooks: list[str] | None = None, label: str | None = None, avoid_recent: bool = True,
                   quizzes_out: list | None = None, secs: list[float] | None = None, facts: bool = False,
-                  sources: str | None = None):
+                  sources: str | None = None, tier_labels: dict | None = None):
     """Construit et rend chaque manche (en parallèle). Renvoie (fichiers, chapitres, codes pays, durée)."""
     jobs, seen = [], set()
     for i, qtype in enumerate(rounds):
@@ -475,7 +505,11 @@ def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lan
         if facts:
             for q in quiz["questions"]:
                 q["fact"] = country_fact(q)
-        rcfg = cfg
+        for q in quiz["questions"]:
+            if tier_labels and q["tier"] in tier_labels:
+                q["tier_label"] = tier_labels[q["tier"]]
+        rcfg = json.loads(json.dumps(cfg))
+        rcfg["render"]["energy"] = min(3, round(3 * i / max(1, len(rounds) - 1)))  # la musique monte de niveau en niveau
         if secs:  # timer propre au niveau (15/12 : plus de temps quand la question devient dure)
             rcfg = json.loads(json.dumps(cfg))
             rcfg["render"]["sec_per_question"] = float(secs[i])
@@ -514,12 +548,13 @@ def _media_duration(path: Path) -> float:
     return float(out.strip())
 
 
-def concat(parts: list[Path], video: Path, intro: Path | None = None, intro_lu: float = 1.0) -> Path:
+def concat(parts: list[Path], video: Path, intro: Path | None = None, intro_lu: float = 1.0,
+           outro: Path | None = None) -> Path:
     """Assemble les manches (vidéo copiée) et règle le volume du quiz à -14 LUFS + limiteur.
 
-    intro : clip de la présentatrice placé en tête. Il est réencodé aux réglages des manches (taille, i/s, base de
-    temps, audio) pour que la concaténation reste une simple copie, et sa voix est réglée 1 LU au-dessus du quiz
-    (une voix seule paraît plus faible que la musique à volume mesuré égal).
+    intro / outro : clips placés en tête / en fin (présentatrice, ouverture, écran de score). Ils sont réencodés
+    aux réglages des manches (taille, i/s, base de temps, audio) pour que la concaténation reste une simple copie,
+    et leur volume est réglé à `intro_lu` LU du quiz (+1 pour une voix seule, -1 pour un fond musical).
     """
     from .qc import loudness
 
@@ -531,7 +566,7 @@ def concat(parts: list[Path], video: Path, intro: Path | None = None, intro_lu: 
     gain = -14.0 - (loudness(raw) or -14.0)
     audio = ["-af", f"volume={gain:.2f}dB,alimiter=limit=0.85:level=disabled", "-c:a", "aac", "-b:a", "192k",
              "-ar", "48000", "-ac", "2"]
-    if not intro:
+    if not intro and not outro:
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-c:v", "copy", *audio,
                         "-movflags", "+faststart", str(video)], check=True)
         raw.unlink()
@@ -543,18 +578,103 @@ def concat(parts: list[Path], video: Path, intro: Path | None = None, intro_lu: 
     v = _probe_stream(parts[0], "v:0", "width,height,r_frame_rate,time_base")
     num, den = (int(x) for x in v.get("r_frame_rate", "30/1").split("/"))
     timescale = int(v.get("time_base", "1/15360").split("/")[1])
-    host = video.parent / "intro.mp4"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(intro),
-                    "-vf", f"scale={v.get('width', 1920)}:{v.get('height', 1080)}:out_range=tv,fps={num}/{den},format=yuv420p",
-                    "-color_range", "tv",
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-video_track_timescale", str(timescale),
-                    "-af", f"loudnorm=I={target:.1f}:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
-                    str(host)], check=True)
-    lst.write_text(f"file '{host.resolve()}'\nfile '{quiz.resolve()}'\n")
+
+    def fit(src: Path, dst: Path) -> Path:
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src),
+                        "-vf", f"scale={v.get('width', 1920)}:{v.get('height', 1080)}:out_range=tv,fps={num}/{den},"
+                               "format=yuv420p", "-color_range", "tv",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-video_track_timescale", str(timescale),
+                        "-af", f"loudnorm=I={target:.1f}:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k",
+                        "-ar", "48000", "-ac", "2", str(dst)], check=True)
+        return dst
+
+    seq = ([fit(intro, video.parent / "intro.mp4")] if intro else []) + [quiz] + \
+          ([fit(outro, video.parent / "outro_fit.mp4")] if outro else [])
+    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in seq))
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
                     "-movflags", "+faststart", str(video)], check=True)
     quiz.unlink()
     return video
+
+
+def _encode_frames(frames: Path, out: Path, fps: int, seconds: float, cfg: dict, work: Path, seed: int,
+                   energy: int = 3) -> None:
+    """Images JPEG + son → MP4 (yuv420p plage TV, sinon le QC refuse). Son pro = fond musical seul (18/12)."""
+    if cfg["render"].get("sound") == "pro":
+        import wave
+
+        import numpy as np
+
+        from . import audio
+
+        a = audio.pro_bed(seconds, seed, energy)
+        n = int(0.4 * audio.SR)
+        a[-n:] *= np.linspace(1, 0, n, dtype=np.float32)
+        wav = work / f"{out.stem}.wav"
+        with wave.open(str(wav), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(audio.SR)
+            w.writeframes((a * 0.9 * 32767).astype("<i2").tobytes())
+        a_in, mix = ["-i", str(wav)], "[1:a]anull[a]"
+    else:
+        sfx = ROOT / "assets" / "sfx" / "transition.mp3"
+        tick = "aevalsrc='0.5*sin(2*PI*1800*t)*exp(-70*mod(t\\,0.5))':s=48000:d=%.2f" % seconds
+        a_in = ["-f", "lavfi", "-i", tick] + (["-i", str(sfx)] if sfx.exists() else [])
+        mix = ("[1:a]volume=0.6[t];[2:a]atrim=0:%.2f,apad[s];[t][s]amix=inputs=2:duration=first:normalize=0[a]"
+               % seconds if sfx.exists() else "[1:a]volume=0.6[a]")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(fps), "-i", str(frames / "%04d.jpg"), *a_in,
+                    "-filter_complex", mix, "-map", "0:v", "-map", "[a]", "-t", f"{seconds:.2f}",
+                    "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p", "-color_range", "tv",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+                    "-c:a", "aac", "-ar", "48000", "-ac", "2", str(out)], check=True)
+    shutil.rmtree(frames, ignore_errors=True)
+
+
+def make_outro(th: dict, cfg: dict, work: Path, n_total: int, seconds: float = 8.0) -> Path | None:
+    """Écran final « How smart are you? » : barème du score (18/12). Pas de chiffre inventé, juste le barème."""
+    from .render import fit_font, font, shadowed
+    from .render169 import LW, LH, bg169
+
+    verdict = th.get("verdict")
+    if not verdict:
+        return None
+    fps = int(cfg["render"].get("fps", 30))
+    frames = work / "outro_frames"
+    frames.mkdir(exist_ok=True)
+    colors = [(46, 204, 113), (241, 196, 15), (231, 76, 60), (155, 89, 182)]
+    for k in range(int(seconds * fps)):
+        t = k / fps
+        im = bg169((255, 196, 0), t).convert("RGBA")
+        d = ImageDraw.Draw(im)
+        f = font(96, "Black")
+        d.text((LW / 2, 150), "HOW SMART ARE YOU?", font=f, fill=(255, 255, 255), anchor="mm",
+               stroke_width=6, stroke_fill=(20, 22, 40))
+        d.text((LW / 2, 245), f"Your score out of {n_total}:", font=font(52, "ExtraBold"), fill=(255, 222, 0),
+               anchor="mm", stroke_width=4, stroke_fill=(20, 22, 40))
+        for i, (rng, label) in enumerate(verdict):
+            a = min(1.0, max(0.0, (t - 0.25 - 0.3 * i) / 0.3))
+            if a <= 0:
+                continue
+            row = Image.new("RGBA", (1100, 128), (0, 0, 0, 0))
+            rd = ImageDraw.Draw(row)
+            rd.rounded_rectangle((0, 0, 1099, 127), 64, fill=(255, 255, 255, 245))
+            rd.rounded_rectangle((0, 0, 330, 127), 64, fill=(*colors[i % 4], 255))
+            rd.text((165, 66), rng, font=font(62, "Black"), fill=(255, 255, 255), anchor="mm")
+            lab = label.replace(" 🧠", "")
+            rd.text((715, 66), lab, font=fit_font(lab, 700, 70), fill=(20, 22, 40), anchor="mm")
+            row = shadowed(row, radius=10, offset=6)
+            if a < 1:
+                row.putalpha(row.getchannel("A").point(lambda v: int(v * a)))
+            im.alpha_composite(row, (int(LW / 2 - row.width / 2), int(330 + i * 150 - 10 + 30 * (1 - a))))
+        if t > 1.8:
+            d.text((LW / 2, LH - 120), "Comment your score below  ·  Subscribe for a new quiz every day",
+                   font=font(44, "ExtraBold"), fill=(255, 255, 255), anchor="mm", stroke_width=4,
+                   stroke_fill=(20, 22, 40))
+        im.convert("RGB").save(frames / f"{k:04d}.jpg", quality=92)
+    out = work / "outro.mp4"
+    _encode_frames(frames, out, fps, seconds, cfg, work, seed=11, energy=1)
+    return out
 
 
 def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, seconds: float = 3.6) -> Path | None:
@@ -580,7 +700,7 @@ def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, se
 
     bg = bg169(r.accent, t_f).convert("RGBA")
     base.paste(bg.crop((0, 0, LW, 165)), (0, 0))
-    base.paste(bg.crop((0, 978, LW, LH)), (0, 978))
+    base.paste(bg.crop((0, 935, LW, LH)), (0, 935))
     lvl = (quiz.get("round") or {}).get("n", 4)
 
     def banner(text, fill, ink, size):
@@ -609,16 +729,7 @@ def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, se
             im.alpha_composite(L, (int(LW / 2 - L.width / 2), int(y - L.height / 2)))
         im.convert("RGB").save(frames / f"{k:04d}.jpg", quality=92)
     out = work / "teaser.mp4"
-    sfx = ROOT / "assets" / "sfx" / "transition.mp3"
-    tick = "aevalsrc='0.5*sin(2*PI*1800*t)*exp(-70*mod(t\\,0.5))':s=48000:d=%.2f" % seconds
-    a_in = ["-f", "lavfi", "-i", tick] + (["-i", str(sfx)] if sfx.exists() else [])
-    mix = ("[1:a]volume=0.6[t];[2:a]atrim=0:%.2f,apad[s];[t][s]amix=inputs=2:duration=first:normalize=0[a]" % seconds
-           if sfx.exists() else "[1:a]volume=0.6[a]")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(fps), "-i", str(frames / "%04d.jpg"), *a_in,
-                    "-filter_complex", mix, "-map", "0:v", "-map", "[a]", "-t", f"{seconds:.2f}",
-                    "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p", "-color_range", "tv",
-                    "-c:v", "libx264", "-preset", "medium", "-crf", "18",
-                    "-c:a", "aac", "-ar", "48000", "-ac", "2", str(out)], check=True)
+    _encode_frames(frames, out, fps, seconds, cfg, work, seed=7)
     shutil.rmtree(frames, ignore_errors=True)
     return out
 
@@ -641,7 +752,8 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     cfg["render"].update(sec_per_question=float(th.get("sec") or lf.get("sec_per_question", 5.0)), loop_fade=0.0,
                          end_seconds=float(lf.get("round_end_seconds", 4.0)), hook_seconds=1.8)
     if "levels" in th:  # 15/12 (standards des leaders) : la réponse reste ~3,5 s au lieu de 1,3 s, avec une info
-        cfg["render"]["reveal_seconds"] = float(lf.get("reveal_seconds", 3.5))
+        cfg["render"]["reveal_seconds"] = float(th.get("reveal") or lf.get("reveal_seconds", 3.5))
+    cfg["render"]["sound"] = lf.get("sound", "pro")  # 18/12 (Nils) : plus de bruitages gadgets dans les longues
     lang = cfg["channel"]["language"]
     run_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + ("-preview" if preview else "-long")
     work = OUT / run_id
@@ -649,7 +761,7 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
 
     quizzes: list[dict] = []
     if "levels" in th:  # format « niveaux » : un seul type de question, difficulté imposée par niveau
-        rounds = [th["qtype"]] * len(th["levels"])
+        rounds = list(th.get("qtypes") or [th["qtype"]] * len(th["levels"]))
         sizes = [n_q] * len(rounds)
         n_total = sum(sizes)
         names = [name for name, _ in th["levels"]]
@@ -659,7 +771,7 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
                                                   tiers=[tr for _, tr in th["levels"]], names=names, hooks=hooks,
                                                   label="LEVEL", avoid_recent=False, quizzes_out=quizzes,
                                                   secs=th.get("level_sec"), facts=th.get("facts", True),
-                                                  sources=th.get("sources"))
+                                                  sources=th.get("sources"), tier_labels=th.get("tier_labels"))
         # chapitres lisibles et cherchables (« Level 1 – Easy Flags (1-25) »)
         chapters = [(s0, f"Level {k + 1} – {names[k]} {ROUND_NAME[rounds[k]]} ({sum(sizes[:k]) + 1}-{sum(sizes[:k + 1])})")
                     for k, (s0, _) in enumerate(chapters)]
@@ -679,7 +791,16 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
             teaser = make_teaser(quizzes[-1], cfg, work, last_sec, th.get("teaser", "ONLY 1% GET THIS ONE RIGHT"))
         except Exception as e:
             print(f"[long] ouverture ignorée : {e}")
-    video = concat(parts, work / "long.mp4", intro=intro_clip or teaser, intro_lu=1.0 if intro_clip else -1.0)
+    outro = None
+    if th.get("verdict"):
+        try:
+            outro = make_outro(th, cfg, work, n_total)
+        except Exception as e:
+            print(f"[long] écran de score ignoré : {e}")
+    video = concat(parts, work / "long.mp4", intro=intro_clip or teaser, intro_lu=1.0 if intro_clip else -1.0,
+                   outro=outro)
+    if outro:
+        t += _media_duration(work / "outro_fit.mp4")
     if intro_clip or teaser:
         d = _media_duration(work / "intro.mp4")
         chapters = [(s0 + d, name) for s0, name in chapters]
@@ -707,7 +828,8 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     try:
         if th.get("hero") and quizzes:
             # grille « intrus » : on montre un niveau 2 (le niveau 1 est trop évident pour donner envie de cliquer)
-            src = quizzes[1] if th.get("qtype") == "odd_char" and len(quizzes) > 1 else quizzes[0]
+            lvl = th.get("thumb_level", 1 if th.get("qtype") == "odd_char" else 0)
+            src = quizzes[min(lvl, len(quizzes) - 1)]
             thumb = _thumbnail_hero(src["questions"], list(th["hero"]), work / "thumb.jpg")
         elif th.get("thumb"):
             thumb = _thumbnail_grid([c for c in codes if c], [x.format(n=n_total) for x in th["thumb"]],

@@ -174,3 +174,19 @@ def test_punch_hooks_are_short():
         for seed in range(20):
             h = make_hook(style, 5, 3.0, random.Random(seed), design="punch")
             assert len(h.split()) <= 6 and len(h) <= 20, h
+
+
+def test_smart80_question_types():
+    import random
+
+    from shortfarm.quiz import _giveaway, countries, make_question
+
+    rnd = random.Random(3)
+    q = make_question("flag_capital", "hard", rnd, set(), "en")
+    assert q["visual"]["kind"] == "flag" and q["options"][q["answer"]]
+    c = next(x for x in countries() if x["cca2"] == q["answer_code"])
+    assert q["options"][q["answer"]] == c["capital"] and not _giveaway(c)
+    q = make_question("capital_flag", "impossible", rnd, set(), "en")
+    v = q["visual"]
+    assert v["kind"] == "grid" and v["hide"] and len(set(v["codes"])) == 4
+    assert v["codes"][q["answer"]] == q["answer_code"]
