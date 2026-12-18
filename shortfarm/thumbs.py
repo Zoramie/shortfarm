@@ -173,7 +173,11 @@ def pick_capital_trap(quizzes: list[dict]) -> str | None:
 
 def pick_flag_trap(quizzes: list[dict]) -> str | None:
     present = _codes(quizzes)
-    return next((c for c in TRAP_FLAGS if c in present), None)
+    cands = [c for c in TRAP_FLAGS if c in present]
+    if not cands:
+        return None
+    k = sum(ord(ch) for q in _all_q(quizzes) for ch in q.get("answer_code", ""))  # varie d'une vidéo à l'autre
+    return cands[k % min(len(cands), 4)]
 
 
 def pick_math_trap(quizzes: list[dict]) -> dict | None:
@@ -278,6 +282,30 @@ def v_odd_giant(v: dict) -> Image.Image:
     return im
 
 
+def v_word_trap(q: dict, headline=("GUESS THE", "COUNTRY"), tag="NO VOWELS!") -> Image.Image:
+    """Mot à trous / sans voyelles en ÉNORME : on croit pouvoir le lire, on hésite."""
+    im = background((255, 170, 30), (170, 40, 10))
+    banner(im, headline[0], headline[1])
+    text = q["visual"]["text"].replace("  ", " ")
+    board = Image.new("RGBA", (1180, 330), (0, 0, 0, 0))
+    f = fit_font(text, 1120, 230, min_size=90)
+    outlined(ImageDraw.Draw(board), (590, 170), text, f, INK, 0)
+    im.alpha_composite(card(board, pad=8), (14, 200))
+    sticker(im, [tag], 300, 200, angle=-6, size=46)
+    sticker(im, ["99% CAN'T READ IT"], 960, 650, angle=-4, size=44)
+    return im
+
+
+def pick_word(quizzes: list[dict]) -> dict | None:
+    from .quiz import countries
+
+    known = {c["cca2"]: i for i, c in enumerate(countries())}
+    words = [q for q in _all_q(quizzes) if q.get("visual", {}).get("kind") == "word" and q.get("answer_code")
+             and 6 <= len(q["visual"]["text"].replace(" ", "")) <= 9]
+    words.sort(key=lambda q: known.get(q["answer_code"], 999))
+    return words[3] if len(words) > 3 else (words[0] if words else None)
+
+
 def v_ladder(headline: tuple[str, str], levels: list[str], n: int, teaser: Image.Image | None = None) -> Image.Image:
     """La promesse de niveau : escalier EASY → GENIUS, la dernière marche est le défi."""
     im = background((255, 70, 70), (90, 0, 40), cx=0.75, cy=0.9)
@@ -347,6 +375,10 @@ def make_variants(theme: str, th: dict, quizzes: list[dict], n_total: int, work:
         q = pick_math_trap(quizzes)
         if q:
             out.append(("piege", v_math_trap(q)))
+    if qtypes & {"no_vowels", "missing_letters"}:
+        q = pick_word(quizzes)
+        if q:
+            out.append(("mot", v_word_trap(q)))
     if "odd_char" in qtypes:
         lvl = quizzes[min(1, len(quizzes) - 1)]["questions"][0]["visual"]
         out.append(("geant", v_odd_giant(lvl)))
