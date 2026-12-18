@@ -482,12 +482,15 @@ class Renderer:
         frac = min(1.0, t_in / seg.q_len)
         # 1re question : tout est déjà affiché dès l'image 0 (pas d'animation d'entrée, pas de carte d'accroche)
         t_anim = t_in + (2.0 if seg.idx == 0 else 0.0)
-        punch = self.cfg["render"].get("hook_design") == "punch"
-        if seg.idx == 0 and t < self.cfg["render"]["hook_seconds"] and not punch:
+        # 18/12 (Nils) : seule l'ouverture change entre classic et punch ; après hook_seconds, vidéo identique.
+        hk = self.cfg["render"]["hook_seconds"]
+        punch = self.cfg["render"].get("hook_design") == "punch" and seg.idx == 0 and t < hk + 0.25
+        if seg.idx == 0 and t < hk and not punch:
             self.hook_banner(canvas, t)
-        elif not (punch and seg.idx == 0 and revealed is None):
+        elif not (punch and t < hk):
             self.header(d, seg.idx, q)
-        self.prompt(d, q["prompt"], y=432 if (punch and seg.idx == 0) else 400)
+        if not (punch and t_in < self.PUNCH_ZOOM_S * 0.7):  # image 0 punch : un seul objet géant + le défi
+            self.prompt(d, q["prompt"], y=400 + 32 * (1 - ease_out((t - hk) / 0.25)) if punch else 400)
         self.visual(canvas, q, t_anim, frac, revealed)
         if q["visual"]["kind"] not in ("pair", "grid", "duel"):
             self.options(canvas, q, t_anim, revealed)
@@ -496,10 +499,10 @@ class Renderer:
                 self.timer_small(canvas, 1 - frac, seg.q_len - t_in)
             else:
                 self.timer(canvas, 1 - frac, seg.q_len - t_in)
-        if punch and seg.idx == 0:
-            if revealed is None:
-                self.hook_stamp(canvas, t_in)
+        if punch:
             canvas = self.punch_in(canvas, t_in)
+            if t < hk:
+                self.hook_stamp(canvas, t_in)
         return canvas
 
     # -- accroche « punch » (17/12, doctrine Hook : voir le coffre, Projet/Hook et 3 premières secondes) --
@@ -542,13 +545,18 @@ class Renderer:
         d.text((x0 + n * cw + (n - 1) * gap + 22, y + 2), self.tr["tier_" + last], font=lf, anchor="lm",
                fill=(*TIER_COLOR.get(last, WHITE), 255), stroke_width=4, stroke_fill=INK)
 
+    PUNCH_ZOOM_S = 0.5
+
     def punch_in(self, canvas: Image.Image, t_in: float) -> Image.Image:
-        """Mouvement dès l'image 0 : léger zoom caméra qui se pose en 0,4 s."""
-        z = 1.0 + 0.035 * (1 - ease_out(t_in / 0.4))
+        """Image 0 : caméra serrée sur le visuel (drapeau, carte…) qui recule en 0,5 s jusqu'au cadrage normal.
+        L'image 0 montre donc un seul objet géant + le défi, puis tout le quiz apparaît en mouvement."""
+        z = 1.0 + 0.32 * (1 - ease_out(t_in / self.PUNCH_ZOOM_S))
         if z <= 1.001:
             return canvas
         cw, ch = int(W / z), int(H / z)
-        x0, y0 = (W - cw) // 2, (H - ch) // 2
+        ax, ay = W / 2 - 30, 760  # centre du visuel principal
+        x0 = int(min(max(ax - cw / 2, 0), W - cw))
+        y0 = int(min(max(ay - ch / 2, 0), H - ch))
         return canvas.crop((x0, y0, x0 + cw, y0 + ch)).resize((W, H), Image.BILINEAR)
 
     def timer_small(self, canvas, frac_left, secs_left):
