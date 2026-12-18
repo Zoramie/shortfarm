@@ -21,8 +21,8 @@ strategy:
   music_modes: ["synth"]                # 12/12 (Nils) : toujours de la musique -> mêmes Shorts sur YouTube et TikTok
   hook_styles: ["percent", "challenge", "speed", "levels"]
   # 17/12 (Nils : « le hook et les 3 premières secondes sont le plus important ») : A/B de l'accroche.
-  # classic = bandeau actuel ; punch = défi géant lisible dès l'image 0, zoom caméra, impact sonore, échelle
-  # de difficulté, 1re réponse avant 3 s. Alternance stricte (pas de bandit) pour une comparaison propre ;
+  # classic = bandeau actuel ; punch = image 0 différente (défi géant lisible tout de suite, zoom caméra,
+  # impact sonore, échelle de difficulté) pendant 1,6 s, puis vidéo identique (18/12, Nils : seule l'image 0 change). Alternance stricte (pas de bandit) pour une comparaison propre ;
   # mesure = « Ont continué de regarder » (Studio) + % moyen regardé à 48-72 h. Doctrine : coffre,
   # Quiz Planet Geo/Projet/Hook et 3 premières secondes.md
   hook_designs: ["classic", "punch"]
@@ -72,8 +72,8 @@ longform:
 
 hook:
   punch:
-    q1_seconds: 2.0         # 1re question (facile) plus courte : 1re réponse vers 2 s au lieu de 3-3,5 s
-    hook_seconds: 2.0
+    # 18/12 (Nils) : on ne change QUE l'ouverture (image 0 / 1re seconde) ; minutage identique à classic.
+    hook_seconds: 1.6
 
 render:
   sec_per_question: 3.5     # écrasé par la stratégie
