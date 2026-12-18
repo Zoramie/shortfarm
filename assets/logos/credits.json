@@ -436,13 +436,13 @@
    0,
    0,
    1,
-   0.69
+   0.64
   ],
   "file": "Atari Official 2012 Logo.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Atari_Official_2012_Logo.svg",
   "license": "Public domain",
   "w": 1273,
-  "h": 966
+  "h": 896
  },
  "ubisoft": {
   "name": "Ubisoft",
@@ -1026,7 +1026,7 @@
   "name": "Philips",
   "crop": [
    0,
-   0.2,
+   0.25,
    1,
    1
   ],
@@ -1034,7 +1034,7 @@
   "page": "https://commons.wikimedia.org/wiki/File:Philips_shield_(2013).svg",
   "license": "Public domain",
   "w": 1099,
-  "h": 1120
+  "h": 1050
  },
  "adobe": {
   "name": "Adobe",
