@@ -34,9 +34,9 @@ LETTERS = [chr(c) for c in range(ord("A"), ord("Z") + 1)]
 YELLOW, ORANGE = (255, 214, 0), (255, 170, 40)
 ROUNDS = [
     {"key": "country", "name": "Countries", "prompt": "Name a COUNTRY that starts with", "accent": YELLOW,
-     "decor": {"file": "classroom_flags.jpg", "dim": 0.62}},
+     "decor": {"file": "classroom_flags.jpg", "dim": 0.88}},
     {"key": "animal", "name": "Animals", "prompt": "Name an ANIMAL that starts with", "accent": ORANGE,
-     "decor": {"file": "explorer_animals.jpg", "dim": 0.62}},
+     "decor": {"file": "explorer_animals.jpg", "dim": 0.88}},
 ]
 OPEN_S, ROUND_S, OUTRO_S = 3.6, 3.5, 9.0
 TITLE = "Name a COUNTRY & an ANIMAL from A to Z 🌍🦁 | 6 Seconds per Letter"
@@ -157,7 +157,17 @@ def _country_tile(a: dict, w: int, h: int) -> Image.Image:
     fl.thumbnail((int(h * 1.45), h - 30), Image.LANCZOS)
     im.alpha_composite(fl, (22, (h - fl.height) // 2))
     tx = 22 + int(h * 1.45) + 26
-    d.text((tx, h / 2), a["text"], font=fit_font(a["text"], w - tx - 24, 68, min_size=30), fill=INK, anchor="lm")
+    room = w - tx - 24
+    f = fit_font(a["text"], room, 68, min_size=30)
+    if f.size < 50 and " " in a["text"]:  # nom long (Dominican Republic) : deux lignes, lisibles de loin
+        words = a["text"].split()
+        cut = min(range(1, len(words)), key=lambda k: abs(len(" ".join(words[:k])) - len(" ".join(words[k:]))))
+        two = [" ".join(words[:cut]), " ".join(words[cut:])]
+        f = fit_font(max(two, key=len), room, 56, min_size=30)
+        for i, line in enumerate(two):
+            d.text((tx, h / 2 + (i - 0.5) * f.size * 1.05), line, font=f, fill=INK, anchor="lm")
+    else:
+        d.text((tx, h / 2), a["text"], font=f, fill=INK, anchor="lm")
     return im
 
 
@@ -167,7 +177,7 @@ def _animal_tile(a: dict, w: int, h: int) -> Image.Image:
     d = ImageDraw.Draw(im)
     d.rounded_rectangle((0, 0, w - 1, h - 1), 30, fill=(255, 255, 255, 250))
     im.alpha_composite(photo_card(a["photo"], w, h - lab, radius=30, border=8, shadow=False), (0, 0))
-    text_center(d, (w / 2, h - lab / 2 - 9), a["text"], fit_font(a["text"], w - 40, 56, min_size=28), fill=INK)
+    text_center(d, (w / 2, h - lab / 2 - 12), a["text"], fit_font(a["text"], w - 40, 50, min_size=28), fill=INK)
     c = a["credit"]
     cr = f"{(c.get('author') or 'unknown').strip()[:34]} · {c.get('license', '')} · Wikimedia"
     d.text((w / 2, h - 13), cr, font=fit_font(cr, w - 40, 16, "Bold", min_size=11), fill=(95, 98, 120), anchor="mm")
@@ -204,7 +214,7 @@ def reveal_parts(r: int, letter: str) -> tuple[Image.Image, list[tuple[Image.Ima
         cols = {1: 1, 2: 2, 4: 2}.get(len(shown), 3)
         w, h = {1: (900, 660), 2: (690, 560), 3: (460, 430)}[cols]
         if len(shown) > cols:
-            h = 354 if cols == 2 else 350
+            w, h = (540, 354) if cols == 2 else (460, 350)
         gx, gy = 24, 24
         make = _animal_tile
     f = font(66, "Black")
@@ -234,7 +244,7 @@ def reveal_parts(r: int, letter: str) -> tuple[Image.Image, list[tuple[Image.Ima
 
 
 def card_frame(lines: list[tuple[str, int, tuple]], t: float, r: int = 0) -> Image.Image:
-    im = bg169(ROUNDS[r]["accent"], 0, {**ROUNDS[r]["decor"], "dim": 0.45})
+    im = bg169(ROUNDS[r]["accent"], 0, {**ROUNDS[r]["decor"], "dim": 0.6})
     y = LH / 2 - sum(s * 1.3 for _, s, _ in lines) / 2
     for k, (txt, size, col) in enumerate(lines):
         f = fit_font(txt, LW - 220, size)
@@ -247,7 +257,7 @@ def card_frame(lines: list[tuple[str, int, tuple]], t: float, r: int = 0) -> Ima
 
 def open_frame(t: float) -> Image.Image:
     """Ouverture : la lettre piège tout de suite, réponse promise plus loin (lisible dès l'image 0)."""
-    im = bg169(YELLOW, 0, {**ROUNDS[0]["decor"], "dim": 0.45})
+    im = bg169(YELLOW, 0, {**ROUNDS[0]["decor"], "dim": 0.6})
     d = ImageDraw.Draw(im)
     text_center(d, (LW / 2, 150), "Is there a COUNTRY that starts with…", font(84, "Black"), stroke=8)
     paste_center(im, _letter_disc("X", 520, YELLOW), LW / 2, 520, 1.0 + 0.10 * math.exp(-t * 5) + 0.015 * math.sin(t * 6))
@@ -259,7 +269,7 @@ def open_frame(t: float) -> Image.Image:
 
 
 def outro_frame(t: float, best: int) -> Image.Image:
-    im = bg169(ORANGE, 0, {**ROUNDS[1]["decor"], "dim": 0.42})
+    im = bg169(ORANGE, 0, {**ROUNDS[1]["decor"], "dim": 0.6})
     d = ImageDraw.Draw(im)
     text_center(d, (LW / 2, 130), "HOW MANY LETTERS DID YOU GET?", font(92, "Black"), stroke=8)
     text_center(d, (LW / 2, 235), f"Your score out of {best}:", font(60, "ExtraBold"), fill=YELLOW, stroke=5)
@@ -371,12 +381,18 @@ def _ts(s: float) -> str:
 # ---------- miniatures ----------
 def thumbnails(out_dir: Path) -> list[Path]:
     """A : trois lettres, de la facile à la piège (A trouvé, Q ?, X ?). B : grand « A to Z », pays + animal."""
-    from .thumbs import background, banner, card, outlined, sticker
+    from .thumbs import background, banner, outlined, sticker
 
     def base(white, yellow):
         im = background((60, 170, 255), (10, 60, 170))
         banner(im, white, yellow)
         return im
+
+    def _flag(w, h):
+        fl = flag_img("AR", 2 * w, 2 * h, radius=30, border=14)
+        fl = fl.crop(fl.getbbox())
+        fl.thumbnail((w, h), Image.LANCZOS)
+        return fl
 
     a = base("NAME A", "COUNTRY")
     d = ImageDraw.Draw(a)
@@ -388,13 +404,13 @@ def thumbnails(out_dir: Path) -> list[Path]:
         text_center(dd, (165, 170), L, font(230, "Black"), fill=INK if L != "X" else WHITE)
         a.alpha_composite(shadowed(disc), (x - 165 - 54, 170 - 54))
         if k == 0:
-            fl = card(flag_img("AR", 210, 130), pad=8)
+            fl = _flag(230, 140)
             a.alpha_composite(fl, (x - fl.width // 2, 590 - fl.height // 2))
         else:
             outlined(d, (x, 595), "?", font(190, "Black"), WHITE, stroke=14)
     b = base("COUNTRY &", "ANIMAL")
     d = ImageDraw.Draw(b)
-    for L, x, art in (("A", 250, card(flag_img("AR", 300, 190), pad=8)),
+    for L, x, art in (("A", 250, _flag(330, 210)),
                       ("Z", 1030, photo_card("zebra", 330, 220, radius=26, border=8, shadow=False))):
         outlined(d, (x, 330), L, font(330, "Black"), YELLOW, stroke=16)
         b.alpha_composite(shadowed(art, radius=12, offset=8), (x - art.width // 2 - 36, 575 - art.height // 2 - 36))

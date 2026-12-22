@@ -1147,7 +1147,8 @@
 "cls": "Reptile",
 "region": "Americas",
 "atoz": true,
-"label": "Iguana"
+"label": "Iguana",
+"skip": true
 },
 {
 "name": "Jaguar (cat)",
@@ -1221,7 +1222,8 @@
 "group": "bird",
 "cls": "Bird",
 "region": "Americas",
-"atoz": true
+"atoz": true,
+"skip": true
 },
 {
 "name": "Vicuña",
@@ -1341,7 +1343,8 @@
 "group": "bird",
 "cls": "Bird",
 "region": "South America",
-"atoz": true
+"atoz": true,
+"skip": true
 },
 {
 "name": "Yellow Mongoose",
@@ -1350,6 +1353,48 @@
 "group": "small",
 "cls": "Mammal",
 "region": "Africa",
+"atoz": true
+},
+{
+"name": "Jaguar 0",
+"label": "Jaguar",
+"wiki": "Jaguar",
+"file": "Jaguar (Panthera onca palustris) male Three Brothers River.jpg",
+"tier": "easy",
+"group": "bigcat",
+"cls": "Mammal",
+"region": "Americas",
+"atoz": true
+},
+{
+"name": "Jaguar 1",
+"label": "Jaguar",
+"wiki": "Jaguar",
+"file": "Jaguar.jpg",
+"tier": "easy",
+"group": "bigcat",
+"cls": "Mammal",
+"region": "Americas",
+"atoz": true
+},
+{
+"name": "Jaguar 2",
+"label": "Jaguar",
+"wiki": "North American jaguar",
+"tier": "easy",
+"group": "bigcat",
+"cls": "Mammal",
+"region": "Americas",
+"atoz": true
+},
+{
+"name": "Jaguar 3",
+"label": "Jaguar",
+"wiki": "South American jaguar",
+"tier": "easy",
+"group": "bigcat",
+"cls": "Mammal",
+"region": "Americas",
 "atoz": true
 }
 ]
