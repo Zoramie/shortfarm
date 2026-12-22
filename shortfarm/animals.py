@@ -14,6 +14,7 @@ import json
 import re
 import time
 import urllib.parse
+from functools import lru_cache
 
 from PIL import Image
 
@@ -41,6 +42,22 @@ def available() -> list[dict]:
     cr = credits()
     return [{**a, "slug": slug(a["name"]), "credit": cr[slug(a["name"])]} for a in animals()
             if slug(a["name"]) in cr and (OUT / f"{slug(a['name'])}.jpg").exists() and not a.get("skip")]
+
+
+# Animaux de la ferme : gardés comme mauvaises réponses, jamais comme question (22/12, rétention : 101 % -> 52 % de
+# spectateurs entre 8 et 31 s sur la première « Guess 100 Animals », pendant loup / vache / rhinocéros).
+TOO_EASY = {"Cow", "Pig", "Sheep", "Goat", "Horse", "Rabbit", "Duck"}
+
+
+@lru_cache(maxsize=1)
+def _facts() -> dict:
+    p = DATA / "animal_facts.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
+def fun_fact(a: dict) -> str:
+    """Info surprenante montrée avec la réponse ; à défaut, famille et région."""
+    return _facts().get(a["name"]) or f"{a['cls']} · {a['region']}"
 
 
 def credit_line(c: dict) -> str:

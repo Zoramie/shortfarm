@@ -99,6 +99,33 @@ def _infos(fnames: list[str], width: int) -> dict:
     return out
 
 
+CROP_V = 2  # version du recadrage : à changer pour refaire les logos recadrés
+
+
+def _snap(im: Image.Image, crop: list[float], reach: float = 0.12) -> tuple[int, int, int, int]:
+    """Recadrage repoussé jusqu'au premier vide (22/12) : les fractions données à la main tranchaient des symboles
+    (Asics, Lexus, PayPal, Airbnb… publiés coupés). Sans vide à moins de `reach`, on garde la fraction."""
+    flat = Image.new("RGBA", im.size, "white")
+    flat.alpha_composite(im)
+    ink = flat.convert("L").point(lambda v: 255 if v < 240 else 0)
+    w, h = im.size
+    box = [round(crop[0] * w), round(crop[1] * h), round(crop[2] * w), round(crop[3] * h)]
+    base = list(box)
+    for side, step, size in ((0, -1, w), (1, -1, h), (2, 1, w), (3, 1, h)):
+        if box[side] in (0, size):
+            continue
+        for k in range(int(reach * size)):
+            p = base[side] + step * k
+            if not 0 < p < size:
+                break
+            lo = p if step > 0 else p - 1
+            strip = (lo, base[1], lo + 1, base[3]) if side in (0, 2) else (base[0], lo, base[2], lo + 1)
+            if not ink.crop(strip).getbbox():
+                box[side] = p
+                break
+    return tuple(box)
+
+
 def _render(fname: str, path, width: int = 800, info: dict | None = None, crop=None) -> dict | None:
     info = info if info is not None else _infos([fname], width).get(fname.replace(" ", "_"), {})
     meta = info.get("extmetadata", {})
@@ -110,12 +137,11 @@ def _render(fname: str, path, width: int = 800, info: dict | None = None, crop=N
     if k < 1:
         im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
     if crop:  # "crop": [g, h, d, b] en fractions : on garde le symbole, sans le nom écrit à côté
-        im = im.crop((round(crop[0] * im.width), round(crop[1] * im.height),
-                      round(crop[2] * im.width), round(crop[3] * im.height)))
+        im = im.crop(_snap(im, crop))
         bb = im.getbbox()
         im = im.crop(bb) if bb else im
     im.save(path)
-    return {"crop": crop, "file": fname, "page": info.get("descriptionurl", ""),
+    return {"crop": crop, "crop_v": CROP_V, "file": fname, "page": info.get("descriptionurl", ""),
             "license": _strip(meta.get("LicenseShortName", {}).get("value", "")) or "see Commons",
             "w": im.width, "h": im.height}
 
@@ -137,6 +163,7 @@ def main() -> None:
                     year = _files(b["wiki"])[1]
                     cand.setdefault("_years", {})[s] = year
                 if cr.get(s, {}).get("file") != b["pick"] or cr[s].get("crop") != b.get("crop") \
+                        or (b.get("crop") and cr[s].get("crop_v") != CROP_V) \
                         or not (OUT / f"{s}.png").exists():
                     c = _render(b["pick"], OUT / f"{s}.png", 1400 if b.get("crop") else 1000, crop=b.get("crop"))
                     if c:

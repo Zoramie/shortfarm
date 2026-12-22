@@ -164,10 +164,11 @@ def math_question(tier: str, rnd: random.Random) -> tuple[str, int]:
         n = r(2, 20) * (100 // math.gcd(p, 100))
         return f"{p}% of {n}", p * n // 100
     if k == "paren":
-        a, b, c, d = r(3, 19), r(3, 19), r(3, 9), r(2, 30)
+        a, b, c = r(3, 19), r(3, 19), r(3, 9)
+        d = r(2, min(30, (a + b) * c - 12))  # résultat toujours positif (sinon les 4 réponses étaient identiques)
         return f"({a} + {b}) × {c} − {d}", (a + b) * c - d
     if k == "cube":
-        a = r(4, 12)
+        a = rnd.choice([4, 5, 6, 7, 8, 9, 11, 12])  # pas 10³ : trop évident pour « Impossible »
         return f"{a}³", a ** 3
     b, q = r(3, 9), r(21, 99)
     return f"{b * q} ÷ {b}", q
@@ -229,11 +230,12 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
         }
 
     if qtype == "animal":  # 18/12 : « Guess 100 Animals » (vraies photos Wikimedia, Easy → Impossible)
-        from .animals import available, credit_line
+        from .animals import TOO_EASY, available, credit_line, fun_fact
 
         zoo = available()
         order = ["easy", "medium", "hard", "impossible"]
-        free = [a for a in zoo if a["slug"] not in used]
+        # une vache ou un canard en question 2, juste après « only 1 % know this animal », fait partir (22/12)
+        free = [a for a in zoo if a["slug"] not in used and a["name"] not in TOO_EASY]
         d0 = min(abs(order.index(a["tier"]) - order.index(tier)) for a in free)  # niveau voisin si le sien est vide
         ans = rnd.choice([a for a in free if abs(order.index(a["tier"]) - order.index(tier)) == d0])
         near = lambda a: abs(order.index(a["tier"]) - order.index(ans["tier"]))  # noqa: E731
@@ -249,7 +251,7 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
             "type": "animal", "tier": tier, "ids": [ans["slug"]], "answer_code": ans["slug"],
             "prompt": tr["q_animal"], "voice_q": tr["q_animal"], "voice_a": ans["name"],
             "visual": {"kind": "photo", "file": ans["slug"], "credit": credit_line(ans["credit"])},
-            "options": opts, "answer": idx, "note": "", "animal_fact": f"{ans['cls']} · {ans['region']}",
+            "options": opts, "answer": idx, "note": "", "animal_fact": fun_fact(ans),
         }
 
     if qtype == "logo":  # 18/12 : « Guess 100 Logos » (symboles sans le nom écrit, Easy → Impossible)
