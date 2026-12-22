@@ -92,6 +92,7 @@ THEMES["flags100"] = {
 # capitales Easy → Impossible, « World Flags Quiz (Easy to Impossible) » 4,9 M.
 THEMES["flags100"]["titles"] = [
     "Guess 100 Flags in {s} Seconds 🚩 | Easy, Medium, Hard, Impossible",
+    "Guess the Flag in {s} Seconds 🚩 | 100 Flags | Easy, Medium, Hard, Impossible",
     "Flag Quiz: Can You Guess All {n} Flags? 🚩 (Easy to Impossible)",
     "Guess the Country by Its Flag 🚩 | {n} Flags from Easy to Impossible",
 ]
@@ -203,6 +204,7 @@ THEMES["animals100"] = {
     "levels": LEVELS, "qtype": "animal", "per_round": 25, "sec": 5.0, "level_sec": [4.0, 4.0, 5.0, 5.0],
     "reveal": 3.0, "decor": {"file": "explorer_animals.jpg"},
     "titles": ["Guess 100 Animals in 5 Seconds 🦁 | Easy, Medium, Hard, Impossible",
+               "Guess the Animal in 5 Seconds 🦁 | 100 Animals | Easy, Medium, Hard, Impossible",
                "Animal Quiz: Can You Name All {n} Animals? 🐾 (Easy to Impossible)",
                "Guess the Animal 🦁 | {n} Animals from Easy to Impossible"],
     "hook": "{n} ANIMALS · CAN YOU NAME THEM ALL?",
@@ -226,6 +228,7 @@ THEMES["logos100"] = {
     "levels": LEVELS, "qtype": "logo", "per_round": 25, "sec": 4.0, "level_sec": [3.0, 4.0, 4.0, 5.0],
     "reveal": 3.0, "decor": {"file": "design_studio_logos.jpg"},
     "titles": ["Guess the Logo in 3 Seconds 🔍 | 100 Famous Logos | Easy, Medium, Hard, Impossible",
+               "Guess 100 Logos in 3 Seconds 🔍 | Easy, Medium, Hard, Impossible",
                "Logo Quiz: Can You Name All {n} Logos? 🧠 (Easy to Impossible)",
                "Guess 100 Logos Without the Name 👀 | Easy to Impossible"],
     "hook": "{n} LOGOS · NO NAMES · CAN YOU GET THEM ALL?",
@@ -258,13 +261,17 @@ def next_rotation_theme(rotation: list[str]) -> str:
 
 
 def pick_title(th: dict, rnd: random.Random, **fmt) -> str:
-    """Titre jamais identique au titre de la longue précédente (deux vidéos au même titre se font concurrence)."""
+    """Premier titre de la liste encore jamais utilisé (deux vidéos au même titre se font concurrence).
+
+    22/12 : l'ordre compte. La formule « Guess 100 X in N Seconds | Easy, Medium, Hard, Impossible » a les meilleurs
+    taux de clics (drapeaux 4,7 et 4,6 % contre 3,2 % reformulé), donc elle et ses variantes passent en premier.
+    """
     gone = ledger.deleted_ids()
     prev = {v.get("title", "") for v in ledger.videos()
             if v.get("quiz_type") == LONG_TYPE and v.get("youtube_id") not in gone}
     titles = [t.format(**fmt) for t in th["titles"]]
     fresh = [t for t in titles if t not in prev] or titles
-    return rnd.choice(fresh)
+    return fresh[0] if any(t not in prev for t in titles) else rnd.choice(fresh)
 
 
 def pick_theme(rnd: random.Random) -> str:
@@ -335,9 +342,10 @@ def _thumbnail(codes: list[str], n: int, out: Path) -> Path:
     return out
 
 
-def _thumbnail_grid(codes: list[str], headline: list[str], out: Path) -> Path:
+def _thumbnail_grid(codes: list[str], headline: list[str], out: Path, tiles: list[Image.Image] | None = None) -> Path:
     """Miniature façon leaders du genre (13/12) : bandeau rouge « GUESS 100 FLAGS » (blanc + jaune) au-dessus
-    d'une grille de drapeaux connus sur fond bleu vif, pastille EASY → IMPOSSIBLE. Lisible en tout petit."""
+    d'une grille de drapeaux connus sur fond bleu vif, pastille EASY → IMPOSSIBLE. Lisible en tout petit.
+    `tiles` : 15 images déjà prêtes (208 x 128 max) à la place des drapeaux, par exemple des logos."""
     from .quiz import countries
     from .render import TIER_COLOR, flag_img, font, shadowed
 
@@ -357,11 +365,11 @@ def _thumbnail_grid(codes: list[str], headline: list[str], out: Path) -> Path:
     picks += [c for c in known if c not in picks][: 15 - len(picks)]
     cols, rows, fw, fh, gx, gy = 5, 3, 212, 132, 26, 20
     x0 = (W - cols * fw - (cols - 1) * gx) / 2
-    for k, c in enumerate(picks[: cols * rows]):
+    for k, c in enumerate((tiles or picks)[: cols * rows]):
         x, y = x0 + (k % cols) * (fw + gx), 176 + (k // cols) * (fh + gy)
         card = Image.new("RGBA", (fw + 12, fh + 12), (0, 0, 0, 0))
         ImageDraw.Draw(card).rounded_rectangle((0, 0, fw + 11, fh + 11), 16, fill=(255, 255, 255, 255))
-        fl = flag_img(c, fw - 4, fh - 4)
+        fl = c if tiles else flag_img(c, fw - 4, fh - 4)
         card.alpha_composite(fl, (int((fw + 12 - fl.width) / 2), int((fh + 12 - fl.height) / 2)))
         im.alpha_composite(shadowed(card, radius=12, offset=6), (int(x - 36 - 6), int(y - 36 - 6)))
     # bandeau titre

@@ -252,6 +252,26 @@ def v_logo(q: dict) -> Image.Image:
     return im
 
 
+def v_grid(theme: str, th: dict, quizzes: list[dict], n_total: int, work: Path) -> Image.Image:
+    """Grille « GUESS 100 X » : 15 drapeaux ou logos connus (22/12).
+
+    La grille de drapeaux du 13/12 garde le meilleur taux de clics sur gros volume (4,7 % pour 19 654 impressions) ;
+    les énigmes v2 envoyées du 19 au 21/12 font 1,3 à 4,3 %. Les leaders « 100 Famous Logos » ont aussi une grille.
+    """
+    from .longform import _thumbnail_grid
+    from .render169 import logo_card
+
+    tiles = None
+    if th.get("qtype") == "logo":
+        files = list(dict.fromkeys(q["visual"]["file"] for q in _all_q(quizzes)))[:15]  # Easy d'abord : les plus connus
+        if len(files) < 15:
+            raise ValueError("pas assez de logos pour la grille")
+        tiles = [logo_card(f, 208, 128, radius=12, shadow=False, pad=0.08) for f in files]
+    p = _thumbnail_grid(sorted(_codes(quizzes)), [x.format(n=n_total) for x in th["thumb"]], work / "grid.jpg", tiles)
+    with Image.open(p) as im:
+        return im.convert("RGBA")
+
+
 def v_capital_trap(code: str, hook=("99% GET", "THIS WRONG")) -> Image.Image:
     from .quiz import countries
 
@@ -431,6 +451,11 @@ def make_variants(theme: str, th: dict, quizzes: list[dict], n_total: int, work:
     """Renvoie [A, B, C] (A = envoyée avec la vidéo). Lève si rien ne convient (longform garde alors l'ancien style)."""
     qtypes = set(th.get("qtypes") or [th.get("qtype")])
     out: list[tuple[str, Image.Image]] = []
+    if theme in ("flags100", "logos100"):
+        try:
+            out.append(("grille", v_grid(theme, th, quizzes, n_total, work)))
+        except ValueError as e:
+            print(f"[miniature] grille ignorée : {e}")
     if qtypes & {"capital", "flag_capital", "capital_flag"}:
         code = pick_capital_trap(quizzes)
         if code:

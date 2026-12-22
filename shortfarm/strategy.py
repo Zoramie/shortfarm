@@ -2,8 +2,8 @@
 
 Bandit epsilon-greedy factorisé : chaque variable (type de quiz, nb de questions, durée par question,
 style d'accroche) est choisie indépendamment, en exploitant la meilleure valeur observée la plupart du
-temps et en explorant le reste du temps. Récompense : voir scored_videos (vues relatives,
-rétention, commentaires, abonnés).
+temps et en explorant le reste du temps. Récompense : voir scored_videos (taux « ont continué de
+regarder » relevé dans Studio, vues relatives, et un peu de commentaires et d'abonnés).
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ import random
 import statistics
 from datetime import datetime, timezone
 
-from . import ledger
+from . import hookab, ledger
 
 DIMENSIONS = {
     "quiz_type": "quiz_types",
@@ -43,10 +43,14 @@ def _f(x) -> float | None:
 def scored_videos(min_age_hours: float) -> list[dict]:
     """Note chaque vidéo assez ancienne, flops compris (un Short à 4 vues doit être puni).
 
-    Récompense = vues relatives à la médiane (échelle log, signal principal du flux Shorts)
-    + rétention relative quand YouTube Analytics la fournit + commentaires/vue + abonnés/vue.
+    22/12 (analyse de 57 Shorts) : depuis le 15/12 tous les Shorts plafonnent vers 1 000 vues, quel que soit
+    le format, donc les vues ne servent plus qu'à punir les Shorts morts. Le signal qui distingue les formats
+    est « Ont continué de regarder » (data/hook_studio.csv, relevé dans Studio). Un Short sans relevé est neutre
+    sur ce critère. Le % moyen regardé n'est plus utilisé : il suit surtout la durée du Short (rho -0,84).
+    Commentaires et abonnés (0 à 3 par Short) ne pèsent presque rien, sinon leur bruit domine.
     """
     st = ledger.latest_stats()
+    stayed = hookab.studio()
     rows = []
     for v in ledger.videos():
         if v.get("quiz_type") in ("long", "tiktok_long"):  # vidéos longues n'entre pas dans le bandit des Shorts
@@ -55,24 +59,22 @@ def scored_videos(min_age_hours: float) -> list[dict]:
         if not s or _age_hours(v.get("published_at") or "") < min_age_hours:
             continue
         views = _f(s.get("views")) or 0.0
-        rows.append({**v, "_views": views, "_pct": _f(s.get("avg_view_pct")),
+        rows.append({**v, "_views": views, "_stay": stayed.get(v["youtube_id"]),
                      "_cpv": (_f(s.get("comments")) or 0) / max(views, 1),
                      "_spv": (_f(s.get("subs_gained")) or 0) / max(views, 1)})
     if not rows:
         return []
     med_lv = statistics.median(math.log1p(r["_views"]) for r in rows) or 1
-    pcts = [r["_pct"] for r in rows if r["_pct"]]
-    med_pct = statistics.median(pcts) if pcts else None
+    stays = [r["_stay"] for r in rows if r["_stay"]]
+    med_stay = statistics.median(stays) if stays else None
     med_cpv = statistics.median(r["_cpv"] for r in rows) or 1e-3
     med_spv = statistics.median(r["_spv"] for r in rows) or 5e-4
     for r in rows:
         v_term = math.log1p(r["_views"]) / med_lv
         c_term = min(r["_cpv"] / med_cpv, 3)
         s_term = min(r["_spv"] / med_spv, 3)
-        if med_pct and r["_pct"]:
-            r["_reward"] = 0.5 * v_term + 0.3 * r["_pct"] / med_pct + 0.1 * c_term + 0.1 * s_term
-        else:
-            r["_reward"] = 0.8 * v_term + 0.1 * c_term + 0.1 * s_term
+        stay_term = r["_stay"] / med_stay if med_stay and r["_stay"] else 1.0
+        r["_reward"] = 0.6 * stay_term + 0.36 * v_term + 0.02 * c_term + 0.02 * s_term
     return rows
 
 

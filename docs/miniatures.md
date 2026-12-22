@@ -64,3 +64,10 @@ Commandes :
 2. À 48 h et à la fin du test : relever impressions, taux de clics et gagnant dans `data/thumb_tests.csv`.
 3. Chaque lundi : le style qui gagne le plus souvent devient A par défaut ; un style qui perd 3 fois est remplacé.
    Objectif : taux de clics médian des longues au-dessus de 6 % (contre 3,9 % aujourd'hui).
+
+## 22/12 : la grille revient en A pour les drapeaux et les logos
+
+Analyse de toutes les vidéos : la grille « GUESS 100 FLAGS » garde le meilleur taux de clics sur gros volume (4,7 %
+pour 19 654 impressions), alors que les énigmes v2 envoyées du 19 au 21/12 font 1,3 à 4,3 %. Pour `flags100` et
+`logos100`, A = grille (`thumbs.v_grid`), B = énigme, C = échelle. L'ancien contexte (date, diffusion) n'est pas le
+même : c'est le test A/B de Studio qui tranche.

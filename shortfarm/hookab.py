@@ -4,6 +4,9 @@ La métrique d'accroche de YouTube (« Ont continué de regarder » / Stayed to 
 on la relève dans Studio (page Statistiques de chaque Short) et on l'ajoute à data/hook_studio.csv
 (youtube_id, fetched_at, stayed_pct). Le script compare les médianes par bras, avec le % moyen regardé
 de l'API (data/stats.csv) en second critère. Ne compter que les Shorts de plus de 48 h.
+Relevé groupé (22/12) : Studio > Statistiques > Contenus > « Mode avancé », métrique « Ont continué de regarder »,
+50 vidéos d'un coup. Associer par identifiant de vidéo, jamais par nombre de vues. Ce fichier nourrit aussi le
+choix des formats (strategy.scored_videos) : le mettre à jour une fois par semaine.
 
     python -m shortfarm.hookab
 """
