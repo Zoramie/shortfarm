@@ -1249,5 +1249,50 @@
   "license": "CC BY 4.0",
   "w": 1054,
   "h": 1106
+ },
+ "vulture-white-backed": {
+  "name": "Vulture (white-backed)",
+  "file": "2012-white-backed-vulture.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2012-white-backed-vulture.jpg",
+  "author": "Yathin sk",
+  "license": "CC BY-SA 3.0",
+  "w": 1266,
+  "h": 1128
+ },
+ "viper": {
+  "name": "Viper",
+  "file": "Common_European_viper_(Vipera_berus)_female_Pieniny.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Common_European_viper_(Vipera_berus)_female_Pieniny.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 800
+ },
+ "iguana-land": {
+  "name": "Iguana (land)",
+  "file": "Galápagos_land_iguana_(4201794181).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gal%C3%A1pagos_land_iguana_(4201794181).jpg",
+  "author": "Peter Wilton",
+  "license": "CC BY 2.0",
+  "w": 1600,
+  "h": 1000
+ },
+ "umbrellabird-amazonian": {
+  "name": "Umbrellabird (Amazonian)",
+  "file": "Amazonian_Umbrellabird_fem_-_Manu_NP_8291_(16834437801).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Amazonian_Umbrellabird_fem_-_Manu_NP_8291_(16834437801).jpg",
+  "author": "Francesco Veronesi from Italy",
+  "license": "CC BY-SA 2.0",
+  "w": 1140,
+  "h": 760
+ },
+ "yellow-mongoose": {
+  "name": "Yellow Mongoose",
+  "file": "082_Yellow_mongoose_in_Khomas_Region_Photo_by_Giles_Laurent.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:082_Yellow_mongoose_in_Khomas_Region_Photo_by_Giles_Laurent.jpg",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
  }
 }
