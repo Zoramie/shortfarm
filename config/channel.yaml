@@ -12,7 +12,7 @@ channel:
 # Ce que la boucle d'auto-amélioration a le droit de faire varier.
 strategy:
   # 11/12 (diagnostic analyste) : shape et higher_lower retirés (flops), 3 nouveaux formats
-  quiz_types: ["flag", "capital", "odd_one_out", "flag_zoom", "real_flag", "missing_letters", "first_two_letters", "bigger_country"]
+  quiz_types: ["capital", "odd_one_out", "flag_zoom", "real_flag", "missing_letters", "first_two_letters", "bigger_country"]
   fixed_params:             # formats courts (12-21 s) : boucle plus facile
     real_flag: {n_questions: 4, sec_per_question: 3.0}
   n_questions: [4, 5]       # Shorts courts (15-25 s) ; bras 8 (~45 s) retiré le 12/12 (rétention)
