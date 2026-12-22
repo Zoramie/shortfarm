@@ -774,7 +774,7 @@ def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, se
     en haut, « IT'S IN LEVEL 4 · CAN YOU GET THERE? » en bas, tic-tac + whoosh. Le spectateur sait tout de suite ce
     qu'il va faire et a une raison de rester jusqu'au bout (il retrouvera cette énigme au niveau 4).
     """
-    from .render import Seg, fit_font, font, shadowed
+    from .render import Seg, fit_font, font, shadowed, wrap
     from .render169 import LW, LH, LandscapeRenderer
 
     qs = quiz["questions"]
@@ -783,7 +783,12 @@ def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, se
     if voice is not None:  # 18/12 (Nils) : voix d'accroche ElevenLabs, l'image reste le temps de la phrase
         seconds = max(seconds, _media_duration(voice) + 0.15 + 0.45)
     q_idx = len(qs) // 2
+    if qs[q_idx].get("type") == "math":  # « 10³ = ? » sous « only 1% » n'est pas crédible : la multiplication la plus dure
+        mult = [k for k, q in enumerate(qs) if q["visual"].get("text", "").count(" ") == 4 and "×" in q["visual"]["text"]]
+        q_idx = max(mult, key=lambda k: int(qs[k]["options"][qs[k]["answer"]]), default=q_idx)
     r = LandscapeRenderer(quiz, cfg, "", [], 0.0)
+    if r.full_width(qs[q_idx]):  # consigne sur 2 lignes = cachée par le bandeau rouge : question à consigne courte
+        q_idx = min(range(len(qs)), key=lambda k: (len(wrap(qs[k]["prompt"], LW - 300, 66)[0]), abs(k - q_idx)))
     seg = Seg("question", 0.0, sec, 3.5, q_idx)
     t_f = max(cfg["render"].get("hook_seconds", 1.8) + 0.1, sec * 0.35)
     base = r.question_frame(seg, t_f).convert("RGBA")
@@ -792,7 +797,13 @@ def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, se
 
     bg = bg169(r.accent, t_f, cfg["render"].get("decor")).convert("RGBA")
     base.paste(bg.crop((0, 0, LW, 165)), (0, 0))
-    base.paste(bg.crop((0, 900, LW, LH)), (0, 900))
+    # 22/12 : on n'efface que le minuteur. Avant, tout était coupé à 900 px : la réponse D (jusqu'à 958) et les
+    # drapeaux du bas de « How Smart » (jusqu'à 935) étaient tranchés en deux dès la 1re seconde.
+    if r.full_width(qs[q_idx]):
+        base.paste(bg.crop((0, 946, LW, LH)), (0, 946))
+    else:
+        base.paste(bg.crop((0, 884, 1050, LH)), (0, 884))
+        base.paste(bg.crop((1050, 962, LW, LH)), (1050, 962))
     lvl = (quiz.get("round") or {}).get("n", 4)
 
     def banner(text, fill, ink, size):

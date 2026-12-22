@@ -222,3 +222,25 @@ def test_logo_questions():
         seen.update(codes)
         for q in quiz["questions"]:
             assert len(set(q["options"])) == 4 and q["visual"]["kind"] == "logo" and q["animal_fact"]
+
+
+def test_logo_snap_keeps_whole_symbol():
+    from PIL import Image, ImageDraw
+
+    from shortfarm.logos import _snap
+
+    im = Image.new("RGBA", (400, 100), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 99, 99), fill="black")     # symbole, jusqu'à x=99
+    d.rectangle((130, 0, 399, 99), fill="black")  # nom écrit
+    assert _snap(im, [0, 0, 0.22, 1])[2] == 100   # fraction trop courte (88) : repoussée au vide
+    assert _snap(im, [0, 0, 0.27, 1])[2] == 108   # déjà dans le vide : inchangée
+
+
+def test_animals_skip_farm_and_have_facts():
+    from shortfarm.animals import TOO_EASY, available, fun_fact
+    from shortfarm.quiz import build_quiz
+
+    quiz = build_quiz("animal", 15, "en", 3, tier="easy", avoid_recent=False)
+    assert not {q["options"][q["answer"]] for q in quiz["questions"]} & TOO_EASY
+    assert all(" · " not in fun_fact(a) for a in available())
