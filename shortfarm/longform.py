@@ -832,9 +832,16 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     preview=True : rendu de test (pas d'écriture dans le registre), utilisé par le workflow QC des PR.
     Si le contrôle qualité échoue en production, on lève une erreur : la vidéo n'est pas publiée.
     """
+    lf = cfg.get("longform", {})
+    if not preview and lf.get("next"):  # vidéo spéciale validée par Nils : prend une seule fois la place de la rotation
+        from . import atoz
+
+        if lf["next"] != atoz.SLOT:
+            print(f"[long] longform.next inconnu ({lf['next']}) : rotation normale")
+        elif not atoz.already_tried():
+            return atoz.make_production(cfg)
     seed = seed if seed is not None else int(time.time())
     rnd = random.Random(seed)
-    lf = cfg.get("longform", {})
     theme = lf.get("theme") or pick_theme(rnd)
     if theme == "rotation":  # 15/12 : un thème « 100 questions » différent chaque jour
         theme = next_rotation_theme(lf.get("rotation") or ROTATION)
