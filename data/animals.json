@@ -1324,5 +1324,16 @@
 "cls": "Mammal",
 "region": "Africa",
 "atoz": true
+},
+{
+"name": "Jaguar 1",
+"label": "Jaguar",
+"wiki": "Jaguar",
+"file": "Jaguar.jpg",
+"tier": "easy",
+"group": "bigcat",
+"cls": "Mammal",
+"region": "Americas",
+"atoz": true
 }
 ]
