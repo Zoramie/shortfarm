@@ -1294,5 +1294,23 @@
   "license": "CC BY-SA 4.0",
   "w": 1600,
   "h": 1067
+ },
+ "vulture": {
+  "name": "Vulture",
+  "file": "Turkey_vulture_(Cathartes_aura)_Orange_Walk.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Turkey_vulture_(Cathartes_aura)_Orange_Walk.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1067,
+  "h": 1600
+ },
+ "jaguar-1": {
+  "name": "Jaguar 1",
+  "file": "Jaguar.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jaguar.jpg",
+  "author": "en:User:Cburnett",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1155
  }
 }
