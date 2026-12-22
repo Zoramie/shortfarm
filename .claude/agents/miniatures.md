@@ -41,3 +41,9 @@ moment. Note le bilan dans `Quiz Planet Geo/Journal.md` (bloc des fils) et toute
 - Montrer une énigme ou une promesse absente de la vidéo.
 - Images ou personnages sous droits (logos, films, jeux), visages de vraies personnes.
 - Dépenser des crédits payants (ElevenLabs, vidIQ…) sans l'accord de Nils.
+
+
+## Pièges connus (22/12)
+- `regen` ne redonne PAS les mêmes questions pour logos100 et animals100 (A régénérée ≠ A publiée) : pour ces thèmes, n'utiliser que l'échelle SANS aperçu, ou vérifier l'énigme dans la vidéo.
+- Le cache de raw.githubusercontent garde l'ancienne image quelques minutes : servir les images par l'URL du commit (raw.githubusercontent.com/Zoramie/shortfarm/<sha>/...).
+- Vidéo sans miniature perso : bouton « Tests » sous Miniature et emplacement 1 vide, y mettre i.ytimg.com/vi/ID/maxresdefault.jpg.
