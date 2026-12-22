@@ -14,6 +14,14 @@ HOOKS = {
     "levels": ["Easy to IMPOSSIBLE", "It gets harder every question", "Level {n} is impossible"],
 }
 
+# Accroches « punch » (17/12) : 6 mots max, à la 2e personne, un chiffre ou un mot fort mis en rouge.
+HOOKS_PUNCH = {
+    "percent": ["ONLY {p}% GET {n}/{n}", "{f}% FAIL #{n}", "ONLY {p}% FINISH"],
+    "challenge": ["CAN YOU GET {n}/{n}?", "NOBODY GETS {n}/{n}", "{n}/{n} = GENIUS"],
+    "speed": ["{s} SECONDS EACH", "BEAT THE TIMER", "{s} SECONDS. GO!"],
+    "levels": ["#{n} IS IMPOSSIBLE", "EASY TO INSANE", "LEVEL {n} = {p}%"],
+}
+
 TOPIC = {
     "flag": ("Flag Quiz", ["flags", "flag quiz", "guess the flag"]),
     "flag_zoom": ("Zoomed Flag Quiz", ["flags", "zoom quiz", "guess the flag"]),
@@ -60,8 +68,9 @@ SERIES = {
 }
 
 
-def make_hook(style: str, n: int, s: float, rnd: random.Random) -> str:
-    tpl = rnd.choice(HOOKS.get(style, HOOKS["challenge"]))
+def make_hook(style: str, n: int, s: float, rnd: random.Random, design: str = "classic") -> str:
+    bank = HOOKS_PUNCH if design == "punch" else HOOKS
+    tpl = rnd.choice(bank.get(style, bank["challenge"]))
     return tpl.format(n=n, s=int(round(s)), p=rnd.choice([2, 3, 4, 5, 7]), f=rnd.choice([93, 95, 97, 98]))
 
 

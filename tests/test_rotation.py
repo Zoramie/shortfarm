@@ -1,4 +1,4 @@
-"""15/12 : Shorts à 2/jour, rotation des thèmes de la longue, quiz « sans voyelles »."""
+"""15/12 puis 17/12 : Shorts à 4/jour, rotation des thèmes de la longue, quiz « sans voyelles »."""
 import random
 from datetime import datetime, timezone
 from unittest import mock
@@ -12,16 +12,21 @@ def at(h, m=0, d=15):
     return datetime(2026, 12, d, h, m, tzinfo=timezone.utc)
 
 
-def test_two_shorts_per_day_from_config():
+def test_four_shorts_per_day_from_config():
+    """17/12 : 4 Shorts/jour, un toutes les 6 h (2, 8, 14, 20 h UTC) ; la longue ne compte pas."""
     cfg = load_config()
     rows = [{"published_at": at(14, 5).isoformat(), "quiz_type": "flag"},
             {"published_at": at(15, 0).isoformat(), "quiz_type": "long"}]
     with mock.patch.object(cadence.ledger, "videos", return_value=rows):
-        assert not cadence.allowed_now(cfg, at(16, 0))[0]  # 17h UTC n'est plus un créneau
-        assert cadence.allowed_now(cfg, at(23, 20))[0]     # 2e Short du jour (la longue ne compte pas)
-    rows.append({"published_at": at(23, 20).isoformat(), "quiz_type": "flag"})
+        assert not cadence.shorts_allowed(cfg, at(17, 0))[0]  # 17 h UTC n'est plus un créneau
+        assert cadence.shorts_allowed(cfg, at(20, 20))[0]
+    for t in (at(20, 20), at(2, 10, d=16), at(8, 10, d=16)):
+        with mock.patch.object(cadence.ledger, "videos", return_value=rows):
+            assert cadence.shorts_allowed(cfg, t)[0]
+        rows.append({"published_at": t.isoformat(), "quiz_type": "flag"})
     with mock.patch.object(cadence.ledger, "videos", return_value=rows):
-        assert not cadence.allowed_now(cfg, at(2, 10, d=16))[0]
+        assert not cadence.shorts_allowed(cfg, at(9, 0, d=16))[0]   # créneau de 8 h déjà servi
+        assert cadence.shorts_allowed(cfg, at(14, 10, d=16))[0]     # 3/4 sur 20 h glissantes
 
 
 def long_row(theme, title="t"):
@@ -54,3 +59,166 @@ def test_no_vowels_quiz():
         text = q["visual"]["text"]
         assert not set(text) & set("AEIOU")
         assert q["options"][q["answer"]].upper().replace(" ", "") == q["visual"]["full"].replace(" ", "")
+
+
+def test_long_due_even_without_short_slot():
+    """15/12 : créneau Short sauté (3/2 sur 24 h) -> le ticker lance quand même la longue du jour."""
+    cfg = load_config()
+    rows = [{"published_at": at(8, 10).isoformat(), "quiz_type": "flag"},
+            {"published_at": at(3, 10).isoformat(), "quiz_type": "flag"},
+            {"published_at": at(2, 0).isoformat(), "quiz_type": "flag"},
+            {"published_at": at(1, 0).isoformat(), "quiz_type": "flag"},
+            {"published_at": at(3, 15, d=14).isoformat(), "quiz_type": "long"}]
+    with mock.patch.object(cadence.ledger, "videos", return_value=rows), \
+            mock.patch.object(cadence, "tiktok_long_due", return_value=False):
+        assert not cadence.shorts_allowed(cfg, at(20, 0))[0]
+        ok, why = cadence.allowed_now(cfg, at(20, 0))
+        assert ok and "longue" in why
+        assert not cadence.allowed_now(cfg, at(2, 0, d=15))[0]  # longue d'hier il y a < 23 h
+
+
+def test_long_qc_failed_waits_6h():
+    """Longue refusée par le QC : pas de nouveau rendu avant 6 h (sinon un rendu toutes les 20 min)."""
+    cfg = load_config()
+    rows = [{"published_at": at(3, 15, d=13).isoformat(), "quiz_type": "long"},
+            {"created_at": at(18, 0).isoformat(), "status": "qc_failed", "quiz_type": "long"}]
+    with mock.patch.object(cadence.ledger, "videos", return_value=rows):
+        assert not cadence.long_due(cfg, at(20, 0))
+        assert cadence.long_due(cfg, at(0, 30, d=16))
+
+
+def test_shorts_cap_window_20h():
+    """Short de 20 h publié en retard la veille (22 h 50) : le créneau de 20 h du lendemain reste servi."""
+    cfg = load_config()
+    rows = [{"published_at": at(22, 50, d=14).isoformat(), "quiz_type": "flag"},
+            {"published_at": at(2, 0).isoformat(), "quiz_type": "flag"},
+            {"published_at": at(8, 30).isoformat(), "quiz_type": "flag"},
+            {"published_at": at(14, 30).isoformat(), "quiz_type": "flag"}]
+    with mock.patch.object(cadence.ledger, "videos", return_value=rows):
+        assert cadence.shorts_allowed(cfg, at(20, 10))[0]
+def test_host_intro_only_for_themes_with_a_clip():
+    import random
+
+    from shortfarm import longform
+
+    rnd = random.Random(1)
+    clip = longform.host_clip("novowels100", "intro", rnd)
+    assert clip is not None and clip.exists()
+    assert longform.host_clip("flags100", "intro", rnd) is None
+
+
+def test_math_answers_are_exact_and_options_unique():
+    import random
+
+    from shortfarm.quiz import make_question
+
+    rnd = random.Random(7)
+    for tier in ("easy", "medium", "hard", "impossible"):
+        for _ in range(200):
+            q = make_question("math", tier, rnd, set(), "en")
+            expr = q["visual"]["text"].removesuffix(" = ?")
+            py = (expr.replace("×", "*").replace("÷", "//").replace("−", "-").replace("²", "**2")
+                  .replace("³", "**3"))
+            if "% of " in py:
+                p, n = py.split("% of ")
+                val = int(p) * int(n) / 100
+            elif py.startswith("√"):
+                val = int(py[1:]) ** 0.5
+            else:
+                val = eval(py)  # noqa: S307 - expression générée par le code, chiffres et opérateurs seulement
+            ans = q["options"][q["answer"]]
+            assert float(ans) == val, (expr, ans)
+            assert len(set(q["options"])) == 4 and all(int(o) > 0 for o in q["options"])
+
+
+def test_country_fact_shows_data_year():
+    from shortfarm.longform import country_fact
+
+    fact = country_fact({"type": "flag", "answer_code": "FR"})
+    assert "Capital: Paris" in fact and "Population:" in fact and "(20" in fact
+
+
+def test_odd_grid_has_exactly_one_odd_character():
+    import random
+
+    from shortfarm.quiz import make_question
+
+    rnd = random.Random(3)
+    for tier in ("easy", "medium", "hard", "impossible"):
+        for _ in range(100):
+            v = make_question("odd_char", tier, rnd, set(), "en")["visual"]
+            assert v["common"] != v["odd"]
+            assert 0 <= v["r"] < v["rows"] and 0 <= v["c"] < v["cols"]
+            assert {v["common"], v["odd"]} != {"I", "l"}
+
+
+def test_hook_design_alternates():
+    """17/12 : A/B de l'accroche en alternance stricte (classic / punch)."""
+    from shortfarm import strategy
+
+    cfg = load_config()
+    base = [{"quiz_type": "flag", "published_at": "2026-12-16T14:00:00+00:00"}]
+    with mock.patch.object(strategy.ledger, "videos", return_value=base), \
+            mock.patch.object(strategy, "scored_videos", return_value=[]):
+        assert strategy.choose(cfg, 1)["hook_design"] == "punch"  # 1re vidéo du test = nouvelle version
+    rows = base + [{"quiz_type": "capital", "hook_design": "punch"}, {"quiz_type": "long"}]
+    with mock.patch.object(strategy.ledger, "videos", return_value=rows), \
+            mock.patch.object(strategy, "scored_videos", return_value=[]):
+        assert strategy.choose(cfg, 2)["hook_design"] == "classic"
+
+
+def test_punch_hooks_are_short():
+    from shortfarm.metadata import HOOKS_PUNCH, make_hook
+
+    for style in HOOKS_PUNCH:
+        for seed in range(20):
+            h = make_hook(style, 5, 3.0, random.Random(seed), design="punch")
+            assert len(h.split()) <= 6 and len(h) <= 20, h
+
+
+def test_smart80_question_types():
+    import random
+
+    from shortfarm.quiz import _giveaway, countries, make_question
+
+    rnd = random.Random(3)
+    q = make_question("flag_capital", "hard", rnd, set(), "en")
+    assert q["visual"]["kind"] == "flag" and q["options"][q["answer"]]
+    c = next(x for x in countries() if x["cca2"] == q["answer_code"])
+    assert q["options"][q["answer"]] == c["capital"] and not _giveaway(c)
+    q = make_question("capital_flag", "impossible", rnd, set(), "en")
+    v = q["visual"]
+    assert v["kind"] == "grid" and v["hide"] and len(set(v["codes"])) == 4
+    assert v["codes"][q["answer"]] == q["answer_code"]
+
+
+def test_animal_questions():
+    """animals100 : 25 animaux par niveau avec photo et crédit, 4 réponses distinctes, la bonne dedans."""
+    from shortfarm.animals import available
+    from shortfarm.quiz import build_quiz
+
+    zoo = available()
+    for tier in ("easy", "medium", "hard", "impossible"):
+        assert sum(a["tier"] == tier for a in zoo) >= 25
+        quiz = build_quiz("animal", 25, "en", 7, tier=tier, avoid_recent=False)
+        names = [q["options"][q["answer"]] for q in quiz["questions"]]
+        assert len(set(names)) == 25
+        for q in quiz["questions"]:
+            assert len(set(q["options"])) == 4 and q["visual"]["credit"].startswith("Photo:")
+
+
+def test_logo_questions():
+    """logos100 : les 100 logos choisis (symboles sans nom) suffisent pour 15/25/30/30, 4 réponses distinctes."""
+    from shortfarm.logos import available
+    from shortfarm.quiz import build_quiz
+
+    brands = available()
+    assert len(brands) >= 100
+    seen: set = set()
+    for tier, n in (("easy", 15), ("medium", 25), ("hard", 30), ("impossible", 30)):
+        quiz = build_quiz("logo", n, "en", 3, tier=tier, exclude=seen, avoid_recent=False)
+        codes = [q["answer_code"] for q in quiz["questions"]]
+        assert len(set(codes)) == n and not set(codes) & seen
+        seen.update(codes)
+        for q in quiz["questions"]:
+            assert len(set(q["options"])) == 4 and q["visual"]["kind"] == "logo" and q["animal_fact"]

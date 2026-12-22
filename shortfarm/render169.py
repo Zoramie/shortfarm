@@ -22,6 +22,94 @@ LX = 560                   # centre du panneau visuel (gauche)
 RX0, RX1 = 1070, 1840      # panneau question/réponses (droite)
 
 
+# 17/12 (comparaison avec le leader Quiz Blitz, 174 k vues en 6 j) : caractères gros, gras et en couleur qui
+# remplissent la carte, au lieu de petits caractères noirs perdus dans le blanc.
+ODD_INK = [(230, 57, 70), (29, 110, 230), (245, 130, 0), (130, 60, 220), (0, 150, 110), (220, 40, 140)]
+
+
+@lru_cache(maxsize=8)
+def _oddgrid(common: str, odd: str, cols: int, rows: int, r: int, c: int, revealed: bool, w: int, h: int,
+             shadow: bool, pop: bool = False):
+    card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(card)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 40, fill=(255, 255, 255, 245))
+    pad = 30
+    cw, ch = (w - 2 * pad) / cols, (h - 2 * pad) / rows
+    ink = ODD_INK[(ord(common) + ord(odd)) % len(ODD_INK)]
+    edge = tuple(int(x * 0.55) for x in ink)
+    f = font(int(min(cw * 1.05, ch * 0.92)), "Black")
+    sw = max(2, int(f.size / 28))
+    for i in range(rows):
+        for j in range(cols):
+            x, y = pad + (j + 0.5) * cw, pad + (i + 0.5) * ch
+            is_odd = (i, j) == (r, c)
+            if is_odd and revealed:
+                rad = min(cw, ch) * 0.55
+                d.ellipse((x - rad, y - rad, x + rad, y + rad), fill=(46, 204, 113, 255))
+            if is_odd and revealed:
+                fill, stroke = (255, 255, 255), (20, 110, 60)
+            elif is_odd and pop:  # miniature seulement : l'intrus saute aux yeux (code des leaders)
+                fill, stroke = (255, 210, 0), (150, 90, 0)
+            else:
+                fill, stroke = ink, edge
+            d.text((x, y + f.size * 0.03), odd if is_odd else common, font=f, anchor="mm", fill=fill,
+                   stroke_width=sw, stroke_fill=stroke)
+    return shadowed(card) if shadow else card
+
+
+def oddgrid_img(v: dict, revealed: bool, w: int = 1700, h: int = 650, shadow: bool = False,
+                pop: bool = False) -> Image.Image:
+    """Grille « trouve l'intrus » (thème odd80) : dessinée une fois par question puis réutilisée (cache)."""
+    return _oddgrid(v["common"], v["odd"], v["cols"], v["rows"], v["r"], v["c"], revealed, w, h, shadow, pop)
+
+
+@lru_cache(maxsize=8)
+def photo_card(name: str, w: int, h: int, radius: int = 30, border: int = 8, shadow: bool = True) -> Image.Image:
+    """Photo recadrée (cover) en carte arrondie à bord blanc et ombre portée."""
+    from .config import ROOT
+
+    im = Image.open(ROOT / "assets" / "animals" / f"{name}.jpg").convert("RGB")
+    iw, ih = w - 2 * border, h - 2 * border
+    k = max(iw / im.width, ih / im.height)
+    cov = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    x0, y0 = (cov.width - iw) // 2, max(0, int((cov.height - ih) * 0.3))  # un peu vers le haut : la tête reste
+    cov = cov.crop((x0, y0, x0 + iw, y0 + ih))
+    if im.width / im.height < 1.2:  # photo en hauteur (girafe, pingouin) : entière, sur la même photo floutée
+        bg = cov.resize((iw // 8, ih // 8)).filter(ImageFilter.GaussianBlur(4)).resize((iw, ih), Image.BICUBIC)
+        k = ih / im.height
+        fit = im.resize((round(im.width * k), ih), Image.LANCZOS)
+        bg.paste(fit, ((iw - fit.width) // 2, 0))
+        cov = bg
+    im = cov
+    card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(card).rounded_rectangle((0, 0, w - 1, h - 1), radius, fill=(255, 255, 255, 255))
+    m = Image.new("L", (iw, ih), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, iw - 1, ih - 1), radius - border, fill=255)
+    card.paste(im, (border, border), m)
+    return shadowed(card, radius=14, offset=8) if shadow else card
+
+
+@lru_cache(maxsize=8)
+def logo_card(name: str, w: int, h: int, radius: int = 30, border: int = 0, shadow: bool = True,
+              pad: float = 0.14) -> Image.Image:
+    """Logo-symbole (PNG transparent Commons) centré entier sur une carte blanche arrondie à ombre portée."""
+    from .config import ROOT
+
+    lg = Image.open(ROOT / "assets" / "logos" / f"{name}.png").convert("RGBA")
+    bb = lg.getbbox()  # on rogne le vide autour du symbole
+    if bb:
+        lg = lg.crop(bb)
+    iw, ih = int(w * (1 - 2 * pad)), int(h * (1 - 2 * pad))
+    k = min(iw / lg.width, ih / lg.height)
+    lg = lg.resize((max(1, round(lg.width * k)), max(1, round(lg.height * k))), Image.LANCZOS)
+    card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(card).rounded_rectangle((0, 0, w - 1, h - 1), radius, fill=(255, 255, 255, 255))
+    if border:
+        ImageDraw.Draw(card).rounded_rectangle((0, 0, w - 1, h - 1), radius, outline=(225, 228, 236), width=border)
+    card.alpha_composite(lg, ((w - lg.width) // 2, (h - lg.height) // 2))
+    return shadowed(card, radius=14, offset=8) if shadow else card
+
+
 @lru_cache(maxsize=4)
 def background169(accent: tuple) -> Image.Image:
     bh = 1400
@@ -46,7 +134,30 @@ def background169(accent: tuple) -> Image.Image:
     return bg
 
 
-def bg169(accent: tuple, t: float) -> Image.Image:
+@lru_cache(maxsize=2)
+def decor169(name: str, dim: float) -> Image.Image:
+    """Décor photo du thème (18/12, Nils : salle de géo, bureau de prof de maths…), 10 % plus grand que l'image
+    pour pouvoir glisser lentement. Bords assombris (vignette) pour que les cartes et textes restent lisibles."""
+    from .config import ROOT
+
+    im = Image.open(ROOT / "assets" / "decor" / name).convert("RGB")
+    W, H = int(LW * 1.1), int(LH * 1.1)
+    im = im.resize((W, H), Image.LANCZOS) if im.size != (W, H) else im
+    mask = Image.new("L", (W // 8, H // 8), 0)
+    md = ImageDraw.Draw(mask)
+    md.ellipse((-W // 40, -H // 40, W // 8 + W // 40, H // 8 + H // 40), fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(W // 60)).resize((W, H), Image.BICUBIC)
+    dark = Image.new("RGB", (W, H), (0, 0, 0))
+    vign = Image.composite(im, Image.blend(im, dark, 0.55), mask)
+    return Image.blend(vign, dark, 1 - dim).convert("RGBA")
+
+
+def bg169(accent: tuple, t: float, decor: dict | None = None) -> Image.Image:
+    if decor:  # 18/12 (Nils) : décor fixe. Le travelling lent avançait par sauts d'un pixel et repartait à chaque
+        # question (décalage visible) : on cadre le centre de l'image, sans mouvement.
+        bg = decor169(decor["file"], float(decor.get("dim", 1.0)))
+        ox, oy = (bg.width - LW) // 2, (bg.height - LH) // 2
+        return bg.crop((ox, oy, ox + LW, oy + LH)).copy()
     bg = background169(accent)
     off = int((math.sin(t * 0.3) * 0.5 + 0.5) * (bg.height - LH))
     return bg.crop((0, off, LW, off + LH)).copy()
@@ -74,7 +185,7 @@ class LandscapeRenderer(Renderer):
         w = int(f.getlength(qn)) + 60
         d.rounded_rectangle((x, TOPB, x + w, TOPB + 66), 33, fill=(255, 255, 255, 235))
         text_center(d, (x + w / 2, TOPB + 34), qn, f, fill=INK)
-        tier = self.tr["tier_" + q["tier"]]
+        tier = q.get("tier_label") or self.tr["tier_" + q["tier"]]
         tw = int(f.getlength(tier)) + 60
         d.rounded_rectangle((LW - 60 - tw, TOPB, LW - 60, TOPB + 66), 33, fill=(*TIER_COLOR[q["tier"]], 255))
         text_center(d, (LW - 60 - tw / 2, TOPB + 34), tier, f)
@@ -111,8 +222,12 @@ class LandscapeRenderer(Renderer):
             cx, y = (RX0 + RX1) / 2, 230
         lh = f.size * 1.12
         y0 = y - (len(lines) - 1) * lh / 2
+        ink = (self.cfg["render"].get("decor") or {}).get("ink")  # décor clair (feuille) : texte à l'encre
         for k, line in enumerate(lines):
-            text_center(d, (cx, y0 + k * lh), line, f, stroke=6)
+            if ink:
+                text_center(d, (cx, y0 + k * lh), line, f, fill=tuple(ink))
+            else:
+                text_center(d, (cx, y0 + k * lh), line, f, stroke=6)
 
     def timer(self, canvas, frac_left, secs_left):
         d = ImageDraw.Draw(canvas)
@@ -189,11 +304,23 @@ class LandscapeRenderer(Renderer):
                 img = flag_img(v["code"], 820, 520)
                 sc = 1 + 0.05 * math.sin(min(1, revealed / 0.3) * math.pi)
             paste_center(canvas, img, LX, cy, sc)
+        elif v["kind"] == "photo":  # 18/12 : vraie photo (animaux), crédit de l'auteur sous l'image
+            sc = pop if revealed is None else 1 + 0.04 * math.sin(min(1, revealed / 0.3) * math.pi)
+            paste_center(canvas, photo_card(v["file"], 860, 580), LX, cy - 10, sc)
+            text_center(ImageDraw.Draw(canvas), (LX, cy + 318), v.get("credit", ""), font(22, "SemiBold"),
+                        fill=(235, 235, 240), stroke=3)
+        elif v["kind"] == "logo":  # 18/12 : logo-symbole sur carte blanche, mention de marque sous la carte
+            sc = pop if revealed is None else 1 + 0.04 * math.sin(min(1, revealed / 0.3) * math.pi)
+            paste_center(canvas, logo_card(v["file"], 760, 560), LX, cy - 10, sc)
+            text_center(ImageDraw.Draw(canvas), (LX, cy + 308), v.get("credit", ""), font(22, "SemiBold"),
+                        fill=(235, 235, 240), stroke=3)
         elif v["kind"] == "shape":
             img = shape_img(v["code"], 800, 560, GREEN if revealed is not None else self.accent)
             paste_center(canvas, img, LX, cy, pop)
         elif v["kind"] == "word":
             self.word(canvas, v, pop, revealed)
+        elif v["kind"] == "oddgrid":
+            paste_center(canvas, oddgrid_img(v, revealed is not None, shadow=True), LW / 2, 598, pop)
         elif v["kind"] == "pair":
             self.pair(canvas, q, t_in, revealed)
         elif v["kind"] == "grid":
@@ -215,7 +342,7 @@ class LandscapeRenderer(Renderer):
         if v.get("hint") and revealed is None:
             text_center(cd, (cw / 2, 240), v["hint"].upper(), font(44, "ExtraBold"), fill=(*self.accent, 255))
         paste_center(canvas, shadowed(card), LX, 470, pop)
-        if revealed is not None:
+        if revealed is not None and v.get("code"):  # pas de drapeau pour un calcul (thème maths)
             paste_center(canvas, flag_img(v["code"], 300, 180), LX, 760, ease_out_back(min(1, revealed / 0.3)))
 
     def word_open(self, canvas, v, pop, revealed):
@@ -259,6 +386,20 @@ class LandscapeRenderer(Renderer):
     def grid(self, canvas, q, t_in, revealed):
         d = ImageDraw.Draw(canvas)
         v = q["visual"]
+        if v.get("hide"):  # 18/12 : 4 drapeaux sosies sans nom, en 2 x 2 et en grand (sinon trop petits pour juger)
+            for k, code in enumerate(v["codes"]):
+                cx, cy = LW / 2 + (-390 if k % 2 == 0 else 390), 425 + (k // 2) * 350
+                dim = revealed is not None and k != q["answer"]
+                sc = ease_out_back((t_in - 0.08 * k) / 0.3)
+                if revealed is not None and k == q["answer"]:
+                    sc *= 1 + 0.06 * math.sin(min(1, revealed / 0.35) * math.pi)
+                paste_center(canvas, flag_img(code, 540, 320), cx, cy, sc, alpha=0.35 if dim else 1)
+                bx = cx - 300
+                d.ellipse((bx - 38, cy - 38, bx + 38, cy + 38), fill=(*self.accent, 255), outline=WHITE, width=5)
+                text_center(d, (bx, cy + 1), "ABCD"[k], font(44, "Black"), fill=INK)
+                if revealed is not None and k == q["answer"]:  # le nom du pays est dans l'info sous la réponse
+                    canvas.alpha_composite(check_icon(84), (int(cx + 220), int(cy - 200)))
+            return
         n = len(v["codes"])
         step = (LW - 240) / n
         for k, code in enumerate(v["codes"]):
@@ -268,9 +409,11 @@ class LandscapeRenderer(Renderer):
             if revealed is not None and k == q["answer"]:
                 sc *= 1 + 0.07 * math.sin(min(1, revealed / 0.35) * math.pi)
             paste_center(canvas, flag_img(code, int(step) - 60, 260), cx, cy, sc, alpha=0.4 if dim else 1)
-            lines, f = wrap(q["options"][k], int(step) - 40, 46, "ExtraBold")
-            for j, line in enumerate(lines):
-                text_center(d, (cx, cy + 200 + j * 50), line, f, fill=WHITE if not dim else (150, 150, 170), stroke=5)
+            if not (v.get("hide") and revealed is None):  # drapeaux sans nom : les noms n'apparaissent qu'à la réponse
+                lines, f = wrap(q["options"][k], int(step) - 40, 46, "ExtraBold")
+                for j, line in enumerate(lines):
+                    text_center(d, (cx, cy + 200 + j * 50), line, f, fill=WHITE if not dim else (150, 150, 170),
+                                stroke=5)
             d.ellipse((cx - 32, cy - 220, cx + 32, cy - 156), fill=(*self.accent, 255), outline=WHITE, width=4)
             text_center(d, (cx, cy - 187), "ABCD"[k], font(36, "Black"), fill=INK)
             if revealed is not None and k == q["answer"]:
@@ -305,7 +448,7 @@ class LandscapeRenderer(Renderer):
     def question_frame(self, seg: Seg, t: float) -> Image.Image:
         q = self.q["questions"][seg.idx]
         self._cur = q
-        canvas = bg169(self.accent, t)
+        canvas = bg169(self.accent, t, self.cfg["render"].get("decor"))
         d = ImageDraw.Draw(canvas)
         t_in = t - seg.start
         revealed = None if t_in < seg.q_len else t_in - seg.q_len
@@ -320,11 +463,23 @@ class LandscapeRenderer(Renderer):
             self.options(canvas, q, t_in, revealed)
         if revealed is None:
             (self.timer_small if self.full_width(q) else self.timer)(canvas, 1 - frac, seg.q_len - t_in)
+        elif q.get("fact"):
+            self.fact(canvas, q["fact"], revealed)
         return canvas
+
+    def fact(self, canvas, text, revealed):
+        """Info sous la réponse (15/12, standards des leaders : la réponse reste 4-7 s avec une info à retenir)."""
+        f = fit_font(text, LW - 360, 44, min_size=26)
+        w = int(f.getlength(text)) + 90
+        b = Image.new("RGBA", (w, 84), (0, 0, 0, 0))
+        bd = ImageDraw.Draw(b)
+        bd.rounded_rectangle((0, 0, w - 1, 83), 42, fill=(14, 16, 40, 225), outline=(*self.accent, 255), width=4)
+        text_center(bd, (w / 2, 43), text, f, fill=(240, 240, 250))
+        paste_center(canvas, b, LW / 2, 1008, 1.0, alpha=ease_out(min(1, max(0.0, (revealed - 0.25) / 0.35))))
 
     # -- fin de manche --
     def end_frame(self, seg: Seg, t: float) -> Image.Image:
-        canvas = bg169(self.accent, t)
+        canvas = bg169(self.accent, t, self.cfg["render"].get("decor"))
         d = ImageDraw.Draw(canvas)
         te = t - seg.start
         r = self.rnd
@@ -350,7 +505,8 @@ class LandscapeRenderer(Renderer):
             text_center(bd, (w / 2, 66), cta, f2)
             paste_center(canvas, shadowed(b), LW / 2, 880, fl * (1 + 0.03 * math.sin(te * 6)))
         if last:
-            text_center(d, (LW / 2, 1040), self.tr["sources"], font(24, "Medium"), fill=(200, 200, 220))
+            text_center(d, (LW / 2, 1040), self.q.get("sources") or self.tr["sources"], font(24, "Medium"),
+                        fill=(200, 200, 220))
         return canvas
 
 

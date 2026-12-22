@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 import random
 from functools import lru_cache
 
@@ -105,6 +106,110 @@ def _fmt_num(n: float) -> str:
     return f"{n:.0f}"
 
 
+def math_question(tier: str, rnd: random.Random) -> tuple[str, int]:
+    """Calcul mental (15/12, 1er thème hors géo) : réponse entière calculée par le code, donc exacte.
+    Niveaux calqués sur les quiz de maths Easy → Impossible qui font des millions de vues en 2026."""
+    r = rnd.randint
+    if tier == "easy":
+        k = rnd.choice("+-x")
+        if k == "+":
+            a, b = r(3, 20), r(3, 20)
+            return f"{a} + {b}", a + b
+        if k == "-":
+            a = r(10, 30)
+            b = r(2, a - 1)
+            return f"{a} − {b}", a - b
+        a, b = r(2, 9), r(2, 9)
+        return f"{a} × {b}", a * b
+    if tier == "medium":
+        k = rnd.choice(["+", "-", "x", "/", "sq"])
+        if k == "+":
+            a, b = r(21, 89), r(11, 79)
+            return f"{a} + {b}", a + b
+        if k == "-":
+            a = r(40, 99)
+            b = r(11, a - 5)
+            return f"{a} − {b}", a - b
+        if k == "x":
+            a, b = r(6, 12), r(6, 12)
+            return f"{a} × {b}", a * b
+        if k == "/":
+            b, q = r(3, 12), r(3, 12)
+            return f"{b * q} ÷ {b}", q
+        a = r(11, 15)
+        return f"{a}²", a * a
+    if tier == "hard":
+        k = rnd.choice(["x", "ops", "pct", "sqrt", "-"])
+        if k == "x":
+            a, b = r(13, 49), r(3, 9)
+            return f"{a} × {b}", a * b
+        if k == "ops":
+            a, b, c = r(2, 20), r(2, 9), r(2, 9)
+            return f"{a} + {b} × {c}", a + b * c
+        if k == "pct":
+            p = rnd.choice([10, 20, 25, 50])
+            n = r(2, 30) * (100 // math.gcd(p, 100))
+            return f"{p}% of {n}", p * n // 100
+        if k == "sqrt":
+            a = r(11, 20)
+            return f"√{a * a}", a
+        a, b = r(150, 999), r(25, 99)
+        return f"{a} − {b}", a - b
+    k = rnd.choice(["x", "pct", "paren", "cube", "/"])
+    if k == "x":
+        a, b = r(13, 39), r(13, 39)
+        return f"{a} × {b}", a * b
+    if k == "pct":
+        p = rnd.choice([12, 15, 35, 45, 75])
+        n = r(2, 20) * (100 // math.gcd(p, 100))
+        return f"{p}% of {n}", p * n // 100
+    if k == "paren":
+        a, b, c, d = r(3, 19), r(3, 19), r(3, 9), r(2, 30)
+        return f"({a} + {b}) × {c} − {d}", (a + b) * c - d
+    if k == "cube":
+        a = r(4, 12)
+        return f"{a}³", a ** 3
+    b, q = r(3, 9), r(21, 99)
+    return f"{b * q} ÷ {b}", q
+
+
+def _math_distractors(ans: int, rnd: random.Random) -> list[int]:
+    """3 fausses réponses plausibles : erreurs de calcul typiques (±1, ±2, ±10, chiffres inversés)."""
+    cands = {ans + d for d in (-10, -2, -1, 1, 2, 10)}
+    if ans >= 10 and str(ans)[::-1] != str(ans) and not str(ans).endswith("0"):
+        cands.add(int(str(ans)[::-1]))
+    cands = sorted(c for c in cands if c > 0 and c != ans)
+    rnd.shuffle(cands)
+    return cands[:3]
+
+
+# 17/12 : « Find the Odd One Out » (analyse de niche : puzzles visuels et « odd number » parmi les longues qui
+# montent). Une grille de caractères identiques, un seul différent. Paires choisies pour rester distinctes dans
+# la police de la chaîne (Montserrat) : pas de I / l, identiques à l'écran.
+ODD_PAIRS = {
+    "easy": [("X", "Y"), ("A", "V"), ("O", "C"), ("1", "7"), ("M", "W"), ("T", "L"), ("3", "8")],
+    "medium": [("E", "F"), ("P", "R"), ("M", "N"), ("V", "Y"), ("C", "G"), ("5", "6"), ("U", "V")],
+    "hard": [("O", "Q"), ("6", "9"), ("8", "B"), ("5", "S"), ("2", "Z"), ("E", "F"), ("C", "G")],
+    "impossible": [("O", "0"), ("8", "B"), ("O", "Q"), ("5", "S"), ("6", "9"), ("C", "G"), ("D", "O")],
+}
+ODD_GRID = {"easy": (6, 4), "medium": (9, 5), "hard": (12, 6), "impossible": (15, 8)}
+
+
+def odd_question(tier: str, rnd: random.Random) -> dict:
+    common, odd = rnd.choice(ODD_PAIRS[tier])
+    if rnd.random() < 0.5:  # on cherche tantôt l'un, tantôt l'autre
+        common, odd = odd, common
+    cols, rows = ODD_GRID[tier]
+    r, c = rnd.randrange(rows), rnd.randrange(cols)
+    return {"common": common, "odd": odd, "cols": cols, "rows": rows, "r": r, "c": c}
+
+
+def _giveaway(c: dict) -> bool:
+    """Capitale qui donne le pays (Luxembourg, Mexico City, Kuwait City, Tunis…) : question sans intérêt."""
+    a, b = c["capital"].lower().replace(" city", ""), c["name"].lower()
+    return a[:5] == b[:5] or c["cca2"] in ("DZ", "BR")
+
+
 def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lang: str) -> dict:
     tr = T(lang)
     name = lambda c: country_name(c, lang)  # noqa: E731
@@ -120,6 +225,81 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
             "prompt": tr[key], "voice_q": tr[key + "_voice"], "voice_a": tr["a_country"].format(name(ans)),
             "visual": {"kind": "shape" if qtype == "shape" else qtype, "code": ans["cca2"],
                        "zoom_seed": rnd.random()},
+            "options": opts, "answer": idx, "note": "",
+        }
+
+    if qtype == "animal":  # 18/12 : « Guess 100 Animals » (vraies photos Wikimedia, Easy → Impossible)
+        from .animals import available, credit_line
+
+        zoo = available()
+        order = ["easy", "medium", "hard", "impossible"]
+        free = [a for a in zoo if a["slug"] not in used]
+        d0 = min(abs(order.index(a["tier"]) - order.index(tier)) for a in free)  # niveau voisin si le sien est vide
+        ans = rnd.choice([a for a in free if abs(order.index(a["tier"]) - order.index(tier)) == d0])
+        near = lambda a: abs(order.index(a["tier"]) - order.index(ans["tier"]))  # noqa: E731
+        same = [a for a in zoo if a["group"] == ans["group"] and a["slug"] != ans["slug"]]
+        rnd.shuffle(same)
+        same.sort(key=near)  # même famille (gros félins, oiseaux…) et difficulté voisine : pas de réponse évidente
+        rest = [a for a in zoo if a not in same and a["slug"] != ans["slug"]]
+        rnd.shuffle(rest)
+        rest.sort(key=near)
+        wrong = (same[:3] + rest)[:3]
+        opts, idx = _mc(ans["name"], [a["name"] for a in wrong], rnd)
+        return {
+            "type": "animal", "tier": tier, "ids": [ans["slug"]], "answer_code": ans["slug"],
+            "prompt": tr["q_animal"], "voice_q": tr["q_animal"], "voice_a": ans["name"],
+            "visual": {"kind": "photo", "file": ans["slug"], "credit": credit_line(ans["credit"])},
+            "options": opts, "answer": idx, "note": "", "animal_fact": f"{ans['cls']} · {ans['region']}",
+        }
+
+    if qtype == "logo":  # 18/12 : « Guess 100 Logos » (symboles sans le nom écrit, Easy → Impossible)
+        from .logos import available, credit_line, fact
+
+        brands = available()
+        order = ["easy", "medium", "hard", "impossible"]
+        free = [b for b in brands if b["slug"] not in used]
+        d0 = min(abs(order.index(b["tier"]) - order.index(tier)) for b in free)  # niveau voisin si le sien est vide
+        ans = rnd.choice([b for b in free if abs(order.index(b["tier"]) - order.index(tier)) == d0])
+        near = lambda b: abs(order.index(b["tier"]) - order.index(ans["tier"]))  # noqa: E731
+        same = [b for b in brands if b["group"] == ans["group"] and b["slug"] != ans["slug"]]
+        rnd.shuffle(same)
+        same.sort(key=near)  # même secteur (autos, fast-food…) et notoriété voisine : pas de réponse évidente
+        rest = [b for b in brands if b not in same and b["slug"] != ans["slug"]]
+        rnd.shuffle(rest)
+        rest.sort(key=near)
+        wrong = (same[:3] + rest)[:3]
+        opts, idx = _mc(ans["name"], [b["name"] for b in wrong], rnd)
+        return {
+            "type": "logo", "tier": tier, "ids": [ans["slug"]], "answer_code": ans["slug"],
+            "prompt": tr["q_logo"], "voice_q": tr["q_logo"], "voice_a": ans["name"],
+            "visual": {"kind": "logo", "file": ans["slug"], "credit": credit_line(ans["credit"])},
+            "options": opts, "answer": idx, "note": "", "animal_fact": fact(ans),
+        }
+
+    if qtype == "odd_char":
+        for _ in range(50):
+            g = odd_question(tier, rnd)
+            key = f"{g['common']}{g['odd']}{g['r']}.{g['c']}"
+            if key not in used:
+                break
+        return {
+            "type": qtype, "tier": tier, "ids": [key], "answer_code": "",
+            "prompt": tr["q_odd"], "voice_q": tr["q_odd"], "voice_a": "",
+            "visual": {"kind": "oddgrid", "open": True, **g},
+            "options": [], "answer": 0, "note": "",
+            "fact": f"The odd one: {g['odd']} among the {g['common']}s · row {g['r'] + 1}, column {g['c'] + 1}",
+        }
+
+    if qtype == "math":
+        for _ in range(50):
+            expr, ans = math_question(tier, rnd)
+            if expr not in used:
+                break
+        opts, idx = _mc(str(ans), [str(x) for x in _math_distractors(ans, rnd)], rnd)
+        return {
+            "type": qtype, "tier": tier, "ids": [expr], "answer_code": "",
+            "prompt": tr["q_math"], "voice_q": f"{expr}?", "voice_a": tr["a_plain"].format(ans),
+            "visual": {"kind": "word", "text": f"{expr} = ?", "full": f"{expr} = {ans}", "code": ""},
             "options": opts, "answer": idx, "note": "",
         }
 
@@ -154,6 +334,34 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
             "voice_a": tr["a_plain"].format(ans["capital"]),
             "visual": {"kind": "flag_label", "code": ans["cca2"], "label": name(ans)},
             "options": opts, "answer": idx, "note": "",
+        }
+
+    if qtype == "flag_capital":  # 18/12 (« How Smart Are You? ») : le drapeau seul, sans le nom, il faut la capitale
+        pool = [c for c in _pool(tier, used) if c["capital"] and not _giveaway(c)]
+        ans = rnd.choice(pool)
+        wrong = [c for c in _distractors(ans, 6, tier, rnd) if c["capital"] and c["capital"] != ans["capital"]][:3]
+        opts, idx = _mc(ans["capital"], [c["capital"] for c in wrong], rnd)
+        return {
+            "type": qtype, "tier": tier, "ids": [ans["cca2"]], "answer_code": ans["cca2"],
+            "prompt": tr["q_flag_capital"], "voice_q": tr["q_flag_capital"],
+            "voice_a": tr["a_plain"].format(ans["capital"]),
+            "visual": {"kind": "flag", "code": ans["cca2"]},
+            "options": opts, "answer": idx, "note": "",
+        }
+
+    if qtype == "capital_flag":  # la capitale, puis 4 drapeaux qui se ressemblent, sans les noms
+        pool = [c for c in _pool(tier, used) if c["capital"] and not _giveaway(c)]
+        ans = rnd.choice(pool)
+        wrong = _distractors(ans, 3, tier, rnd, by="flag")
+        group = wrong + [ans]
+        rnd.shuffle(group)
+        return {
+            "type": qtype, "tier": tier, "ids": [ans["cca2"]], "answer_code": ans["cca2"],
+            "prompt": tr["q_capital_flag"].format(ans["capital"]),
+            "voice_q": tr["q_capital_flag"].format(ans["capital"]),
+            "voice_a": tr["a_country"].format(name(ans)),
+            "visual": {"kind": "grid", "codes": [c["cca2"] for c in group], "hide": True},
+            "options": [name(c) for c in group], "answer": group.index(ans), "note": "",
         }
 
     if qtype in ("missing_letters", "first_two_letters", "no_vowels"):

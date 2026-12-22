@@ -44,7 +44,8 @@ def upload(short: dict, cfg: dict) -> str:
         "status": {
             "privacyStatus": ch["privacy"],
             "selfDeclaredMadeForKids": bool(ch["made_for_kids"]),
-            "containsSyntheticMedia": bool(ch.get("contains_synthetic_media", False)),
+            # présentatrice IA (visage + voix réalistes) : à déclarer, sinon risque de sanction YouTube
+            "containsSyntheticMedia": bool(short.get("synthetic") or ch.get("contains_synthetic_media", False)),
         },
     }
     media = MediaFileUpload(str(short["path"]), mimetype="video/mp4", chunksize=8 * 1024 * 1024, resumable=True)
@@ -56,6 +57,9 @@ def upload(short: dict, cfg: dict) -> str:
     now = datetime.now(timezone.utc)
     ledger.update_video(short["run_id"], youtube_id=vid, status="published",
                         published_at=now.isoformat(timespec="seconds"), publish_slot=f"{now.hour:02d}h UTC")
+    from . import gitsync
+
+    gitsync.push_ledger(f"ledger: {short.get('quiz_type', 'short')} {vid}")  # tout de suite, avant la miniature
     if short.get("thumb"):
         import time
 

@@ -27,6 +27,9 @@ def make_short(cfg: dict, overrides: dict | None = None, seed: int | None = None
             pick[k] = v
     cfg = json.loads(json.dumps(cfg))  # copie
     cfg["render"]["sec_per_question"] = float(pick["sec_per_question"])
+    hook_design = str(pick.get("hook_design", "classic"))
+    if hook_design == "punch":
+        cfg["render"].update(cfg.get("hook", {}).get("punch", {}), hook_design="punch")
     lang = cfg["channel"]["language"]
 
     run_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + f"-{seed % 10000:04d}"
@@ -34,7 +37,8 @@ def make_short(cfg: dict, overrides: dict | None = None, seed: int | None = None
     work.mkdir(parents=True, exist_ok=True)
 
     quiz = build_quiz(pick["quiz_type"], int(pick["n_questions"]), lang, seed, mixed=pick["quiz_type"] == "mixed")
-    hook = make_hook(pick["hook_style"], len(quiz["questions"]), cfg["render"]["sec_per_question"], rnd)
+    hook = make_hook(pick["hook_style"], len(quiz["questions"]), cfg["render"]["sec_per_question"], rnd,
+                     design=hook_design)
 
     # série « Part N » par format (l'écran final annonce la partie suivante)
     episode = sum(1 for v in ledger.videos() if v.get("quiz_type") == quiz["type"] and v.get("published_at")) + 1
@@ -54,7 +58,7 @@ def make_short(cfg: dict, overrides: dict | None = None, seed: int | None = None
         "duration_s": round(total, 2), "quiz_hash": quiz["hash"],
         "answers": "|".join(q["answer_code"] for q in quiz["questions"]),
         "tts_engine": cfg["tts"]["engine"], "file": str(video.relative_to(ROOT)),
-        "title_style": title_style, "music": music, "part": episode,
+        "title_style": title_style, "music": music, "part": episode, "hook_design": hook_design,
     }
     ledger.log_video(row)
     print(f"[make] {video} ({total:.1f}s) — {meta['title']} — choix: {pick}")
@@ -74,6 +78,19 @@ def render_quiz(quiz: dict, hook: str, cfg: dict, seed: int, work: Path, name: s
     segs, total = timeline(quiz, cfg, lens)
 
     mix = audio.Mixer(total)
+    if cfg["render"].get("sound") == "pro":  # 18/12 : longues sans bruitages gadgets (voir audio.pro_bed)
+        for seg, (vq, va) in zip(segs, voices):
+            mix.add(vq, seg.start + 0.15, 1.0, is_voice=True)
+            mix.add(audio.reveal_chime(), seg.start + seg.q_len, 1.0)
+            mix.add(va, seg.start + seg.q_len + 0.12, 1.0, is_voice=True)
+        mix.buf += float(cfg["render"].get("music_volume", 0.5)) * audio.pro_bed(
+            len(mix.buf) / audio.SR, seed, int(cfg["render"].get("energy", 0)))[: len(mix.buf)]
+        wav = mix.write(work / "audio.wav", total)
+        video = work / name
+        (renderer or Renderer)(quiz, cfg, hook, segs, total).render(wav, video)
+        return video, total
+    if cfg["render"].get("hook_design") == "punch":
+        mix.add(audio.impact(), 0.0, 1.0)
     for seg, (vq, va) in zip(segs, voices):
         mix.add(audio.whoosh(), seg.start, 0.8)
         mix.add(vq, seg.start + 0.15, 1.0, is_voice=True)

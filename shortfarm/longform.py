@@ -7,8 +7,10 @@ comptent pour le Programme Partenaire (4 000 h). Lancée automatiquement après 
 from __future__ import annotations
 
 import json
+import math
 import os
 import random
+import shutil
 import subprocess
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -23,10 +25,13 @@ from .metadata import TOPIC
 from .quiz import build_quiz, hard_tier_plan
 
 ROUND_NAME = {
-    "flag": "Flags", "flag_zoom": "Zoomed Flags", "shape": "Country Shapes", "capital": "Capitals",
+    "animal": "Animals", "logo": "Logos", "flag": "Flags", "flag_zoom": "Zoomed Flags", "shape": "Country Shapes", "capital": "Capitals",
     "higher_lower": "Higher or Lower", "odd_one_out": "Odd One Out", "real_flag": "Real or Fake Flag",
     "missing_letters": "Missing Letters", "first_two_letters": "First Letters", "bigger_country": "Bigger Country",
     "no_vowels": "Countries",
+    "math": "Math",
+    "odd_char": "Odd One Out",
+    "flag_capital": "Flag → Capital", "capital_flag": "Capital → Flag",
 }
 ROUNDS = ["flag", "capital", "odd_one_out", "higher_lower", "flag_zoom", "real_flag", "capital", "flag"]
 LONG_TYPE = "long"
@@ -66,7 +71,7 @@ THEMES = {
 # « Impossible » (on reste pour voir le dernier niveau), 100 questions, compteur 37/100 toujours visible.
 LEVELS = [("Easy", "easy"), ("Medium", "medium"), ("Hard", "hard"), ("Impossible", "impossible")]
 THEMES["flags100"] = {
-    "levels": LEVELS, "qtype": "flag", "per_round": 25, "sec": 5.0,
+    "levels": LEVELS, "decor": {"file": "classroom_flags.jpg"}, "qtype": "flag", "per_round": 25, "sec": 5.0,
     "titles": ["Guess 100 Flags in 5 Seconds 🚩 | Easy, Medium, Hard, Impossible"],
     "hook": "{n} FLAGS · CAN YOU GET THEM ALL?",
     "thumb": ("GUESS", "{n} FLAGS"),
@@ -87,12 +92,13 @@ THEMES["flags100"] = {
 # capitales Easy → Impossible, « World Flags Quiz (Easy to Impossible) » 4,9 M.
 THEMES["flags100"]["titles"] = [
     "Guess 100 Flags in {s} Seconds 🚩 | Easy, Medium, Hard, Impossible",
+    "Guess the Flag in {s} Seconds 🚩 | 100 Flags | Easy, Medium, Hard, Impossible",
     "Flag Quiz: Can You Guess All {n} Flags? 🚩 (Easy to Impossible)",
     "Guess the Country by Its Flag 🚩 | {n} Flags from Easy to Impossible",
 ]
 THEMES["flags100"]["hero"] = ("GUESS THE", "FLAG")
 THEMES["novowels100"] = {
-    "levels": LEVELS, "qtype": "no_vowels", "per_round": 25, "sec": 6.0,
+    "levels": LEVELS, "qtype": "no_vowels", "per_round": 25, "sec": 6.0, "level_sec": [5.0, 6.0, 7.0, 8.0],
     "titles": ["Guess the Country Without Vowels 🌍 | {n} Countries, Easy to Impossible",
                "Can You Name {n} Countries Without Vowels? 🌍 Easy → Impossible",
                "Guess the Country by Its Consonants 🌍 | {n} Questions, Easy, Medium, Hard, Impossible"],
@@ -100,14 +106,14 @@ THEMES["novowels100"] = {
     "hero": ("GUESS THE", "COUNTRY"),
     "what": "guess 100 countries with their vowels removed, from easy to impossible",
     "intro": ("Guess the country without vowels! {n} countries in 4 levels: Easy, Medium, Hard and Impossible. "
-              "You have {s} seconds for each one. Keep count of your score and comment it below 👇"),
+              "The timer gets longer as the levels get harder. Keep count of your score and comment it below 👇"),
     "tags": ["guess the country", "country quiz", "without vowels", "no vowels quiz", "geography quiz",
              "countries of the world", "word quiz", "easy medium hard impossible", "quiz", "trivia",
              "guess the country without vowels", "100 countries"],
     "hashtags": "#geographyquiz #guessthecountry #quiz #trivia",
 }
 THEMES["capitals100"] = {
-    "levels": LEVELS, "qtype": "capital", "per_round": 25, "sec": 6.0,
+    "levels": LEVELS, "decor": {"file": "classroom_capitals.jpg"}, "qtype": "capital", "per_round": 25, "sec": 6.0,
     "titles": ["Guess 100 Capital Cities in {s} Seconds 🏛️ | Easy, Medium, Hard, Impossible",
                "Capital Cities Quiz: Can You Get All {n}? 🏛️ (Easy to Impossible)",
                "Guess the Capital City 🏛️ | {n} Countries from Easy to Impossible"],
@@ -121,14 +127,133 @@ THEMES["capitals100"] = {
              "trivia"],
     "hashtags": "#capitalcities #geographyquiz #quiz #trivia",
 }
-ROTATION = ["flags100", "novowels100", "capitals100"]
+# 15/12 (Nils : plusieurs sujets, qualité pro, jamais d'emoji) : 1er thème hors géo = calcul mental Easy → Impossible
+# (benchmark 2026 : Quiz Blitz 7,7 M, 3,1 M en 2026, 923 k en 8 jours en déc.). Réponses calculées = exactes.
+THEMES["math100"] = {
+    "levels": LEVELS, "decor": {"file": "math_desk.jpg", "dim": 0.9, "ink": [22, 30, 70]}, "qtype": "math", "per_round": 25, "sec": 6.0, "level_sec": [4.0, 5.0, 6.0, 8.0],
+    "facts": False,
+    "titles": ["Math Quiz: {n} Questions 🧮 | Easy, Medium, Hard, Impossible",
+               "Can You Solve All {n}? 🧮 Mental Math Quiz from Easy to Impossible",
+               "Mental Math Challenge 🧮 | {n} Questions, Easy → Impossible"],
+    "hook": "{n} MATH QUESTIONS · NO CALCULATOR!",
+    "hero": ("CAN YOU", "SOLVE IT?"),
+    "what": "solve 100 mental math questions, from easy to impossible",
+    "intro": ("Mental math quiz! {n} questions in 4 levels: Easy, Medium, Hard and Impossible. "
+              "No calculator! The timer gets longer as the questions get harder. "
+              "Keep count of your score and comment it below 👇"),
+    "credits": "All questions and answers are computed by code, so every answer is exact.",
+    "sources": "Every answer computed and checked by code",
+    "tags": ["math quiz", "mental math", "math challenge", "maths quiz", "brain test", "quiz",
+             "easy medium hard impossible", "trivia", "general knowledge", "math games", "100 questions"],
+    "hashtags": "#mathquiz #mentalmath #quiz #braintest",
+}
+# 17/12 : analyse de niche (fil « Analyser la niche comme BlowUp AI », 1 393 longues) : puzzles visuels et « find
+# the odd number » montent (1,9 M de vues médianes pour les puzzles), capitales/monuments/formes = sujets morts.
+THEMES["odd80"] = {
+    "levels": LEVELS, "qtype": "odd_char", "per_round": 20, "sec": 6.0, "level_sec": [5.0, 7.0, 9.0, 11.0],
+    "facts": False,
+    # 17/12 : « {n} puzzles » et pas « {n} levels » (la vidéo affiche « Level 1/4 » : deux nombres de niveaux = confus)
+    "titles": ["Find the Odd One Out 🔍 | {n} Puzzles, Easy to Impossible",
+               "Can You Find the Odd Letter? 🔍 Only 1% Solve All {n}",
+               "Find the Odd Number & Letter 🔍 | 99% Fail Level 4"],
+    "hook": "{n} PUZZLES · FIND THE ODD ONE OUT!",
+    "teaser": "ONLY 1% CAN FIND IT",
+    "hero": ("FIND THE", "ODD ONE OUT"),
+    "what": "find the one different letter or number hidden in the grid, from easy to impossible",
+    "intro": ("Find the odd one out! {n} levels in 4 stages: Easy, Medium, Hard and Impossible. "
+              "One letter or number is different in each grid: spot it before the timer runs out. "
+              "Keep count of your score and comment it below 👇"),
+    "credits": "Every puzzle is generated by code: exactly one character is different in each grid.",
+    "sources": "Every puzzle generated by code · exactly one odd character per grid",
+    "tags": ["find the odd one out", "odd one out", "find the odd letter", "find the odd number", "visual puzzle",
+             "brain test", "spot the difference", "eye test", "puzzle quiz", "easy medium hard impossible", "quiz"],
+    "hashtags": "#oddoneout #puzzle #braintest #quiz",
+}
+# 18/12 (Nils) : « How Smart Are You? Flags & Capitals », pour des gens malins, dynamique, qualité pro, sans
+# bruitages gadgets. Un type de question différent par niveau, du plus simple au plus dur : drapeau → pays,
+# pays → capitale, drapeau seul → capitale, capitale → lequel des 4 drapeaux (sosies, sans les noms).
+THEMES["smart80"] = {
+    "levels": [("Easy", "easy"), ("Medium", "medium"), ("Hard", "hard"), ("Genius", "impossible")],
+    "qtype": "flag", "qtypes": ["flag", "capital", "flag_capital", "capital_flag"], "decor": {"file": "classroom_flags.jpg"},
+    "per_round": 20, "sec": 6.0, "level_sec": [5.0, 6.0, 7.0, 8.0], "reveal": 3.0,
+    "tier_labels": {"impossible": "GENIUS"},
+    "titles": ["How Smart Are You? 🧠 Flags & Capitals Quiz | {n} Questions, Easy to Genius",
+               "How Smart Are You? 🧠 {n} Flags & Capitals Questions | Only Geniuses Finish",
+               "Flags & Capitals: How Smart Are You? 🧠 {n} Questions from Easy to Genius"],
+    "hook": "HOW SMART ARE YOU? · {n} QUESTIONS",
+    "teaser": "ONLY GENIUSES GET THIS ONE",
+    "hero": ("HOW SMART", "ARE YOU?"), "thumb_level": 2,
+    "verdict": [("0–30", "BEGINNER"), ("31–50", "SMART"), ("51–65", "EXPERT"), ("66–80", "GENIUS 🧠")],
+    "what": "flags and capitals in 4 levels, from easy to genius",
+    "intro": ("How smart are you? {n} flags & capitals questions in 4 levels: Easy, Medium, Hard and Genius. "
+              "Level 1: name the country from its flag. Level 2: name the capital. Level 3: name the capital from "
+              "the flag alone. Level 4: pick the right flag for the capital, with no names. "
+              "Count your points and comment your score 👇"),
+    "credits": "Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.",
+    "sources": "Natural Earth · mledoze/countries (ODbL) · public-domain flags",
+    "tags": ["how smart are you", "flags and capitals quiz", "geography quiz", "flag quiz", "capital cities quiz",
+             "guess the flag", "guess the capital", "countries quiz", "easy medium hard genius", "quiz", "trivia",
+             "general knowledge", "iq test"],
+    "hashtags": "#geographyquiz #flags #capitals #quiz",
+}
+# 18/12 (Nils : élargir au-delà de la géo, quiz visuels grand public pour un public jeune et américain, sur le
+# modèle 100 Flags). Benchmark (Recherches.md) : Quiz Blitz « Guess 120 Animals in 3 Seconds | Easy, Medium, Hard,
+# Impossible » 27 M vues, « 100 Sea Animals » 6,5 M, QuizMelt « 150 Animals » 652 k en 2026. Vraies photos
+# Wikimedia (licences libres, auteur crédité à l'écran), 4 réponses, la famille de l'animal dans les pièges.
+THEMES["animals100"] = {
+    "levels": LEVELS, "qtype": "animal", "per_round": 25, "sec": 5.0, "level_sec": [4.0, 4.0, 5.0, 5.0],
+    "reveal": 3.0, "decor": {"file": "explorer_animals.jpg"},
+    "titles": ["Guess 100 Animals in 5 Seconds 🦁 | Easy, Medium, Hard, Impossible",
+               "Guess the Animal in 5 Seconds 🦁 | 100 Animals | Easy, Medium, Hard, Impossible",
+               "Animal Quiz: Can You Name All {n} Animals? 🐾 (Easy to Impossible)",
+               "Guess the Animal 🦁 | {n} Animals from Easy to Impossible"],
+    "hook": "{n} ANIMALS · CAN YOU NAME THEM ALL?",
+    "teaser": "ONLY 1% KNOW THIS ANIMAL",
+    "thumb": ("GUESS", "{n} ANIMALS"),
+    "hero": ("GUESS THE", "ANIMAL"),
+    "what": "guess 100 animals from their photo, from easy to impossible",
+    "intro": ("Guess the animal! {n} real animal photos in 4 levels: Easy, Medium, Hard and Impossible. "
+              "Say the name before the timer ends, keep count of your score and comment it below 👇"),
+    "credits": "Photos: Wikimedia Commons, free licenses (author and license shown on screen under each photo).",
+    "tags": ["animal quiz", "guess the animal", "animals quiz", "guess 100 animals", "animal trivia",
+             "easy medium hard impossible", "quiz", "trivia", "wild animals", "animal names", "kids quiz",
+             "nature quiz"],
+    "hashtags": "#animalquiz #guesstheanimal #animals #quiz",
+}
+
+# 18/12 (choix Nils : « Oui, faire les logos »). Benchmark du 18/12 : « Guess the Logo in 3 Seconds! 100 Logos Quiz
+# Easy → Impossible » 1,66 M vues en 4 mois, « Guess the Logo in 5 Seconds! 100 Famous Logos » 1,16 M en 3 mois.
+# Seulement des SYMBOLES sans le nom de la marque écrit (sinon le jeu est donné), fichiers Commons (Wikidata).
+THEMES["logos100"] = {
+    "levels": LEVELS, "qtype": "logo", "per_round": 25, "sec": 4.0, "level_sec": [3.0, 4.0, 4.0, 5.0],
+    "reveal": 3.0, "decor": {"file": "design_studio_logos.jpg"},
+    "titles": ["Guess the Logo in 3 Seconds 🔍 | 100 Famous Logos | Easy, Medium, Hard, Impossible",
+               "Guess 100 Logos in 3 Seconds 🔍 | Easy, Medium, Hard, Impossible",
+               "Logo Quiz: Can You Name All {n} Logos? 🧠 (Easy to Impossible)",
+               "Guess 100 Logos Without the Name 👀 | Easy to Impossible"],
+    "hook": "{n} LOGOS · NO NAMES · CAN YOU GET THEM ALL?",
+    "teaser": "ONLY 1% KNOW THIS LOGO",
+    "thumb": ("GUESS", "{n} LOGOS"),
+    "hero": ("GUESS THE", "LOGO"),
+    "what": "guess 100 famous brand logos without their name, from easy to impossible",
+    "intro": ("Guess the logo! {n} famous logos without their name, in 4 levels: Easy, Medium, Hard and Impossible. "
+              "Say the brand before the timer ends, keep count of your score and comment it below 👇"),
+    "credits": ("Logos: Wikimedia Commons files (public domain or free licenses). All trademarks belong to their "
+                "owners; this quiz is not affiliated with or endorsed by any brand."),
+    "tags": ["logo quiz", "guess the logo", "logos quiz", "guess 100 logos", "brand quiz", "guess the brand",
+             "easy medium hard impossible", "quiz", "trivia", "car logos", "app logos", "logo challenge"],
+    "hashtags": "#logoquiz #guessthelogo #brands #quiz",
+}
+
+ROTATION = ["animals100", "logos100", "flags100", "math100", "smart80"]  # 22/12 : capitales et odd one out retirés (choix Nils)
 
 
 def next_rotation_theme(rotation: list[str]) -> str:
     """Thème suivant le dernier thème publié dans la rotation (premier de la liste sinon)."""
     rotation = [t for t in rotation if t in THEMES] or ROTATION
+    gone = ledger.deleted_ids()
     last = [v.get("hook_style", "").removeprefix("theme:") for v in ledger.videos()
-            if v.get("quiz_type") == LONG_TYPE and v.get("published_at")]
+            if v.get("quiz_type") == LONG_TYPE and v.get("published_at") and v.get("youtube_id") not in gone]
     last = [t for t in last if t in rotation]
     if not last:
         return rotation[0]
@@ -136,11 +261,17 @@ def next_rotation_theme(rotation: list[str]) -> str:
 
 
 def pick_title(th: dict, rnd: random.Random, **fmt) -> str:
-    """Titre jamais identique au titre de la longue précédente (deux vidéos au même titre se font concurrence)."""
-    prev = {v.get("title", "") for v in ledger.videos() if v.get("quiz_type") == LONG_TYPE}
+    """Premier titre de la liste encore jamais utilisé (deux vidéos au même titre se font concurrence).
+
+    22/12 : l'ordre compte. La formule « Guess 100 X in N Seconds | Easy, Medium, Hard, Impossible » a les meilleurs
+    taux de clics (drapeaux 4,7 et 4,6 % contre 3,2 % reformulé), donc elle et ses variantes passent en premier.
+    """
+    gone = ledger.deleted_ids()
+    prev = {v.get("title", "") for v in ledger.videos()
+            if v.get("quiz_type") == LONG_TYPE and v.get("youtube_id") not in gone}
     titles = [t.format(**fmt) for t in th["titles"]]
     fresh = [t for t in titles if t not in prev] or titles
-    return rnd.choice(fresh)
+    return fresh[0] if any(t not in prev for t in titles) else rnd.choice(fresh)
 
 
 def pick_theme(rnd: random.Random) -> str:
@@ -172,14 +303,9 @@ def _ts(sec: float) -> str:
 
 
 def due(cfg: dict) -> bool:
-    lf = cfg.get("longform", {})
-    if not lf.get("enabled"):
-        return False
-    longs = [v for v in ledger.videos() if v.get("quiz_type") == LONG_TYPE and v.get("published_at")]
-    if not longs:
-        return sum(1 for v in ledger.videos() if v.get("published_at")) >= lf.get("min_shorts", 10)
-    last = max(datetime.fromisoformat(v["published_at"]) for v in longs)
-    return (datetime.now(timezone.utc) - last).total_seconds() > lf.get("every_days", 7) * 86400 - 3600
+    from .cadence import long_due
+
+    return long_due(cfg)
 
 
 def _thumbnail(codes: list[str], n: int, out: Path) -> Path:
@@ -216,9 +342,10 @@ def _thumbnail(codes: list[str], n: int, out: Path) -> Path:
     return out
 
 
-def _thumbnail_grid(codes: list[str], headline: list[str], out: Path) -> Path:
+def _thumbnail_grid(codes: list[str], headline: list[str], out: Path, tiles: list[Image.Image] | None = None) -> Path:
     """Miniature façon leaders du genre (13/12) : bandeau rouge « GUESS 100 FLAGS » (blanc + jaune) au-dessus
-    d'une grille de drapeaux connus sur fond bleu vif, pastille EASY → IMPOSSIBLE. Lisible en tout petit."""
+    d'une grille de drapeaux connus sur fond bleu vif, pastille EASY → IMPOSSIBLE. Lisible en tout petit.
+    `tiles` : 15 images déjà prêtes (208 x 128 max) à la place des drapeaux, par exemple des logos."""
     from .quiz import countries
     from .render import TIER_COLOR, flag_img, font, shadowed
 
@@ -238,11 +365,11 @@ def _thumbnail_grid(codes: list[str], headline: list[str], out: Path) -> Path:
     picks += [c for c in known if c not in picks][: 15 - len(picks)]
     cols, rows, fw, fh, gx, gy = 5, 3, 212, 132, 26, 20
     x0 = (W - cols * fw - (cols - 1) * gx) / 2
-    for k, c in enumerate(picks[: cols * rows]):
+    for k, c in enumerate((tiles or picks)[: cols * rows]):
         x, y = x0 + (k % cols) * (fw + gx), 176 + (k // cols) * (fh + gy)
         card = Image.new("RGBA", (fw + 12, fh + 12), (0, 0, 0, 0))
         ImageDraw.Draw(card).rounded_rectangle((0, 0, fw + 11, fh + 11), 16, fill=(255, 255, 255, 255))
-        fl = flag_img(c, fw - 4, fh - 4)
+        fl = c if tiles else flag_img(c, fw - 4, fh - 4)
         card.alpha_composite(fl, (int((fw + 12 - fl.width) / 2), int((fh + 12 - fl.height) / 2)))
         im.alpha_composite(shadowed(card, radius=12, offset=6), (int(x - 36 - 6), int(y - 36 - 6)))
     # bandeau titre
@@ -313,10 +440,24 @@ def _thumbnail_hero(questions: list[dict], headline: list[str], out: Path) -> Pa
     # énigme à gauche
     open_q = bool(v.get("open"))  # question ouverte (sans voyelles) : pas de A/B/C, l'énigme en grand
     card_w, card_h = (1180, 330) if open_q else (700, 470)
+    if v.get("kind") == "oddgrid":
+        card_w, card_h = 1180, 520
     card = Image.new("RGBA", (card_w, card_h), (0, 0, 0, 0))
     cd = ImageDraw.Draw(card)
     cd.rounded_rectangle((0, 0, card_w - 1, card_h - 1), 36, fill=(255, 255, 255, 255))
-    if v.get("kind") == "word":
+    if v.get("kind") == "oddgrid":  # grille « trouve l'intrus » en grand (niveau 1, sans la réponse)
+        from .render169 import oddgrid_img
+
+        card = oddgrid_img(v, False, card_w, card_h, pop=True)
+    elif v.get("kind") == "photo":  # vraie photo (animaux) plein cadre dans la carte
+        from .render169 import photo_card
+
+        card = photo_card(v["file"], card_w, card_h, radius=36, border=10, shadow=False)
+    elif v.get("kind") == "logo":  # logo-symbole entier sur la carte blanche
+        from .render169 import logo_card
+
+        card = logo_card(v["file"], card_w, card_h, radius=36, shadow=False, pad=0.12)
+    elif v.get("kind") == "word":
         text = v["text"].replace("  ", " ")
         f = fit_font(text, card_w - 80, 210 if open_q else 150, min_size=60)
         cd.text((card_w / 2, card_h / 2), text, font=f, fill=(20, 22, 40), anchor="mm")
@@ -328,7 +469,7 @@ def _thumbnail_hero(questions: list[dict], headline: list[str], out: Path) -> Pa
             f = fit_font(lab.upper(), card_w - 60, 76, min_size=40)
             cd.text((card_w / 2, card_h - 62), lab.upper(), font=f, fill=(20, 22, 40), anchor="mm")
     im.alpha_composite(shadowed(card, radius=14, offset=8), (int((W - card_w) / 2) - 14 if open_q else 40 - 14,
-                                                            (275 if open_q else 190) - 14))
+                                                            (275 if open_q and card_h < 400 else 182) - 14))
     # 3 réponses : la bonne + 2 fausses, la bonne jamais en premier (on veut faire réfléchir)
     opts = list(q.get("options") or [])
     ans = opts[q["answer"]] if opts else ""
@@ -362,6 +503,37 @@ def _thumbnail_hero(questions: list[dict], headline: list[str], out: Path) -> Pa
     return out
 
 
+def _people(n: int) -> str:
+    if n >= 1e9:
+        return f"{n / 1e9:.1f}".rstrip("0").rstrip(".") + " billion"
+    if n >= 1e6:
+        return f"{n / 1e6:.1f}".rstrip("0").rstrip(".") + " million"
+    return f"{n:,}"
+
+
+def country_fact(q: dict) -> str:
+    """Info affichée sous la réponse, tirée des données du pays (année des chiffres toujours affichée)."""
+    from .quiz import countries
+
+    if q.get("animal_fact"):
+        return q["animal_fact"]
+    c = next((x for x in countries() if x["cca2"] == q.get("answer_code")), None)
+    if not c:
+        return ""
+    parts = []
+    if q.get("type") in ("flag_capital", "capital_flag"):  # la réponse ne dit pas le pays : on le nomme
+        parts.append(c["name"])
+    if q.get("type") not in ("capital", "flag_capital", "capital_flag") and c.get("capital"):
+        parts.append(f"Capital: {c['capital']}")
+    if c.get("population"):
+        parts.append(f"Population: {_people(int(c['population']))} ({c['pop_year']})")
+    if q.get("type") in ("capital", "flag_capital") and c.get("area_km2"):
+        parts.append(f"Area: {int(c['area_km2']):,} km²")
+    if c.get("subregion") or c.get("region"):
+        parts.append(c.get("subregion") or c["region"])
+    return " · ".join(parts)
+
+
 def _render_round(job) -> tuple[Path, float]:
     from .pipeline import render_quiz
     from .render169 import LandscapeRenderer
@@ -377,7 +549,9 @@ def _render_round(job) -> tuple[Path, float]:
 def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lang: str, work: Path,
                   renderer: str = "landscape", tiers: list[str] | None = None, names: list[str] | None = None,
                   hooks: list[str] | None = None, label: str | None = None, avoid_recent: bool = True,
-                  quizzes_out: list | None = None):
+                  quizzes_out: list | None = None, secs: list[float] | None = None, facts: bool = False,
+                  sources: str | None = None, tier_labels: dict | None = None,
+                  reveals: list[float] | None = None):
     """Construit et rend chaque manche (en parallèle). Renvoie (fichiers, chapitres, codes pays, durée)."""
     jobs, seen = [], set()
     for i, qtype in enumerate(rounds):
@@ -395,9 +569,23 @@ def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lan
                          "q_offset": sum(sizes[:i]), "q_total": sum(sizes)}
         if label:
             quiz["round"]["label"] = label
+        if sources:
+            quiz["sources"] = sources
+        if facts:
+            for q in quiz["questions"]:
+                q["fact"] = country_fact(q)
+        for q in quiz["questions"]:
+            if tier_labels and q["tier"] in tier_labels:
+                q["tier_label"] = tier_labels[q["tier"]]
+        rcfg = json.loads(json.dumps(cfg))
+        rcfg["render"]["energy"] = min(3, round(3 * i / max(1, len(rounds) - 1)))  # la musique monte de niveau en niveau
+        if secs:  # timer propre au niveau (15/12 : plus de temps quand la question devient dure)
+            rcfg["render"]["sec_per_question"] = float(secs[i])
+        if reveals:  # 18/12 : réponse plus courte au niveau Easy (rétention : on arrive plus vite au difficile)
+            rcfg["render"]["reveal_seconds"] = float(reveals[i])
         rd = work / f"r{i:02d}"
         rd.mkdir(exist_ok=True)
-        jobs.append((quiz, hooks[i] if hooks else f"Round {i + 1}: {name}", cfg, seed + i, rd, renderer))
+        jobs.append((quiz, hooks[i] if hooks else f"Round {i + 1}: {name}", rcfg, seed + i, rd, renderer))
     # manches indépendantes : rendues en parallèle (le rendu image par image est mono-cœur)
     workers = max(1, min(len(jobs), (os.cpu_count() or 2)))
     with ProcessPoolExecutor(workers) as ex:
@@ -412,8 +600,32 @@ def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lan
     return parts, chapters, codes, t
 
 
-def concat(parts: list[Path], video: Path) -> Path:
-    """Assemble les manches (vidéo copiée) et règle le volume de l'ensemble à -14 LUFS + limiteur."""
+def host_clip(theme: str, kind: str, rnd: random.Random) -> Path | None:
+    """Clip de la présentatrice (assets/host/<kind>_<thème>_<n>.mp4), ou None s'il n'y en a pas pour ce thème."""
+    clips = sorted((ROOT / "assets" / "host").glob(f"{kind}_{theme}_*.mp4"))
+    return rnd.choice(clips) if clips else None
+
+
+def _probe_stream(path: Path, kind: str, entries: str) -> dict:
+    out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", kind, "-show_entries", f"stream={entries}",
+                          "-of", "json", str(path)], capture_output=True, text=True, check=True).stdout
+    return (json.loads(out).get("streams") or [{}])[0]
+
+
+def _media_duration(path: Path) -> float:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                         capture_output=True, text=True, check=True).stdout
+    return float(out.strip())
+
+
+def concat(parts: list[Path], video: Path, intro: Path | None = None, intro_lu: float = 1.0,
+           outro: Path | None = None) -> Path:
+    """Assemble les manches (vidéo copiée) et règle le volume du quiz à -14 LUFS + limiteur.
+
+    intro / outro : clips placés en tête / en fin (présentatrice, ouverture, écran de score). Ils sont réencodés
+    aux réglages des manches (taille, i/s, base de temps, audio) pour que la concaténation reste une simple copie,
+    et leur volume est réglé à `intro_lu` LU du quiz (+1 pour une voix seule, -1 pour un fond musical).
+    """
     from .qc import loudness
 
     lst = video.parent / "list.txt"
@@ -422,11 +634,196 @@ def concat(parts: list[Path], video: Path) -> Path:
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
                     str(raw)], check=True)
     gain = -14.0 - (loudness(raw) or -14.0)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-c:v", "copy", "-af",
-                    f"volume={gain:.2f}dB,alimiter=limit=0.85:level=disabled", "-c:a", "aac", "-b:a", "192k",
-                    "-ar", "48000", "-movflags", "+faststart", str(video)], check=True)
+    audio = ["-af", f"volume={gain:.2f}dB,alimiter=limit=0.85:level=disabled", "-c:a", "aac", "-b:a", "192k",
+             "-ar", "48000", "-ac", "2"]
+    if not intro and not outro:
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-c:v", "copy", *audio,
+                        "-movflags", "+faststart", str(video)], check=True)
+        raw.unlink()
+        return video
+    quiz = video.parent / "quiz.mp4"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-c:v", "copy", *audio, str(quiz)], check=True)
     raw.unlink()
+    target = min(-12.0, (loudness(quiz) or -15.0) + intro_lu)  # le limiteur laisse le quiz un peu sous -14
+    v = _probe_stream(parts[0], "v:0", "width,height,r_frame_rate,time_base")
+    num, den = (int(x) for x in v.get("r_frame_rate", "30/1").split("/"))
+    timescale = int(v.get("time_base", "1/15360").split("/")[1])
+
+    def fit(src: Path, dst: Path) -> Path:
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(src),
+                        "-vf", f"scale={v.get('width', 1920)}:{v.get('height', 1080)}:out_range=tv,fps={num}/{den},"
+                               "format=yuv420p", "-color_range", "tv",
+                        "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-video_track_timescale", str(timescale),
+                        "-af", f"loudnorm=I={target:.1f}:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k",
+                        "-ar", "48000", "-ac", "2", str(dst)], check=True)
+        return dst
+
+    seq = ([fit(intro, video.parent / "intro.mp4")] if intro else []) + [quiz] + \
+          ([fit(outro, video.parent / "outro_fit.mp4")] if outro else [])
+    lst.write_text("".join(f"file '{p.resolve()}'\n" for p in seq))
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
+                    "-movflags", "+faststart", str(video)], check=True)
+    quiz.unlink()
     return video
+
+
+def _encode_frames(frames: Path, out: Path, fps: int, seconds: float, cfg: dict, work: Path, seed: int,
+                   energy: int = 3, voice: Path | None = None, voice_at: float = 0.15) -> None:
+    """Images JPEG + son → MP4 (yuv420p plage TV, sinon le QC refuse). Son pro = fond musical seul (18/12).
+
+    voice : phrase parlée posée à `voice_at` s sur le fond, musique baissée dessous (accroche des longues, 18/12).
+    """
+    if cfg["render"].get("sound") == "pro":
+        import wave
+
+        import numpy as np
+
+        from . import audio
+
+        a = audio.pro_bed(seconds, seed, energy)
+        n = int(0.4 * audio.SR)
+        a[-n:] *= np.linspace(1, 0, n, dtype=np.float32)
+        if voice is not None:
+            from .tts import decode
+
+            v = decode(voice)
+            v = v / (np.max(np.abs(v)) or 1.0) * 0.95
+            i0 = int(voice_at * audio.SR)
+            v = v[: max(0, len(a) - i0)]
+            duck = np.ones_like(a)
+            r = int(0.12 * audio.SR)  # la musique descend à 25 % sous la voix, fondus de 0,12 s
+            lo, hi = max(0, i0 - r), min(len(a), i0 + len(v) + r)
+            duck[lo:hi] = 0.25
+            duck[lo:i0] = np.linspace(1, 0.25, i0 - lo, dtype=np.float32)
+            duck[i0 + len(v):hi] = np.linspace(0.25, 1, hi - i0 - len(v), dtype=np.float32)
+            a = a / (np.max(np.abs(a)) or 1.0) * 0.5 * duck
+            a[i0:i0 + len(v)] += v
+            a = np.clip(a, -1, 1)
+        wav = work / f"{out.stem}.wav"
+        with wave.open(str(wav), "wb") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(audio.SR)
+            w.writeframes((a * 0.9 * 32767).astype("<i2").tobytes())
+        a_in, mix = ["-i", str(wav)], "[1:a]anull[a]"
+    else:
+        sfx = ROOT / "assets" / "sfx" / "transition.mp3"
+        tick = "aevalsrc='0.5*sin(2*PI*1800*t)*exp(-70*mod(t\\,0.5))':s=48000:d=%.2f" % seconds
+        a_in = ["-f", "lavfi", "-i", tick] + (["-i", str(sfx)] if sfx.exists() else [])
+        mix = ("[1:a]volume=0.6[t];[2:a]atrim=0:%.2f,apad[s];[t][s]amix=inputs=2:duration=first:normalize=0[a]"
+               % seconds if sfx.exists() else "[1:a]volume=0.6[a]")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-framerate", str(fps), "-i", str(frames / "%04d.jpg"), *a_in,
+                    "-filter_complex", mix, "-map", "0:v", "-map", "[a]", "-t", f"{seconds:.2f}",
+                    "-vf", "scale=in_range=pc:out_range=tv,format=yuv420p", "-color_range", "tv",
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "18",
+                    "-c:a", "aac", "-ar", "48000", "-ac", "2", str(out)], check=True)
+    shutil.rmtree(frames, ignore_errors=True)
+
+
+def make_outro(th: dict, cfg: dict, work: Path, n_total: int, seconds: float = 8.0) -> Path | None:
+    """Écran final « How smart are you? » : barème du score (18/12). Pas de chiffre inventé, juste le barème."""
+    from .render import fit_font, font, shadowed
+    from .render169 import LW, LH, bg169
+
+    verdict = th.get("verdict")
+    if not verdict:
+        return None
+    fps = int(cfg["render"].get("fps", 30))
+    frames = work / "outro_frames"
+    frames.mkdir(exist_ok=True)
+    colors = [(46, 204, 113), (241, 196, 15), (231, 76, 60), (155, 89, 182)]
+    for k in range(int(seconds * fps)):
+        t = k / fps
+        im = bg169((255, 196, 0), t, cfg["render"].get("decor")).convert("RGBA")
+        d = ImageDraw.Draw(im)
+        f = font(96, "Black")
+        d.text((LW / 2, 150), "HOW SMART ARE YOU?", font=f, fill=(255, 255, 255), anchor="mm",
+               stroke_width=6, stroke_fill=(20, 22, 40))
+        d.text((LW / 2, 245), f"Your score out of {n_total}:", font=font(52, "ExtraBold"), fill=(255, 222, 0),
+               anchor="mm", stroke_width=4, stroke_fill=(20, 22, 40))
+        for i, (rng, label) in enumerate(verdict):
+            a = min(1.0, max(0.0, (t - 0.25 - 0.3 * i) / 0.3))
+            if a <= 0:
+                continue
+            row = Image.new("RGBA", (1100, 128), (0, 0, 0, 0))
+            rd = ImageDraw.Draw(row)
+            rd.rounded_rectangle((0, 0, 1099, 127), 64, fill=(255, 255, 255, 245))
+            rd.rounded_rectangle((0, 0, 330, 127), 64, fill=(*colors[i % 4], 255))
+            rd.text((165, 66), rng, font=font(62, "Black"), fill=(255, 255, 255), anchor="mm")
+            lab = label.replace(" 🧠", "")
+            rd.text((715, 66), lab, font=fit_font(lab, 700, 70), fill=(20, 22, 40), anchor="mm")
+            row = shadowed(row, radius=10, offset=6)
+            if a < 1:
+                row.putalpha(row.getchannel("A").point(lambda v: int(v * a)))
+            im.alpha_composite(row, (int(LW / 2 - row.width / 2), int(330 + i * 150 - 10 + 30 * (1 - a))))
+        if t > 1.8:
+            d.text((LW / 2, LH - 120), "Comment your score below  ·  Subscribe for a new quiz every day",
+                   font=font(44, "ExtraBold"), fill=(255, 255, 255), anchor="mm", stroke_width=4,
+                   stroke_fill=(20, 22, 40))
+        im.convert("RGB").save(frames / f"{k:04d}.jpg", quality=92)
+    out = work / "outro.mp4"
+    _encode_frames(frames, out, fps, seconds, cfg, work, seed=11, energy=1)
+    return out
+
+
+def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, seconds: float = 3.6,
+                voice: Path | None = None) -> Path | None:
+    """Ouverture « cold open » (17/12, règle Nils : les 10 premières secondes doivent dire pourquoi on est là).
+
+    Avant le niveau 1, on montre 3,6 s une énigme du dernier niveau, sans la réponse : « ONLY 1% CAN SOLVE THIS »
+    en haut, « IT'S IN LEVEL 4 · CAN YOU GET THERE? » en bas, tic-tac + whoosh. Le spectateur sait tout de suite ce
+    qu'il va faire et a une raison de rester jusqu'au bout (il retrouvera cette énigme au niveau 4).
+    """
+    from .render import Seg, fit_font, font, shadowed
+    from .render169 import LW, LH, LandscapeRenderer
+
+    qs = quiz["questions"]
+    if not qs:
+        return None
+    if voice is not None:  # 18/12 (Nils) : voix d'accroche ElevenLabs, l'image reste le temps de la phrase
+        seconds = max(seconds, _media_duration(voice) + 0.15 + 0.45)
+    q_idx = len(qs) // 2
+    r = LandscapeRenderer(quiz, cfg, "", [], 0.0)
+    seg = Seg("question", 0.0, sec, 3.5, q_idx)
+    t_f = max(cfg["render"].get("hook_seconds", 1.8) + 0.1, sec * 0.35)
+    base = r.question_frame(seg, t_f).convert("RGBA")
+    # on retire l'en-tête (pastilles niveau/question) et le bas (minuteur, points) : place aux 2 bandeaux
+    from .render169 import bg169
+
+    bg = bg169(r.accent, t_f, cfg["render"].get("decor")).convert("RGBA")
+    base.paste(bg.crop((0, 0, LW, 165)), (0, 0))
+    base.paste(bg.crop((0, 900, LW, LH)), (0, 900))
+    lvl = (quiz.get("round") or {}).get("n", 4)
+
+    def banner(text, fill, ink, size):
+        f = fit_font(text, LW - 260, size, min_size=48)
+        lay = Image.new("RGBA", (int(f.getlength(text)) + 110, size + 52), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(lay)
+        ld.rounded_rectangle((0, 0, lay.width - 1, lay.height - 1), 34, fill=fill, outline=(255, 255, 255, 255), width=5)
+        ld.text((lay.width / 2, lay.height / 2 + 2), text, font=f, fill=ink, anchor="mm")
+        return shadowed(lay, radius=12, offset=6)
+
+    top = banner(top_text, (226, 32, 40, 255), (255, 255, 255), 84)
+    bottom = banner(f"IT'S IN LEVEL {lvl} · CAN YOU GET THERE?", (255, 222, 0, 255), (20, 22, 40), 44)
+    fps = int(cfg["render"].get("fps", 30))
+    n = int(seconds * fps)
+    frames = work / "teaser_frames"
+    frames.mkdir(exist_ok=True)
+    for k in range(n):
+        t = k / fps
+        im = base.copy()
+        for lay, y, t0 in ((top, 86, 0.0), (bottom, LH - 52, 0.45)):
+            a = min(1.0, max(0.0, (t - t0) / 0.3))
+            if a <= 0:
+                continue
+            sc = (0.6 + 0.4 * a) * (1 + 0.015 * math.sin(t * 7)) if lay is top else 0.85 + 0.15 * a
+            L = lay.resize((max(1, int(lay.width * sc)), max(1, int(lay.height * sc))), Image.BICUBIC)
+            im.alpha_composite(L, (int(LW / 2 - L.width / 2), int(y - L.height / 2)))
+        im.convert("RGB").save(frames / f"{k:04d}.jpg", quality=92)
+    out = work / "teaser.mp4"
+    _encode_frames(frames, out, fps, seconds, cfg, work, seed=7, voice=voice)
+    shutil.rmtree(frames, ignore_errors=True)
+    return out
 
 
 def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, preview: bool = False) -> dict:
@@ -435,9 +832,16 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     preview=True : rendu de test (pas d'écriture dans le registre), utilisé par le workflow QC des PR.
     Si le contrôle qualité échoue en production, on lève une erreur : la vidéo n'est pas publiée.
     """
+    lf = cfg.get("longform", {})
+    if not preview and lf.get("next"):  # vidéo spéciale validée par Nils : prend une seule fois la place de la rotation
+        from . import atoz
+
+        if lf["next"] != atoz.SLOT:
+            print(f"[long] longform.next inconnu ({lf['next']}) : rotation normale")
+        elif not atoz.already_tried():
+            return atoz.make_production(cfg)
     seed = seed if seed is not None else int(time.time())
     rnd = random.Random(seed)
-    lf = cfg.get("longform", {})
     theme = lf.get("theme") or pick_theme(rnd)
     if theme == "rotation":  # 15/12 : un thème « 100 questions » différent chaque jour
         theme = next_rotation_theme(lf.get("rotation") or ROTATION)
@@ -446,6 +850,16 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     cfg = json.loads(json.dumps(cfg))
     cfg["render"].update(sec_per_question=float(th.get("sec") or lf.get("sec_per_question", 5.0)), loop_fade=0.0,
                          end_seconds=float(lf.get("round_end_seconds", 4.0)), hook_seconds=1.8)
+    if "levels" in th:  # 15/12 (standards des leaders) : la réponse reste ~3,5 s au lieu de 1,3 s, avec une info
+        cfg["render"]["reveal_seconds"] = float(th.get("reveal") or lf.get("reveal_seconds", 3.5))
+    cfg["render"]["sound"] = lf.get("sound", "pro")  # 18/12 (Nils) : plus de bruitages gadgets dans les longues
+    # 18/12 (Nils) : un vrai décor photo par sujet de quiz (assets/decor/). Règle : un décor est généré en très
+    # haute qualité (ElevenLabs, Seedream) seulement quand on crée un nouveau sujet qui ne peut réutiliser aucun
+    # décor existant ; les vidéos suivantes du même sujet le réutilisent automatiquement.
+    if th.get("decor") and lf.get("decor", True):
+        cfg["render"]["decor"] = th["decor"]
+    elif "levels" in th:
+        print(f"[long] thème {theme} sans décor : fond par défaut (générer un décor pour ce sujet)")
     lang = cfg["channel"]["language"]
     run_id = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S") + ("-preview" if preview else "-long")
     work = OUT / run_id
@@ -453,15 +867,35 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
 
     quizzes: list[dict] = []
     if "levels" in th:  # format « niveaux » : un seul type de question, difficulté imposée par niveau
-        rounds = [th["qtype"]] * len(th["levels"])
+        rounds = list(th.get("qtypes") or [th["qtype"]] * len(th["levels"]))
         sizes = [n_q] * len(rounds)
+        reveals, secs = None, th.get("level_sec")
+        # 18/12 (rétention, data/retention_long.csv) : sur Guess 100 Flags, 36 % des spectateurs sont partis à 30 s,
+        # 52 % à 1 min et 66 % à 2 min, tous pendant le niveau Easy (25 drapeaux faciles x 8 s ≈ 3,5 min), alors que
+        # 90 % des vues viennent des vidéos suggérées des leaders : ces gens veulent du défi. Easy raccourci (60 %
+        # des questions, réponse 2 s), les questions retirées vont aux niveaux Hard / Impossible ; total inchangé.
+        split = lf.get("level_split", [0.6, 1.0, 1.2, 1.2])
+        if split and len(split) == len(rounds) and n_q >= 10:  # pas sur les aperçus rapides (2 questions)
+            raw = [n_q * f for f in split]
+            sizes = [max(4, round(x)) for x in raw]
+            sizes[-1] += n_q * len(rounds) - sum(sizes)
+            er = lf.get("easy_reveal", 2.0)
+            base = float(cfg["render"].get("reveal_seconds", 3.5))
+            reveals = [min(base, float(er))] + [base] * (len(rounds) - 1) if er else None
+            cap = lf.get("easy_sec_max", 4.0)  # timer Easy plafonné (les leaders : « in 3 seconds »)
+            if cap:
+                secs = [float(x) for x in (th.get("level_sec") or [cfg["render"]["sec_per_question"]] * len(rounds))]
+                secs[0] = min(secs[0], float(cap))
         n_total = sum(sizes)
         names = [name for name, _ in th["levels"]]
         hooks = [th["hook"].format(n=n_total)] + [f"Level {k + 1}: {nm}" for k, nm in enumerate(names)][1:]
-        print(f"[long] thème {theme} : {len(rounds)} niveaux x {n_q}")
+        print(f"[long] thème {theme} : {len(rounds)} niveaux, {sizes} questions, réponse {reveals or 'standard'}")
         parts, chapters, codes, t = render_rounds(rounds, sizes, cfg, seed, lang, work,
                                                   tiers=[tr for _, tr in th["levels"]], names=names, hooks=hooks,
-                                                  label="LEVEL", avoid_recent=False, quizzes_out=quizzes)
+                                                  label="LEVEL", avoid_recent=False, quizzes_out=quizzes,
+                                                  secs=secs, facts=th.get("facts", True),
+                                                  sources=th.get("sources"), tier_labels=th.get("tier_labels"),
+                                                  reveals=reveals)
         # chapitres lisibles et cherchables (« Level 1 – Easy Flags (1-25) »)
         chapters = [(s0, f"Level {k + 1} – {names[k]} {ROUND_NAME[rounds[k]]} ({sum(sizes[:k]) + 1}-{sum(sizes[:k + 1])})")
                     for k, (s0, _) in enumerate(chapters)]
@@ -471,28 +905,76 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
         sizes = [min(4, n_q) if q == "real_flag" else n_q for q in rounds]
         parts, chapters, codes, t = render_rounds(rounds, sizes, cfg, seed, lang, work)
         n_total = sum(sizes)
-    video = concat(parts, work / "long.mp4")
+    # 15/12 (Nils) : la présentatrice Maya ouvre la vidéo quand un clip existe pour ce thème (test : un seul clip,
+    # « sans voyelles », rien de plus à générer). Visage et voix synthétiques : déclarés à YouTube à l'envoi.
+    intro_clip = host_clip(theme, "intro", rnd) if lf.get("host", True) else None
+    teaser = None
+    # 18/12 (Nils) : une phrase en anglais dite par une voix ElevenLabs (Elodie) ouvre les longues à niveaux.
+    # Une seule phrase pour l'instant : « Only geniuses make it to level four. Can you? » (toutes ont 4 niveaux).
+    hook_voice = ROOT / "assets" / "voice" / th.get("hook_voice", "hook_genius.mp3")
+    if not lf.get("hook_voice", False) or len(th.get("levels", [])) != 4 or not hook_voice.exists():
+        hook_voice = None
+    if not intro_clip and "levels" in th and quizzes and lf.get("teaser", True):
+        try:  # 17/12 : ouverture sur une énigme du dernier niveau (pourquoi rester), voir make_teaser
+            last_sec = float((th.get("level_sec") or [th.get("sec", 5.0)])[-1])
+            teaser = make_teaser(quizzes[-1], cfg, work, last_sec, th.get("teaser", "ONLY 1% GET THIS ONE RIGHT"),
+                                 voice=hook_voice)
+        except Exception as e:
+            print(f"[long] ouverture ignorée : {e}")
+    outro = None
+    if th.get("verdict"):
+        try:
+            outro = make_outro(th, cfg, work, n_total)
+        except Exception as e:
+            print(f"[long] écran de score ignoré : {e}")
+    video = concat(parts, work / "long.mp4", intro=intro_clip or teaser,
+                   intro_lu=1.0 if intro_clip or (teaser and hook_voice) else -1.0,
+                   outro=outro)
+    if outro:
+        t += _media_duration(work / "outro_fit.mp4")
+    if intro_clip or teaser:
+        d = _media_duration(work / "intro.mp4")
+        chapters = [(s0 + d, name) for s0, name in chapters]
+        # clip présentatrice = chapitre « Intro » ; ouverture de 3,6 s = rattachée au niveau 1 (chapitre >= 10 s)
+        chapters = ([(0.0, "Intro")] + chapters) if intro_clip else ([(0.0, chapters[0][1])] + chapters[1:])
+        t += d
+        print(f"[long] ouverture : {(intro_clip or teaser).name} ({d:.1f}s)")
     week = sum(1 for v in ledger.videos() if v.get("quiz_type") == LONG_TYPE) + 1
     sec = cfg["render"]["sec_per_question"]
     title = pick_title(th, rnd, n=n_total, s=f"{sec:g}")
     intro = (th["intro"].format(n=n_total, s=f"{sec:g}") if th.get("intro") else
              f"{n_total} geography questions in {len(rounds)} rounds: {th['what']}. "
              f"Pause the video if you need more time and comment your final score! 👇")
+    if intro_clip:
+        intro += "\nYour host Maya is an AI-generated presenter."
     desc = (intro + "\n\n"
             + "\n".join(f"{_ts(s)} {name}" for s, name in chapters)
             + "\n\nSubscribe for a new quiz every day!\n\n"
-              "Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.\n\n"
+            + th.get("credits", "Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.")
+            + "\n\n"
             + th.get("hashtags", "#quiz #geography #trivia"))
     tags = th.get("tags") or ["geography quiz", "flag quiz", "capital cities quiz", "trivia", "quiz",
                               "general knowledge", "countries quiz", "guess the flag"]
     thumb = None
     try:
-        if th.get("hero") and quizzes:
-            thumb = _thumbnail_hero(quizzes[0]["questions"], list(th["hero"]), work / "thumb.jpg")
-        elif th.get("thumb"):
+        if lf.get("thumbs_v2", True) and quizzes:
+            # 18/12 (Nils : « nos miniatures ne cliquent pas ») : 3 styles par longue, A envoyée, B et C pour le
+            # test A/B de Studio (docs/miniatures.md). Si aucun style ne convient, on retombe sur l'ancien.
+            from .thumbs import make_variants
+
+            try:
+                thumb = make_variants(theme, th, quizzes, n_total, work)[0]
+            except Exception as e:
+                print(f"[long] miniatures v2 ignorées : {e}")
+        if thumb is None and th.get("hero") and quizzes:
+            # grille « intrus » : on montre un niveau 2 (le niveau 1 est trop évident pour donner envie de cliquer)
+            lvl = th.get("thumb_level", 1 if th.get("qtype") == "odd_char" else 0)
+            src = quizzes[min(lvl, len(quizzes) - 1)]
+            thumb = _thumbnail_hero(src["questions"], list(th["hero"]), work / "thumb.jpg")
+        elif thumb is None and th.get("thumb"):
             thumb = _thumbnail_grid([c for c in codes if c], [x.format(n=n_total) for x in th["thumb"]],
                                     work / "thumb.jpg")
-        else:
+        elif thumb is None:
             thumb = _thumbnail([c for c in codes if c], n_total, work / "thumb.jpg")
     except Exception as e:
         print(f"[long] miniature ignorée : {e}")
@@ -512,4 +994,5 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     print(f"[long] {video} ({t / 60:.1f} min) — {title}")
     if not rep["ok"] and not preview:
         raise RuntimeError(f"contrôle qualité refusé, compilation non publiée : {rep['errors']}")
-    return {**row, "path": Path(video), "thumb": thumb, "qc": rep, "meta": meta}
+    return {**row, "path": Path(video), "thumb": thumb, "qc": rep, "meta": meta,
+            "synthetic": bool(intro_clip or (teaser and hook_voice))}

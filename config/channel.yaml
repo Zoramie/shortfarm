@@ -12,7 +12,7 @@ channel:
 # Ce que la boucle d'auto-amélioration a le droit de faire varier.
 strategy:
   # 11/12 (diagnostic analyste) : shape et higher_lower retirés (flops), 3 nouveaux formats
-  quiz_types: ["flag", "capital", "odd_one_out", "flag_zoom", "real_flag", "missing_letters", "first_two_letters", "bigger_country"]
+  quiz_types: ["capital", "odd_one_out", "flag_zoom", "real_flag", "missing_letters", "first_two_letters", "bigger_country"]
   fixed_params:             # formats courts (12-21 s) : boucle plus facile
     real_flag: {n_questions: 4, sec_per_question: 3.0}
   n_questions: [4, 5]       # Shorts courts (15-25 s) ; bras 8 (~45 s) retiré le 12/12 (rétention)
@@ -20,6 +20,13 @@ strategy:
   title_styles: ["part", "challenge"]   # A/B : « … – Part N | Can You Get 5/5? » vs titre défi
   music_modes: ["synth"]                # 12/12 (Nils) : toujours de la musique -> mêmes Shorts sur YouTube et TikTok
   hook_styles: ["percent", "challenge", "speed", "levels"]
+  # 17/12 (Nils : « le hook et les 3 premières secondes sont le plus important ») : A/B de l'accroche.
+  # classic = bandeau actuel ; punch = image 0 différente (défi géant lisible tout de suite, zoom caméra,
+  # impact sonore, échelle de difficulté) pendant 1,6 s, puis vidéo identique (18/12, Nils : seule l'image 0 change). Alternance stricte (pas de bandit) pour une comparaison propre ;
+  # mesure = « Ont continué de regarder » (Studio) + % moyen regardé à 48-72 h. Doctrine : coffre,
+  # Quiz Planet Geo/Projet/Hook et 3 premières secondes.md
+  hook_designs: ["classic", "punch"]
+  alternate: ["hook_design"]
   max_type_share: 0.4       # un format ne dépasse jamais 40 % des 10 dernières vidéos
   epsilon: 0.25             # part d'exploration une fois qu'on a des données
   min_samples: 3            # mesures minimum avant de faire confiance à une valeur
@@ -29,19 +36,22 @@ strategy:
 # Quota YouTube : 10 000 unités/jour, un upload = 1 600 -> 6 max ; on plafonne à 5 pour garder de la marge.
 cadence:
   ramp:                     # [jours depuis la 1re publication, Shorts max par jour]
-    - [0, 2]                # 15/12 (pivot Nils) : focus quiz longs, Shorts réduits à 2/jour (YouTube + TikTok)
-  max_per_day: 2
+    - [0, 4]                # 17/12 (Nils) : Shorts repoussés à 4/jour (2/jour depuis le pivot du 15/12)
+  max_per_day: 4            # 4 Shorts + 1 longue = 5 envois (8 250 u.) : reste la place d'une 2e longue (6 envois, ~9 900 u.)
   # 12/12 (Nils) : 5 Shorts/jour à heure fixe, mêmes vidéos et mêmes heures sur YouTube et TikTok.
   # Public anglophone : 14/17/20/23/02 UTC = 9h/12h/15h/18h/21h New York, 19h30-0h30 Inde, 15h/18h/21h/0h/3h Paris.
   # 15/12 : 2 créneaux gardés = 9h et 18h New York (15h et 0h Paris), les meilleurs pour le public anglophone.
-  slots_utc: [14, 23]
+  # 17/12 : un Short fait ~60 % de ses vues en 3 h et ~80 % en 6 h, puis la chaîne est quasi muette
+  # (9h-15h UTC le 17/12). 4 créneaux tous les 6 h = 3h/9h/15h/21h New York, 9h/15h/21h/3h Paris, 13h30/19h30/1h30/7h30 Inde.
+  slots_utc: [2, 8, 14, 20]
+  cap_window_hours: 20                   # plafond Shorts compté sur 20 h (un Short en retard la veille ne bloque plus le créneau)
   slot_grace_hours: 3                    # créneau raté de plus de 3 h (cron en retard) : on attend le suivant
   quiet_hours_utc: []                     # pas d'heures creuses : le flux Shorts est mondial
   min_gap_factor: 0.9                     # écart mini = 0.9 x 24 h / limite (4.3 h à 5/jour) : publications étalées sur 24 h au lieu de 5 en 12 h puis 12 h de trou
 
 # Vidéo longue TikTok (verticale ~90 s, > 1 min pour Creator Rewards) : 1/jour via Buffer
 tiktok_long:
-  enabled: true
+  enabled: false            # 16/12 (Nils) : arrêt de TikTok, on ne garde que YouTube. Remettre true pour relancer.
   questions_per_level: 4
   sec_per_question: 3.8
   level_end_seconds: 2.6
@@ -57,7 +67,15 @@ longform:
   # = meilleure vidéo de la chaîne), décliné en thèmes qui changent chaque jour. Un nom de thème = thème forcé ;
   # vide = ancienne rotation (ultimate | flags | countries | speed).
   theme: rotation
-  rotation: [flags100, novowels100, capitals100]
+  next: atoz-animals        # 22/12 (OK Nils) : « A to Z » pays + animaux remplace UNE fois la longue du 23/12, puis la rotation reprend
+  rotation: [animals100, logos100, flags100, math100, smart80]   # 22/12 : − capitales et « odd one out » (74 à 350 vues, odd s'effondre à 2 min ; choix Nils) ; 18/12 : + « Guess 100 Animals » et « Guess 100 Logos » (hors géo, demande Nils) ; 15/12 : + maths ; 17/12 : + « odd one out », − sans voyelles (225 vues à 41 h, choix Nils) ; 18/12 : + « How Smart Are You? »
+  host: false               # 16/12 (Nils) : pas de présentatrice Maya pour l'instant (0 vue en 12 h)
+  hook_voice: false         # 18/12 (Nils) : la voix d'accroche fait trop IA -> retirée (et plus de mention « contenu synthétique »)
+
+hook:
+  punch:
+    # 18/12 (Nils) : on ne change QUE l'ouverture (image 0 / 1re seconde) ; minutage identique à classic.
+    hook_seconds: 1.6
 
 render:
   sec_per_question: 3.5     # écrasé par la stratégie
@@ -84,7 +102,7 @@ llm:
 # Republication TikTok via Buffer (compte connecté par Nils le 12/12). Actif seulement si le secret
 # BUFFER_API_KEY est passé au workflow. Les envois sont journalisés dans data/tiktok.csv.
 tiktok:
-  enabled: true
+  enabled: false            # 16/12 (Nils) : arrêt de toute publication TikTok (Shorts repris + TikTok long). Remettre true pour relancer.
   organization_id: "6b1adeb49160892ce579e5ea"
   channel_id: "6b1d1ab55ead0a865da6d019"
   mode: "shareNow"

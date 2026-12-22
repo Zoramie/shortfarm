@@ -13,7 +13,7 @@ def at(h, m=0, d=12):
 def run(now, published):
     rows = [{"published_at": t.isoformat(), "quiz_type": "flag"} for t in published]
     with mock.patch.object(cadence.ledger, "videos", return_value=rows):
-        return cadence.allowed_now(CFG, now)[0]
+        return cadence.shorts_allowed(CFG, now)[0]
 
 
 def test_slot_open_and_served():

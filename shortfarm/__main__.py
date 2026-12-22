@@ -16,6 +16,7 @@ def main() -> None:
         s.add_argument("--questions", dest="n_questions", type=int)
         s.add_argument("--seconds", dest="sec_per_question", type=float)
         s.add_argument("--hook", dest="hook_style")
+        s.add_argument("--design", dest="hook_design", choices=["classic", "punch"], help="accroche (A/B du 17/12)")
         s.add_argument("--seed", type=int)
         s.add_argument("--count", type=int, default=1)
         s.add_argument("--config")
@@ -43,6 +44,11 @@ def main() -> None:
     if a.cmd in ("make", "publish"):
         from .pipeline import make_short
 
+        if a.cmd == "publish":  # run mis en file d'attente = ancien commit : on relit le dernier registre
+            from . import gitsync
+
+            gitsync.pull_latest()
+
         if a.cmd == "publish" and a.respect_cadence:
             from .cadence import allowed_now
 
@@ -58,8 +64,17 @@ def main() -> None:
 
             upload(longform.make_long(cfg), cfg)
             return
-        ov = {k: getattr(a, k) for k in ("quiz_type", "n_questions", "sec_per_question", "hook_style")}
-        for i in range(a.count):
+        ov = {k: getattr(a, k) for k in ("quiz_type", "n_questions", "sec_per_question", "hook_style", "hook_design")}
+        count = a.count
+        if a.cmd == "publish" and not a.quiz_type:
+            # le run peut venir du ticker pour la longue / le TikTok long seulement : pas de Short hors créneau
+            from .cadence import shorts_allowed
+
+            ok_short, why = shorts_allowed(cfg)
+            if not ok_short:
+                print(f"[cadence] pas de Short sur ce run : {why}")
+                count = 0
+        for i in range(count):
             short = make_short(cfg, ov, None if a.seed is None else a.seed + i)
             if a.cmd == "publish":
                 from .youtube import upload

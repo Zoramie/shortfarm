@@ -1,0 +1,1316 @@
+{
+ "lion": {
+  "name": "Lion",
+  "file": "020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:020_The_lion_king_Snyggve_in_the_Serengeti_National_Park_Photo_by_Giles_Laurent.jpg",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1068
+ },
+ "tiger": {
+  "name": "Tiger",
+  "file": "Bengal_tiger_(Panthera_tigris_tigris)_female_3_crop.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bengal_tiger_(Panthera_tigris_tigris)_female_3_crop.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "elephant": {
+  "name": "Elephant",
+  "file": "178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:178_Male_African_bush_elephant_in_Etosha_National_Park_Photo_by_Giles_Laurent.jpg",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "giraffe": {
+  "name": "Giraffe",
+  "file": "Giraffe_Mikumi_National_Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Giraffe_Mikumi_National_Park.jpg",
+  "author": "Muhammad Mahdi Karim Facebook The making of this document wa",
+  "license": "GFDL 1.2",
+  "w": 1265,
+  "h": 1600
+ },
+ "zebra": {
+  "name": "Zebra",
+  "file": "Equus_quagga_burchellii_-_Etosha,_2014.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Equus_quagga_burchellii_-_Etosha,_2014.jpg",
+  "author": "Yathin S Krishnappa",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "giant-panda": {
+  "name": "Giant Panda",
+  "file": "Grosser_Panda.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Grosser_Panda.JPG",
+  "author": "J. Patrick Fischer",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "kangaroo": {
+  "name": "Kangaroo",
+  "file": "Red_kangaroo_-_melbourne_zoo.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_kangaroo_-_melbourne_zoo.jpg",
+  "author": "fir0002 flagstaffotos [at] gmail.com Canon 20D + Canon 70-20",
+  "license": "GFDL 1.2",
+  "w": 1600,
+  "h": 1067
+ },
+ "koala": {
+  "name": "Koala",
+  "file": "Koala_climbing_tree.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Koala_climbing_tree.jpg",
+  "author": "Diliff",
+  "license": "CC BY-SA 3.0",
+  "w": 1132,
+  "h": 1113
+ },
+ "brown-bear": {
+  "name": "Brown Bear",
+  "file": "2010-kodiak-bear-1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2010-kodiak-bear-1.jpg",
+  "author": "Yathin S Krishnappa",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "camel": {
+  "name": "Camel",
+  "file": "Camelus_dromedarius_in_Nuweiba.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Camelus_dromedarius_in_Nuweiba.jpg",
+  "author": "Florian Prischl",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1071
+ },
+ "cow": {
+  "name": "Cow",
+  "file": "Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cow_(Fleckvieh_breed)_Oeschinensee_Slaunger_2009-07-07.jpg",
+  "author": "Kim Hansen",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1071
+ },
+ "pig": {
+  "name": "Pig",
+  "file": "Pig_farm_Vampula_1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pig_farm_Vampula_1.jpg",
+  "author": "kallerna",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 991
+ },
+ "sheep": {
+  "name": "Sheep",
+  "file": "Flock_of_sheep.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flock_of_sheep.jpg",
+  "author": "Keith Weller",
+  "license": "Public domain",
+  "w": 1052,
+  "h": 1600
+ },
+ "goat": {
+  "name": "Goat",
+  "file": "Hausziege_04.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hausziege_04.jpg",
+  "author": "Kuebi = Armin Kübelbeck",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1600
+ },
+ "rabbit": {
+  "name": "Rabbit",
+  "file": "Oryctolagus_cuniculus_-_euqirneto_-_419737670_(cropped).jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oryctolagus_cuniculus_-_euqirneto_-_419737670_(cropped).jpeg",
+  "author": "euqirneto",
+  "license": "CC BY 4.0",
+  "w": 1052,
+  "h": 1145
+ },
+ "owl": {
+  "name": "Owl",
+  "file": "American_Barn_Owl_(Tyto_furcata_guatemalae),_Orange_Walk.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:American_Barn_Owl_(Tyto_furcata_guatemalae),_Orange_Walk.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1066,
+  "h": 1600
+ },
+ "flamingo": {
+  "name": "Flamingo",
+  "file": "American_Flamingo_JG.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:American_Flamingo_JG.jpg",
+  "author": "JeffreyGammon",
+  "license": "CC BY 4.0",
+  "w": 1600,
+  "h": 1200
+ },
+ "penguin": {
+  "name": "Penguin",
+  "file": "Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aptenodytes_forsteri_-Snow_Hill_Island,_Antarctica_-adults_and_juvenile-8.jpg",
+  "author": "Ian Duffy from UK",
+  "license": "CC BY 2.0",
+  "w": 872,
+  "h": 1400
+ },
+ "dolphin": {
+  "name": "Dolphin",
+  "file": "Tursiops_truncatus_01-cropped.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tursiops_truncatus_01-cropped.jpg",
+  "author": "NASA",
+  "license": "Public domain",
+  "w": 1387,
+  "h": 1025
+ },
+ "shark": {
+  "name": "Shark",
+  "file": "White_shark.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:White_shark.jpg",
+  "author": "Pterantula (Terry Goss) at en.wikipedia",
+  "license": "CC BY 2.5",
+  "w": 1200,
+  "h": 835
+ },
+ "crocodile": {
+  "name": "Crocodile",
+  "file": "NileCrocodile.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:NileCrocodile.jpg",
+  "author": "Dewet",
+  "license": "CC BY-SA 2.0",
+  "w": 1506,
+  "h": 1182
+ },
+ "hippo": {
+  "name": "Hippo",
+  "file": "Portrait_Hippopotamus_in_the_water.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_Hippopotamus_in_the_water.jpg",
+  "author": "Muhammad Mahdi Karim",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "rhino": {
+  "name": "Rhino",
+  "file": "109_Male_White_rhinoceros_walking_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:109_Male_White_rhinoceros_walking_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "gorilla": {
+  "name": "Gorilla",
+  "file": "Male_gorilla_in_SF_zoo.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Male_gorilla_in_SF_zoo.jpg",
+  "author": "Brocken Inaglory",
+  "license": "CC BY-SA 3.0",
+  "w": 1433,
+  "h": 1600
+ },
+ "squirrel": {
+  "name": "Squirrel",
+  "file": "Squirrel_posing.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Squirrel_posing.jpg",
+  "author": "Peter Trimming",
+  "license": "CC BY 2.0",
+  "w": 1600,
+  "h": 1337
+ },
+ "fox": {
+  "name": "Fox",
+  "file": "Portrait_of_a_red_fox_in_Rautas_fjällurskog_(4×3).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Portrait_of_a_red_fox_in_Rautas_fj%C3%A4llurskog_(4%C3%973).jpg",
+  "author": "ClaudiaTen",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1200
+ },
+ "wolf": {
+  "name": "Wolf",
+  "file": "Eurasian_wolf_2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Eurasian_wolf_2.jpg",
+  "author": "User:Mas3cf",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1239
+ },
+ "deer": {
+  "name": "Deer",
+  "file": "Cervus_elaphus_Luc_Viatour_6.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cervus_elaphus_Luc_Viatour_6.jpg",
+  "author": "Lviatour",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "parrot": {
+  "name": "Parrot",
+  "file": "Scarlet_macaw_(Ara_macao_cyanopterus)_Copan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Scarlet_macaw_(Ara_macao_cyanopterus)_Copan.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "peacock": {
+  "name": "Peacock",
+  "file": "Peacock_on_tree_(52077240794).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Peacock_on_tree_(52077240794).jpg",
+  "author": "Kandukuru Nagarjun from Bangalore, India",
+  "license": "CC BY 2.0",
+  "w": 1067,
+  "h": 1600
+ },
+ "sea-turtle": {
+  "name": "Sea Turtle",
+  "file": "Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Green_sea_turtle_(Chelonia_mydas)_Moorea.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "frog": {
+  "name": "Frog",
+  "file": "European_Common_Frog_Rana_temporaria.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:European_Common_Frog_Rana_temporaria.jpg",
+  "author": "Richard Bartz, Munich aka Makro Freak Image:MFB.jpg",
+  "license": "CC BY-SA 2.5",
+  "w": 1600,
+  "h": 1000
+ },
+ "butterfly": {
+  "name": "Butterfly",
+  "file": "Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Monarch_Butterfly_Danaus_plexippus_Male_2664px.jpg",
+  "author": "Photo by and (c)2007 Derek Ramsey (Ram-Man)",
+  "license": "GFDL 1.2",
+  "w": 1600,
+  "h": 1200
+ },
+ "honey-bee": {
+  "name": "Honey Bee",
+  "file": "Apis_mellifera_Western_honey_bee.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Apis_mellifera_Western_honey_bee.jpg",
+  "author": "Andreas Trepte",
+  "license": "CC BY-SA 2.5",
+  "w": 1600,
+  "h": 1331
+ },
+ "duck": {
+  "name": "Duck",
+  "file": "Anas_platyrhynchos_male_female_quadrat.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Anas_platyrhynchos_male_female_quadrat.jpg",
+  "author": "This picture was realized by Richard Bartz by using a Canon ",
+  "license": "CC BY-SA 2.5",
+  "w": 1600,
+  "h": 1600
+ },
+ "cheetah": {
+  "name": "Cheetah",
+  "file": "Male_cheetah_facing_left_in_South_Africa.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Male_cheetah_facing_left_in_South_Africa.jpg",
+  "author": "AfricanConservation",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "leopard": {
+  "name": "Leopard",
+  "file": "African_leopard_male_(cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:African_leopard_male_(cropped).jpg",
+  "author": "Sumeet Moghe",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1598
+ },
+ "meerkat": {
+  "name": "Meerkat",
+  "file": "Meerkat_(Suricata_suricatta)_Tswalu.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meerkat_(Suricata_suricatta)_Tswalu.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1318
+ },
+ "sloth": {
+  "name": "Sloth",
+  "file": "Bicho-preguiça_3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bicho-pregui%C3%A7a_3.jpg",
+  "author": "Daniella Maraschiello",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "hedgehog": {
+  "name": "Hedgehog",
+  "file": "Erinaceus_europaeus_LC0119.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Erinaceus_europaeus_LC0119.jpg",
+  "author": "Jörg Hempel",
+  "license": "CC BY-SA 2.0 de",
+  "w": 1600,
+  "h": 1199
+ },
+ "raccoon": {
+  "name": "Raccoon",
+  "file": "Raccoon_in_Central_Park_(35264).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Raccoon_in_Central_Park_(35264).jpg",
+  "author": "Rhododendrites",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1253
+ },
+ "skunk": {
+  "name": "Skunk",
+  "file": "Skunk_about_to_spray.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Skunk_about_to_spray.jpg",
+  "author": "Wallace Keck",
+  "license": "Public domain",
+  "w": 1313,
+  "h": 1600
+ },
+ "beaver": {
+  "name": "Beaver",
+  "file": "American_Beaver.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:American_Beaver.jpg",
+  "author": "Steve from Washington, DC, USA",
+  "license": "CC BY-SA 2.0",
+  "w": 714,
+  "h": 715
+ },
+ "sea-otter": {
+  "name": "Sea Otter",
+  "file": "Sea_Otter_(Enhydra_lutris)_(25169790524)_crop.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sea_Otter_(Enhydra_lutris)_(25169790524)_crop.jpg",
+  "author": "Marshal Hedin from San Diego",
+  "license": "CC BY-SA 2.0",
+  "w": 922,
+  "h": 843
+ },
+ "walrus": {
+  "name": "Walrus",
+  "file": "Walrus_in_the_Russian_Arctic_National_Park,_Novaya_Zemlya_2015-2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Walrus_in_the_Russian_Arctic_National_Park,_Novaya_Zemlya_2015-2.jpg",
+  "author": "Nixette",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "seal": {
+  "name": "Seal",
+  "file": "Common_seal_(Phoca_vitulina)_2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Common_seal_(Phoca_vitulina)_2.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "orca": {
+  "name": "Orca",
+  "file": "Killerwhales_jumping.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Killerwhales_jumping.jpg",
+  "author": "Robert Pittman",
+  "license": "Public domain",
+  "w": 1600,
+  "h": 1063
+ },
+ "bison": {
+  "name": "Bison",
+  "file": "American_bison_k5680-1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:American_bison_k5680-1.jpg",
+  "author": "Jack Dykinga",
+  "license": "Public domain",
+  "w": 1600,
+  "h": 1043
+ },
+ "ostrich": {
+  "name": "Ostrich",
+  "file": "Struthio_camelus_-_Etosha_2014_(3).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Struthio_camelus_-_Etosha_2014_(3).jpg",
+  "author": "Yathin S Krishnappa",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "toucan": {
+  "name": "Toucan",
+  "file": "006_Toco_toucan_in_Encontro_das_Águas_State_Park_Photo_by_Giles_Laurent_(cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:006_Toco_toucan_in_Encontro_das_%C3%81guas_State_Park_Photo_by_Giles_Laurent_(cropped).jpg",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1025
+ },
+ "pelican": {
+  "name": "Pelican",
+  "file": "Brown_pelican_in_flight_(Bodega_Bay).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Brown_pelican_in_flight_(Bodega_Bay).jpg",
+  "author": "Frank Schulenburg",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1143
+ },
+ "bald-eagle": {
+  "name": "Bald Eagle",
+  "file": "Bald_eagle_about_to_fly_in_Alaska_(2016).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bald_eagle_about_to_fly_in_Alaska_(2016).jpg",
+  "author": "Andy Morffew from Itchen Abbas, Hampshire, UK",
+  "license": "CC BY 2.0",
+  "w": 1600,
+  "h": 1280
+ },
+ "iguana": {
+  "name": "Iguana",
+  "file": "Iguana_iguana_(male_resting).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Iguana_iguana_(male_resting).jpg",
+  "author": "Hans Hillewaert",
+  "license": "CC BY-SA 4.0",
+  "w": 1200,
+  "h": 1600
+ },
+ "octopus": {
+  "name": "Octopus",
+  "file": "Octopus2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Octopus2.jpg",
+  "author": "albert kok",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1218
+ },
+ "seahorse": {
+  "name": "Seahorse",
+  "file": "Hippocampus_hippocampus_(on_Ascophyllum_nodosum).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hippocampus_hippocampus_(on_Ascophyllum_nodosum).jpg",
+  "author": "Hans Hillewaert",
+  "license": "CC BY-SA 4.0",
+  "w": 1200,
+  "h": 1600
+ },
+ "red-panda": {
+  "name": "Red Panda",
+  "file": "Red_Panda_(24986761703).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Red_Panda_(24986761703).jpg",
+  "author": "Mathias Appel",
+  "license": "CC0",
+  "w": 1600,
+  "h": 1060
+ },
+ "lemur": {
+  "name": "Lemur",
+  "file": "Ring-tailed_lemur_(Lemur_catta).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_(Lemur_catta).jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1067,
+  "h": 1600
+ },
+ "orangutan": {
+  "name": "Orangutan",
+  "file": "Tanjung_Puting30477.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tanjung_Puting30477.jpg",
+  "author": "Nanosanchez",
+  "license": "CC BY-SA 4.0",
+  "w": 1066,
+  "h": 1600
+ },
+ "chimpanzee": {
+  "name": "Chimpanzee",
+  "file": "015_Chimpanzee_at_Kibale_forest_National_Park_Photo_by_Giles_Laurent.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:015_Chimpanzee_at_Kibale_forest_National_Park_Photo_by_Giles_Laurent.jpg",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "w": 1067,
+  "h": 1600
+ },
+ "armadillo": {
+  "name": "Armadillo",
+  "file": "Dasypus_novemcinctus_en_Zoológico_de_Paraguaná.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dasypus_novemcinctus_en_Zool%C3%B3gico_de_Paraguan%C3%A1.jpg",
+  "author": "Aramburu Carlos",
+  "license": "CC BY 4.0",
+  "w": 1600,
+  "h": 1416
+ },
+ "porcupine": {
+  "name": "Porcupine",
+  "file": "North_American_porcupine_(Erethizon_dorsatum_nigrescens)_Yoho.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:North_American_porcupine_(Erethizon_dorsatum_nigrescens)_Yoho.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "alpaca": {
+  "name": "Alpaca",
+  "file": "Alpaca_in_Higashiyama_Zoo_-_1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Alpaca_in_Higashiyama_Zoo_-_1.jpg",
+  "author": "KKPCW",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1200
+ },
+ "llama": {
+  "name": "Llama",
+  "file": "Llamas,_Vernagt-Stausee,_Italy.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Llamas,_Vernagt-Stausee,_Italy.jpg",
+  "author": "Andrija12345678",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1200
+ },
+ "hummingbird": {
+  "name": "Hummingbird",
+  "file": "Archilochus_colubris_-flying_-male-8.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Archilochus_colubris_-flying_-male-8.jpg",
+  "author": "jeffreyw",
+  "license": "CC BY 2.0",
+  "w": 1138,
+  "h": 1247
+ },
+ "platypus": {
+  "name": "Platypus",
+  "file": "Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Duck-billed_platypus_(Ornithorhynchus_anatinus)_Scottsdale.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "swan": {
+  "name": "Swan",
+  "file": "CygneVaires.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:CygneVaires.jpg",
+  "author": "Sanchezn",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "okapi": {
+  "name": "Okapi",
+  "file": "Saint-Aignan_(Loir-et-Cher)._Okapi.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Saint-Aignan_(Loir-et-Cher)._Okapi.jpg",
+  "author": "Daniel Jolivet",
+  "license": "CC BY 2.0",
+  "w": 1600,
+  "h": 1068
+ },
+ "capybara": {
+  "name": "Capybara",
+  "file": "Capybaracropped.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Capybaracropped.jpg",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1068
+ },
+ "wombat": {
+  "name": "Wombat",
+  "file": "Vombatus_ursinus_-Maria_Island_National_Park.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vombatus_ursinus_-Maria_Island_National_Park.jpg",
+  "author": "JJ Harrison (jjharrison89@facebook.com)",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1066
+ },
+ "tasmanian-devil": {
+  "name": "Tasmanian Devil",
+  "file": "Sarcophilus_harrisii_taranna.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sarcophilus_harrisii_taranna.jpg",
+  "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1043
+ },
+ "narwhal": {
+  "name": "Narwhal",
+  "file": "Нарвал_в_российской_Арктике.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%D0%9D%D0%B0%D1%80%D0%B2%D0%B0%D0%BB_%D0%B2_%D1%80%D0%BE%D1%81%D1%81%D0%B8%D0%B9%D1%81%D0%BA%D0%BE%D0%B9_%D0%90%D1%80%D0%BA%D1%82%D0%B8%D0%BA%D0%B5.jpg",
+  "author": "пресс-служба ПАО \"Газпром нефть\"",
+  "license": "CC BY-SA 4.0",
+  "w": 1500,
+  "h": 1000
+ },
+ "manatee": {
+  "name": "Manatee",
+  "file": "Manatee_with_calf.PD_-_colour_corrected.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Manatee_with_calf.PD_-_colour_corrected.jpg",
+  "author": "Galen Rathbun",
+  "license": "Public domain",
+  "w": 1600,
+  "h": 1049
+ },
+ "komodo-dragon": {
+  "name": "Komodo Dragon",
+  "file": "202306_Varanus_komodoensis.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:202306_Varanus_komodoensis.jpg",
+  "author": "James Jolokia (james1203)",
+  "license": "CC BY 4.0",
+  "w": 1600,
+  "h": 1143
+ },
+ "axolotl": {
+  "name": "Axolotl",
+  "file": "Axolotl_ganz.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Axolotl_ganz.jpg",
+  "author": "LoKiLeCh",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 892
+ },
+ "gila-monster": {
+  "name": "Gila Monster",
+  "file": "Gila_monster2.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Gila_monster2.JPG",
+  "author": "Blueag9",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1200
+ },
+ "caracal": {
+  "name": "Caracal",
+  "file": "Caracal_on_the_road,_early_morning_in_Kgalagadi_(36173878220)_(cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Caracal_on_the_road,_early_morning_in_Kgalagadi_(36173878220)_(cropped).jpg",
+  "author": "Derek Keats",
+  "license": "CC BY 2.0",
+  "w": 1292,
+  "h": 1600
+ },
+ "fennec-fox": {
+  "name": "Fennec Fox",
+  "file": "Fennec_Fox_Vulpes_zerda.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fennec_Fox_Vulpes_zerda.jpg",
+  "author": "Drew Avery",
+  "license": "CC BY 2.0",
+  "w": 1600,
+  "h": 1240
+ },
+ "arctic-fox": {
+  "name": "Arctic Fox",
+  "file": "Vulpes_lagopus_in_Iceland_(cropped_3).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland_(cropped_3).jpg",
+  "author": "Jonatan Pie (unsplash.com/@r3dmax)",
+  "license": "CC0",
+  "w": 1293,
+  "h": 1600
+ },
+ "wolverine": {
+  "name": "Wolverine",
+  "file": "Järv1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:J%C3%A4rv1.jpg",
+  "author": "Esquilo",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1000
+ },
+ "mandrill": {
+  "name": "Mandrill",
+  "file": "Mandrill_Albert_September_2015_Zoo_Berlin_(2).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mandrill_Albert_September_2015_Zoo_Berlin_(2).jpg",
+  "author": "Katma0601",
+  "license": "CC BY-SA 4.0",
+  "w": 1225,
+  "h": 1600
+ },
+ "proboscis-monkey": {
+  "name": "Proboscis Monkey",
+  "file": "Proboscis_Monkey_in_Borneo.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Proboscis_Monkey_in_Borneo.jpg",
+  "author": "David Dennis",
+  "license": "CC BY-SA 2.0",
+  "w": 1600,
+  "h": 1142
+ },
+ "kiwi": {
+  "name": "Kiwi",
+  "file": "TeTuatahianui.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:TeTuatahianui.jpg",
+  "author": "Maungatautari Ecological Island Trust",
+  "license": "Public domain",
+  "w": 994,
+  "h": 1325
+ },
+ "cassowary": {
+  "name": "Cassowary",
+  "file": "Southern_Cassowary_7071.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Southern_Cassowary_7071.jpg",
+  "author": "Summerdrought",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1200
+ },
+ "shoebill": {
+  "name": "Shoebill",
+  "file": "Balaeniceps_rex_-Ueno_Zoo,_Tokyo,_Japan-8a.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Balaeniceps_rex_-Ueno_Zoo,_Tokyo,_Japan-8a.jpg",
+  "author": "Bob Owen",
+  "license": "CC BY 2.0",
+  "w": 1063,
+  "h": 1600
+ },
+ "puffin": {
+  "name": "Puffin",
+  "file": "Puffin_(Fratercula_arctica).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Puffin_(Fratercula_arctica).jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1600
+ },
+ "secretary-bird": {
+  "name": "Secretary Bird",
+  "file": "Secretary_bird_Mara_for_WC.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Secretary_bird_Mara_for_WC.jpg",
+  "author": "Sumeet Moghe",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1280
+ },
+ "blue-footed-booby": {
+  "name": "Blue-footed Booby",
+  "file": "Blue-footed-booby.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Blue-footed-booby.jpg",
+  "author": "Benjamint444",
+  "license": "GFDL 1.2",
+  "w": 1000,
+  "h": 1341
+ },
+ "clownfish": {
+  "name": "Clownfish",
+  "file": "Clown_fish_in_the_Andaman_Coral_Reef.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Clown_fish_in_the_Andaman_Coral_Reef.jpg",
+  "author": "Ritiks",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1071
+ },
+ "mantis-shrimp": {
+  "name": "Mantis Shrimp",
+  "file": "Odontodactylus_scyllarus_Réunion.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Odontodactylus_scyllarus_R%C3%A9union.jpg",
+  "author": "Cédric Péneau",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "warthog": {
+  "name": "Warthog",
+  "file": "Southern_warthog_(Phacochoerus_africanus_sundevallii)_male.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Southern_warthog_(Phacochoerus_africanus_sundevallii)_male.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "gibbon": {
+  "name": "Gibbon",
+  "file": "Hylobates_lar_pair_of_white_and_black_01.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hylobates_lar_pair_of_white_and_black_01.jpg",
+  "author": "User:MatthiasKabel",
+  "license": "CC BY 2.5",
+  "w": 1600,
+  "h": 1065
+ },
+ "aye-aye": {
+  "name": "Aye-aye",
+  "file": "Wild_aye_aye.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wild_aye_aye.jpg",
+  "author": "nomis-simon",
+  "license": "CC BY 2.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "fossa": {
+  "name": "Fossa",
+  "file": "Cryptoprocta_Ferox.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Cryptoprocta_Ferox.JPG",
+  "author": "Ran Kirlian",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1210
+ },
+ "markhor": {
+  "name": "Markhor",
+  "file": "Markhor_Schraubenziege_Capra_falconeri_Zoo_Augsburg-02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Markhor_Schraubenziege_Capra_falconeri_Zoo_Augsburg-02.jpg",
+  "author": "Rufus46",
+  "license": "CC BY-SA 3.0",
+  "w": 1582,
+  "h": 1600
+ },
+ "dik-dik": {
+  "name": "Dik-dik",
+  "file": "Madoqua_kirkii_-_male_(Namutoni).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Madoqua_kirkii_-_male_(Namutoni).jpg",
+  "author": "Yathin S Krishnappa",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "gerenuk": {
+  "name": "Gerenuk",
+  "file": "San_diego_zoo_group_3_DSC_0908_(35305473932).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:San_diego_zoo_group_3_DSC_0908_(35305473932).jpg",
+  "author": "Laura Wolf",
+  "license": "CC BY 2.0",
+  "w": 1067,
+  "h": 1600
+ },
+ "babirusa": {
+  "name": "Babirusa",
+  "file": "Hirscheber1a.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hirscheber1a.jpg",
+  "author": "Masteraah at German Wikipedia",
+  "license": "CC BY-SA 2.0 de",
+  "w": 1600,
+  "h": 1200
+ },
+ "tarsier": {
+  "name": "Tarsier",
+  "file": "Philippine_tarsier_(Carlito_syrichta_fraterculus)_Bohol.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Philippine_tarsier_(Carlito_syrichta_fraterculus)_Bohol.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "slow-loris": {
+  "name": "Slow Loris",
+  "file": "Nycticebus_coucang_004.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nycticebus_coucang_004.jpg",
+  "author": "David Haring / Duke Lemur Center",
+  "license": "CC BY-SA 3.0",
+  "w": 1159,
+  "h": 1599
+ },
+ "coati": {
+  "name": "Coati",
+  "file": "Nasenbaer_Nasua_nasua_Zoo_Augsburg-04.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nasenbaer_Nasua_nasua_Zoo_Augsburg-04.jpg",
+  "author": "Rufus46",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1567
+ },
+ "echidna": {
+  "name": "Echidna",
+  "file": "Wild_shortbeak_echidna.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wild_shortbeak_echidna.jpg",
+  "author": "User:Fir0002",
+  "license": "GFDL 1.2",
+  "w": 1600,
+  "h": 1067
+ },
+ "takin": {
+  "name": "Takin",
+  "file": "Thimphu-Takin-Reservat-06-2015-gje.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Thimphu-Takin-Reservat-06-2015-gje.jpg",
+  "author": "Gerd Eichmann",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 882
+ },
+ "bongo": {
+  "name": "Bongo",
+  "file": "Tragelaphus_eurycerus_-Marwell_Wildlife,_Hampshire,_England-8a.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tragelaphus_eurycerus_-Marwell_Wildlife,_Hampshire,_England-8a.jpg",
+  "author": "Charles Miller from Basingstoke, United Kingdom",
+  "license": "CC BY 2.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "thorny-devil": {
+  "name": "Thorny Devil",
+  "file": "Thornydevil.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Thornydevil.jpg",
+  "author": "Bäras (talk · contribs)",
+  "license": "CC BY-SA 3.0",
+  "w": 1587,
+  "h": 942
+ },
+ "hoatzin": {
+  "name": "Hoatzin",
+  "file": "Hoatzin_(Opisthocomus_hoazin)_Rio_Napo.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hoatzin_(Opisthocomus_hoazin)_Rio_Napo.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1067,
+  "h": 1600
+ },
+ "quetzal": {
+  "name": "Quetzal",
+  "file": "Resplendent_quetzal_san_gerardo_de_dota_3.31.24_DSC_3989-topaz-denoiseraw.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Resplendent_quetzal_san_gerardo_de_dota_3.31.24_DSC_3989-topaz-denoiseraw.jpg",
+  "author": "lwolfartist",
+  "license": "CC BY 2.0",
+  "w": 1280,
+  "h": 1600
+ },
+ "lyrebird": {
+  "name": "Lyrebird",
+  "file": "Superb_lyrbird_in_scrub.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Superb_lyrbird_in_scrub.jpg",
+  "author": "Fir0002",
+  "license": "GFDL 1.2",
+  "w": 1600,
+  "h": 1067
+ },
+ "maned-wolf": {
+  "name": "Maned Wolf",
+  "file": "Lobo_Guará_andando.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Lobo_Guar%C3%A1_andando.jpg",
+  "author": "Jonathan Wilkins",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1035
+ },
+ "tufted-deer": {
+  "name": "Tufted Deer",
+  "file": "Tufteddeer-2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tufteddeer-2.jpg",
+  "author": "Heush",
+  "license": "CC BY-SA 3.0",
+  "w": 1143,
+  "h": 1600
+ },
+ "gharial": {
+  "name": "Gharial",
+  "file": "Gharial_(Gavialis_gangeticus)_male.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gharial_(Gavialis_gangeticus)_male.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "leafy-seadragon": {
+  "name": "Leafy Seadragon",
+  "file": "Leafy_Seadragon_on_Kangaroo_Island.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Leafy_Seadragon_on_Kangaroo_Island.jpg",
+  "author": "James Rosindell",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1065
+ },
+ "bush-dog": {
+  "name": "Bush Dog",
+  "file": "Bush_Dogs_at_the_Detroit_Zoo.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bush_Dogs_at_the_Detroit_Zoo.jpg",
+  "author": "Evan Hargus",
+  "license": "CC BY 2.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "quoll": {
+  "name": "Quoll",
+  "file": "Dasyurus_maculatus_398569942.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dasyurus_maculatus_398569942.jpg",
+  "author": "pimelea",
+  "license": "CC BY 4.0",
+  "w": 1600,
+  "h": 1103
+ },
+ "potoo": {
+  "name": "Potoo",
+  "file": "Nyctibius_grandis_-_Great_Potoo;_Apiacás,_Mato_Grosso,_Brazil.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nyctibius_grandis_-_Great_Potoo;_Apiac%C3%A1s,_Mato_Grosso,_Brazil.jpg",
+  "author": "Hector Bottai",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1200
+ },
+ "hyena": {
+  "name": "Hyena",
+  "file": "Spotted_hyena_(Crocuta_crocuta).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spotted_hyena_(Crocuta_crocuta).jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 858
+ },
+ "moose": {
+  "name": "Moose",
+  "file": "Alaska_moose.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Alaska_moose.jpg",
+  "author": "Paxson Woelber",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "chameleon": {
+  "name": "Chameleon",
+  "file": "Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Panther_chameleon_(Furcifer_pardalis)_male_Nosy_Be.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "tapir": {
+  "name": "Tapir",
+  "file": "Schabrackentapir_Tapirus_indicus_Tiergarten-Nuernberg-1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Schabrackentapir_Tapirus_indicus_Tiergarten-Nuernberg-1.jpg",
+  "author": "Rufus46",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1114
+ },
+ "quokka": {
+  "name": "Quokka",
+  "file": "Setonix_brachyurus_on_Rottnest_Island_1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Setonix_brachyurus_on_Rottnest_Island_1.jpg",
+  "author": "Christophe95",
+  "license": "CC BY-SA 4.0",
+  "w": 1154,
+  "h": 1600
+ },
+ "snow-leopard": {
+  "name": "Snow Leopard",
+  "file": "Irbis4.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Irbis4.JPG",
+  "author": "Irbis1983",
+  "license": "Public domain",
+  "w": 1575,
+  "h": 1181
+ },
+ "honey-badger": {
+  "name": "Honey Badger",
+  "file": "Honey_Badger.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Honey_Badger.jpg",
+  "author": "Sumeet Moghe",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 900
+ },
+ "saiga": {
+  "name": "Saiga",
+  "file": "Saiga_antelope_at_the_Stepnoi_Sanctuary.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Saiga_antelope_at_the_Stepnoi_Sanctuary.jpg",
+  "author": "Andrey Giljov",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1357
+ },
+ "numbat": {
+  "name": "Numbat",
+  "file": "Numbat,_Dryandra_Woodland,_Western_Australia.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Numbat,_Dryandra_Woodland,_Western_Australia.jpg",
+  "author": "JJ Harrison",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 993
+ },
+ "frilled-lizard": {
+  "name": "Frilled Lizard",
+  "file": "Frill-necked_Lizard_(Chlamydosaurus_kingii)_(8692622586).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Frill-necked_Lizard_(Chlamydosaurus_kingii)_(8692622586).jpg",
+  "author": "Matt from Melbourne, Australia",
+  "license": "CC BY 2.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "iguana-green": {
+  "name": "Iguana (green)",
+  "file": "Iguana_iguana_(male_resting).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Iguana_iguana_(male_resting).jpg",
+  "author": "Hans Hillewaert",
+  "license": "CC BY-SA 4.0",
+  "w": 1200,
+  "h": 1600
+ },
+ "impala": {
+  "name": "Impala",
+  "file": "Common_impala_(Aepyceros_melampus_melampus)_male_Serengeti.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Common_impala_(Aepyceros_melampus_melampus)_male_Serengeti.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "ibex": {
+  "name": "Ibex",
+  "file": "003_Wild_Alpine_Ibex_Sunset_Creux_du_Van_Mont_Racine_Photo_by_Giles_Laurent.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:003_Wild_Alpine_Ibex_Sunset_Creux_du_Van_Mont_Racine_Photo_by_Giles_Laurent.jpg",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "w": 1067,
+  "h": 1600
+ },
+ "jellyfish": {
+  "name": "Jellyfish",
+  "file": "Pelagia_noctiluca_(Sardinia).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pelagia_noctiluca_(Sardinia).jpg",
+  "author": "Hans Hillewaert",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1200
+ },
+ "jackal": {
+  "name": "Jackal",
+  "file": "135_Black-backed_jackal_hunting_for_food_at_Cape_cross_Photo_by_Giles_Laurent.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:135_Black-backed_jackal_hunting_for_food_at_Cape_cross_Photo_by_Giles_Laurent.jpg",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "urial": {
+  "name": "Urial",
+  "file": "Ovis_vignei_bochariensis.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ovis_vignei_bochariensis.jpg",
+  "author": "jonsson (No real name given)",
+  "license": "CC BY 2.0",
+  "w": 1580,
+  "h": 1307
+ },
+ "vicu-a": {
+  "name": "Vicuña",
+  "file": "Vicuna_(89163948)_(cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vicuna_(89163948)_(cropped).jpg",
+  "author": "Thomas Quine",
+  "license": "CC BY 2.0",
+  "w": 1600,
+  "h": 1320
+ },
+ "x-ray-tetra": {
+  "name": "X-ray Tetra",
+  "file": "Pristella_maxillaris.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pristella_maxillaris.jpg",
+  "author": "Richard Bartz, Munich Makro Freak",
+  "license": "CC BY-SA 2.5",
+  "w": 1600,
+  "h": 1600
+ },
+ "yak": {
+  "name": "Yak",
+  "file": "Sarlyk_Yak2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sarlyk_Yak2.jpg",
+  "author": "Alexandr frolov",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1234
+ },
+ "nightingale": {
+  "name": "Nightingale",
+  "file": "Luscinia_megarhynchos_-_Common_nightingale_-_Nachtegaal_(cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Luscinia_megarhynchos_-_Common_nightingale_-_Nachtegaal_(cropped).jpg",
+  "author": "Warrieboy",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1333
+ },
+ "newt": {
+  "name": "Newt",
+  "file": "Bergmolch_im_Geo-Naturpark_Bergstraße-Odenwald.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bergmolch_im_Geo-Naturpark_Bergstra%C3%9Fe-Odenwald.jpg",
+  "author": "Herwig Winter",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "zebu": {
+  "name": "Zebu",
+  "file": "A_well-fed_bull_in_Kuno_WS_AJTJ_P1070807.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_well-fed_bull_in_Kuno_WS_AJTJ_P1070807.jpg",
+  "author": "A. J. T. Johnsingh, WWF-India and NCF",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1200
+ },
+ "zebra-finch": {
+  "name": "Zebra Finch",
+  "file": "Taeniopygia_guttata_-_Bushell's_Lagoon.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Taeniopygia_guttata_-_Bushell%27s_Lagoon.jpg",
+  "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1066
+ },
+ "emu": {
+  "name": "Emu",
+  "file": "Emu_1_-_Tidbinbilla.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Emu_1_-_Tidbinbilla.jpg",
+  "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1280
+ },
+ "quail": {
+  "name": "Quail",
+  "file": "Coturnix_coturnix,_Fraunberg,_Bayern,_Deutschland_1,_Ausschnitt.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Coturnix_coturnix,_Fraunberg,_Bayern,_Deutschland_1,_Ausschnitt.jpg",
+  "author": "christoph_moning",
+  "license": "CC BY 4.0",
+  "w": 1054,
+  "h": 1106
+ },
+ "vulture-white-backed": {
+  "name": "Vulture (white-backed)",
+  "file": "2012-white-backed-vulture.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2012-white-backed-vulture.jpg",
+  "author": "Yathin sk",
+  "license": "CC BY-SA 3.0",
+  "w": 1266,
+  "h": 1128
+ },
+ "viper": {
+  "name": "Viper",
+  "file": "Common_European_viper_(Vipera_berus)_female_Pieniny.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Common_European_viper_(Vipera_berus)_female_Pieniny.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 800
+ },
+ "iguana-land": {
+  "name": "Iguana (land)",
+  "file": "Galápagos_land_iguana_(4201794181).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gal%C3%A1pagos_land_iguana_(4201794181).jpg",
+  "author": "Peter Wilton",
+  "license": "CC BY 2.0",
+  "w": 1600,
+  "h": 1000
+ },
+ "umbrellabird-amazonian": {
+  "name": "Umbrellabird (Amazonian)",
+  "file": "Amazonian_Umbrellabird_fem_-_Manu_NP_8291_(16834437801).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Amazonian_Umbrellabird_fem_-_Manu_NP_8291_(16834437801).jpg",
+  "author": "Francesco Veronesi from Italy",
+  "license": "CC BY-SA 2.0",
+  "w": 1140,
+  "h": 760
+ },
+ "yellow-mongoose": {
+  "name": "Yellow Mongoose",
+  "file": "082_Yellow_mongoose_in_Khomas_Region_Photo_by_Giles_Laurent.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:082_Yellow_mongoose_in_Khomas_Region_Photo_by_Giles_Laurent.jpg",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "vulture": {
+  "name": "Vulture",
+  "file": "Turkey_vulture_(Cathartes_aura)_Orange_Walk.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Turkey_vulture_(Cathartes_aura)_Orange_Walk.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1067,
+  "h": 1600
+ },
+ "jaguar-1": {
+  "name": "Jaguar 1",
+  "file": "Jaguar.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jaguar.jpg",
+  "author": "en:User:Cburnett",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1155
+ }
+}
