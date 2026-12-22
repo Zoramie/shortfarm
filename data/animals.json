@@ -1157,7 +1157,8 @@
 "cls": "Mammal",
 "region": "Americas",
 "atoz": true,
-"label": "Jaguar"
+"label": "Jaguar",
+"file": "Standing jaguar.jpg"
 },
 {
 "name": "Impala",
@@ -1215,11 +1216,11 @@
 },
 {
 "name": "Vulture",
-"wiki": "Griffon vulture",
+"wiki": "Turkey vulture",
 "tier": "medium",
 "group": "bird",
 "cls": "Bird",
-"region": "Europe & Asia",
+"region": "Americas",
 "atoz": true
 },
 {
@@ -1301,6 +1302,54 @@
 "group": "bird",
 "cls": "Bird",
 "region": "Europe & Asia",
+"atoz": true
+},
+{
+"name": "Vulture (white-backed)",
+"label": "Vulture",
+"wiki": "White-backed vulture",
+"tier": "medium",
+"group": "bird",
+"cls": "Bird",
+"region": "Africa",
+"atoz": true
+},
+{
+"name": "Viper",
+"wiki": "Vipera berus",
+"tier": "hard",
+"group": "reptile",
+"cls": "Reptile",
+"region": "Europe & Asia",
+"atoz": true
+},
+{
+"name": "Iguana (land)",
+"label": "Iguana",
+"wiki": "Galápagos land iguana",
+"tier": "medium",
+"group": "reptile",
+"cls": "Reptile",
+"region": "Galápagos",
+"atoz": true
+},
+{
+"name": "Umbrellabird (Amazonian)",
+"label": "Umbrellabird",
+"wiki": "Amazonian umbrellabird",
+"tier": "hard",
+"group": "bird",
+"cls": "Bird",
+"region": "South America",
+"atoz": true
+},
+{
+"name": "Yellow Mongoose",
+"wiki": "Yellow mongoose",
+"tier": "hard",
+"group": "small",
+"cls": "Mammal",
+"region": "Africa",
 "atoz": true
 }
 ]
