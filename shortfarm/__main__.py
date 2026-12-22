@@ -44,6 +44,11 @@ def main() -> None:
     if a.cmd in ("make", "publish"):
         from .pipeline import make_short
 
+        if a.cmd == "publish":  # run mis en file d'attente = ancien commit : on relit le dernier registre
+            from . import gitsync
+
+            gitsync.pull_latest()
+
         if a.cmd == "publish" and a.respect_cadence:
             from .cadence import allowed_now
 
