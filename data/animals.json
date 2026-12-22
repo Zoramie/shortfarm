@@ -1151,17 +1151,6 @@
 "skip": true
 },
 {
-"name": "Jaguar (cat)",
-"wiki": "Jaguar",
-"tier": "medium",
-"group": "bigcat",
-"cls": "Mammal",
-"region": "Americas",
-"atoz": true,
-"label": "Jaguar",
-"file": "Standing jaguar.jpg"
-},
-{
 "name": "Impala",
 "wiki": "Impala",
 "tier": "medium",
@@ -1198,15 +1187,6 @@
 "atoz": true
 },
 {
-"name": "Umbrellabird",
-"wiki": "Long-wattled umbrellabird",
-"tier": "medium",
-"group": "bird",
-"cls": "Bird",
-"region": "South America",
-"atoz": true
-},
-{
 "name": "Urial",
 "wiki": "Urial",
 "tier": "medium",
@@ -1214,16 +1194,6 @@
 "cls": "Mammal",
 "region": "Asia",
 "atoz": true
-},
-{
-"name": "Vulture",
-"wiki": "Turkey vulture",
-"tier": "medium",
-"group": "bird",
-"cls": "Bird",
-"region": "Americas",
-"atoz": true,
-"skip": true
 },
 {
 "name": "Vicuña",
@@ -1353,48 +1323,6 @@
 "group": "small",
 "cls": "Mammal",
 "region": "Africa",
-"atoz": true
-},
-{
-"name": "Jaguar 0",
-"label": "Jaguar",
-"wiki": "Jaguar",
-"file": "Jaguar (Panthera onca palustris) male Three Brothers River.jpg",
-"tier": "easy",
-"group": "bigcat",
-"cls": "Mammal",
-"region": "Americas",
-"atoz": true
-},
-{
-"name": "Jaguar 1",
-"label": "Jaguar",
-"wiki": "Jaguar",
-"file": "Jaguar.jpg",
-"tier": "easy",
-"group": "bigcat",
-"cls": "Mammal",
-"region": "Americas",
-"atoz": true
-},
-{
-"name": "Jaguar 2",
-"label": "Jaguar",
-"wiki": "North American jaguar",
-"tier": "easy",
-"group": "bigcat",
-"cls": "Mammal",
-"region": "Americas",
-"atoz": true
-},
-{
-"name": "Jaguar 3",
-"label": "Jaguar",
-"wiki": "South American jaguar",
-"tier": "easy",
-"group": "bigcat",
-"cls": "Mammal",
-"region": "Americas",
 "atoz": true
 }
 ]

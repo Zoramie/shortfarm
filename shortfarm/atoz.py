@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import subprocess
 import unicodedata
 import wave
@@ -38,6 +39,9 @@ ROUNDS = [
     {"key": "animal", "name": "Animals", "prompt": "Name an ANIMAL that starts with", "accent": ORANGE,
      "decor": {"file": "explorer_animals.jpg", "dim": 0.88}},
 ]
+# réponses évidentes sans photo utilisable : citées en toutes lettres sous les photos
+ALSO_ANIMALS = {"U": ["Umbrellabird", "Uakari"], "J": ["Jaguar", "Jackrabbit", "Jay"], "X": ["Xerus", "Xantus's Hummingbird"],
+                "N": ["Narwhal", "Nyala"], "Y": ["Yellowjacket"], "Q": ["Quetzal"], "I": ["Indri", "Ibis"]}
 OPEN_S, ROUND_S, OUTRO_S = 3.6, 3.5, 9.0
 TITLE = "Name a COUNTRY & an ANIMAL from A to Z 🌍🦁 | 6 Seconds per Letter"
 
@@ -179,7 +183,8 @@ def _animal_tile(a: dict, w: int, h: int) -> Image.Image:
     im.alpha_composite(photo_card(a["photo"], w, h - lab, radius=30, border=8, shadow=False), (0, 0))
     text_center(d, (w / 2, h - lab / 2 - 12), a["text"], fit_font(a["text"], w - 40, 50, min_size=28), fill=INK)
     c = a["credit"]
-    cr = f"{(c.get('author') or 'unknown').strip()[:34]} · {c.get('license', '')} · Wikimedia"
+    author = re.split(r"\s*\(?https?:", (c.get("author") or "unknown").strip())[0]
+    cr = f"{author[:34]} · {c.get('license', '')} · Wikimedia"
     d.text((w / 2, h - 13), cr, font=fit_font(cr, w - 40, 16, "Bold", min_size=11), fill=(95, 98, 120), anchor="mm")
     return im
 
@@ -214,7 +219,7 @@ def reveal_parts(r: int, letter: str) -> tuple[Image.Image, list[tuple[Image.Ima
         cols = {1: 1, 2: 2, 4: 2}.get(len(shown), 3)
         w, h = {1: (900, 660), 2: (690, 560), 3: (460, 430)}[cols]
         if len(shown) > cols:
-            w, h = (540, 354) if cols == 2 else (460, 350)
+            w, h = (540, 336) if cols == 2 else (460, 336)
         gx, gy = 24, 24
         make = _animal_tile
     f = font(66, "Black")
@@ -235,8 +240,13 @@ def reveal_parts(r: int, letter: str) -> tuple[Image.Image, list[tuple[Image.Ima
         x0 = cx - (n_row * w + (n_row - 1) * gx) / 2
         tiles.append((shadowed(make(a, w, h), radius=12, offset=8), x0 + col * (w + gx) + w / 2,
                       y0 + row * (h + gy) + h / 2))
-    if rd["key"] == "country" and len(ans) > len(shown):
-        more = "Also: " + ", ".join(a["text"] for a in ans[8:13]) + ("…" if len(ans) > 13 else "")
+    have = {a["text"] for a in shown}
+    if rd["key"] == "country":
+        extra = [a["text"] for a in ans[8:]]
+    else:
+        extra = [n for n in ALSO_ANIMALS.get(letter, []) if n not in have] + [a["text"] for a in ans[6:]]
+    if extra:
+        more = "Also: " + ", ".join(extra[:5]) + ("…" if len(extra) > 5 else "")
         fm = fit_font(more, 1380, 34, "Bold", min_size=22)
         _panel(lay, (cx - fm.getlength(more) / 2 - 24, 938, cx + fm.getlength(more) / 2 + 24, 974), 18, 190)
         text_center(ImageDraw.Draw(lay), (cx, 956), more, fm, fill=WHITE)
