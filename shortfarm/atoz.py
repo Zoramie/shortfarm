@@ -16,6 +16,7 @@ import subprocess
 import unicodedata
 import wave
 from concurrent.futures import ProcessPoolExecutor
+from datetime import datetime, timezone
 from functools import lru_cache
 from pathlib import Path
 
@@ -23,7 +24,8 @@ import numpy as np
 from PIL import Image, ImageDraw
 
 from .audio import pro_bed, reveal_chime
-from .config import OUT
+from . import ledger
+from .config import OUT, ROOT
 from .i18n import country_name
 from .quiz import countries
 from .render import GREEN, INK, RED, WHITE, ease_out_back, fit_font, flag_img, font, paste_center, shadowed, text_center
@@ -43,6 +45,7 @@ ROUNDS = [
 ALSO_ANIMALS = {"U": ["Umbrellabird", "Uakari"], "J": ["Jaguar", "Jackrabbit", "Jay"], "X": ["Xerus", "Xantus's Hummingbird"],
                 "N": ["Narwhal", "Nyala"], "Y": ["Yellowjacket"], "Q": ["Quetzal"], "I": ["Indri", "Ibis"]}
 OPEN_S, ROUND_S, OUTRO_S = 3.6, 3.5, 9.0
+SLOT = "atoz-animals"  # nom dans longform.next et dans le registre (hook_style theme:atoz-animals)
 TITLE = "Name a COUNTRY & an ANIMAL from A to Z 🌍🦁 | 6 Seconds per Letter"
 
 
@@ -492,7 +495,32 @@ def make(out_dir: Path, seed: int = 27, think: float = 6.0, reveal: float = 4.5,
     (out_dir / "qc.json").write_text(json.dumps(rep, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
     print(f"[atoz] {video} ({t / 60:.1f} min) QC {'OK' if rep['ok'] else 'ÉCHEC'} {rep['info']} "
           f"erreurs={rep['errors']} alertes={rep['warnings']}")
-    return {"path": video, "duration": t, "title": TITLE, "description": desc, "qc": rep}
+    return {"path": video, "duration": t, "thumb": thumb, "qc": rep,
+            "meta": {"title": TITLE, "description": desc, "tags": tags}}
+
+
+# ---------- publication (longform.make_long quand longform.next = SLOT) ----------
+def already_tried() -> bool:
+    """Déjà rendue pour la publication, réussie ou non : on ne la publie jamais deux fois."""
+    return any(v.get("hook_style") == f"theme:{SLOT}" for v in ledger.videos())
+
+
+def make_production(cfg: dict) -> dict:
+    """Rendu complet + ligne du registre, au même format que longform.make_long (QC bloquant)."""
+    now = datetime.now(timezone.utc)
+    run_id = now.strftime("%Y%m%d-%H%M%S") + "-long"
+    res = make(OUT / run_id)
+    meta, rep = res["meta"], res["qc"]
+    row = {"run_id": run_id, "created_at": now.isoformat(timespec="seconds"),
+           "status": "rendered" if rep["ok"] else "qc_failed", "lang": cfg["channel"]["language"], "quiz_type": "long",
+           "n_questions": 52, "sec_per_question": 6.0, "hook_style": f"theme:{SLOT}", "hook": "long atoz",
+           "title": meta["title"], "description": meta["description"], "tags": "|".join(meta["tags"]),
+           "duration_s": round(res["duration"], 2), "quiz_hash": f"long-{SLOT}", "answers": "",
+           "tts_engine": cfg["tts"]["engine"], "file": str(res["path"].relative_to(ROOT))}
+    ledger.log_video(row)
+    if not rep["ok"]:
+        raise RuntimeError(f"contrôle qualité refusé, A to Z non publiée : {rep['errors']}")
+    return {**row, "path": res["path"], "thumb": res["thumb"], "qc": rep, "meta": meta, "synthetic": False}
 
 
 if __name__ == "__main__":
