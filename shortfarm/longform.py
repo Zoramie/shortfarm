@@ -92,6 +92,7 @@ THEMES["flags100"] = {
 # capitales Easy → Impossible, « World Flags Quiz (Easy to Impossible) » 4,9 M.
 THEMES["flags100"]["titles"] = [
     "Guess 100 Flags in {s} Seconds 🚩 | Easy, Medium, Hard, Impossible",
+    "Guess the Flag in {s} Seconds 🚩 | 100 Flags | Easy, Medium, Hard, Impossible",
     "Flag Quiz: Can You Guess All {n} Flags? 🚩 (Easy to Impossible)",
     "Guess the Country by Its Flag 🚩 | {n} Flags from Easy to Impossible",
 ]
@@ -203,6 +204,7 @@ THEMES["animals100"] = {
     "levels": LEVELS, "qtype": "animal", "per_round": 25, "sec": 5.0, "level_sec": [4.0, 4.0, 5.0, 5.0],
     "reveal": 3.0, "decor": {"file": "explorer_animals.jpg"},
     "titles": ["Guess 100 Animals in 5 Seconds 🦁 | Easy, Medium, Hard, Impossible",
+               "Guess the Animal in 5 Seconds 🦁 | 100 Animals | Easy, Medium, Hard, Impossible",
                "Animal Quiz: Can You Name All {n} Animals? 🐾 (Easy to Impossible)",
                "Guess the Animal 🦁 | {n} Animals from Easy to Impossible"],
     "hook": "{n} ANIMALS · CAN YOU NAME THEM ALL?",
@@ -226,6 +228,7 @@ THEMES["logos100"] = {
     "levels": LEVELS, "qtype": "logo", "per_round": 25, "sec": 4.0, "level_sec": [3.0, 4.0, 4.0, 5.0],
     "reveal": 3.0, "decor": {"file": "design_studio_logos.jpg"},
     "titles": ["Guess the Logo in 3 Seconds 🔍 | 100 Famous Logos | Easy, Medium, Hard, Impossible",
+               "Guess 100 Logos in 3 Seconds 🔍 | Easy, Medium, Hard, Impossible",
                "Logo Quiz: Can You Name All {n} Logos? 🧠 (Easy to Impossible)",
                "Guess 100 Logos Without the Name 👀 | Easy to Impossible"],
     "hook": "{n} LOGOS · NO NAMES · CAN YOU GET THEM ALL?",
@@ -242,7 +245,7 @@ THEMES["logos100"] = {
     "hashtags": "#logoquiz #guessthelogo #brands #quiz",
 }
 
-ROTATION = ["animals100", "logos100", "flags100", "capitals100", "math100", "odd80", "smart80"]  # 17/12 : sans voyelles retiré (225 vues à 41 h)
+ROTATION = ["animals100", "logos100", "flags100", "math100", "smart80"]  # 22/12 : capitales et odd one out retirés (choix Nils)
 
 
 def next_rotation_theme(rotation: list[str]) -> str:
@@ -258,13 +261,17 @@ def next_rotation_theme(rotation: list[str]) -> str:
 
 
 def pick_title(th: dict, rnd: random.Random, **fmt) -> str:
-    """Titre jamais identique au titre de la longue précédente (deux vidéos au même titre se font concurrence)."""
+    """Premier titre de la liste encore jamais utilisé (deux vidéos au même titre se font concurrence).
+
+    22/12 : l'ordre compte. La formule « Guess 100 X in N Seconds | Easy, Medium, Hard, Impossible » a les meilleurs
+    taux de clics (drapeaux 4,7 et 4,6 % contre 3,2 % reformulé), donc elle et ses variantes passent en premier.
+    """
     gone = ledger.deleted_ids()
     prev = {v.get("title", "") for v in ledger.videos()
             if v.get("quiz_type") == LONG_TYPE and v.get("youtube_id") not in gone}
     titles = [t.format(**fmt) for t in th["titles"]]
     fresh = [t for t in titles if t not in prev] or titles
-    return rnd.choice(fresh)
+    return fresh[0] if any(t not in prev for t in titles) else rnd.choice(fresh)
 
 
 def pick_theme(rnd: random.Random) -> str:
@@ -335,9 +342,10 @@ def _thumbnail(codes: list[str], n: int, out: Path) -> Path:
     return out
 
 
-def _thumbnail_grid(codes: list[str], headline: list[str], out: Path) -> Path:
+def _thumbnail_grid(codes: list[str], headline: list[str], out: Path, tiles: list[Image.Image] | None = None) -> Path:
     """Miniature façon leaders du genre (13/12) : bandeau rouge « GUESS 100 FLAGS » (blanc + jaune) au-dessus
-    d'une grille de drapeaux connus sur fond bleu vif, pastille EASY → IMPOSSIBLE. Lisible en tout petit."""
+    d'une grille de drapeaux connus sur fond bleu vif, pastille EASY → IMPOSSIBLE. Lisible en tout petit.
+    `tiles` : 15 images déjà prêtes (208 x 128 max) à la place des drapeaux, par exemple des logos."""
     from .quiz import countries
     from .render import TIER_COLOR, flag_img, font, shadowed
 
@@ -357,11 +365,11 @@ def _thumbnail_grid(codes: list[str], headline: list[str], out: Path) -> Path:
     picks += [c for c in known if c not in picks][: 15 - len(picks)]
     cols, rows, fw, fh, gx, gy = 5, 3, 212, 132, 26, 20
     x0 = (W - cols * fw - (cols - 1) * gx) / 2
-    for k, c in enumerate(picks[: cols * rows]):
+    for k, c in enumerate((tiles or picks)[: cols * rows]):
         x, y = x0 + (k % cols) * (fw + gx), 176 + (k // cols) * (fh + gy)
         card = Image.new("RGBA", (fw + 12, fh + 12), (0, 0, 0, 0))
         ImageDraw.Draw(card).rounded_rectangle((0, 0, fw + 11, fh + 11), 16, fill=(255, 255, 255, 255))
-        fl = flag_img(c, fw - 4, fh - 4)
+        fl = c if tiles else flag_img(c, fw - 4, fh - 4)
         card.alpha_composite(fl, (int((fw + 12 - fl.width) / 2), int((fh + 12 - fl.height) / 2)))
         im.alpha_composite(shadowed(card, radius=12, offset=6), (int(x - 36 - 6), int(y - 36 - 6)))
     # bandeau titre
@@ -766,7 +774,7 @@ def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, se
     en haut, « IT'S IN LEVEL 4 · CAN YOU GET THERE? » en bas, tic-tac + whoosh. Le spectateur sait tout de suite ce
     qu'il va faire et a une raison de rester jusqu'au bout (il retrouvera cette énigme au niveau 4).
     """
-    from .render import Seg, fit_font, font, shadowed
+    from .render import Seg, fit_font, font, shadowed, wrap
     from .render169 import LW, LH, LandscapeRenderer
 
     qs = quiz["questions"]
@@ -775,7 +783,12 @@ def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, se
     if voice is not None:  # 18/12 (Nils) : voix d'accroche ElevenLabs, l'image reste le temps de la phrase
         seconds = max(seconds, _media_duration(voice) + 0.15 + 0.45)
     q_idx = len(qs) // 2
+    if qs[q_idx].get("type") == "math":  # « 10³ = ? » sous « only 1% » n'est pas crédible : la multiplication la plus dure
+        mult = [k for k, q in enumerate(qs) if q["visual"].get("text", "").count(" ") == 4 and "×" in q["visual"]["text"]]
+        q_idx = max(mult, key=lambda k: int(qs[k]["options"][qs[k]["answer"]]), default=q_idx)
     r = LandscapeRenderer(quiz, cfg, "", [], 0.0)
+    if r.full_width(qs[q_idx]):  # consigne sur 2 lignes = cachée par le bandeau rouge : question à consigne courte
+        q_idx = min(range(len(qs)), key=lambda k: (len(wrap(qs[k]["prompt"], LW - 300, 66)[0]), abs(k - q_idx)))
     seg = Seg("question", 0.0, sec, 3.5, q_idx)
     t_f = max(cfg["render"].get("hook_seconds", 1.8) + 0.1, sec * 0.35)
     base = r.question_frame(seg, t_f).convert("RGBA")
@@ -784,7 +797,13 @@ def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, se
 
     bg = bg169(r.accent, t_f, cfg["render"].get("decor")).convert("RGBA")
     base.paste(bg.crop((0, 0, LW, 165)), (0, 0))
-    base.paste(bg.crop((0, 900, LW, LH)), (0, 900))
+    # 22/12 : on n'efface que le minuteur. Avant, tout était coupé à 900 px : la réponse D (jusqu'à 958) et les
+    # drapeaux du bas de « How Smart » (jusqu'à 935) étaient tranchés en deux dès la 1re seconde.
+    if r.full_width(qs[q_idx]):
+        base.paste(bg.crop((0, 946, LW, LH)), (0, 946))
+    else:
+        base.paste(bg.crop((0, 884, 1050, LH)), (0, 884))
+        base.paste(bg.crop((1050, 962, LW, LH)), (1050, 962))
     lvl = (quiz.get("round") or {}).get("n", 4)
 
     def banner(text, fill, ink, size):
@@ -824,9 +843,16 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     preview=True : rendu de test (pas d'écriture dans le registre), utilisé par le workflow QC des PR.
     Si le contrôle qualité échoue en production, on lève une erreur : la vidéo n'est pas publiée.
     """
+    lf = cfg.get("longform", {})
+    if not preview and lf.get("next"):  # vidéo spéciale validée par Nils : prend une seule fois la place de la rotation
+        from . import atoz
+
+        if lf["next"] != atoz.SLOT:
+            print(f"[long] longform.next inconnu ({lf['next']}) : rotation normale")
+        elif not atoz.already_tried():
+            return atoz.make_production(cfg)
     seed = seed if seed is not None else int(time.time())
     rnd = random.Random(seed)
-    lf = cfg.get("longform", {})
     theme = lf.get("theme") or pick_theme(rnd)
     if theme == "rotation":  # 15/12 : un thème « 100 questions » différent chaque jour
         theme = next_rotation_theme(lf.get("rotation") or ROTATION)

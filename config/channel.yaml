@@ -12,7 +12,7 @@ channel:
 # Ce que la boucle d'auto-amélioration a le droit de faire varier.
 strategy:
   # 11/12 (diagnostic analyste) : shape et higher_lower retirés (flops), 3 nouveaux formats
-  quiz_types: ["flag", "capital", "odd_one_out", "flag_zoom", "real_flag", "missing_letters", "first_two_letters", "bigger_country"]
+  quiz_types: ["capital", "odd_one_out", "flag_zoom", "real_flag", "missing_letters", "first_two_letters", "bigger_country"]
   fixed_params:             # formats courts (12-21 s) : boucle plus facile
     real_flag: {n_questions: 4, sec_per_question: 3.0}
   n_questions: [4, 5]       # Shorts courts (15-25 s) ; bras 8 (~45 s) retiré le 12/12 (rétention)
@@ -67,7 +67,8 @@ longform:
   # = meilleure vidéo de la chaîne), décliné en thèmes qui changent chaque jour. Un nom de thème = thème forcé ;
   # vide = ancienne rotation (ultimate | flags | countries | speed).
   theme: rotation
-  rotation: [animals100, logos100, flags100, capitals100, math100, odd80, smart80]   # 18/12 : + « Guess 100 Animals » et « Guess 100 Logos » (hors géo, demande Nils) ; 15/12 : + maths ; 17/12 : + « odd one out », − sans voyelles (225 vues à 41 h, choix Nils) ; 18/12 : + « How Smart Are You? »
+  next: atoz-animals        # 22/12 (OK Nils) : « A to Z » pays + animaux remplace UNE fois la longue du 23/12, puis la rotation reprend
+  rotation: [animals100, logos100, flags100, math100, smart80]   # 22/12 : − capitales et « odd one out » (74 à 350 vues, odd s'effondre à 2 min ; choix Nils) ; 18/12 : + « Guess 100 Animals » et « Guess 100 Logos » (hors géo, demande Nils) ; 15/12 : + maths ; 17/12 : + « odd one out », − sans voyelles (225 vues à 41 h, choix Nils) ; 18/12 : + « How Smart Are You? »
   host: false               # 16/12 (Nils) : pas de présentatrice Maya pour l'instant (0 vue en 12 h)
   hook_voice: false         # 18/12 (Nils) : la voix d'accroche fait trop IA -> retirée (et plus de mention « contenu synthétique »)
 

@@ -1114,5 +1114,203 @@
   "license": "CC BY 2.0",
   "w": 1600,
   "h": 1067
+ },
+ "iguana-green": {
+  "name": "Iguana (green)",
+  "file": "Iguana_iguana_(male_resting).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Iguana_iguana_(male_resting).jpg",
+  "author": "Hans Hillewaert",
+  "license": "CC BY-SA 4.0",
+  "w": 1200,
+  "h": 1600
+ },
+ "impala": {
+  "name": "Impala",
+  "file": "Common_impala_(Aepyceros_melampus_melampus)_male_Serengeti.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Common_impala_(Aepyceros_melampus_melampus)_male_Serengeti.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "ibex": {
+  "name": "Ibex",
+  "file": "003_Wild_Alpine_Ibex_Sunset_Creux_du_Van_Mont_Racine_Photo_by_Giles_Laurent.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:003_Wild_Alpine_Ibex_Sunset_Creux_du_Van_Mont_Racine_Photo_by_Giles_Laurent.jpg",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "w": 1067,
+  "h": 1600
+ },
+ "jellyfish": {
+  "name": "Jellyfish",
+  "file": "Pelagia_noctiluca_(Sardinia).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pelagia_noctiluca_(Sardinia).jpg",
+  "author": "Hans Hillewaert",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1200
+ },
+ "jackal": {
+  "name": "Jackal",
+  "file": "135_Black-backed_jackal_hunting_for_food_at_Cape_cross_Photo_by_Giles_Laurent.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:135_Black-backed_jackal_hunting_for_food_at_Cape_cross_Photo_by_Giles_Laurent.jpg",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "urial": {
+  "name": "Urial",
+  "file": "Ovis_vignei_bochariensis.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ovis_vignei_bochariensis.jpg",
+  "author": "jonsson (No real name given)",
+  "license": "CC BY 2.0",
+  "w": 1580,
+  "h": 1307
+ },
+ "vicu-a": {
+  "name": "Vicuña",
+  "file": "Vicuna_(89163948)_(cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vicuna_(89163948)_(cropped).jpg",
+  "author": "Thomas Quine",
+  "license": "CC BY 2.0",
+  "w": 1600,
+  "h": 1320
+ },
+ "x-ray-tetra": {
+  "name": "X-ray Tetra",
+  "file": "Pristella_maxillaris.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pristella_maxillaris.jpg",
+  "author": "Richard Bartz, Munich Makro Freak",
+  "license": "CC BY-SA 2.5",
+  "w": 1600,
+  "h": 1600
+ },
+ "yak": {
+  "name": "Yak",
+  "file": "Sarlyk_Yak2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sarlyk_Yak2.jpg",
+  "author": "Alexandr frolov",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1234
+ },
+ "nightingale": {
+  "name": "Nightingale",
+  "file": "Luscinia_megarhynchos_-_Common_nightingale_-_Nachtegaal_(cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Luscinia_megarhynchos_-_Common_nightingale_-_Nachtegaal_(cropped).jpg",
+  "author": "Warrieboy",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1333
+ },
+ "newt": {
+  "name": "Newt",
+  "file": "Bergmolch_im_Geo-Naturpark_Bergstraße-Odenwald.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bergmolch_im_Geo-Naturpark_Bergstra%C3%9Fe-Odenwald.jpg",
+  "author": "Herwig Winter",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "zebu": {
+  "name": "Zebu",
+  "file": "A_well-fed_bull_in_Kuno_WS_AJTJ_P1070807.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_well-fed_bull_in_Kuno_WS_AJTJ_P1070807.jpg",
+  "author": "A. J. T. Johnsingh, WWF-India and NCF",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1200
+ },
+ "zebra-finch": {
+  "name": "Zebra Finch",
+  "file": "Taeniopygia_guttata_-_Bushell's_Lagoon.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Taeniopygia_guttata_-_Bushell%27s_Lagoon.jpg",
+  "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1066
+ },
+ "emu": {
+  "name": "Emu",
+  "file": "Emu_1_-_Tidbinbilla.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Emu_1_-_Tidbinbilla.jpg",
+  "author": "JJ Harrison (https://www.jjharrison.com.au/)",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1280
+ },
+ "quail": {
+  "name": "Quail",
+  "file": "Coturnix_coturnix,_Fraunberg,_Bayern,_Deutschland_1,_Ausschnitt.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Coturnix_coturnix,_Fraunberg,_Bayern,_Deutschland_1,_Ausschnitt.jpg",
+  "author": "christoph_moning",
+  "license": "CC BY 4.0",
+  "w": 1054,
+  "h": 1106
+ },
+ "vulture-white-backed": {
+  "name": "Vulture (white-backed)",
+  "file": "2012-white-backed-vulture.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:2012-white-backed-vulture.jpg",
+  "author": "Yathin sk",
+  "license": "CC BY-SA 3.0",
+  "w": 1266,
+  "h": 1128
+ },
+ "viper": {
+  "name": "Viper",
+  "file": "Common_European_viper_(Vipera_berus)_female_Pieniny.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Common_European_viper_(Vipera_berus)_female_Pieniny.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 800
+ },
+ "iguana-land": {
+  "name": "Iguana (land)",
+  "file": "Galápagos_land_iguana_(4201794181).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gal%C3%A1pagos_land_iguana_(4201794181).jpg",
+  "author": "Peter Wilton",
+  "license": "CC BY 2.0",
+  "w": 1600,
+  "h": 1000
+ },
+ "umbrellabird-amazonian": {
+  "name": "Umbrellabird (Amazonian)",
+  "file": "Amazonian_Umbrellabird_fem_-_Manu_NP_8291_(16834437801).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Amazonian_Umbrellabird_fem_-_Manu_NP_8291_(16834437801).jpg",
+  "author": "Francesco Veronesi from Italy",
+  "license": "CC BY-SA 2.0",
+  "w": 1140,
+  "h": 760
+ },
+ "yellow-mongoose": {
+  "name": "Yellow Mongoose",
+  "file": "082_Yellow_mongoose_in_Khomas_Region_Photo_by_Giles_Laurent.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:082_Yellow_mongoose_in_Khomas_Region_Photo_by_Giles_Laurent.jpg",
+  "author": "Giles Laurent",
+  "license": "CC BY-SA 4.0",
+  "w": 1600,
+  "h": 1067
+ },
+ "vulture": {
+  "name": "Vulture",
+  "file": "Turkey_vulture_(Cathartes_aura)_Orange_Walk.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Turkey_vulture_(Cathartes_aura)_Orange_Walk.jpg",
+  "author": "Charles J. Sharp",
+  "license": "CC BY-SA 4.0",
+  "w": 1067,
+  "h": 1600
+ },
+ "jaguar-1": {
+  "name": "Jaguar 1",
+  "file": "Jaguar.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jaguar.jpg",
+  "author": "en:User:Cburnett",
+  "license": "CC BY-SA 3.0",
+  "w": 1600,
+  "h": 1155
  }
 }

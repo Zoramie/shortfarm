@@ -89,6 +89,28 @@ def photo_card(name: str, w: int, h: int, radius: int = 30, border: int = 8, sha
     return shadowed(card, radius=14, offset=8) if shadow else card
 
 
+@lru_cache(maxsize=2)
+def photo_full(name: str) -> Image.Image:
+    """Photo plein écran pour la réponse (22/12) : cover si la photo est en paysage, sinon entière sur elle-même
+    floutée. Bas assombri pour le nom et l'info."""
+    from .config import ROOT
+
+    im = Image.open(ROOT / "assets" / "animals" / f"{name}.jpg").convert("RGB")
+    k = max(LW / im.width, LH / im.height)
+    cov = im.resize((math.ceil(im.width * k), math.ceil(im.height * k)), Image.LANCZOS)
+    x0, y0 = (cov.width - LW) // 2, int((cov.height - LH) * 0.3)
+    cov = cov.crop((x0, y0, x0 + LW, y0 + LH))
+    if im.width / im.height < 1.25:
+        bg = cov.resize((LW // 8, LH // 8)).filter(ImageFilter.GaussianBlur(5)).resize((LW, LH), Image.BICUBIC)
+        fit = im.resize((round(im.width * LH / im.height), LH), Image.LANCZOS)
+        bg.paste(fit, ((LW - fit.width) // 2, 0))
+        cov = bg
+    shade = Image.new("L", (1, LH), 0)
+    for y in range(LH):
+        shade.putpixel((0, y), int(215 * max(0.0, (y - 620) / (LH - 620))) if y > 620 else 0)
+    return Image.composite(Image.new("RGB", (LW, LH), (8, 10, 24)), cov, shade.resize((LW, LH))).convert("RGBA")
+
+
 @lru_cache(maxsize=8)
 def logo_card(name: str, w: int, h: int, radius: int = 30, border: int = 0, shadow: bool = True,
               pad: float = 0.14) -> Image.Image:
@@ -225,7 +247,7 @@ class LandscapeRenderer(Renderer):
         ink = (self.cfg["render"].get("decor") or {}).get("ink")  # décor clair (feuille) : texte à l'encre
         for k, line in enumerate(lines):
             if ink:
-                text_center(d, (cx, y0 + k * lh), line, f, fill=tuple(ink))
+                text_center(d, (cx, y0 + k * lh), line, f, fill=tuple(ink), stroke=7, stroke_fill=(255, 250, 235))
             else:
                 text_center(d, (cx, y0 + k * lh), line, f, stroke=6)
 
@@ -306,8 +328,8 @@ class LandscapeRenderer(Renderer):
             paste_center(canvas, img, LX, cy, sc)
         elif v["kind"] == "photo":  # 18/12 : vraie photo (animaux), crédit de l'auteur sous l'image
             sc = pop if revealed is None else 1 + 0.04 * math.sin(min(1, revealed / 0.3) * math.pi)
-            paste_center(canvas, photo_card(v["file"], 860, 580), LX, cy - 10, sc)
-            text_center(ImageDraw.Draw(canvas), (LX, cy + 318), v.get("credit", ""), font(22, "SemiBold"),
+            paste_center(canvas, photo_card(v["file"], 960, 690), LX - 10, cy - 60, sc)
+            text_center(ImageDraw.Draw(canvas), (LX, cy + 303), v.get("credit", ""), font(22, "SemiBold"),
                         fill=(235, 235, 240), stroke=3)
         elif v["kind"] == "logo":  # 18/12 : logo-symbole sur carte blanche, mention de marque sous la carte
             sc = pop if revealed is None else 1 + 0.04 * math.sin(min(1, revealed / 0.3) * math.pi)
@@ -448,6 +470,8 @@ class LandscapeRenderer(Renderer):
     def question_frame(self, seg: Seg, t: float) -> Image.Image:
         q = self.q["questions"][seg.idx]
         self._cur = q
+        if q["visual"]["kind"] == "photo" and t - seg.start >= seg.q_len:
+            return self.photo_reveal(seg, q, t - seg.start - seg.q_len)
         canvas = bg169(self.accent, t, self.cfg["render"].get("decor"))
         d = ImageDraw.Draw(canvas)
         t_in = t - seg.start
@@ -465,6 +489,30 @@ class LandscapeRenderer(Renderer):
             (self.timer_small if self.full_width(q) else self.timer)(canvas, 1 - frac, seg.q_len - t_in)
         elif q.get("fact"):
             self.fact(canvas, q["fact"], revealed)
+        return canvas
+
+    def photo_reveal(self, seg, q, revealed):
+        """Réponse = l'animal en plein écran, son nom en très grand et une info surprenante (22/12).
+
+        Avant, la réponse gardait le même écran que la question (« Mammal · Worldwide » en bas) : rien à voir ni à
+        apprendre pendant 2 à 3 s. Les leaders montrent la vraie image du sujet à la réponse."""
+        canvas = photo_full(q["visual"]["file"]).copy()
+        d = ImageDraw.Draw(canvas)
+        self.header(d, seg.idx, q)
+        name = q["options"][q["answer"]]
+        f = fit_font(name.upper(), LW - 500, 120)
+        w = int(f.getlength(name.upper()))
+        lay = Image.new("RGBA", (w + 190, 170), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(lay)
+        ld.rounded_rectangle((0, 0, lay.width - 1, 169), 50, fill=(*GREEN, 255), outline=WHITE, width=6)
+        lay.alpha_composite(check_icon(84), (36, 43))
+        text_center(ld, (w / 2 + 145, 88), name.upper(), f)
+        paste_center(canvas, shadowed(lay), LW / 2, 800, 0.8 + 0.2 * ease_out_back(min(1, revealed / 0.3)))
+        if q.get("fact"):
+            text = q["fact"]
+            text_center(d, (LW / 2, 948), text, fit_font(text, LW - 260, 58, min_size=34), stroke=5)
+        d.text((LW - 40, 1010), q["visual"].get("credit", ""), font=font(20, "SemiBold"), fill=(225, 225, 230),
+               anchor="rm", stroke_width=2, stroke_fill=(0, 0, 0))
         return canvas
 
     def fact(self, canvas, text, revealed):

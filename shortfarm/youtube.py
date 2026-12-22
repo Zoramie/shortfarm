@@ -57,6 +57,9 @@ def upload(short: dict, cfg: dict) -> str:
     now = datetime.now(timezone.utc)
     ledger.update_video(short["run_id"], youtube_id=vid, status="published",
                         published_at=now.isoformat(timespec="seconds"), publish_slot=f"{now.hour:02d}h UTC")
+    from . import gitsync
+
+    gitsync.push_ledger(f"ledger: {short.get('quiz_type', 'short')} {vid}")  # tout de suite, avant la miniature
     if short.get("thumb"):
         import time
 
