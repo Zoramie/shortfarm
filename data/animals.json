@@ -1138,5 +1138,169 @@
 "group": "bird",
 "cls": "Bird",
 "region": "South America"
+},
+{
+"name": "Iguana (green)",
+"wiki": "Green iguana",
+"tier": "medium",
+"group": "reptile",
+"cls": "Reptile",
+"region": "Americas",
+"atoz": true,
+"label": "Iguana"
+},
+{
+"name": "Jaguar (cat)",
+"wiki": "Jaguar",
+"tier": "medium",
+"group": "bigcat",
+"cls": "Mammal",
+"region": "Americas",
+"atoz": true,
+"label": "Jaguar"
+},
+{
+"name": "Impala",
+"wiki": "Impala",
+"tier": "medium",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Africa",
+"atoz": true
+},
+{
+"name": "Ibex",
+"wiki": "Alpine ibex",
+"tier": "medium",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Europe",
+"atoz": true
+},
+{
+"name": "Jellyfish",
+"wiki": "Pelagia noctiluca",
+"tier": "medium",
+"group": "sea",
+"cls": "Cnidarian",
+"region": "Oceans",
+"atoz": true
+},
+{
+"name": "Jackal",
+"wiki": "Black-backed jackal",
+"tier": "medium",
+"group": "canid",
+"cls": "Mammal",
+"region": "Africa",
+"atoz": true
+},
+{
+"name": "Umbrellabird",
+"wiki": "Long-wattled umbrellabird",
+"tier": "medium",
+"group": "bird",
+"cls": "Bird",
+"region": "South America",
+"atoz": true
+},
+{
+"name": "Urial",
+"wiki": "Urial",
+"tier": "medium",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Asia",
+"atoz": true
+},
+{
+"name": "Vulture",
+"wiki": "Griffon vulture",
+"tier": "medium",
+"group": "bird",
+"cls": "Bird",
+"region": "Europe & Asia",
+"atoz": true
+},
+{
+"name": "Vicuña",
+"wiki": "Vicuña",
+"tier": "medium",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "South America",
+"atoz": true
+},
+{
+"name": "X-ray Tetra",
+"wiki": "Pristella maxillaris",
+"tier": "medium",
+"group": "sea",
+"cls": "Fish",
+"region": "South America",
+"atoz": true
+},
+{
+"name": "Yak",
+"wiki": "Domestic yak",
+"tier": "medium",
+"group": "ungulate",
+"cls": "Mammal",
+"region": "Asia",
+"atoz": true
+},
+{
+"name": "Nightingale",
+"wiki": "Common nightingale",
+"tier": "medium",
+"group": "bird",
+"cls": "Bird",
+"region": "Europe & Asia",
+"atoz": true
+},
+{
+"name": "Newt",
+"wiki": "Alpine newt",
+"tier": "medium",
+"group": "amphibian",
+"cls": "Amphibian",
+"region": "Europe",
+"atoz": true
+},
+{
+"name": "Zebu",
+"wiki": "Zebu",
+"tier": "medium",
+"group": "farm",
+"cls": "Mammal",
+"region": "Asia",
+"atoz": true
+},
+{
+"name": "Zebra Finch",
+"wiki": "Australian zebra finch",
+"tier": "medium",
+"group": "bird",
+"cls": "Bird",
+"region": "Australia",
+"atoz": true
+},
+{
+"name": "Emu",
+"wiki": "Emu",
+"tier": "medium",
+"group": "bird",
+"cls": "Bird",
+"region": "Australia",
+"atoz": true
+},
+{
+"name": "Quail",
+"wiki": "Common quail",
+"tier": "medium",
+"group": "bird",
+"cls": "Bird",
+"region": "Europe & Asia",
+"atoz": true
 }
 ]

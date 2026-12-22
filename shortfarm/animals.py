@@ -36,11 +36,14 @@ def credits() -> dict:
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
 
 
-def available() -> list[dict]:
-    """Animaux dont la photo est là (téléchargée et relue), avec son crédit."""
+def available(atoz: bool = False) -> list[dict]:
+    """Animaux dont la photo est là (téléchargée et relue), avec son crédit.
+
+    "atoz" dans animals.json = animal ajouté pour l'alphabet (shortfarm/atoz.py), jamais posé dans animals100."""
     cr = credits()
     return [{**a, "slug": slug(a["name"]), "credit": cr[slug(a["name"])]} for a in animals()
-            if slug(a["name"]) in cr and (OUT / f"{slug(a['name'])}.jpg").exists() and not a.get("skip")]
+            if slug(a["name"]) in cr and (OUT / f"{slug(a['name'])}.jpg").exists() and not a.get("skip")
+            and (atoz or not a.get("atoz"))]
 
 
 def credit_line(c: dict) -> str:
