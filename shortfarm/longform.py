@@ -242,7 +242,7 @@ THEMES["logos100"] = {
     "hashtags": "#logoquiz #guessthelogo #brands #quiz",
 }
 
-ROTATION = ["animals100", "logos100", "flags100", "capitals100", "math100", "odd80", "smart80"]  # 17/12 : sans voyelles retiré (225 vues à 41 h)
+ROTATION = ["animals100", "logos100", "flags100", "math100", "smart80"]  # 22/12 : capitales et odd one out retirés (choix Nils)
 
 
 def next_rotation_theme(rotation: list[str]) -> str:
