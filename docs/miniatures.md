@@ -71,3 +71,12 @@ Analyse de toutes les vidéos : la grille « GUESS 100 FLAGS » garde le meilleu
 pour 19 654 impressions), alors que les énigmes v2 envoyées du 19 au 21/12 font 1,3 à 4,3 %. Pour `flags100` et
 `logos100`, A = grille (`thumbs.v_grid`), B = énigme, C = échelle. L'ancien contexte (date, diffusion) n'est pas le
 même : c'est le test A/B de Studio qui tranche.
+
+## Style D « tableau » (23/12, idée de Nils)
+
+Un tableau célèbre du domaine public illustre le sujet, plein cadre ; le titre en gros du côté sombre ; une bulle de BD
+fait « parler » le personnage (une vraie question de la vidéo quand il y en a une). Tableaux dans `assets/paintings/`
+(crédits dans CREDITS.md), réglages dans `PAINTING_FOR` de `shortfarm/thumbs.py` : drapeaux = *La Liberté guidant le
+peuple* (la bulle couvre la poitrine, règles YouTube), capitales = *Les Ambassadeurs* (globes), maths = *L'École
+d'Athènes*, « How Smart » = *La Joconde*. Devient la miniature A quand le thème a un tableau ; math40 garde la sienne.
+Exemples : docs/miniatures/tableaux/.
