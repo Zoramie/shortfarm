@@ -18,3 +18,19 @@ def test_variants(theme, tmp_path):
 def test_capital_trap_is_in_video():
     quizzes = [{"questions": [{"type": "capital", "answer_code": "NZ", "visual": {"code": "NZ"}}]}]
     assert pick_capital_trap(quizzes) == "NZ" and "NZ" in TRAP_CAPITALS
+
+
+def test_math40_miniature_evidente():
+    """La miniature A des maths montre l'addition la plus simple du quiz, avec la bonne réponse parmi A/B/C."""
+    from shortfarm.longform import THEMES
+    from shortfarm.quiz import build_quiz
+    from shortfarm.thumbs import pick_math_easy, v_math_easy
+
+    th = THEMES["math40"]
+    assert th["per_round"] * len(th["levels"]) == 40
+    for seed in range(20):
+        q = pick_math_easy([build_quiz("math", 10, "en", seed, tier="easy", avoid_recent=False)])
+        if q:
+            a, b = q["visual"]["text"].removesuffix(" = ?").split(" + ")
+            assert int(q["options"][q["answer"]]) == int(a) + int(b)
+            assert v_math_easy(q, 40).size == (1280, 720)

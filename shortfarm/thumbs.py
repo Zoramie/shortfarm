@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import math
 import random
+import re
 from pathlib import Path
 
 import numpy as np
@@ -342,6 +343,28 @@ def v_math_trap(q: dict) -> Image.Image:
     return im
 
 
+def pick_math_easy(quizzes: list[dict]) -> dict | None:
+    """L'addition la plus simple du quiz : on connaît la réponse avant même d'avoir cliqué."""
+    adds = [q for q in _all_q(quizzes) if re.fullmatch(r"\d+ \+ \d+ = \?", q.get("visual", {}).get("text", ""))
+            and q.get("options")]
+    return min(adds, key=lambda q: int(q["options"][q["answer"]])) if adds else None
+
+
+def v_math_easy(q: dict, n: int) -> Image.Image:
+    """23/12 : chez les petites chaînes qui percent, la miniature montre un calcul évident en très grand (« 3 + 2 = ? »),
+    pas un piège. Nos miniatures pièges cliquent moins (2,5 % contre 3,9 % avant)."""
+    im = background((50, 90, 255), (20, 10, 110))
+    banner(im, "CAN YOU GET", f"{n}/{n}?")
+    expr = q["visual"]["text"]
+    outlined(ImageDraw.Draw(im), (640, 318), expr, fit_font(expr, 1180, 330, min_size=120), WHITE, 16)
+    ans = q["options"][q["answer"]]
+    opts = [o for i, o in enumerate(q["options"]) if i != q["answer"]][:2] + [ans]
+    random.Random(expr).shuffle(opts)
+    for i, o in enumerate(opts):
+        im.alpha_composite(pill(o, "ABC"[i], 380, 150), (10 + i * 410, 505))
+    return im
+
+
 def v_odd_giant(v: dict) -> Image.Image:
     """Grille géante : 5 x 3 caractères énormes multicolores, l'intrus dans le même style (il faut chercher)."""
     im = background((120, 70, 255), (40, 10, 120))
@@ -465,6 +488,9 @@ def make_variants(theme: str, th: dict, quizzes: list[dict], n_total: int, work:
         if code:
             out.append(("sosies", v_flag_lookalikes(code)))
     if "math" in qtypes:
+        q = pick_math_easy(quizzes)
+        if q:
+            out.append(("evident", v_math_easy(q, n_total)))
         q = pick_math_trap(quizzes)
         if q:
             out.append(("piege", v_math_trap(q)))
