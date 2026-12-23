@@ -301,7 +301,7 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
         return {
             "type": qtype, "tier": tier, "ids": [expr], "answer_code": "",
             "prompt": tr["q_math"], "voice_q": f"{expr}?", "voice_a": tr["a_plain"].format(ans),
-            "visual": {"kind": "word", "text": f"{expr} = ?", "full": f"{expr} = {ans}", "code": ""},
+            "visual": {"kind": "word", "text": f"{expr} = ?", "full": f"{expr} = {ans}", "code": "", "big": True},
             "options": opts, "answer": idx, "note": "",
         }
 
