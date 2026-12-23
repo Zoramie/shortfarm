@@ -474,6 +474,12 @@ def make_variants(theme: str, th: dict, quizzes: list[dict], n_total: int, work:
     """Renvoie [A, B, C] (A = envoyée avec la vidéo). Lève si rien ne convient (longform garde alors l'ancien style)."""
     qtypes = set(th.get("qtypes") or [th.get("qtype")])
     out: list[tuple[str, Image.Image]] = []
+    try:  # style D « tableau » en premier (choix de Nils, 23/12) quand un tableau va avec le sujet
+        im = v_painting_for(theme, quizzes, n_total)
+        if im is not None:
+            out.append(("tableau", im))
+    except Exception as e:  # noqa: BLE001 - une miniature ratée ne doit jamais bloquer la longue
+        print(f"[miniature] tableau ignoré : {e}")
     if theme in ("flags100", "logos100"):
         try:
             out.append(("grille", v_grid(theme, th, quizzes, n_total, work)))
@@ -522,6 +528,101 @@ def make_variants(theme: str, th: dict, quizzes: list[dict], n_total: int, work:
         print(f"[miniature] {'ABC'[k]} = {name} → {p.name}")
         paths.append(p)
     return paths
+
+
+# ---------- style D « tableau » (23/12, idée de Nils : un tableau célèbre illustre le sujet) ----------
+
+PAINTINGS = Path(__file__).resolve().parent.parent / "assets" / "paintings"
+
+
+def _cover(src: Image.Image, fx: float, fy: float, zoom: float, w: int = W, h: int = H) -> Image.Image:
+    """Recadre le tableau en w×h autour du point (fx, fy) (0-1), zoom = combien on rapproche."""
+    s = max(w / src.width, h / src.height) * zoom
+    big = src.resize((int(src.width * s), int(src.height * s)), Image.LANCZOS)
+    x = int(min(max(fx * big.width - w / 2, 0), big.width - w))
+    y = int(min(max(fy * big.height - h / 2, 0), big.height - h))
+    return big.crop((x, y, x + w, y + h))
+
+
+def bubble(im: Image.Image, lines: list[str], box_xy, tail_to, size: int = 54, fill=WHITE, ink=INK):
+    """Bulle de BD : le personnage du tableau « parle » au spectateur."""
+    f = font(size, "Black")
+    lh = int(size * 1.08)
+    tw = max(f.getlength(t) for t in lines)
+    bw, bh = int(tw + 70), lh * len(lines) + 44
+    x, y = box_xy
+    x, y = min(max(x, 16), W - bw - 16), min(max(y, 16), H - bh - 16)  # jamais coupée par le bord
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    cx = x + bw / 2
+    base = [(cx - 34, y + bh - 10), (cx + 34, y + bh - 10)] if tail_to[1] > y + bh else \
+        [(cx - 34, y + 10), (cx + 34, y + 10)]
+    for col, g in ((ink, 8), (fill, 0)):
+        d.polygon([(base[0][0] - g, base[0][1]), (base[1][0] + g, base[1][1]),
+                   (tail_to[0], tail_to[1])], fill=(*col, 255))
+        d.rounded_rectangle((x - g, y - g, x + bw + g, y + bh + g), 40, fill=(*col, 255))
+    for i, t in enumerate(lines):
+        d.text((cx, y + 22 + lh * i + lh / 2), t, font=f, fill=ink, anchor="mm")
+    im.alpha_composite(shadowed(lay, radius=10, offset=8, opacity=140), (-24, -24))
+
+
+def v_painting(name: str, focus: tuple[float, float], zoom: float, headline: tuple[str, str],
+               say: list[str], say_at: tuple[int, int], mouth: tuple[int, int], side: str = "left",
+               tag: str | None = None) -> Image.Image:
+    """Le tableau plein cadre, le titre en gros du côté sombre, une bulle qui fait parler le personnage."""
+    src = Image.open(PAINTINGS / f"{name}.jpg").convert("RGB")
+    im = _cover(src, *focus, zoom)
+    arr = np.asarray(im).astype(np.float32)
+    arr = np.clip((arr - 128) * 1.12 + 128, 0, 255)  # un peu de contraste
+    xx = np.linspace(0, 1, W, dtype=np.float32)
+    if side == "right":
+        xx = xx[::-1]
+    shade = np.clip(1 - xx / 0.58, 0, 1) ** 1.3 * 0.78
+    arr = arr * (1 - shade)[None, :, None] + np.array(INK, np.float32) * shade[None, :, None]
+    im = Image.fromarray(arr.astype(np.uint8)).convert("RGBA")
+    d = ImageDraw.Draw(im)
+    x0 = 40 if side == "left" else W - 40
+    anchor = "lm" if side == "left" else "rm"
+    for i, (t, col) in enumerate(((headline[0], WHITE), (headline[1], YELLOW))):
+        ft = fit_font(t, 600, 150, min_size=70)
+        outlined(d, (x0, 110 + i * 150), t, ft, col, 12, INK, anchor)
+    bubble(im, say, say_at, mouth)
+    if tag:
+        sticker(im, [tag], 250 if side == "left" else W - 250, 610, angle=-6, size=46)
+    return im
+
+
+# Un tableau du domaine public par sujet : (fichier, point fort x/y, zoom, côté du titre, bulle x/y, bouche x/y).
+# Les cadrages sont réglés à l'œil sur le fil simulé ; la bulle cache ce qui ne doit pas être montré (Liberté).
+PAINTING_FOR = {
+    "flags100": ("liberty", (0.5, 0.0), 1.9, "left", (610, 420), (830, 335)),
+    "capitals100": ("ambassadors", (0.25, 0.28), 1.0, "right", (80, 420), (360, 250)),
+    "math100": ("athens", (0.5, 0.42), 2.4, "left", (560, 40), (900, 330)),
+    "smart80": ("monalisa", (0.3, 0.25), 1.7, "left", (470, 520), (860, 450)),
+}
+
+
+def v_painting_for(theme: str, quizzes: list[dict], n_total: int) -> Image.Image | None:
+    """Style D pour un thème : la bulle reprend une vraie question de la vidéo quand il y en a une."""
+    if theme not in PAINTING_FOR or not (PAINTINGS / f"{PAINTING_FOR[theme][0]}.jpg").exists():
+        return None
+    name, focus, zoom, side, at, mouth = PAINTING_FOR[theme]
+    if theme == "math100":
+        q = pick_math_trap(quizzes)
+        say = [q["visual"]["text"]] if q else ["CAN YOU SOLVE IT?"]
+        return v_painting(name, focus, zoom, ("MATH", "QUIZ"), say, at, mouth, side, "NO CALCULATOR!")
+    if theme == "capitals100":
+        from .quiz import countries
+
+        code = pick_capital_trap(quizzes)
+        nm = next((x["name"] for x in countries() if x["cca2"] == code), None) if code else None
+        say = ["CAPITAL OF", f"{nm.upper()}?"] if nm and len(nm) <= 14 else ["NAME THE", "CAPITAL!"]
+        return v_painting(name, focus, zoom, (str(n_total), "CAPITALS"), say, at, mouth, side, "99% GET IT WRONG")
+    if theme == "flags100":
+        return v_painting(name, focus, zoom, (str(n_total), "FLAGS"), ["NAME THEM", "ALL!"], at, mouth, side,
+                          "EASY → IMPOSSIBLE")
+    return v_painting(name, focus, zoom, ("HOW SMART", "ARE YOU?"), ["ONLY 1%", f"GET {n_total}/{n_total}"],
+                      at, mouth, side)
 
 
 # ---------- outils de contrôle ----------

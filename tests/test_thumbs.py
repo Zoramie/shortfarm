@@ -34,3 +34,18 @@ def test_math40_miniature_evidente():
             a, b = q["visual"]["text"].removesuffix(" = ?").split(" + ")
             assert int(q["options"][q["answer"]]) == int(a) + int(b)
             assert v_math_easy(q, 40).size == (1280, 720)
+
+
+def test_tableau_en_premier_pour_les_themes_avec_tableau(tmp_path):
+    from shortfarm.thumbs import _demo
+
+    paths = _demo("smart80", 1797587755, tmp_path)
+    from PIL import Image
+
+    assert Image.open(paths[0]).size == (1280, 720)
+
+
+def test_math40_garde_sa_miniature_evidente(tmp_path):
+    from shortfarm.thumbs import PAINTING_FOR
+
+    assert "math40" not in PAINTING_FOR  # la longue 40/40 du 25/12 est mesurée avec sa miniature à elle
