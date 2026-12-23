@@ -64,6 +64,7 @@ def test_no_vowels_quiz():
 def test_long_due_even_without_short_slot():
     """15/12 : créneau Short sauté (3/2 sur 24 h) -> le ticker lance quand même la longue du jour."""
     cfg = load_config()
+    cfg["longform"].pop("weekdays", None)  # les jours fixes ont leur propre test (test_cadence.py)
     rows = [{"published_at": at(8, 10).isoformat(), "quiz_type": "flag"},
             {"published_at": at(3, 10).isoformat(), "quiz_type": "flag"},
             {"published_at": at(2, 0).isoformat(), "quiz_type": "flag"},
@@ -80,6 +81,7 @@ def test_long_due_even_without_short_slot():
 def test_long_qc_failed_waits_6h():
     """Longue refusée par le QC : pas de nouveau rendu avant 6 h (sinon un rendu toutes les 20 min)."""
     cfg = load_config()
+    cfg["longform"].pop("weekdays", None)  # les jours fixes ont leur propre test (test_cadence.py)
     rows = [{"published_at": at(3, 15, d=13).isoformat(), "quiz_type": "long"},
             {"created_at": at(18, 0).isoformat(), "status": "qc_failed", "quiz_type": "long"}]
     with mock.patch.object(cadence.ledger, "videos", return_value=rows):

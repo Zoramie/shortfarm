@@ -33,3 +33,22 @@ def test_slot_after_midnight():
 def test_daily_cap():
     pubs = [at(2, 5), at(14, 5), at(17, 5), at(20, 5), at(23, 30, d=11)]
     assert not run(at(23, 10), pubs)
+
+
+def test_longues_quatre_jours_par_semaine(monkeypatch):
+    """23/12 (choix Nils) : longue le lundi, mercredi, vendredi et dimanche, à partir de midi à Paris."""
+    from datetime import datetime, timezone
+
+    from shortfarm import cadence
+
+    cfg = {"longform": {"enabled": True, "every_days": 1, "weekdays": [1, 3, 5, 7], "from_hour_utc": 11}}
+    pub = [{"quiz_type": "long", "published_at": "2026-12-23T11:15:00+00:00"}]
+    monkeypatch.setattr(cadence.ledger, "videos", lambda: pub)
+
+    def due(day, hour):
+        return cadence.long_due(cfg, datetime(2026, 12, day, hour, 30, tzinfo=timezone.utc))
+
+    assert not due(23, 20)  # mercredi, déjà publiée
+    assert not due(24, 12)  # jeudi
+    assert not due(25, 0) and due(25, 11)  # vendredi : pas à minuit, mais à midi
+    assert not due(26, 12) and due(27, 11)
