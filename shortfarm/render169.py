@@ -25,6 +25,8 @@ RX0, RX1 = 1070, 1840      # panneau question/réponses (droite)
 # 17/12 (comparaison avec le leader Quiz Blitz, 174 k vues en 6 j) : caractères gros, gras et en couleur qui
 # remplissent la carte, au lieu de petits caractères noirs perdus dans le blanc.
 ODD_INK = [(230, 57, 70), (29, 110, 230), (245, 130, 0), (130, 60, 220), (0, 150, 110), (220, 40, 140)]
+# fond de la carte « calcul » : une couleur vive différente à chaque question (texte blanc lisible sur toutes)
+BIG_COLORS = [(38, 99, 235), (219, 39, 119), (124, 58, 237), (234, 88, 12), (13, 128, 122)]
 
 
 @lru_cache(maxsize=8)
@@ -232,7 +234,8 @@ class LandscapeRenderer(Renderer):
 
     # -- question --
     def full_width(self, q) -> bool:
-        return q["visual"]["kind"] in ("pair", "grid", "duel") or bool(q["visual"].get("open"))
+        v = q["visual"]
+        return v["kind"] in ("pair", "grid", "duel") or bool(v.get("open") or v.get("big"))
 
     def prompt(self, d, text, y=None):
         q = self._cur
@@ -340,7 +343,10 @@ class LandscapeRenderer(Renderer):
             img = shape_img(v["code"], 800, 560, GREEN if revealed is not None else self.accent)
             paste_center(canvas, img, LX, cy, pop)
         elif v["kind"] == "word":
-            self.word(canvas, v, pop, revealed)
+            if v.get("big"):
+                self.word_big(canvas, q, t_in, pop, revealed)
+            else:
+                self.word(canvas, v, pop, revealed)
         elif v["kind"] == "oddgrid":
             paste_center(canvas, oddgrid_img(v, revealed is not None, shadow=True), LW / 2, 598, pop)
         elif v["kind"] == "pair":
@@ -366,6 +372,43 @@ class LandscapeRenderer(Renderer):
         paste_center(canvas, shadowed(card), LX, 470, pop)
         if revealed is not None and v.get("code"):  # pas de drapeau pour un calcul (thème maths)
             paste_center(canvas, flag_img(v["code"], 300, 180), LX, 760, ease_out_back(min(1, revealed / 0.3)))
+
+    def word_big(self, canvas, q, t_in, pop, revealed):
+        """Calcul en très grand sur toute la largeur, couleur vive différente à chaque question, réponses en 2 x 2.
+
+        23/12 : l'ancien écran (petite carte blanche à gauche, réponses à droite) laissait la moitié de l'image vide.
+        Les longues de maths qui percent montrent le calcul en grand au centre et changent de couleur sans arrêt."""
+        v = q["visual"]
+        text = v["full"] if revealed is not None else v["text"]
+        idx = self.q["questions"].index(q)
+        cw, ch = 1640, 350
+        card = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
+        cd = ImageDraw.Draw(card)
+        cd.rounded_rectangle((0, 0, cw - 1, ch - 1), 54, outline=WHITE, width=10,
+                             fill=(*(GREEN if revealed is not None else BIG_COLORS[idx % len(BIG_COLORS)]), 255))
+        text_center(cd, (cw / 2, ch / 2 + 4), text, fit_font(text, cw - 140, 230, min_size=90))
+        paste_center(canvas, shadowed(card), LW / 2, 450, pop)
+        bw, bh = 800, 132
+        for k, label in enumerate(q["options"]):
+            appear = ease_out_back((t_in - 0.12 - 0.07 * k) / 0.3)
+            if appear <= 0:
+                continue
+            good = revealed is not None and k == q["answer"]
+            fill, txt = (255, 255, 255, 250), INK
+            if revealed is not None:
+                fill, txt = ((*GREEN, 255), WHITE) if good else ((255, 255, 255, 110), (60, 60, 80))
+            b = Image.new("RGBA", (bw + 20, bh + 20), (0, 0, 0, 0))
+            bd = ImageDraw.Draw(b)
+            bd.rounded_rectangle((10, 10, 10 + bw, 10 + bh), bh // 2, fill=fill)
+            bd.ellipse((22, 22, bh - 2, bh - 2), fill=(*RED, 255) if revealed is None else (255, 255, 255, 200))
+            text_center(bd, (bh / 2 + 10, bh / 2 + 12), "ABCD"[k], font(58, "Black"),
+                        fill=WHITE if revealed is None else INK)
+            text_center(bd, (bw / 2 + 50, bh / 2 + 13), label, fit_font(label, bw - 280, 84, "Black"), fill=txt)
+            if good:
+                b.alpha_composite(check_icon(84), (bw - 100, 34))
+            sc = 1 + 0.05 * math.sin(min(1, revealed / 0.35) * math.pi) if good else min(1.0, appear)
+            paste_center(canvas, b, LW / 2 + (-420 if k % 2 == 0 else 420), 722 + (k // 2) * 152, sc,
+                         alpha=min(1, max(0, appear)))
 
     def word_open(self, canvas, v, pop, revealed):
         """Question ouverte (15/12, « sans voyelles ») : pas de choix A/B/C/D qui donneraient la réponse, le nom à

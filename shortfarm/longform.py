@@ -245,7 +245,23 @@ THEMES["logos100"] = {
     "hashtags": "#logoquiz #guessthelogo #brands #quiz",
 }
 
-ROTATION = ["animals100", "logos100", "flags100", "math100", "smart80"]  # 22/12 : capitales et odd one out retirés (choix Nils)
+# 23/12 (Nils : « pourquoi nos longues ne font pas de vues ? ») : relevé de 1 522 longues de 122 chaînes de quiz de moins
+# de 1 000 abonnés. Les maths percent le plus (39 % dépassent 1 000 vues, 19 % pour les drapeaux) et une chaîne de
+# 638 abonnés a fait 173 k et 92 k vues avec 40 calculs en 10 min, score visé dans le titre et calcul évident en
+# miniature. Même format ici : 10 calculs par niveau, plus de temps pour réfléchir.
+THEMES["math40"] = {
+    **THEMES["math100"], "per_round": 10, "split": [1, 1, 1, 1], "sec": 9.0, "level_sec": [6.0, 8.0, 10.0, 12.0],
+    "easy_sec_max": None,
+    "titles": ["Can You Get {n}/{n}? 🧮 Mental Math Quiz | Easy, Medium, Hard, Impossible",
+               "Can You Pass This Math Quiz? 🧮 {n} Questions from Easy to Impossible",
+               "Math Challenge: Can You Score {n}/{n}? 🧮 Easy to Impossible"],
+    "hook": "{n} MATH QUESTIONS · CAN YOU GET {n}/{n}?",
+    "what": "solve 40 mental math questions, from easy to impossible",
+    "tags": ["math quiz", "mental math", "math challenge", "maths quiz", "can you pass this math quiz",
+             "mental math test", "brain test", "math quiz easy to impossible", "quiz", "trivia", "40 questions"],
+}
+
+ROTATION = ["flags100", "math40", "logos100", "animals100", "smart80"]  # 23/12 : math40 remplace math100
 
 
 def next_rotation_theme(rotation: list[str]) -> str:
@@ -885,7 +901,7 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
         # 52 % à 1 min et 66 % à 2 min, tous pendant le niveau Easy (25 drapeaux faciles x 8 s ≈ 3,5 min), alors que
         # 90 % des vues viennent des vidéos suggérées des leaders : ces gens veulent du défi. Easy raccourci (60 %
         # des questions, réponse 2 s), les questions retirées vont aux niveaux Hard / Impossible ; total inchangé.
-        split = lf.get("level_split", [0.6, 1.0, 1.2, 1.2])
+        split = th.get("split") or lf.get("level_split", [0.6, 1.0, 1.2, 1.2])
         if split and len(split) == len(rounds) and n_q >= 10:  # pas sur les aperçus rapides (2 questions)
             raw = [n_q * f for f in split]
             sizes = [max(4, round(x)) for x in raw]
@@ -893,7 +909,7 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
             er = lf.get("easy_reveal", 2.0)
             base = float(cfg["render"].get("reveal_seconds", 3.5))
             reveals = [min(base, float(er))] + [base] * (len(rounds) - 1) if er else None
-            cap = lf.get("easy_sec_max", 4.0)  # timer Easy plafonné (les leaders : « in 3 seconds »)
+            cap = th.get("easy_sec_max", lf.get("easy_sec_max", 4.0))  # timer Easy plafonné (les leaders : « in 3 seconds »)
             if cap:
                 secs = [float(x) for x in (th.get("level_sec") or [cfg["render"]["sec_per_question"]] * len(rounds))]
                 secs[0] = min(secs[0], float(cap))

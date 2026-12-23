@@ -80,6 +80,11 @@ def long_due(cfg: dict, now: datetime | None = None) -> bool:
     lf = cfg.get("longform", {})
     if not lf.get("enabled"):
         return False
+    # 23/12 (choix Nils : 4 longues par semaine) : jours fixes, jamais avant l'heure habituelle (midi à Paris), sinon
+    # une longue partirait à minuit UTC après un jour sans vidéo
+    days = lf.get("weekdays")
+    if days and (now.isoweekday() not in days or now.hour < int(lf.get("from_hour_utc", 0))):
+        return False
     vids = ledger.videos()
     # longue refusée par le QC (qc_failed) : pas de nouvel essai avant 6 h, sinon le ticker relance
     # un rendu de ~20 min toutes les 20 min
