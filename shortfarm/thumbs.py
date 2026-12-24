@@ -568,10 +568,14 @@ def bubble(im: Image.Image, lines: list[str], box_xy, tail_to, size: int = 54, f
 
 def v_painting(name: str, focus: tuple[float, float], zoom: float, headline: tuple[str, str],
                say: list[str], say_at: tuple[int, int], mouth: tuple[int, int], side: str = "left",
-               tag: str | None = None) -> Image.Image:
-    """Le tableau plein cadre, le titre en gros du côté sombre, une bulle qui fait parler le personnage."""
+               tag: str | None = None, prop: tuple | None = None, fx: str | None = None) -> Image.Image:
+    """Le tableau plein cadre, le titre en gros du côté sombre, une bulle qui fait parler le personnage.
+    prop = (image, (x, y), angle) : un élément du quiz tenu dans la scène (drapeau, mot…) ;
+    fx = retouche liée au thème : « chalk » (calculs dans le ciel), « neon » (cyberpunk), « oddstar »."""
     src = Image.open(PAINTINGS / f"{name}.jpg").convert("RGB")
     im = _cover(src, *focus, zoom)
+    if fx == "neon":
+        im = _neon(im)
     arr = np.asarray(im).astype(np.float32)
     arr = np.clip((arr - 128) * 1.12 + 128, 0, 255)  # un peu de contraste
     xx = np.linspace(0, 1, W, dtype=np.float32)
@@ -586,10 +590,69 @@ def v_painting(name: str, focus: tuple[float, float], zoom: float, headline: tup
     for i, (t, col) in enumerate(((headline[0], WHITE), (headline[1], YELLOW))):
         ft = fit_font(t, 600, 150, min_size=70)
         outlined(d, (x0, 110 + i * 150), t, ft, col, 12, INK, anchor)
-    bubble(im, say, say_at, mouth)
+    if fx == "chalk":
+        _chalk(im, side)
+    if fx == "oddstar":
+        _odd_star(im)
+    if prop:
+        pim, (px, py), ang = prop
+        pim = pim.rotate(ang, expand=True, resample=Image.BICUBIC)
+        im.alpha_composite(pim, (int(px), int(py)))
+    if say:
+        bubble(im, say, say_at, mouth)
     if tag:
         sticker(im, [tag], 250 if side == "left" else W - 250, 610, angle=-6, size=46)
     return im
+
+
+def _neon(im: Image.Image) -> Image.Image:
+    """Étalonnage cyberpunk : ombres cyan, hautes lumières magenta, lignes de balayage."""
+    a = np.asarray(im.convert("L")).astype(np.float32) / 255
+    lo, hi = np.array([10, 30, 70], np.float32), np.array([255, 60, 200], np.float32)
+    rgb = lo + (hi - lo) * a[..., None] ** 0.9
+    rgb = rgb * 0.75 + np.asarray(im).astype(np.float32) * 0.25
+    rgb[::4] *= 0.82
+    return Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8))
+
+
+def _chalk(im: Image.Image, side: str):
+    """Calculs écrits à la craie dans le décor (thème maths), du côté opposé au titre."""
+    lay = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    items = ["7 × 8", "√81", "12²", "÷", "+", "π", "3³", "x = ?", "%", "∑"]
+    rnd = random.Random(7)
+    x0 = 560 if side == "left" else 60
+    for i, t in enumerate(items):
+        f = font(rnd.randint(46, 84), "Bold")
+        tl = Image.new("RGBA", (360, 140), (0, 0, 0, 0))
+        ImageDraw.Draw(tl).text((10, 10), t, font=f, fill=(255, 255, 240, 150))
+        tl = tl.rotate(rnd.uniform(-18, 18), expand=True, resample=Image.BICUBIC)
+        lay.alpha_composite(tl, (x0 + rnd.randint(0, 560), rnd.randint(0, 520)))
+    im.alpha_composite(lay.filter(ImageFilter.GaussianBlur(0.8)))
+
+
+def _odd_star(im: Image.Image):
+    """La Nuit étoilée : une étoile devient rouge, l'intrus à trouver."""
+    a = np.asarray(im.convert("RGB")).astype(np.int16)
+    yy, xx = np.mgrid[0:H, 0:W]
+    cx, cy, r = 760, 112, 44
+    m = ((xx - cx) ** 2 + (yy - cy) ** 2) < r * r
+    bright = a[..., 0] + a[..., 1] > 330
+    sel = m & bright
+    a[sel] = np.array([235, 40, 40])
+    im.paste(Image.fromarray(a.astype(np.uint8)).convert("RGBA"), (0, 0))
+
+
+def prop_card(content: Image.Image, w: int) -> Image.Image:
+    c = content.convert("RGBA")
+    c = c.resize((w, int(c.height * w / c.width)), Image.LANCZOS)
+    return card(c, pad=12, radius=26)
+
+
+def word_tile(txt: str, w: int = 520, h: int = 200) -> Image.Image:
+    t = Image.new("RGBA", (w, h), (255, 255, 255, 255))
+    f = fit_font(txt, w - 40, 120, min_size=40)
+    ImageDraw.Draw(t).text((w / 2, h / 2), txt, font=f, fill=INK, anchor="mm")
+    return t
 
 
 # Un tableau CONNU DE TOUS (demande de Nils 24/12 : « que des tableaux viraux ») par sujet : (fichier, point fort x/y, zoom, côté du titre, bulle x/y, bouche x/y).
@@ -599,10 +662,10 @@ PAINTING_FOR = {
     "capitals100": ("pearl", (0.5, 0.47), 1.0, "right", (70, 430), (470, 470)),
     "novowels100": ("pearl", (0.5, 0.47), 1.0, "right", (70, 430), (470, 470)),
     "math100": ("scream", (0.3, 0.6), 1.35, "left", (520, 470), (900, 330)),
-    "logos100": ("scream", (0.3, 0.6), 1.35, "left", (520, 470), (900, 330)),
+    "logos100": ("monalisa", (0.3, 0.25), 1.7, "left", (470, 520), (860, 450)),
     "smart80": ("monalisa", (0.3, 0.25), 1.7, "left", (470, 520), (860, 450)),
-    "animals100": ("wave", (0.3, 0.5), 1.0, "right", (380, 380), (300, 250)),
-    "odd80": ("starry", (0.6, 0.3), 1.0, "left", (560, 430), (1100, 130)),
+    "animals100": ("ermine", (0.5, 0.62), 1.0, "right", (80, 420), (560, 420)),
+    "odd80": ("starry", (0.6, 0.3), 1.0, "left", (560, 430), (760, 150)),
 }
 
 
@@ -614,7 +677,7 @@ def v_painting_for(theme: str, quizzes: list[dict], n_total: int) -> Image.Image
     if theme == "math100":
         q = pick_math_trap(quizzes)
         say = [q["visual"]["text"]] if q else ["CAN YOU SOLVE IT?"]
-        return v_painting(name, focus, zoom, ("MATH", "QUIZ"), say, at, mouth, side, "NO CALCULATOR!")
+        return v_painting(name, focus, zoom, ("MATH", "QUIZ"), say, at, mouth, side, "NO CALCULATOR!", fx="chalk")
     if theme == "capitals100":
         from .quiz import countries
 
@@ -626,14 +689,13 @@ def v_painting_for(theme: str, quizzes: list[dict], n_total: int) -> Image.Image
         return v_painting(name, focus, zoom, (str(n_total), "FLAGS"), ["NAME THEM", "ALL!"], at, mouth, side,
                           "EASY → IMPOSSIBLE")
     if theme == "animals100":
-        return v_painting(name, focus, zoom, (str(n_total), "ANIMALS"), ["GUESS THEM", "ALL!"], at, mouth, side,
-                          "EASY → IMPOSSIBLE")
+        return v_painting(name, focus, zoom, (str(n_total), "ANIMALS"), ["GUESS THEM", "ALL!"], at, mouth, side)
     if theme == "logos100":
-        return v_painting(name, focus, zoom, (str(n_total), "LOGOS"), ["ONLY 1%", f"GET {n_total}/{n_total}"], at,
-                          mouth, side, "NO BRAND NAMES!")
+        return v_painting(name, focus, zoom, (str(n_total), "LOGOS"), ["NO BRAND", "NAMES!"], at, mouth, side,
+                          f"ONLY 1% GET {n_total}/{n_total}")
     if theme == "odd80":
-        return v_painting(name, focus, zoom, ("ODD ONE", "OUT"), ["FIND IT IN", "3 SECONDS!"], at, mouth, side,
-                          f"{n_total} PUZZLES")
+        return v_painting(name, focus, zoom, ("ODD ONE", "OUT"), ["FIND THE", "ODD STAR!"], at, mouth, side,
+                          f"{n_total} PUZZLES", fx="oddstar")
     if theme == "novowels100":
         return v_painting(name, focus, zoom, ("NO", "VOWELS"), ["GUESS THE", "COUNTRY!"], at, mouth, side)
     return v_painting(name, focus, zoom, ("HOW SMART", "ARE YOU?"), ["ONLY 1%", f"GET {n_total}/{n_total}"],
