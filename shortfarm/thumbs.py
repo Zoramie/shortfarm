@@ -592,13 +592,17 @@ def v_painting(name: str, focus: tuple[float, float], zoom: float, headline: tup
     return im
 
 
-# Un tableau du domaine public par sujet : (fichier, point fort x/y, zoom, côté du titre, bulle x/y, bouche x/y).
+# Un tableau CONNU DE TOUS (demande de Nils 24/12 : « que des tableaux viraux ») par sujet : (fichier, point fort x/y, zoom, côté du titre, bulle x/y, bouche x/y).
 # Les cadrages sont réglés à l'œil sur le fil simulé ; la bulle cache ce qui ne doit pas être montré (Liberté).
 PAINTING_FOR = {
     "flags100": ("liberty", (0.5, 0.0), 1.9, "left", (610, 420), (830, 335)),
-    "capitals100": ("ambassadors", (0.25, 0.28), 1.0, "right", (80, 420), (360, 250)),
-    "math100": ("athens", (0.5, 0.42), 2.4, "left", (560, 40), (900, 330)),
+    "capitals100": ("pearl", (0.5, 0.47), 1.0, "right", (70, 430), (470, 470)),
+    "novowels100": ("pearl", (0.5, 0.47), 1.0, "right", (70, 430), (470, 470)),
+    "math100": ("scream", (0.3, 0.6), 1.35, "left", (520, 470), (900, 330)),
+    "logos100": ("scream", (0.3, 0.6), 1.35, "left", (520, 470), (900, 330)),
     "smart80": ("monalisa", (0.3, 0.25), 1.7, "left", (470, 520), (860, 450)),
+    "animals100": ("wave", (0.3, 0.5), 1.0, "right", (380, 380), (300, 250)),
+    "odd80": ("starry", (0.6, 0.3), 1.0, "left", (560, 430), (1100, 130)),
 }
 
 
@@ -621,6 +625,17 @@ def v_painting_for(theme: str, quizzes: list[dict], n_total: int) -> Image.Image
     if theme == "flags100":
         return v_painting(name, focus, zoom, (str(n_total), "FLAGS"), ["NAME THEM", "ALL!"], at, mouth, side,
                           "EASY → IMPOSSIBLE")
+    if theme == "animals100":
+        return v_painting(name, focus, zoom, (str(n_total), "ANIMALS"), ["GUESS THEM", "ALL!"], at, mouth, side,
+                          "EASY → IMPOSSIBLE")
+    if theme == "logos100":
+        return v_painting(name, focus, zoom, (str(n_total), "LOGOS"), ["ONLY 1%", f"GET {n_total}/{n_total}"], at,
+                          mouth, side, "NO BRAND NAMES!")
+    if theme == "odd80":
+        return v_painting(name, focus, zoom, ("ODD ONE", "OUT"), ["FIND IT IN", "3 SECONDS!"], at, mouth, side,
+                          f"{n_total} PUZZLES")
+    if theme == "novowels100":
+        return v_painting(name, focus, zoom, ("NO", "VOWELS"), ["GUESS THE", "COUNTRY!"], at, mouth, side)
     return v_painting(name, focus, zoom, ("HOW SMART", "ARE YOU?"), ["ONLY 1%", f"GET {n_total}/{n_total}"],
                       at, mouth, side)
 

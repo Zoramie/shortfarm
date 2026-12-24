@@ -80,3 +80,6 @@ fait « parler » le personnage (une vraie question de la vidéo quand il y en a
 peuple* (la bulle couvre la poitrine, règles YouTube), capitales = *Les Ambassadeurs* (globes), maths = *L'École
 d'Athènes*, « How Smart » = *La Joconde*. Devient la miniature A quand le thème a un tableau ; math40 garde la sienne.
 Exemples : docs/miniatures/tableaux/.
+
+### 24/12 : uniquement des tableaux viraux (demande de Nils)
+Nils : « que des tableaux viraux ». Les Ambassadeurs et L'École d'Athènes sont retirés. Correspondance : drapeaux = La Liberté ; capitales et sans voyelles = La Jeune Fille à la perle ; maths et logos = Le Cri ; How Smart / culture G = La Joconde ; animaux = La Grande Vague ; Odd One Out = La Nuit étoilée. Toutes les longues publiées sont passées à ce style dans Studio le 24/12 (sauf A to Z, test en cours). Pas de nudité (Vénus, Adam écartés).
