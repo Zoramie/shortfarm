@@ -300,7 +300,7 @@ def outro_frame(t: float, best: int) -> Image.Image:
         text_center(rd, (715, 66), lab, font(70, "Black"), fill=INK)
         paste_center(im, shadowed(row, radius=10, offset=6), LW / 2, 380 + i * 148, 0.9 + 0.1 * a, a)
     if t > 2.0:
-        text_center(d, (LW / 2, 985), "Comment your score  ·  Subscribe for a new quiz every day", font(52, "ExtraBold"), stroke=5)
+        text_center(d, (LW / 2, 985), "Comment your score  ·  Subscribe for the next quiz", font(52, "ExtraBold"), stroke=5)
     return im
 
 
@@ -483,7 +483,7 @@ def make(out_dir: Path, seed: int = 27, think: float = 6.0, reveal: float = 4.5,
             f"{think:g} seconds per letter. Play with your family, keep your score out of {best} and comment it below 👇\n"
             "Watch out: some letters are a trap 😏\n\n"
             + "\n".join(f"{_ts(s)} {n}" for s, n in chapters)
-            + "\n\nSubscribe for a new quiz every day!\n\n"
+            + "\n\nSubscribe for the next quiz!\n\n"
               "Animal photos: Wikimedia Commons, author and license shown on screen. Flags: public domain. "
               "Country data: mledoze/countries (ODbL).\n\n#geographyquiz #animals #quiz #atoz")
     tags = ["name a country a to z", "country alphabet quiz", "name an animal a to z", "animal alphabet quiz",
