@@ -581,12 +581,15 @@ class LandscapeRenderer(Renderer):
         text_center(ImageDraw.Draw(layer), (LW / 2, 85), title, f, stroke=8)
         paste_center(canvas, layer, LW / 2, 250, ease_out_back(te / 0.35))
         total = r.get("q_total", self.n) if last else self.n
-        paste_center(canvas, self._pill(f"?/{total}", 170), LW / 2, 500, ease_out_back((te - 0.15) / 0.35))
-        text_center(d, (LW / 2, 720), self.tr["end_2"], fit_font(self.tr["end_2"], LW - 400, 72),
+        # 25/12 : dernière conclusion = zones libres pour l'écran de fin YouTube, posé dans Studio
+        # (vidéo suivante x 38-672, y 320-695 ; bouton d'abonnement x 1570-1890)
+        cx = 1125 if last else LW / 2
+        paste_center(canvas, self._pill(f"?/{total}", 170), cx, 500, ease_out_back((te - 0.15) / 0.35))
+        text_center(d, (cx, 720), self.tr["end_2"], fit_font(self.tr["end_2"], 860 if last else LW - 400, 72),
                     fill=(*self.accent, 255), stroke=6)
         fl = ease_out_back((te - 0.35) / 0.35)
         if fl > 0:
-            cta = f"NEXT: {r['next'].upper()}" if r and not last else self.tr["follow"]
+            cta = f"NEXT: {r['next'].upper()}" if r and not last else "SUBSCRIBE FOR THE NEXT QUIZ"
             f2 = fit_font(cta, LW - 500, 64)
             w = int(f2.getlength(cta)) + 140
             b = Image.new("RGBA", (w, 130), (0, 0, 0, 0))

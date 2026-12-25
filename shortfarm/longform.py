@@ -567,7 +567,7 @@ def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lan
                   hooks: list[str] | None = None, label: str | None = None, avoid_recent: bool = True,
                   quizzes_out: list | None = None, secs: list[float] | None = None, facts: bool = False,
                   sources: str | None = None, tier_labels: dict | None = None,
-                  reveals: list[float] | None = None):
+                  reveals: list[float] | None = None, last_end: float | None = None):
     """Construit et rend chaque manche (en parallèle). Renvoie (fichiers, chapitres, codes pays, durée)."""
     jobs, seen = [], set()
     for i, qtype in enumerate(rounds):
@@ -599,6 +599,8 @@ def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lan
             rcfg["render"]["sec_per_question"] = float(secs[i])
         if reveals:  # 18/12 : réponse plus courte au niveau Easy (rétention : on arrive plus vite au difficile)
             rcfg["render"]["reveal_seconds"] = float(reveals[i])
+        if last_end and i == len(rounds) - 1:  # 25/12 : conclusion assez longue pour l'écran de fin YouTube (5 s mini)
+            rcfg["render"]["end_seconds"] = float(last_end)
         rd = work / f"r{i:02d}"
         rd.mkdir(exist_ok=True)
         jobs.append((quiz, hooks[i] if hooks else f"Round {i + 1}: {name}", rcfg, seed + i, rd, renderer))
@@ -771,7 +773,9 @@ def make_outro(th: dict, cfg: dict, work: Path, n_total: int, seconds: float = 8
             row = shadowed(row, radius=10, offset=6)
             if a < 1:
                 row.putalpha(row.getchannel("A").point(lambda v: int(v * a)))
-            im.alpha_composite(row, (int(LW / 2 - row.width / 2), int(330 + i * 150 - 10 + 30 * (1 - a))))
+            # 25/12 : x 690-1560 seulement, les bords restent libres pour l'écran de fin YouTube (vidéo à gauche, abonnement à droite)
+            row = row.resize((880, round(row.height * 880 / row.width)), Image.LANCZOS)
+            im.alpha_composite(row, (1125 - row.width // 2, int(350 + i * 140 - 10 + 30 * (1 - a))))
         if t > 1.8:
             d.text((LW / 2, LH - 120), "Comment your score below  ·  Subscribe for the next quiz",
                    font=font(44, "ExtraBold"), fill=(255, 255, 255), anchor="mm", stroke_width=4,
@@ -922,7 +926,8 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
                                                   label="LEVEL", avoid_recent=False, quizzes_out=quizzes,
                                                   secs=secs, facts=th.get("facts", True),
                                                   sources=th.get("sources"), tier_labels=th.get("tier_labels"),
-                                                  reveals=reveals)
+                                                  reveals=reveals,
+                                                  last_end=None if th.get("verdict") else lf.get("final_end_seconds", 8.0))
         # chapitres lisibles et cherchables (« Level 1 – Easy Flags (1-25) »)
         chapters = [(s0, f"Level {k + 1} – {names[k]} {ROUND_NAME[rounds[k]]} ({sum(sizes[:k]) + 1}-{sum(sizes[:k + 1])})")
                     for k, (s0, _) in enumerate(chapters)]

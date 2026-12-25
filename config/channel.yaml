@@ -65,6 +65,7 @@ longform:
   min_shorts: 10
   questions_per_round: 12   # ~9-10 min : au-delà de 8 min, YouTube autorise les mid-rolls
   sec_per_question: 5.0
+  final_end_seconds: 8.0    # 25/12 : dernière conclusion, laisse la place à l'écran de fin YouTube (posé dans Studio)
   # 15/12 (pivot Nils : focus quiz longs) : même format gagnant « 100 questions, Easy → Impossible » (Guess 100 Flags
   # = meilleure vidéo de la chaîne), décliné en thèmes qui changent chaque jour. Un nom de thème = thème forcé ;
   # vide = ancienne rotation (ultimate | flags | countries | speed).
