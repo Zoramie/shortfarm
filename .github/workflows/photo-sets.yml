@@ -1,0 +1,39 @@
+name: Fetch photo sets  # photos Wikimedia des quiz photo (voitures, vieux objets) ; le conteneur de dev est bridé
+
+on:
+  pull_request:
+    paths:
+      - "data/photo_sets/**"
+      - "shortfarm/photosets.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        set: [cars70, olditems]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow pyyaml
+      - run: python -u -m shortfarm.photosets ${{ matrix.set }}
+        timeout-minutes: 20
+      - name: Commit photos
+        if: always()  # garde ce qui a été téléchargé, la suite reprend au prochain passage
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/photosets/${{ matrix.set }}  # les planches de tri cand/ : seulement s'il reste des choix à faire
+          python -c "import json,sys;d=json.load(open('data/photo_sets/${{ matrix.set }}.json'));sys.exit(all(a.get('pick') or a.get('skip') for a in d))" && git add assets/photosets/cand || true
+          git diff --cached --quiet || git commit -m "photos : collections Wikimedia"
+          for i in 1 2 3 4; do git pull --rebase && git push && break; sleep 5; done

@@ -134,7 +134,7 @@ def pill(txt: str, letter: str, w: int = 500, h: int = 128, hot: bool = False) -
     d.rounded_rectangle((0, 0, w - 1, h - 1), h // 2, fill=(255, 255, 255, 255), outline=(*INK, 255), width=6)
     d.ellipse((10, 10, h - 10, h - 10), fill=(*(RED if not hot else (20, 160, 70)), 255))
     d.text((h / 2, h / 2 + 2), letter, font=font(int(h * 0.58), "Black"), fill=WHITE, anchor="mm")
-    f = fit_font(txt.upper(), w - h - 30, int(h * 0.5), min_size=28)
+    f = fit_font(txt.upper(), w - h - 30, int(h * 0.5), min_size=20)
     d.text((h + 8, h / 2 + 2), txt.upper(), font=f, fill=INK, anchor="lm")
     return shadowed(p, radius=10, offset=7, opacity=140)
 
@@ -217,7 +217,7 @@ def v_photo(q: dict, headline: tuple[str, str, str]) -> Image.Image:
     wrong = [o for i, o in enumerate(opts) if i != q["answer"]][:2]
     for i, t in enumerate([wrong[0], opts[q["answer"]], wrong[1]]):
         im.alpha_composite(pill(t, "ABC"[i], 430, 112), (-18 + i * 422, 580))
-    sticker(im, [headline[2]], 1040, 235, angle=6, size=50)
+    sticker(im, [headline[2]], 960, 235, angle=6, size=46)
     return im
 
 
@@ -421,6 +421,43 @@ def v_iq(quizzes: list[dict], n: int) -> Image.Image | None:
     return im
 
 
+def v_lineup(headline=("WHO IS", "THE THIEF?")) -> Image.Image:
+    """26/12 : énigmes. Trois visages de tableaux que tout le monde reconnaît, alignés comme des suspects A, B, C
+    (règle de Nils du 24/12 : tableau viral adapté au thème du quiz)."""
+    im = Image.new("RGBA", (W, H), (*INK, 255))
+    d = ImageDraw.Draw(im)
+    cw = W // 3
+    for k, (name, box) in enumerate(LINEUP):
+        src = Image.open(PAINTINGS / f"{name}.jpg").convert("RGB")
+        x0, y0, w = (int(v * src.width) for v in box)
+        h = round(w * (H - 150) / (cw - 8))
+        im.paste(src.crop((x0, y0, x0 + w, y0 + h)).resize((cw - 8, H - 150), Image.LANCZOS), (k * cw + 4, 150))
+    banner(im, *headline)
+    for k in range(3):
+        cx, cy = k * cw + 84, 636
+        d.ellipse((cx - 68, cy - 68, cx + 68, cy + 68), fill=(*RED, 255), outline=(*WHITE, 255), width=9)
+        outlined(d, (cx, cy + 2), "ABC"[k], font(86, "Black"), WHITE, 0)
+    return im
+
+
+def v_scene(name: str, headline: tuple[str, str]) -> Image.Image:
+    """La scène d'une vraie énigme de la vidéo, avec sa question."""
+    from .render169 import _letter
+    from .riddles import IMAGES, scenes
+
+    s = next(s for s in scenes(name) if s.get("thumb")) if any(s.get("thumb") for s in scenes(name)) else scenes(name)[0]
+    src = Image.open(IMAGES / name / f"{s['slug']}.jpg").convert("RGB")
+    im = Image.new("RGBA", (W, H), (*INK, 255))
+    im.paste(src.resize((W, H), Image.LANCZOS).crop((0, 0, W, H - 150)), (0, 150))
+    banner(im, *headline)
+    for k, (x, y) in enumerate(s["labels"]):
+        b = _letter("ABC"[k], RED)
+        b = b.resize((b.width * 13 // 10, b.height * 13 // 10), Image.LANCZOS)
+        y = min(0.72, y)
+        im.alpha_composite(b, (int(x * W - b.width / 2), int(150 + y * H - b.height / 2)))
+    return im
+
+
 def v_word_trap(q: dict, headline=("GUESS THE", "COUNTRY"), tag="NO VOWELS!") -> Image.Image:
     """Mot à trous / sans voyelles en ÉNORME : on croit pouvoir le lire, on hésite."""
     im = background((255, 170, 30), (170, 40, 10))
@@ -552,11 +589,15 @@ def make_variants(theme: str, th: dict, quizzes: list[dict], n_total: int, work:
         # niveau Hard : on hésite, mais l'objet se reconnaît ; photo en paysage pour remplir l'image
         qs = [q for q in quizzes[min(2, len(quizzes) - 1)]["questions"] if q["type"] == "photoset"]
         if qs:
-            out.append(("photo", v_photo(qs[0], th["thumb_photo"])))
+            short = min(qs, key=lambda q: max(map(len, q["options"])))  # noms courts = réponses lisibles
+            out.append(("photo", v_photo(short, th["thumb_photo"])))
     if "logo" in qtypes:
         q = pick_logo(quizzes)
         if q:
             out.append(("logo", v_logo(q)))
+    if any(str(t).startswith("riddle:") for t in qtypes):
+        out.append(("suspects", v_lineup()))
+        out.append(("scene", v_scene(th["qtype"].split(":")[1], ("WHICH ONE", "DID IT?"))))
     if "iq" in qtypes:
         im = v_iq(quizzes, n_total)
         if im is not None:
@@ -709,6 +750,8 @@ def word_tile(txt: str, w: int = 520, h: int = 200) -> Image.Image:
 
 # Un tableau CONNU DE TOUS (demande de Nils 24/12 : « que des tableaux viraux ») par sujet : (fichier, point fort x/y, zoom, côté du titre, bulle x/y, bouche x/y).
 # Les cadrages sont réglés à l'œil sur le fil simulé ; la bulle cache ce qui ne doit pas être montré (Liberté).
+# visages alignés comme des suspects : (tableau, (x, y, largeur) en fraction de la largeur du tableau)
+LINEUP = [("monalisa", (0.27, 0.12, 0.46)), ("pearl", (0.12, 0.10, 0.72)), ("scream", (0.30, 0.50, 0.46))]
 PAINTING_FOR = {
     "flags100": ("liberty", (0.5, 0.0), 1.9, "left", (610, 420), (830, 335)),
     "capitals100": ("pearl", (0.5, 0.47), 1.0, "right", (70, 430), (470, 470)),
@@ -719,6 +762,8 @@ PAINTING_FOR = {
     "animals100": ("ermine", (0.5, 0.62), 1.0, "right", (80, 420), (560, 420)),
     "odd80": ("starry", (0.6, 0.3), 1.0, "left", (560, 430), (760, 150)),
     "iq24": ("monalisa", (0.0, 0.27), 1.45, "left", (850, 575), (850, 495)),
+    "cars70": ("monalisa", (0.0, 0.27), 1.45, "left", (900, 600), (870, 495)),
+    "olditems40": ("scream", (0.3, 0.6), 1.35, "left", (980, 600), (930, 400)),
 }
 
 
@@ -751,6 +796,14 @@ def v_painting_for(theme: str, quizzes: list[dict], n_total: int) -> Image.Image
                           f"{n_total} PUZZLES", fx="oddstar")
     if theme == "novowels100":
         return v_painting(name, focus, zoom, ("NO", "VOWELS"), ["GUESS THE", "COUNTRY!"], at, mouth, side)
+    if theme in ("cars70", "olditems40"):  # le personnage sèche devant une vraie photo du niveau Hard
+        from .render169 import photo_path
+
+        q = next(q for q in quizzes[min(2, len(quizzes) - 1)]["questions"] if q["type"] == "photoset")
+        photo = _cover(Image.open(photo_path(q["visual"]["file"])).convert("RGB"), 0.5, 0.5, 1.0, 590, 360)
+        head, say = ((("NAME THIS", "70s CAR!"), ["99% CAN'T"]) if theme == "cars70" else
+                     (("WHAT IS", "THIS THING?"), ["NO IDEA!"]))
+        return v_painting(name, focus, zoom, head, say, at, mouth, side, prop=photo.convert("RGBA"))
     if theme == "iq24":  # la Joconde pose la vraie énigme « quelle case manque ? » de la vidéo
         from .iq import iq_img
 

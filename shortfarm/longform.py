@@ -19,7 +19,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from . import ledger
+from . import ledger, riddles
 from .config import OUT, ROOT
 from .metadata import TOPIC
 from .quiz import build_quiz, hard_tier_plan
@@ -31,6 +31,7 @@ ROUND_NAME = {
     "no_vowels": "Countries",
     "math": "Math",
     "odd_char": "Odd One Out", "iq": "Puzzles",
+    "set:cars70": "Cars", "set:olditems": "Old Items",
     "flag_capital": "Flag → Capital", "capital_flag": "Capital → Flag",
 }
 ROUNDS = ["flag", "capital", "odd_one_out", "higher_lower", "flag_zoom", "real_flag", "capital", "flag"]
@@ -261,6 +262,43 @@ THEMES["math40"] = {
              "mental math test", "brain test", "math quiz easy to impossible", "quiz", "trivia", "40 questions"],
 }
 # 26/12 (Nils : longues = priorité, une par jour) : sorti de la géographie, voir iq.py
+THEMES["cars70"] = {
+    "levels": LEVELS, "qtype": "set:cars70", "per_round": 8, "split": [1, 1, 1, 1], "sec": 9.0,
+    "level_sec": [8.0, 9.0, 10.0, 12.0], "easy_sec_max": None, "reveal": 6.0, "easy_reveal": 5.0, "facts": False,
+    "decor": {"file": "retro_garage.jpg"},
+    "titles": ["Only True Car Lovers Can Name All {n} Classic 70s Cars 🚗 | Easy to Impossible",
+               "Can You Name These {n} Classic Cars of the 1970s? 🚗 Easy to Impossible",
+               "Guess the Classic Car 🚗 | {n} Cars from the 1970s, Easy to Impossible"],
+    "hook": "{n} CLASSIC 70s CARS · CAN YOU NAME THEM ALL?",
+    "teaser": "ONLY REAL CAR LOVERS KNOW THIS ONE",
+    "hero": ("NAME THIS", "70s CAR!"), "thumb_photo": ("NAME THIS", "70s CAR!", "99% CAN'T"),
+    "what": "name 32 classic cars of the 1970s from their photo, from easy to impossible",
+    "intro": ("Name the classic car! {n} real photos of cars from the 1970s in 4 levels: Easy, Medium, Hard and "
+              "Impossible, with a story behind every car. Did your family own one of them? Tell us below, with your score 👇"),
+    "credits": "Photos: Wikimedia Commons, free licenses (author and license shown on screen under each photo).",
+    "tags": ["classic cars", "classic car quiz", "guess the car", "1970s cars", "70s cars", "muscle cars",
+             "car quiz", "name the car", "vintage cars", "american classic cars", "quiz", "trivia"],
+    "hashtags": "#classiccars #carquiz #70s #quiz",
+}
+THEMES["olditems40"] = {
+    "levels": LEVELS, "qtype": "set:olditems", "per_round": 10, "split": [1, 1, 1, 1], "sec": 7.0,
+    "level_sec": [6.0, 7.0, 8.0, 9.0], "easy_sec_max": None, "reveal": 5.5, "easy_reveal": 4.5, "facts": False,
+    "decor": {"file": "grandma_attic.jpg"},
+    "titles": ["Can You Identify These {n} Old Items? 🕰️ Easy to Impossible",
+               "Only People Born Before 1970 Know All {n} Old Items 🕰️",
+               "What Is This Old Thing? 🕰️ {n} Forgotten Items, Easy to Impossible"],
+    "hook": "{n} OLD ITEMS · DO YOU REMEMBER THEM?",
+    "teaser": "ALMOST NOBODY KNOWS WHAT THIS IS",
+    "hero": ("WHAT IS", "THIS?"), "thumb_photo": ("WHAT IS", "THIS?", "BORN BEFORE 1970?"),
+    "what": "identify 40 old items from their photo, from easy to impossible",
+    "intro": ("What is this old thing? {n} real photos of items from the past in 4 levels: Easy, Medium, Hard and "
+              "Impossible, with a short story for each one. Which ones did you have at home? "
+              "Tell us below, with your score 👇"),
+    "credits": "Photos: Wikimedia Commons, free licenses (author and license shown on screen under each photo).",
+    "tags": ["old items quiz", "identify old items", "vintage items", "antiques quiz", "nostalgia quiz",
+             "old things", "guess the object", "do you remember", "seniors quiz", "memory quiz", "quiz", "trivia"],
+    "hashtags": "#nostalgia #vintage #antiques #quiz",
+}
 THEMES["iq24"] = {
     "levels": [("Easy", "easy"), ("Medium", "medium"), ("Hard", "hard"), ("Genius", "impossible")],
     "qtype": "iq", "per_round": 6, "split": [1, 1, 1, 1], "sec": 15.0, "level_sec": [10.0, 14.0, 18.0, 22.0],
@@ -284,19 +322,54 @@ THEMES["iq24"] = {
     "hashtags": "#iqtest #puzzle #braintest #quiz",
 }
 
+
+
+def _riddle_theme(name: str) -> dict:
+    return {
+        "levels": [("Rookie", "easy"), ("Detective", "medium"), ("Inspector", "hard"), ("Sherlock", "impossible")],
+        "qtype": f"riddle:{name}", "per_round": 4, "split": [1, 1, 1, 1], "sec": 20.0,
+        "level_sec": [16.0, 20.0, 24.0, 27.0], "easy_sec_max": None, "reveal": 8.0, "easy_reveal": 7.0, "facts": False,
+        "decor": {"file": "logic_study.jpg", "dim": 0.6},
+        "tier_labels": {"easy": "ROOKIE", "medium": "DETECTIVE", "hard": "INSPECTOR", "impossible": "SHERLOCK"},
+        "titles": ["Who Is the Thief? 🔍 {n} Detective Riddles Only 1% Can Solve",
+                   "{n} Detective Riddles to Test Your Eyes 🔍 Can You Find Who Did It?",
+                   "Who Did It? 🔍 {n} Picture Riddles, Easy to Impossible",
+                   "Can You Catch All {n} Culprits? 🔍 Detective Riddles, Easy to Impossible"],
+        "hook": "{n} RIDDLES · CAN YOU CATCH THEM ALL?",
+        "hero": ("WHO IS", "THE THIEF?"),
+        "outro_title": "WHAT KIND OF DETECTIVE ARE YOU?",
+        "verdict": [("0–5", "ROOKIE"), ("6–10", "DETECTIVE"), ("11–14", "INSPECTOR"), ("15–16", "SHERLOCK")],
+        "what": "find the culprit in {n} picture riddles, from easy to impossible",
+        "intro": ("Who did it? {n} detective riddles in 4 levels. In every picture, three suspects and one hidden clue. "
+                  "A hint appears at half time, then the clue is revealed. How many culprits did you catch? "
+                  "Comment your score 👇"),
+        "credits": "Original illustrations made for this channel.",
+        "sources": "Original illustrations",
+        "tags": ["riddles", "detective riddles", "who is the thief", "who is the killer", "picture riddles",
+                 "mystery riddles", "brain teasers", "riddles with answers", "crime riddles", "test your brain", "quiz",
+                 "only 1% can solve"],
+        "hashtags": "#riddles #detective #brainteaser #quiz",
+    }
+
+
+for _name in riddles.set_names():
+    THEMES[riddles.theme_of(_name)] = _riddle_theme(_name)
+    ROUND_NAME[f"{riddles.PREFIX}{_name}"] = "Riddles"
+
 ROTATION = ["flags100", "math40", "logos100", "animals100", "smart80"]  # 23/12 : math40 remplace math100
 
 
 def next_rotation_theme(rotation: list[str]) -> str:
     """Thème suivant le dernier thème publié dans la rotation (premier de la liste sinon)."""
-    rotation = [t for t in rotation if t in THEMES] or ROTATION
+    # « riddles » = la prochaine série d'énigmes jamais publiée ; plus de série : le thème est sauté
+    rotation = [t for t in rotation if t in THEMES or (t == "riddles" and riddles.next_theme())] or ROTATION
     gone = ledger.deleted_ids()
     last = [v.get("hook_style", "").removeprefix("theme:") for v in ledger.videos()
             if v.get("quiz_type") == LONG_TYPE and v.get("published_at") and v.get("youtube_id") not in gone]
+    last = ["riddles" if t.startswith("riddles-") else t for t in last]
     last = [t for t in last if t in rotation]
-    if not last:
-        return rotation[0]
-    return rotation[(rotation.index(last[-1]) + 1) % len(rotation)]
+    pick = rotation[(rotation.index(last[-1]) + 1) % len(rotation)] if last else rotation[0]
+    return riddles.next_theme() if pick == "riddles" else pick
 
 
 def pick_title(th: dict, rnd: random.Random, **fmt) -> str:
@@ -777,8 +850,9 @@ def make_outro(th: dict, cfg: dict, work: Path, n_total: int, seconds: float = 8
         t = k / fps
         im = bg169((255, 196, 0), t, cfg["render"].get("decor")).convert("RGBA")
         d = ImageDraw.Draw(im)
-        f = font(96, "Black")
-        d.text((LW / 2, 150), "HOW SMART ARE YOU?", font=f, fill=(255, 255, 255), anchor="mm",
+        title = th.get("outro_title", "HOW SMART ARE YOU?")
+        f = fit_font(title, LW - 200, 96)
+        d.text((LW / 2, 150), title, font=f, fill=(255, 255, 255), anchor="mm",
                stroke_width=6, stroke_fill=(20, 22, 40))
         d.text((LW / 2, 245), f"Your score out of {n_total}:", font=font(52, "ExtraBold"), fill=(255, 222, 0),
                anchor="mm", stroke_width=4, stroke_fill=(20, 22, 40))
@@ -830,7 +904,10 @@ def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, se
         mult = [k for k, q in enumerate(qs) if q["visual"].get("text", "").count(" ") == 4 and "×" in q["visual"]["text"]]
         q_idx = max(mult, key=lambda k: int(qs[k]["options"][qs[k]["answer"]]), default=q_idx)
     r = LandscapeRenderer(quiz, cfg, "", [], 0.0)
-    if r.full_width(qs[q_idx]):  # consigne sur 2 lignes = cachée par le bandeau rouge : question à consigne courte
+    scene = qs[q_idx]["visual"]["kind"] == "scene"
+    if scene:  # énigme illustrée : la question elle-même sert d'accroche
+        q_idx, top_text = 0, qs[0]["prompt"]
+    elif r.full_width(qs[q_idx]):  # consigne sur 2 lignes = cachée par le bandeau rouge : question à consigne courte
         q_idx = min(range(len(qs)), key=lambda k: (len(wrap(qs[k]["prompt"], LW - 300, 66)[0]), abs(k - q_idx)))
     seg = Seg("question", 0.0, sec, 3.5, q_idx)
     t_f = max(cfg["render"].get("hook_seconds", 1.8) + 0.1, sec * 0.35)
@@ -842,7 +919,9 @@ def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, se
     base.paste(bg.crop((0, 0, LW, 165)), (0, 0))
     # 22/12 : on n'efface que le minuteur. Avant, tout était coupé à 900 px : la réponse D (jusqu'à 958) et les
     # drapeaux du bas de « How Smart » (jusqu'à 935) étaient tranchés en deux dès la 1re seconde.
-    if r.full_width(qs[q_idx]):
+    if scene:
+        base.paste(bg.crop((0, 1016, LW, LH)), (0, 1016))
+    elif r.full_width(qs[q_idx]):
         base.paste(bg.crop((0, 946, LW, LH)), (0, 946))
     else:
         base.paste(bg.crop((0, 884, 1050, LH)), (0, 884))
