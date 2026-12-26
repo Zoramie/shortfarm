@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import io
 import json
+import re
 import sys
 import time
 import urllib.parse
@@ -27,7 +28,7 @@ from .config import DATA, ROOT
 from .photos import _get, _json, _strip
 
 SRC, OUT = DATA / "photo_sets", ROOT / "assets" / "photosets"
-N_CAND = 6
+N_CAND = 7
 
 
 @lru_cache(maxsize=8)
@@ -40,10 +41,10 @@ def items(name: str) -> list[dict]:
             if slug(a["name"]) in cr and (OUT / name / f"{slug(a['name'])}.jpg").exists() and not a.get("skip")]
 
 
-def _info(params: str, width: int) -> list[dict]:
-    q = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo"
+def _info(params: str, width: int, wiki: str = "commons.wikimedia.org") -> list[dict]:
+    q = (f"https://{wiki}/w/api.php?action=query&format=json&prop=imageinfo"
          f"&iiprop=url|size|extmetadata&iiurlwidth={width}&{params}")
-    for k in range(6):  # bridée, l'API répond parfois 200 avec une erreur au lieu de 429 (26/12 : planches vides)
+    for k in range(3):  # bridée, l'API répond parfois 200 avec une erreur au lieu de 429 (26/12 : planches vides)
         r = _json(q)
         if "error" not in r:
             break
@@ -64,16 +65,23 @@ def _info(params: str, width: int) -> list[dict]:
 
 
 def candidates(a: dict) -> list[dict]:
-    """Résultats Commons, puis image de l'article si la recherche est maigre (moins d'appels : Wikimedia bride)."""
-    found = _info("generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch="
-                  + urllib.parse.quote("filetype:bitmap " + a["q"]), 330)
-    if len(found) < 3:
-        q = ("https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages&piprop=name"
-             "&titles=" + urllib.parse.quote(a["wiki"]))
-        lead = next(iter(_json(q)["query"]["pages"].values())).get("pageimage")
-        found += _info("titles=" + urllib.parse.quote("File:" + lead), 330) if lead else []
+    """Photos de l'article Wikipedia puis des catégories Commons, celles dont le nom ressemble le plus à "q" d'abord.
+    Pas de recherche Commons : le 26/12, son moteur répondait « too busy » pendant 20 minutes."""
+    found = _info("redirects=1&generator=images&gimlimit=80&titles=" + urllib.parse.quote(a["wiki"]), 330,
+                  "en.wikipedia.org")
+    for cat in dict.fromkeys([a.get("cat", a["q"]), a["name"]]):
+        time.sleep(2)
+        found += _info("generator=categorymembers&gcmtype=file&gcmlimit=40&gcmtitle="
+                       + urllib.parse.quote("Category:" + cat), 330)
+    words = {w for w in a["q"].lower().split() if len(w) > 1}
+
+    def score(c: dict) -> int:
+        f = c["file"].lower()
+        year = 2 if re.search(r"\b197\d\b", f) else -2 if re.search(r"\b(19[0-689]\d|20[01]\d)\b", f[:12]) else 0
+        return sum(w in f for w in words) + year + (1 if c["w"] > c["h"] else 0)
+
     seen, out = set(), []
-    for c in found:
+    for c in sorted(found, key=score, reverse=True):
         ok = c["file"].lower().endswith((".jpg", ".jpeg", ".png")) and min(c["w"], c["h"]) >= 700
         if ok and c["file"] not in seen and 0.6 < c["w"] / c["h"] < 2.3:
             seen.add(c["file"])

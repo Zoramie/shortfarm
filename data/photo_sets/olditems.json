@@ -44,7 +44,8 @@
   "wiki": "Phonograph record",
   "q": "gramophone horn antique",
   "tier": "easy",
-  "fact": "The big horn is the loudspeaker: no electricity needed"
+  "fact": "The big horn is the loudspeaker: no electricity needed",
+  "cat": "Horn gramophones"
  },
  {
   "name": "Hourglass",
@@ -67,14 +68,16 @@
   "wiki": "Jukebox",
   "q": "Wurlitzer jukebox",
   "tier": "easy",
-  "fact": "Drop a coin, pick a song: the playlist of the 1950s diner"
+  "fact": "Drop a coin, pick a song: the playlist of the 1950s diner",
+  "cat": "Jukeboxes"
  },
  {
   "name": "Cash register",
   "wiki": "Cash register",
   "q": "antique National cash register",
   "tier": "easy",
-  "fact": "The bell rang every time the drawer opened"
+  "fact": "The bell rang every time the drawer opened",
+  "cat": "Mechanical cash registers"
  },
  {
   "name": "VHS tape",
@@ -105,21 +108,24 @@
   "wiki": "Washboard (laundry)",
   "q": "antique washboard laundry",
   "tier": "medium",
-  "fact": "Clothes were rubbed on it by hand, and some bands play it as an instrument"
+  "fact": "Clothes were rubbed on it by hand, and some bands play it as an instrument",
+  "cat": "Washboards"
  },
  {
   "name": "Abacus",
   "wiki": "Abacus",
   "q": "abacus",
   "tier": "medium",
-  "fact": "A calculator with beads, still taught in some schools in Asia"
+  "fact": "A calculator with beads, still taught in some schools in Asia",
+  "cat": "Abacuses"
  },
  {
   "name": "Coffee grinder",
   "wiki": "Coffee mill",
   "q": "manual coffee grinder wooden drawer",
   "tier": "medium",
-  "fact": "The ground coffee falls into the small drawer"
+  "fact": "The ground coffee falls into the small drawer",
+  "cat": "Manual coffee grinders"
  },
  {
   "name": "Slide projector",
@@ -134,7 +140,8 @@
   "wiki": "Pager",
   "q": "pager Motorola beeper",
   "tier": "medium",
-  "fact": "Doctors carried them: it beeped, then you looked for a phone"
+  "fact": "Doctors carried them: it beeped, then you looked for a phone",
+  "cat": "Pagers"
  },
  {
   "name": "View-Master",
@@ -157,42 +164,48 @@
   "wiki": "Slide rule",
   "q": "slide rule",
   "tier": "medium",
-  "fact": "Engineers used one to help send astronauts to the Moon"
+  "fact": "Engineers used one to help send astronauts to the Moon",
+  "cat": "Slide rules"
  },
  {
   "name": "Inkwell",
   "wiki": "Inkwell",
   "q": "inkwell",
   "tier": "medium",
-  "fact": "School desks had a round hole made to hold it"
+  "fact": "School desks had a round hole made to hold it",
+  "cat": "Inkwells"
  },
  {
   "name": "Record player",
   "wiki": "Phonograph",
   "q": "portable record player suitcase turntable",
   "tier": "medium",
-  "fact": "Singles spin at 45 turns a minute, albums at 33"
+  "fact": "Singles spin at 45 turns a minute, albums at 33",
+  "cat": "Portable record players"
  },
  {
   "name": "Telegraph key",
   "wiki": "Telegraph key",
   "q": "telegraph key morse",
   "tier": "medium",
-  "fact": "Tap short and long signals: that is Morse code"
+  "fact": "Tap short and long signals: that is Morse code",
+  "cat": "Telegraph keys"
  },
  {
   "name": "Bed warmer",
   "wiki": "Bed warmer",
   "q": "bed warmer pan",
   "tier": "hard",
-  "fact": "Filled with hot coals, it was slid between cold sheets"
+  "fact": "Filled with hot coals, it was slid between cold sheets",
+  "cat": "Bed warmers"
  },
  {
   "name": "Stereoscope",
   "wiki": "Stereoscope",
   "q": "Holmes stereoscope antique",
   "tier": "hard",
-  "fact": "3D pictures in the 1800s, more than a century before VR"
+  "fact": "3D pictures in the 1800s, more than a century before VR",
+  "cat": "Holmes stereoscopes"
  },
  {
   "name": "Mimeograph",
@@ -207,49 +220,56 @@
   "wiki": "Icebox",
   "q": "icebox refrigerator oak ice",
   "tier": "hard",
-  "fact": "A block of ice kept food cold, and a man delivered it"
+  "fact": "A block of ice kept food cold, and a man delivered it",
+  "cat": "Iceboxes"
  },
  {
   "name": "Boot jack",
   "wiki": "Boot jack",
   "q": "boot jack",
   "tier": "hard",
-  "fact": "Step on it and pull: it takes your boot off for you"
+  "fact": "Step on it and pull: it takes your boot off for you",
+  "cat": "Bootjacks"
  },
  {
   "name": "Darning egg",
   "wiki": "Darning",
   "q": "darning mushroom",
   "tier": "hard",
-  "fact": "Slipped inside a sock to mend the hole"
+  "fact": "Slipped inside a sock to mend the hole",
+  "cat": "Darning mushrooms"
  },
  {
   "name": "Apple peeler",
   "wiki": "Peeler",
   "q": "apple peeler crank",
   "tier": "hard",
-  "fact": "Turn the crank and the peel comes off in one ribbon"
+  "fact": "Turn the crank and the peel comes off in one ribbon",
+  "cat": "Apple peelers"
  },
  {
   "name": "Metronome",
   "wiki": "Metronome",
   "q": "wooden metronome Maelzel",
   "tier": "hard",
-  "fact": "It ticks a steady beat so musicians keep time"
+  "fact": "It ticks a steady beat so musicians keep time",
+  "cat": "Mechanical metronomes"
  },
  {
   "name": "Sextant",
   "wiki": "Sextant",
   "q": "antique sextant",
   "tier": "hard",
-  "fact": "Sailors measured the sun and stars with it to find their position"
+  "fact": "Sailors measured the sun and stars with it to find their position",
+  "cat": "Sextants"
  },
  {
   "name": "Bellows",
   "wiki": "Bellows",
   "q": "fireplace bellows",
   "tier": "hard",
-  "fact": "Squeeze it to blow air and wake up the fire"
+  "fact": "Squeeze it to blow air and wake up the fire",
+  "cat": "Fireplace bellows"
  },
  {
   "name": "Sad iron",
@@ -264,7 +284,8 @@
   "wiki": "Candle snuffer",
   "q": "candle snuffer",
   "tier": "hard",
-  "fact": "It trimmed the burnt wick so the candle stopped smoking"
+  "fact": "It trimmed the burnt wick so the candle stopped smoking",
+  "cat": "Candle snuffers"
  },
  {
   "name": "Astrolabe",
@@ -295,7 +316,8 @@
   "wiki": "Zoetrope",
   "q": "zoetrope",
   "tier": "impossible",
-  "fact": "Spin it and look through the slits: the pictures move"
+  "fact": "Spin it and look through the slits: the pictures move",
+  "cat": "Zoetropes"
  },
  {
   "name": "Butter stamp",
@@ -310,35 +332,40 @@
   "wiki": "Spirit lamp",
   "q": "spirit lamp",
   "tier": "impossible",
-  "fact": "It burns alcohol with a clean flame, handy to heat tea"
+  "fact": "It burns alcohol with a clean flame, handy to heat tea",
+  "cat": "Alcohol burners"
  },
  {
   "name": "Chatelaine",
   "wiki": "Chatelaine (chain)",
   "q": "chatelaine sewing silver",
   "tier": "impossible",
-  "fact": "Worn on the belt with keys, scissors and thimble on chains"
+  "fact": "Worn on the belt with keys, scissors and thimble on chains",
+  "cat": "Chatelaines"
  },
  {
   "name": "Ear trumpet",
   "wiki": "Ear trumpet",
   "q": "ear trumpet",
   "tier": "impossible",
-  "fact": "A hearing aid before batteries: you held the wide end to the speaker"
+  "fact": "A hearing aid before batteries: you held the wide end to the speaker",
+  "cat": "Ear trumpets"
  },
  {
   "name": "Quill cutter",
   "wiki": "Pen knife",
   "q": "quill cutter",
   "tier": "impossible",
-  "fact": "It shaped a goose feather into a pen point"
+  "fact": "It shaped a goose feather into a pen point",
+  "cat": "Quill cutters"
  },
  {
   "name": "Flea trap",
   "wiki": "Flea trap",
   "q": "flea trap ivory",
   "tier": "impossible",
-  "fact": "Worn under clothes with a drop of bait inside"
+  "fact": "Worn under clothes with a drop of bait inside",
+  "cat": "Flea traps"
  },
  {
   "name": "Theodolite",
@@ -353,6 +380,7 @@
   "wiki": "Magic lantern",
   "q": "magic lantern antique projector",
   "tier": "impossible",
-  "fact": "It projected painted glass slides long before the movies"
+  "fact": "It projected painted glass slides long before the movies",
+  "cat": "Magic lanterns"
  }
 ]

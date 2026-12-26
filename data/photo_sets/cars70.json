@@ -35,28 +35,32 @@
   "wiki": "Volkswagen Beetle",
   "q": "Volkswagen Beetle 1973 car",
   "tier": "easy",
-  "fact": "In 1972 it overtook the Ford Model T as the best-selling car ever"
+  "fact": "In 1972 it overtook the Ford Model T as the best-selling car ever",
+  "cat": "Volkswagen Beetle (1972)"
  },
  {
   "name": "Cadillac Eldorado",
   "wiki": "Cadillac Eldorado",
   "q": "Cadillac Eldorado 1976",
   "tier": "easy",
-  "fact": "From 1970 its V8 grew to 8.2 liters, a giant for a passenger car"
+  "fact": "From 1970 its V8 grew to 8.2 liters, a giant for a passenger car",
+  "cat": "1976 Cadillac Eldorado"
  },
  {
   "name": "Porsche 911",
   "wiki": "Porsche 911 (classic)",
   "q": "Porsche 911 1973",
   "tier": "easy",
-  "fact": "The rear engine has stayed behind the back wheels since 1963"
+  "fact": "The rear engine has stayed behind the back wheels since 1963",
+  "cat": "Porsche 911 (1973)"
  },
  {
   "name": "Chevrolet El Camino",
   "wiki": "Chevrolet El Camino",
   "q": "Chevrolet El Camino 1970",
   "tier": "easy",
-  "fact": "Half car, half pickup: Chevrolet's answer to the Ford Ranchero"
+  "fact": "Half car, half pickup: Chevrolet's answer to the Ford Ranchero",
+  "cat": "1970 Chevrolet El Camino"
  },
  {
   "name": "Jeep CJ-5",
@@ -133,14 +137,16 @@
   "wiki": "Chevrolet Monte Carlo",
   "q": "1972 Chevrolet Monte Carlo",
   "tier": "medium",
-  "fact": "Chevrolet named its personal luxury coupe after the Monaco district"
+  "fact": "Chevrolet named its personal luxury coupe after the Monaco district",
+  "cat": "1972 Chevrolet Monte Carlo"
  },
  {
   "name": "MG MGB",
   "wiki": "MG MGB",
   "q": "MGB roadster 1973",
   "tier": "medium",
-  "fact": "More than half a million were built between 1962 and 1980"
+  "fact": "More than half a million were built between 1962 and 1980",
+  "cat": "MG MGB roadster"
  },
  {
   "name": "Buick Riviera",
@@ -163,7 +169,8 @@
   "wiki": "Oldsmobile Cutlass Supreme",
   "q": "1976 Oldsmobile Cutlass Supreme",
   "tier": "hard",
-  "fact": "The Cutlass was America's best-selling car in 1976"
+  "fact": "The Cutlass was America's best-selling car in 1976",
+  "cat": "1976 Oldsmobile Cutlass Supreme"
  },
  {
   "name": "Ford Maverick",
@@ -178,7 +185,8 @@
   "wiki": "Mercury Cougar",
   "q": "Mercury Cougar 1971",
   "tier": "hard",
-  "fact": "TV ads showed a real cougar on top of the dealer's sign"
+  "fact": "TV ads showed a real cougar on top of the dealer's sign",
+  "cat": "1971 Mercury Cougar"
  },
  {
   "name": "International Scout II",
@@ -200,7 +208,8 @@
   "wiki": "Pontiac Grand Prix",
   "q": "Pontiac Grand Prix 1972",
   "tier": "hard",
-  "fact": "John DeLorean was Pontiac's boss when this long hood was approved"
+  "fact": "John DeLorean was Pontiac's boss when this long hood was approved",
+  "cat": "1972 Pontiac Grand Prix"
  },
  {
   "name": "Fiat X1/9",
@@ -230,7 +239,8 @@
   "wiki": "Oldsmobile Toronado",
   "q": "Oldsmobile Toronado 1972",
   "tier": "impossible",
-  "fact": "The 1966 Toronado brought front-wheel drive back to American cars"
+  "fact": "The 1966 Toronado brought front-wheel drive back to American cars",
+  "cat": "1972 Oldsmobile Toronado"
  },
  {
   "name": "Bricklin SV-1",
@@ -252,7 +262,8 @@
   "wiki": "Opel GT",
   "q": "Opel GT 1970",
   "tier": "impossible",
-  "fact": "A lever by the seat flips its headlights over by hand"
+  "fact": "A lever by the seat flips its headlights over by hand",
+  "cat": "Opel GT"
  },
  {
   "name": "Jensen Interceptor",
@@ -267,21 +278,24 @@
   "wiki": "Chrysler Cordoba",
   "q": "1975 Chrysler Cordoba",
   "tier": "impossible",
-  "fact": "Ricardo Montalbán made its leather seats famous in TV ads"
+  "fact": "Ricardo Montalbán made its leather seats famous in TV ads",
+  "cat": "Chrysler Cordoba"
  },
  {
   "name": "AMC Matador",
   "wiki": "AMC Matador",
   "q": "AMC Matador coupe 1974",
   "tier": "impossible",
-  "fact": "A Matador turns into a flying car in The Man with the Golden Gun"
+  "fact": "A Matador turns into a flying car in The Man with the Golden Gun",
+  "cat": "AMC Matador coupe"
  },
  {
   "name": "Lotus Esprit",
   "wiki": "Lotus Esprit",
   "q": "Lotus Esprit 1977",
   "tier": "impossible",
-  "fact": "One became a submarine in the 1977 film The Spy Who Loved Me"
+  "fact": "One became a submarine in the 1977 film The Spy Who Loved Me",
+  "cat": "Lotus Esprit S1"
  },
  {
   "name": "Mercury Comet",
