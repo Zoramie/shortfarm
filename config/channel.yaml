@@ -60,17 +60,18 @@ tiktok_long:
 longform:
   enabled: true
   every_days: 1             # écart minimal entre deux longues (jours autorisés : weekdays) ; le thème alterne (longform.THEMES)
-  weekdays: [1, 3, 5, 7]    # 23/12 (choix Nils) : 4 longues par semaine = lundi, mercredi, vendredi, dimanche
+  weekdays: [1, 2, 3, 4, 5, 6, 7]    # 26/12 (Nils) : une longue par jour (avant, depuis le 23/12 : lundi, mercredi, vendredi, dimanche)
   from_hour_utc: 11         # pas avant midi à Paris
   min_shorts: 10
   questions_per_round: 12   # ~9-10 min : au-delà de 8 min, YouTube autorise les mid-rolls
   sec_per_question: 5.0
+  final_end_seconds: 8.0    # 25/12 : dernière conclusion, laisse la place à l'écran de fin YouTube (posé dans Studio)
   # 15/12 (pivot Nils : focus quiz longs) : même format gagnant « 100 questions, Easy → Impossible » (Guess 100 Flags
   # = meilleure vidéo de la chaîne), décliné en thèmes qui changent chaque jour. Un nom de thème = thème forcé ;
   # vide = ancienne rotation (ultimate | flags | countries | speed).
   theme: rotation
   next: atoz-animals        # 22/12 (OK Nils) : « A to Z » pays + animaux remplace UNE fois la longue du 23/12, puis la rotation reprend
-  rotation: [flags100, math40, logos100, animals100, smart80]   # 23/12 : math40 (40 calculs, 9 min) remplace math100, format qui perce chez les petites chaînes ; 22/12 : − capitales et « odd one out » (74 à 350 vues, odd s'effondre à 2 min ; choix Nils) ; 18/12 : + « Guess 100 Animals » et « Guess 100 Logos » (hors géo, demande Nils) ; 15/12 : + maths ; 17/12 : + « odd one out », − sans voyelles (225 vues à 41 h, choix Nils) ; 18/12 : + « How Smart Are You? »
+  rotation: [flags100, math40, iq24, logos100, animals100]   # 26/12 : + « IQ Test » (24 énigmes de logique), − « How Smart Are You? » (géographie : aucune des petites chaînes de géo relevées ne perce) ; 23/12 : math40 (40 calculs, 9 min) remplace math100, format qui perce chez les petites chaînes ; 22/12 : − capitales et « odd one out » (74 à 350 vues, odd s'effondre à 2 min ; choix Nils) ; 18/12 : + « Guess 100 Animals » et « Guess 100 Logos » (hors géo, demande Nils) ; 15/12 : + maths ; 17/12 : + « odd one out », − sans voyelles (225 vues à 41 h, choix Nils) ; 18/12 : + « How Smart Are You? »
   host: false               # 16/12 (Nils) : pas de présentatrice Maya pour l'instant (0 vue en 12 h)
   hook_voice: false         # 18/12 (Nils) : la voix d'accroche fait trop IA -> retirée (et plus de mention « contenu synthétique »)
 

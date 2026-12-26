@@ -207,6 +207,20 @@ def pick_animal(quizzes: list[dict]) -> dict | None:
     return hard[k % len(hard)]
 
 
+def v_photo(q: dict, headline: tuple[str, str, str]) -> Image.Image:
+    """26/12 : photo d'une collection en grand sur toute la largeur + 3 noms (voitures classiques, vieux objets)."""
+    from .render169 import photo_path
+
+    im = _cover(Image.open(photo_path(q["visual"]["file"])).convert("RGB"), 0.5, 0.45, 1.0).convert("RGBA")
+    banner(im, headline[0], headline[1])
+    opts = list(q["options"])
+    wrong = [o for i, o in enumerate(opts) if i != q["answer"]][:2]
+    for i, t in enumerate([wrong[0], opts[q["answer"]], wrong[1]]):
+        im.alpha_composite(pill(t, "ABC"[i], 430, 112), (-18 + i * 422, 580))
+    sticker(im, [headline[2]], 1040, 235, angle=6, size=50)
+    return im
+
+
 def v_animal(q: dict) -> Image.Image:
     """« WHAT ANIMAL IS THIS? » : une grande vraie photo, 3 réponses de la même famille (18/12, animals100)."""
     from .render169 import photo_card
@@ -385,6 +399,28 @@ def v_odd_giant(v: dict) -> Image.Image:
     return im
 
 
+def v_iq(quizzes: list[dict], n: int) -> Image.Image | None:
+    """26/12 : une énigme lisible d'un coup d'œil en très grand (formes du niveau Easy) + 3 réponses, comme chez les
+    petites chaînes qui percent avec les tests de QI."""
+    from .iq import iq_img, opt_img
+
+    q = next((x for x in _all_q(quizzes) if x.get("iq_kind") == "matrix"), None)
+    if q is None:
+        return None
+    im = background((255, 150, 40), (120, 20, 120))
+    banner(im, "ONLY 1%", f"GET {n}/{n}")
+    im.alpha_composite(shadowed(iq_img(q["visual"], 600, 520)), (0, 140))
+    tiles = [t for i, t in enumerate(q["visual"]["tiles"]) if i != q["answer"]][:2] + [q["visual"]["tiles"][q["answer"]]]
+    random.Random(q["ids"][0]).shuffle(tiles)
+    d = ImageDraw.Draw(im)
+    for i, t in enumerate(tiles):
+        y = 172 + i * 180
+        im.alpha_composite(opt_img(t, 380, 166), (850, y))
+        d.ellipse((722, y + 28, 832, y + 138), fill=(*RED, 255), outline=(*WHITE, 255), width=8)
+        outlined(d, (777, y + 84), "ABC"[i], font(72, "Black"), WHITE, 0)
+    return im
+
+
 def v_word_trap(q: dict, headline=("GUESS THE", "COUNTRY"), tag="NO VOWELS!") -> Image.Image:
     """Mot à trous / sans voyelles en ÉNORME : on croit pouvoir le lire, on hésite."""
     im = background((255, 170, 30), (170, 40, 10))
@@ -460,6 +496,10 @@ def _teaser_img(quizzes: list[dict]) -> Image.Image | None:
             from .render169 import logo_card
 
             return logo_card(v["file"], 430, 280, radius=14, shadow=False)
+        if v.get("kind") == "iq":
+            from .iq import iq_img
+
+            return iq_img(v, 430, 296)
         if v.get("kind") == "word" and v.get("text"):
             b = Image.new("RGBA", (430, 200), (255, 255, 255, 255))
             ImageDraw.Draw(b).text((215, 100), v["text"], font=fit_font(v["text"], 400, 90, min_size=40), fill=INK,
@@ -508,10 +548,19 @@ def make_variants(theme: str, th: dict, quizzes: list[dict], n_total: int, work:
         q = pick_animal(quizzes)
         if q:
             out.append(("photo", v_animal(q)))
+    if th.get("thumb_photo"):
+        # niveau Hard : on hésite, mais l'objet se reconnaît ; photo en paysage pour remplir l'image
+        qs = [q for q in quizzes[min(2, len(quizzes) - 1)]["questions"] if q["type"] == "photoset"]
+        if qs:
+            out.append(("photo", v_photo(qs[0], th["thumb_photo"])))
     if "logo" in qtypes:
         q = pick_logo(quizzes)
         if q:
             out.append(("logo", v_logo(q)))
+    if "iq" in qtypes:
+        im = v_iq(quizzes, n_total)
+        if im is not None:
+            out.append(("enigme", im))
     if "odd_char" in qtypes:
         lvl = quizzes[min(1, len(quizzes) - 1)]["questions"][0]["visual"]
         out.append(("geant", v_odd_giant(lvl)))
@@ -568,9 +617,10 @@ def bubble(im: Image.Image, lines: list[str], box_xy, tail_to, size: int = 54, f
 
 def v_painting(name: str, focus: tuple[float, float], zoom: float, headline: tuple[str, str],
                say: list[str], say_at: tuple[int, int], mouth: tuple[int, int], side: str = "left",
-               tag: str | None = None, prop: tuple | None = None, fx: str | None = None) -> Image.Image:
+               tag: str | None = None, prop=None, fx: str | None = None) -> Image.Image:
     """Le tableau plein cadre, le titre en gros du côté sombre, une bulle qui fait parler le personnage.
-    prop = (image, (x, y), angle) : un élément du quiz tenu dans la scène (drapeau, mot…) ;
+    prop = (image, (x, y), angle) : un élément du quiz tenu dans la scène (drapeau, mot…), ou une image seule :
+    vrai élément de la vidéo (énigme, photo) posé sous le titre, côté gauche ;
     fx = retouche liée au thème : « chalk » (calculs dans le ciel), « neon » (cyberpunk), « oddstar »."""
     src = Image.open(PAINTINGS / f"{name}.jpg").convert("RGB")
     im = _cover(src, *focus, zoom)
@@ -594,10 +644,12 @@ def v_painting(name: str, focus: tuple[float, float], zoom: float, headline: tup
         _chalk(im, side)
     if fx == "oddstar":
         _odd_star(im)
-    if prop:
+    if isinstance(prop, tuple):
         pim, (px, py), ang = prop
         pim = pim.rotate(ang, expand=True, resample=Image.BICUBIC)
         im.alpha_composite(pim, (int(px), int(py)))
+    elif prop is not None:
+        im.alpha_composite(card(prop, pad=10), (12, 316))
     if say:
         bubble(im, say, say_at, mouth)
     if tag:
@@ -666,6 +718,7 @@ PAINTING_FOR = {
     "smart80": ("monalisa", (0.3, 0.25), 1.7, "left", (470, 520), (860, 450)),
     "animals100": ("ermine", (0.5, 0.62), 1.0, "right", (80, 420), (560, 420)),
     "odd80": ("starry", (0.6, 0.3), 1.0, "left", (560, 430), (760, 150)),
+    "iq24": ("monalisa", (0.0, 0.27), 1.45, "left", (850, 575), (850, 495)),
 }
 
 
@@ -698,6 +751,12 @@ def v_painting_for(theme: str, quizzes: list[dict], n_total: int) -> Image.Image
                           f"{n_total} PUZZLES", fx="oddstar")
     if theme == "novowels100":
         return v_painting(name, focus, zoom, ("NO", "VOWELS"), ["GUESS THE", "COUNTRY!"], at, mouth, side)
+    if theme == "iq24":  # la Joconde pose la vraie énigme « quelle case manque ? » de la vidéo
+        from .iq import iq_img
+
+        q = next((x for x in _all_q(quizzes) if x.get("iq_kind") == "matrix"), None)
+        return v_painting(name, focus, zoom, ("ONLY 1%", "SOLVE THIS"), ["WHICH TILE", "IS MISSING?"], at, mouth, side,
+                          prop=iq_img(q["visual"], 480, 330) if q else None)
     return v_painting(name, focus, zoom, ("HOW SMART", "ARE YOU?"), ["ONLY 1%", f"GET {n_total}/{n_total}"],
                       at, mouth, side)
 
