@@ -4,61 +4,64 @@
   "wiki": "Chevrolet Corvette (C3)",
   "q": "1975 Chevrolet Corvette C3",
   "tier": "easy",
-  "fact": "The C3 \"Stingray\" shape stayed in showrooms from 1968 to 1982"
+  "fact": "The C3 \"Stingray\" shape stayed in showrooms from 1968 to 1982",
+  "pick": "Chevrolet Corvette C3 Stingray IMG 3199.jpg"
  },
  {
   "name": "Pontiac Firebird Trans Am",
   "wiki": "Pontiac Firebird (second generation)",
   "q": "1977 Pontiac Firebird Trans Am",
   "tier": "easy",
-  "fact": "A black and gold one starred in Smokey and the Bandit in 1977"
+  "fact": "A black and gold one starred in Smokey and the Bandit in 1977",
+  "pick": "El Dorado, KS 67042, USA - panoramio (37).jpg"
  },
  {
   "name": "Dodge Challenger",
   "wiki": "Dodge Challenger (1970)",
   "q": "1970 Dodge Challenger",
   "tier": "easy",
-  "fact": "A white 1970 Challenger is the star of the film Vanishing Point"
+  "fact": "A white 1970 Challenger is the star of the film Vanishing Point",
+  "pick": "1970 Dodge Challenger RT 440 Magnum (13440447413).jpg"
  },
  {
   "name": "Ford Mustang Mach 1",
   "wiki": "Ford Mustang Mach 1",
-  "q": "1971 Ford Mustang Mach 1",
+  "q": "Ford Mustang Mach 1 1971",
   "tier": "easy",
   "fact": "James Bond drove one on two wheels in Diamonds Are Forever"
  },
  {
   "name": "Volkswagen Beetle",
   "wiki": "Volkswagen Beetle",
-  "q": "1972 Volkswagen Beetle",
+  "q": "Volkswagen Beetle 1973 car",
   "tier": "easy",
   "fact": "In 1972 it overtook the Ford Model T as the best-selling car ever"
  },
  {
   "name": "Cadillac Eldorado",
   "wiki": "Cadillac Eldorado",
-  "q": "1976 Cadillac Eldorado convertible",
+  "q": "Cadillac Eldorado 1976",
   "tier": "easy",
   "fact": "From 1970 its V8 grew to 8.2 liters, a giant for a passenger car"
  },
  {
   "name": "Porsche 911",
   "wiki": "Porsche 911 (classic)",
-  "q": "1973 Porsche 911 Carrera RS",
+  "q": "Porsche 911 1973",
   "tier": "easy",
   "fact": "The rear engine has stayed behind the back wheels since 1963"
  },
  {
   "name": "Chevrolet El Camino",
   "wiki": "Chevrolet El Camino",
-  "q": "1970 Chevrolet El Camino SS",
+  "q": "Chevrolet El Camino 1970",
   "tier": "easy",
   "fact": "Half car, half pickup: Chevrolet's answer to the Ford Ranchero"
  },
  {
   "name": "Jeep CJ-5",
   "wiki": "Jeep CJ",
-  "q": "1975 Jeep CJ-5",
+  "q": "Jeep CJ-5",
   "tier": "easy",
   "fact": "CJ means Civilian Jeep: it came from the World War II Army Jeep"
  },
@@ -67,7 +70,8 @@
   "wiki": "AMC Gremlin",
   "q": "AMC Gremlin 1974",
   "tier": "medium",
-  "fact": "It was launched on April 1, 1970: April Fools' Day"
+  "fact": "It was launched on April 1, 1970: April Fools' Day",
+  "pick": "Gremlin side (5903000893).jpg"
  },
  {
   "name": "AMC Pacer",
@@ -81,42 +85,48 @@
   "wiki": "Ford Pinto",
   "q": "1973 Ford Pinto",
   "tier": "medium",
-  "fact": "Ford sold over 3 million of them between 1970 and 1980"
+  "fact": "Ford sold over 3 million of them between 1970 and 1980",
+  "pick": "1973 Ford Pinto Runabout in Light Blue, Front Right, 06-17-2022.jpg"
  },
  {
   "name": "Datsun 240Z",
   "wiki": "Nissan S30",
   "q": "1971 Datsun 240Z",
   "tier": "medium",
-  "fact": "In Japan it was sold as the Nissan Fairlady Z"
+  "fact": "In Japan it was sold as the Nissan Fairlady Z",
+  "pick": "1971 Datsun 240Z 5.jpg"
  },
  {
   "name": "Plymouth Barracuda",
   "wiki": "Plymouth Barracuda",
   "q": "1970 Plymouth 'Cuda",
   "tier": "medium",
-  "fact": "The first Barracuda reached dealers two weeks before the Mustang"
+  "fact": "The first Barracuda reached dealers two weeks before the Mustang",
+  "pick": "1970 Plymouth 'Cuda (28085938680).jpg"
  },
  {
   "name": "Dodge Charger",
   "wiki": "Dodge Charger (1966)",
   "q": "1971 Dodge Charger",
   "tier": "medium",
-  "fact": "The 1971 redesign gave it the famous \"Coke bottle\" body"
+  "fact": "The 1971 redesign gave it the famous \"Coke bottle\" body",
+  "pick": "1971 Dodge Charger, Bangladesh. (40949552322).jpg"
  },
  {
   "name": "Lincoln Continental Mark V",
   "wiki": "Lincoln Continental Mark V",
   "q": "1977 Lincoln Continental Mark V",
   "tier": "medium",
-  "fact": "Over 19 feet long: one of the longest two-door cars Ford ever sold"
+  "fact": "Over 19 feet long: one of the longest two-door cars Ford ever sold",
+  "pick": "1979 Lincoln Continental Mark V Collector's Series (7503042882) (cropped).jpg"
  },
  {
   "name": "Ford Gran Torino",
   "wiki": "Ford Torino",
   "q": "1975 Ford Gran Torino",
   "tier": "medium",
-  "fact": "Starsky and Hutch drove a red one with a white stripe"
+  "fact": "Starsky and Hutch drove a red one with a white stripe",
+  "pick": "1970 ford torino cobra sportsroof chiolero.jpg"
  },
  {
   "name": "Chevrolet Monte Carlo",
@@ -128,7 +138,7 @@
  {
   "name": "MG MGB",
   "wiki": "MG MGB",
-  "q": "1974 MGB roadster",
+  "q": "MGB roadster 1973",
   "tier": "medium",
   "fact": "More than half a million were built between 1962 and 1980"
  },
@@ -137,14 +147,16 @@
   "wiki": "Buick Riviera",
   "q": "1971 Buick Riviera boattail",
   "tier": "hard",
-  "fact": "The 1971 to 1973 models are famous for their \"boat-tail\" rear window"
+  "fact": "The 1971 to 1973 models are famous for their \"boat-tail\" rear window",
+  "pick": "Buick Boattail Riviera (21486941859).jpg"
  },
  {
   "name": "Chevrolet Vega",
   "wiki": "Chevrolet Vega",
   "q": "1971 Chevrolet Vega",
   "tier": "hard",
-  "fact": "It was Motor Trend's 1971 Car of the Year, then rust ruined its name"
+  "fact": "It was Motor Trend's 1971 Car of the Year, then rust ruined its name",
+  "pick": "Vega Chevrolet (cropped).jpg"
  },
  {
   "name": "Oldsmobile Cutlass Supreme",
@@ -158,12 +170,13 @@
   "wiki": "Ford Maverick (1970–1977)",
   "q": "1971 Ford Maverick",
   "tier": "hard",
-  "fact": "It launched at $1,995 to take on small imported cars"
+  "fact": "It launched at $1,995 to take on small imported cars",
+  "pick": "Ford Maverick (538872007).jpg"
  },
  {
   "name": "Mercury Cougar",
   "wiki": "Mercury Cougar",
-  "q": "1971 Mercury Cougar",
+  "q": "Mercury Cougar 1971",
   "tier": "hard",
   "fact": "TV ads showed a real cougar on top of the dealer's sign"
  },
@@ -172,7 +185,8 @@
   "wiki": "International Harvester Scout",
   "q": "International Scout II 1977",
   "tier": "hard",
-  "fact": "It was built by a company best known for its tractors"
+  "fact": "It was built by a company best known for its tractors",
+  "pick": "1978 International Harvester Scout II wagon (23176143526) (cropped).jpg"
  },
  {
   "name": "Triumph TR6",
@@ -184,7 +198,7 @@
  {
   "name": "Pontiac Grand Prix",
   "wiki": "Pontiac Grand Prix",
-  "q": "1972 Pontiac Grand Prix",
+  "q": "Pontiac Grand Prix 1972",
   "tier": "hard",
   "fact": "John DeLorean was Pontiac's boss when this long hood was approved"
  },
@@ -193,14 +207,16 @@
   "wiki": "Fiat X1/9",
   "q": "Fiat X1/9",
   "tier": "hard",
-  "fact": "A mid-engined car for the price of a hatchback, drawn by Bertone"
+  "fact": "A mid-engined car for the price of a hatchback, drawn by Bertone",
+  "pick": "Nationale oldtimerdag Zandvoort 2010, 1978 FIAT X1-9, 51-VV-18 pic2.JPG"
  },
  {
   "name": "Plymouth Duster",
   "wiki": "Plymouth Duster",
   "q": "1973 Plymouth Duster",
   "tier": "hard",
-  "fact": "A cheap coupe that many drivers turned into a drag racer"
+  "fact": "A cheap coupe that many drivers turned into a drag racer",
+  "pick": "1970 Plymouth Valiant Duster 340 (27366262585) (cropped).jpg"
  },
  {
   "name": "AMC Javelin",
@@ -212,7 +228,7 @@
  {
   "name": "Oldsmobile Toronado",
   "wiki": "Oldsmobile Toronado",
-  "q": "1972 Oldsmobile Toronado",
+  "q": "Oldsmobile Toronado 1972",
   "tier": "impossible",
   "fact": "The 1966 Toronado brought front-wheel drive back to American cars"
  },
@@ -221,7 +237,8 @@
   "wiki": "Bricklin SV-1",
   "q": "Bricklin SV-1",
   "tier": "impossible",
-  "fact": "SV stands for Safety Vehicle: gullwing doors, built in Canada"
+  "fact": "SV stands for Safety Vehicle: gullwing doors, built in Canada",
+  "pick": "Bricklin SV-1 AMI.jpg"
  },
  {
   "name": "De Tomaso Pantera",
@@ -242,7 +259,8 @@
   "wiki": "Jensen Interceptor",
   "q": "Jensen Interceptor 1973",
   "tier": "impossible",
-  "fact": "A British coupe with an Italian design and a Chrysler V8"
+  "fact": "A British coupe with an Italian design and a Chrysler V8",
+  "pick": "1973 Jensen Interceptor Mark III.jpg"
  },
  {
   "name": "Chrysler Cordoba",
@@ -254,14 +272,14 @@
  {
   "name": "AMC Matador",
   "wiki": "AMC Matador",
-  "q": "1974 AMC Matador coupe",
+  "q": "AMC Matador coupe 1974",
   "tier": "impossible",
   "fact": "A Matador turns into a flying car in The Man with the Golden Gun"
  },
  {
   "name": "Lotus Esprit",
   "wiki": "Lotus Esprit",
-  "q": "Lotus Esprit S1",
+  "q": "Lotus Esprit 1977",
   "tier": "impossible",
   "fact": "One became a submarine in the 1977 film The Spy Who Loved Me"
  },
@@ -270,6 +288,7 @@
   "wiki": "Mercury Comet",
   "q": "1974 Mercury Comet",
   "tier": "impossible",
-  "fact": "In the 1970s it was the Mercury twin of the Ford Maverick"
+  "fact": "In the 1970s it was the Mercury twin of the Ford Maverick",
+  "pick": "1974 Mercury Comet, 55th Annual All Ford Day.jpg"
  }
 ]

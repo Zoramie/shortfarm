@@ -8,12 +8,13 @@ Lancé sur GitHub Actions (.github/workflows/photo-sets.yml), Wikimedia limitant
 1. entrée sans "pick" : image de l'article + résultats Commons -> planche numérotée cand/{set}-{k}.jpg à relire ;
 2. entrée avec "pick" (numéro du candidat ou nom de fichier Commons) : photo en 1600 px + auteur + licence.
 "skip": true écarte une entrée. Les planches ne vont jamais dans main.
-Usage : python -m shortfarm.photosets
+Usage : python -m shortfarm.photosets [collection…]
 """
 from __future__ import annotations
 
 import io
 import json
+import sys
 import time
 import urllib.parse
 from functools import lru_cache
@@ -42,7 +43,14 @@ def items(name: str) -> list[dict]:
 def _info(params: str, width: int) -> list[dict]:
     q = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo"
          f"&iiprop=url|size|extmetadata&iiurlwidth={width}&{params}")
-    pages = (_json(q).get("query") or {}).get("pages", {})
+    for k in range(6):  # bridée, l'API répond parfois 200 avec une erreur au lieu de 429 (26/12 : planches vides)
+        r = _json(q)
+        if "error" not in r:
+            break
+        time.sleep(10 * (k + 1))
+    else:
+        raise RuntimeError(r["error"].get("code"))
+    pages = (r.get("query") or {}).get("pages", {})
     out = []
     for p in sorted(pages.values(), key=lambda p: p.get("index", 0)):
         i = (p.get("imageinfo") or [{}])[0]
@@ -56,12 +64,14 @@ def _info(params: str, width: int) -> list[dict]:
 
 
 def candidates(a: dict) -> list[dict]:
-    q = ("https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages&piprop=name&titles="
-         + urllib.parse.quote(a["wiki"]))
-    lead = next(iter(_json(q)["query"]["pages"].values())).get("pageimage")
-    found = _info("titles=" + urllib.parse.quote("File:" + lead), 480) if lead else []
-    found += _info("generator=search&gsrnamespace=6&gsrlimit=14&gsrsearch="
-                   + urllib.parse.quote("filetype:bitmap " + a["q"]), 480)
+    """Résultats Commons, puis image de l'article si la recherche est maigre (moins d'appels : Wikimedia bride)."""
+    found = _info("generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch="
+                  + urllib.parse.quote("filetype:bitmap " + a["q"]), 330)
+    if len(found) < 3:
+        q = ("https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages&piprop=name"
+             "&titles=" + urllib.parse.quote(a["wiki"]))
+        lead = next(iter(_json(q)["query"]["pages"].values())).get("pageimage")
+        found += _info("titles=" + urllib.parse.quote("File:" + lead), 330) if lead else []
     seen, out = set(), []
     for c in found:
         ok = c["file"].lower().endswith((".jpg", ".jpeg", ".png")) and min(c["w"], c["h"]) >= 700
@@ -92,7 +102,7 @@ def _sheet(rows: list[tuple[str, list[dict]]], path: Path) -> None:
 
 
 def _download(name: str, a: dict, fname: str) -> dict:
-    c = _info("titles=" + urllib.parse.quote("File:" + fname), 1600)[0]
+    c = _info("titles=" + urllib.parse.quote("File:" + fname), 1920)[0]
     im = Image.open(io.BytesIO(_get(c["thumb"]))).convert("RGB")
     k = min(1.0, 1600 / max(im.size))
     im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
@@ -115,25 +125,26 @@ def run(name: str) -> None:
             continue
         try:
             if pick is None:
-                if s not in cands or cands[s]["q"] != a["q"]:
+                if s not in cands or cands[s]["q"] != a["q"] or len(cands[s]["files"]) < 3:
                     cs = candidates(a)
                     cands[s] = {"q": a["q"], "files": [c["file"] for c in cs]}
                     fresh.append((a["name"], cs))
-                    time.sleep(1)
+                    time.sleep(4)
                 continue
             fname = cands[s]["files"][pick] if isinstance(pick, int) else pick
             if credits.get(s, {}).get("file") != fname or not (d / f"{s}.jpg").exists():
                 credits[s] = _download(name, a, fname)
-                time.sleep(1)
+                time.sleep(3)
         except Exception as e:  # noqa: BLE001 - une photo manquante ne bloque pas les autres
             print(f"[photosets] {name} {a['name']}: {e}")
-    for k in range(0, len(fresh), 10):
-        _sheet(fresh[k:k + 10], OUT / "cand" / f"{name}-{k // 10}.jpg")
+    # textes d'abord : si le temps imparti s'arrête pendant les planches, rien du reste n'est perdu
     kp.write_text(json.dumps(cands, ensure_ascii=False, indent=1), encoding="utf-8")
     cp.write_text(json.dumps(credits, ensure_ascii=False, indent=1), encoding="utf-8")
+    for k in range(0, len(fresh), 10):
+        _sheet(fresh[k:k + 10], OUT / "cand" / f"{name}-{k // 10}.jpg")
     print(f"[photosets] {name} : {len(credits)} photos, {len(fresh)} entrées à relire")
 
 
 if __name__ == "__main__":
-    for f in sorted(SRC.glob("*.json")):
-        run(f.stem)
+    for stem in sys.argv[1:] or sorted(f.stem for f in SRC.glob("*.json")):
+        run(stem)

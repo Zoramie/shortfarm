@@ -14,6 +14,10 @@ jobs:
   photos:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        set: [cars70, olditems]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,10 +26,12 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pillow pyyaml
-      - run: python -m shortfarm.photosets
+      - run: python -u -m shortfarm.photosets ${{ matrix.set }}
+        timeout-minutes: 20
       - name: Commit photos
+        if: always()  # garde ce qui a été téléchargé, la suite reprend au prochain passage
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/photosets
-          git diff --cached --quiet || (git commit -m "photos : collections Wikimedia" && git push)
+          git diff --cached --quiet || (git commit -m "photos : collections Wikimedia" && git pull --rebase && git push)
