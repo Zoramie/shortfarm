@@ -278,6 +278,11 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
             "options": opts, "answer": idx, "note": "", "animal_fact": fact(ans),
         }
 
+    if qtype == "iq":  # 26/12 : énigmes de logique dessinées par le code
+        from .iq import make_iq
+
+        return make_iq(tier, rnd, used)
+
     if qtype == "odd_char":
         for _ in range(50):
             g = odd_question(tier, rnd)
