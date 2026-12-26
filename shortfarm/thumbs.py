@@ -207,6 +207,20 @@ def pick_animal(quizzes: list[dict]) -> dict | None:
     return hard[k % len(hard)]
 
 
+def v_photo(q: dict, headline: tuple[str, str, str]) -> Image.Image:
+    """26/12 : photo d'une collection en grand sur toute la largeur + 3 noms (voitures classiques, vieux objets)."""
+    from .render169 import photo_path
+
+    im = _cover(Image.open(photo_path(q["visual"]["file"])).convert("RGB"), 0.5, 0.45, 1.0).convert("RGBA")
+    banner(im, headline[0], headline[1])
+    opts = list(q["options"])
+    wrong = [o for i, o in enumerate(opts) if i != q["answer"]][:2]
+    for i, t in enumerate([wrong[0], opts[q["answer"]], wrong[1]]):
+        im.alpha_composite(pill(t, "ABC"[i], 430, 112), (-18 + i * 422, 580))
+    sticker(im, [headline[2]], 1040, 235, angle=6, size=50)
+    return im
+
+
 def v_animal(q: dict) -> Image.Image:
     """« WHAT ANIMAL IS THIS? » : une grande vraie photo, 3 réponses de la même famille (18/12, animals100)."""
     from .render169 import photo_card
@@ -534,6 +548,11 @@ def make_variants(theme: str, th: dict, quizzes: list[dict], n_total: int, work:
         q = pick_animal(quizzes)
         if q:
             out.append(("photo", v_animal(q)))
+    if th.get("thumb_photo"):
+        # niveau Hard : on hésite, mais l'objet se reconnaît ; photo en paysage pour remplir l'image
+        qs = [q for q in quizzes[min(2, len(quizzes) - 1)]["questions"] if q["type"] == "photoset"]
+        if qs:
+            out.append(("photo", v_photo(qs[0], th["thumb_photo"])))
     if "logo" in qtypes:
         q = pick_logo(quizzes)
         if q:
@@ -598,8 +617,9 @@ def bubble(im: Image.Image, lines: list[str], box_xy, tail_to, size: int = 54, f
 
 def v_painting(name: str, focus: tuple[float, float], zoom: float, headline: tuple[str, str],
                say: list[str], say_at: tuple[int, int], mouth: tuple[int, int], side: str = "left",
-               tag: str | None = None) -> Image.Image:
-    """Le tableau plein cadre, le titre en gros du côté sombre, une bulle qui fait parler le personnage."""
+               tag: str | None = None, prop: Image.Image | None = None) -> Image.Image:
+    """Le tableau plein cadre, le titre en gros du côté sombre, une bulle qui fait parler le personnage.
+    prop : vrai élément de la vidéo (énigme, photo) posé sous le titre, côté gauche."""
     src = Image.open(PAINTINGS / f"{name}.jpg").convert("RGB")
     im = _cover(src, *focus, zoom)
     arr = np.asarray(im).astype(np.float32)
@@ -616,6 +636,8 @@ def v_painting(name: str, focus: tuple[float, float], zoom: float, headline: tup
     for i, (t, col) in enumerate(((headline[0], WHITE), (headline[1], YELLOW))):
         ft = fit_font(t, 600, 150, min_size=70)
         outlined(d, (x0, 110 + i * 150), t, ft, col, 12, INK, anchor)
+    if prop is not None:
+        im.alpha_composite(card(prop, pad=10), (12, 316))
     bubble(im, say, say_at, mouth)
     if tag:
         sticker(im, [tag], 250 if side == "left" else W - 250, 610, angle=-6, size=46)
@@ -629,6 +651,7 @@ PAINTING_FOR = {
     "capitals100": ("ambassadors", (0.25, 0.28), 1.0, "right", (80, 420), (360, 250)),
     "math100": ("athens", (0.5, 0.42), 2.4, "left", (560, 40), (900, 330)),
     "smart80": ("monalisa", (0.3, 0.25), 1.7, "left", (470, 520), (860, 450)),
+    "iq24": ("monalisa", (0.0, 0.27), 1.45, "left", (850, 575), (850, 495)),
 }
 
 
@@ -651,6 +674,12 @@ def v_painting_for(theme: str, quizzes: list[dict], n_total: int) -> Image.Image
     if theme == "flags100":
         return v_painting(name, focus, zoom, (str(n_total), "FLAGS"), ["NAME THEM", "ALL!"], at, mouth, side,
                           "EASY → IMPOSSIBLE")
+    if theme == "iq24":  # la Joconde pose la vraie énigme « quelle case manque ? » de la vidéo
+        from .iq import iq_img
+
+        q = next((x for x in _all_q(quizzes) if x.get("iq_kind") == "matrix"), None)
+        return v_painting(name, focus, zoom, ("ONLY 1%", "SOLVE THIS"), ["WHICH TILE", "IS MISSING?"], at, mouth, side,
+                          prop=iq_img(q["visual"], 480, 330) if q else None)
     return v_painting(name, focus, zoom, ("HOW SMART", "ARE YOU?"), ["ONLY 1%", f"GET {n_total}/{n_total}"],
                       at, mouth, side)
 
