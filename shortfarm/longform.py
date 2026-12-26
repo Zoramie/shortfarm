@@ -30,7 +30,7 @@ ROUND_NAME = {
     "missing_letters": "Missing Letters", "first_two_letters": "First Letters", "bigger_country": "Bigger Country",
     "no_vowels": "Countries",
     "math": "Math",
-    "odd_char": "Odd One Out",
+    "odd_char": "Odd One Out", "iq": "Puzzles",
     "flag_capital": "Flag → Capital", "capital_flag": "Capital → Flag",
 }
 ROUNDS = ["flag", "capital", "odd_one_out", "higher_lower", "flag_zoom", "real_flag", "capital", "flag"]
@@ -259,6 +259,29 @@ THEMES["math40"] = {
     "what": "solve 40 mental math questions, from easy to impossible",
     "tags": ["math quiz", "mental math", "math challenge", "maths quiz", "can you pass this math quiz",
              "mental math test", "brain test", "math quiz easy to impossible", "quiz", "trivia", "40 questions"],
+}
+# 26/12 (Nils : longues = priorité, une par jour) : sorti de la géographie, voir iq.py
+THEMES["iq24"] = {
+    "levels": [("Easy", "easy"), ("Medium", "medium"), ("Hard", "hard"), ("Genius", "impossible")],
+    "qtype": "iq", "per_round": 6, "split": [1, 1, 1, 1], "sec": 15.0, "level_sec": [10.0, 14.0, 18.0, 22.0],
+    "easy_sec_max": None, "reveal": 5.5, "easy_reveal": 4.0, "facts": False,
+    "decor": {"file": "logic_study.jpg"}, "tier_labels": {"impossible": "GENIUS"},
+    "titles": ["Only 1% Can Solve All {n} Puzzles 🧠 | IQ Test, Easy to Genius",
+               "Can You Pass This IQ Test? 🧠 {n} Logic Puzzles, Easy to Genius",
+               "How Smart Is Your Brain? 🧠 {n} Visual Puzzles Only a Genius Can Finish"],
+    "hook": "{n} PUZZLES · HOW SMART IS YOUR BRAIN?",
+    "teaser": "ONLY 1% CAN SOLVE THIS",
+    "hero": ("CAN YOU", "SOLVE IT?"),
+    "verdict": [("0–8", "WARMING UP"), ("9–15", "SHARP"), ("16–20", "BRILLIANT"), ("21–24", "GENIUS 🧠")],
+    "what": "solve 24 logic puzzles, from easy to genius",
+    "intro": ("Test your brain! {n} visual logic puzzles in 4 levels: Easy, Medium, Hard and Genius. Number series, "
+              "missing tiles, hidden cubes, triangles to count... Every answer is explained. "
+              "Count your points and comment your score 👇"),
+    "credits": "A brain game for fun, not a medical or official IQ test.",
+    "sources": "For fun, not an official IQ test",
+    "tags": ["iq test", "logic puzzles", "brain test", "visual puzzles", "brain teasers", "only 1% can solve",
+             "how smart are you", "puzzle quiz", "logic test", "genius test", "quiz", "riddles", "matrix puzzle"],
+    "hashtags": "#iqtest #puzzle #braintest #quiz",
 }
 
 ROTATION = ["flags100", "math40", "logos100", "animals100", "smart80"]  # 23/12 : math40 remplace math100
@@ -910,7 +933,7 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
             raw = [n_q * f for f in split]
             sizes = [max(4, round(x)) for x in raw]
             sizes[-1] += n_q * len(rounds) - sum(sizes)
-            er = lf.get("easy_reveal", 2.0)
+            er = th.get("easy_reveal", lf.get("easy_reveal", 2.0))
             base = float(cfg["render"].get("reveal_seconds", 3.5))
             reveals = [min(base, float(er))] + [base] * (len(rounds) - 1) if er else None
             cap = th.get("easy_sec_max", lf.get("easy_sec_max", 4.0))  # timer Easy plafonné (les leaders : « in 3 seconds »)

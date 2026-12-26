@@ -12,6 +12,7 @@ from functools import lru_cache
 
 from PIL import Image, ImageDraw, ImageFilter
 
+from .iq import iq_img, opt_img
 from .render import (GREEN, INK, RED, TIER_COLOR, TOP, W, WHITE, Renderer, Seg, check_icon, ease_out, ease_out_back,
                      fake_flag_img, fit_font, flag_img, font, paste_center, shadowed, shape_img, text_center, wrap,
                      zoom_crop)
@@ -280,7 +281,33 @@ class LandscapeRenderer(Renderer):
         d.ellipse((x1 + 30, y - 34, x1 + 98, y + 34), fill=(*col, 255), outline=WHITE, width=4)
         text_center(d, (x1 + 64, y + 2), str(n), font(38, "Black"))
 
+    def option_tiles(self, canvas, q, t_in, revealed):
+        """Réponses en images (énigmes de logique) : 4 cases en 2 x 2 à droite."""
+        w, h = 372, 268
+        for k, tile in enumerate(q["visual"]["tiles"]):
+            appear = ease_out_back((t_in - 0.12 - 0.07 * k) / 0.3)
+            if appear <= 0:
+                continue
+            good = revealed is not None and k == q["answer"]
+            b = opt_img(tile, w, h, (*GREEN, 90) if good else (255, 255, 255, 250)).copy()
+            if good:
+                base = Image.new("RGBA", b.size, (0, 0, 0, 0))
+                ImageDraw.Draw(base).rounded_rectangle((0, 0, w - 1, h - 1), 28, fill=(222, 250, 232, 255),
+                                                       outline=(*GREEN, 255), width=12)
+                base.alpha_composite(b)
+                b = base
+            bd = ImageDraw.Draw(b)
+            bd.ellipse((12, 12, 72, 72), fill=(*self.accent, 255) if not good else (*GREEN, 255))
+            text_center(bd, (42, 43), "ABCD"[k], font(36, "Black"), fill=INK if not good else WHITE)
+            if good:
+                b.alpha_composite(check_icon(70), (w - 86, 14))
+            sc = 1 + 0.05 * math.sin(min(1, revealed / 0.35) * math.pi) if good else min(1.0, appear)
+            paste_center(canvas, b, RX0 + w / 2 + (k % 2) * (w + 26), 462 + (k // 2) * (h + 24), sc,
+                         alpha=0.35 if revealed is not None and not good else min(1, max(0, appear)))
+
     def options(self, canvas, q, t_in, revealed):
+        if q["visual"].get("tiles"):
+            return self.option_tiles(canvas, q, t_in, revealed)
         bw, bh, gy = RX1 - RX0, 118, 22
         y0 = 420
         for k, label in enumerate(q["options"]):
@@ -339,6 +366,9 @@ class LandscapeRenderer(Renderer):
             paste_center(canvas, logo_card(v["file"], 760, 560), LX, cy - 10, sc)
             text_center(ImageDraw.Draw(canvas), (LX, cy + 308), v.get("credit", ""), font(22, "SemiBold"),
                         fill=(235, 235, 240), stroke=3)
+        elif v["kind"] == "iq":  # 26/12 : énigme de logique dessinée (iq.py)
+            sol = None if revealed is None else v["tiles"][q["answer"]] if v.get("tiles") else q["options"][q["answer"]]
+            paste_center(canvas, shadowed(iq_img(v, solution=sol)), LX, cy - 15, pop)
         elif v["kind"] == "shape":
             img = shape_img(v["code"], 800, 560, GREEN if revealed is not None else self.accent)
             paste_center(canvas, img, LX, cy, pop)

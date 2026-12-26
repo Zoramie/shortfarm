@@ -385,6 +385,28 @@ def v_odd_giant(v: dict) -> Image.Image:
     return im
 
 
+def v_iq(quizzes: list[dict], n: int) -> Image.Image | None:
+    """26/12 : une énigme lisible d'un coup d'œil en très grand (formes du niveau Easy) + 3 réponses, comme chez les
+    petites chaînes qui percent avec les tests de QI."""
+    from .iq import iq_img, opt_img
+
+    q = next((x for x in _all_q(quizzes) if x.get("iq_kind") == "matrix"), None)
+    if q is None:
+        return None
+    im = background((255, 150, 40), (120, 20, 120))
+    banner(im, "ONLY 1%", f"GET {n}/{n}")
+    im.alpha_composite(shadowed(iq_img(q["visual"], 600, 520)), (0, 140))
+    tiles = [t for i, t in enumerate(q["visual"]["tiles"]) if i != q["answer"]][:2] + [q["visual"]["tiles"][q["answer"]]]
+    random.Random(q["ids"][0]).shuffle(tiles)
+    d = ImageDraw.Draw(im)
+    for i, t in enumerate(tiles):
+        y = 172 + i * 180
+        im.alpha_composite(opt_img(t, 380, 166), (850, y))
+        d.ellipse((722, y + 28, 832, y + 138), fill=(*RED, 255), outline=(*WHITE, 255), width=8)
+        outlined(d, (777, y + 84), "ABC"[i], font(72, "Black"), WHITE, 0)
+    return im
+
+
 def v_word_trap(q: dict, headline=("GUESS THE", "COUNTRY"), tag="NO VOWELS!") -> Image.Image:
     """Mot à trous / sans voyelles en ÉNORME : on croit pouvoir le lire, on hésite."""
     im = background((255, 170, 30), (170, 40, 10))
@@ -460,6 +482,10 @@ def _teaser_img(quizzes: list[dict]) -> Image.Image | None:
             from .render169 import logo_card
 
             return logo_card(v["file"], 430, 280, radius=14, shadow=False)
+        if v.get("kind") == "iq":
+            from .iq import iq_img
+
+            return iq_img(v, 430, 296)
         if v.get("kind") == "word" and v.get("text"):
             b = Image.new("RGBA", (430, 200), (255, 255, 255, 255))
             ImageDraw.Draw(b).text((215, 100), v["text"], font=fit_font(v["text"], 400, 90, min_size=40), fill=INK,
@@ -512,6 +538,10 @@ def make_variants(theme: str, th: dict, quizzes: list[dict], n_total: int, work:
         q = pick_logo(quizzes)
         if q:
             out.append(("logo", v_logo(q)))
+    if "iq" in qtypes:
+        im = v_iq(quizzes, n_total)
+        if im is not None:
+            out.append(("enigme", im))
     if "odd_char" in qtypes:
         lvl = quizzes[min(1, len(quizzes) - 1)]["questions"][0]["visual"]
         out.append(("geant", v_odd_giant(lvl)))
