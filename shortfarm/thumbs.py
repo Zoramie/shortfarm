@@ -134,7 +134,7 @@ def pill(txt: str, letter: str, w: int = 500, h: int = 128, hot: bool = False) -
     d.rounded_rectangle((0, 0, w - 1, h - 1), h // 2, fill=(255, 255, 255, 255), outline=(*INK, 255), width=6)
     d.ellipse((10, 10, h - 10, h - 10), fill=(*(RED if not hot else (20, 160, 70)), 255))
     d.text((h / 2, h / 2 + 2), letter, font=font(int(h * 0.58), "Black"), fill=WHITE, anchor="mm")
-    f = fit_font(txt.upper(), w - h - 30, int(h * 0.5), min_size=28)
+    f = fit_font(txt.upper(), w - h - 30, int(h * 0.5), min_size=20)
     d.text((h + 8, h / 2 + 2), txt.upper(), font=f, fill=INK, anchor="lm")
     return shadowed(p, radius=10, offset=7, opacity=140)
 
@@ -217,7 +217,7 @@ def v_photo(q: dict, headline: tuple[str, str, str]) -> Image.Image:
     wrong = [o for i, o in enumerate(opts) if i != q["answer"]][:2]
     for i, t in enumerate([wrong[0], opts[q["answer"]], wrong[1]]):
         im.alpha_composite(pill(t, "ABC"[i], 430, 112), (-18 + i * 422, 580))
-    sticker(im, [headline[2]], 1040, 235, angle=6, size=50)
+    sticker(im, [headline[2]], 960, 235, angle=6, size=46)
     return im
 
 
@@ -589,7 +589,8 @@ def make_variants(theme: str, th: dict, quizzes: list[dict], n_total: int, work:
         # niveau Hard : on hésite, mais l'objet se reconnaît ; photo en paysage pour remplir l'image
         qs = [q for q in quizzes[min(2, len(quizzes) - 1)]["questions"] if q["type"] == "photoset"]
         if qs:
-            out.append(("photo", v_photo(qs[0], th["thumb_photo"])))
+            short = min(qs, key=lambda q: max(map(len, q["options"])))  # noms courts = réponses lisibles
+            out.append(("photo", v_photo(short, th["thumb_photo"])))
     if "logo" in qtypes:
         q = pick_logo(quizzes)
         if q:
@@ -694,6 +695,8 @@ PAINTING_FOR = {
     "math100": ("athens", (0.5, 0.42), 2.4, "left", (560, 40), (900, 330)),
     "smart80": ("monalisa", (0.3, 0.25), 1.7, "left", (470, 520), (860, 450)),
     "iq24": ("monalisa", (0.0, 0.27), 1.45, "left", (850, 575), (850, 495)),
+    "cars70": ("monalisa", (0.0, 0.27), 1.45, "left", (900, 600), (870, 495)),
+    "olditems40": ("scream", (0.3, 0.6), 1.35, "left", (980, 600), (930, 400)),
 }
 
 
@@ -716,6 +719,14 @@ def v_painting_for(theme: str, quizzes: list[dict], n_total: int) -> Image.Image
     if theme == "flags100":
         return v_painting(name, focus, zoom, (str(n_total), "FLAGS"), ["NAME THEM", "ALL!"], at, mouth, side,
                           "EASY → IMPOSSIBLE")
+    if theme in ("cars70", "olditems40"):  # le personnage sèche devant une vraie photo du niveau Hard
+        from .render169 import photo_path
+
+        q = next(q for q in quizzes[min(2, len(quizzes) - 1)]["questions"] if q["type"] == "photoset")
+        photo = _cover(Image.open(photo_path(q["visual"]["file"])).convert("RGB"), 0.5, 0.5, 1.0, 590, 360)
+        head, say = ((("NAME THIS", "70s CAR!"), ["99% CAN'T"]) if theme == "cars70" else
+                     (("WHAT IS", "THIS THING?"), ["NO IDEA!"]))
+        return v_painting(name, focus, zoom, head, say, at, mouth, side, prop=photo.convert("RGBA"))
     if theme == "iq24":  # la Joconde pose la vraie énigme « quelle case manque ? » de la vidéo
         from .iq import iq_img
 
