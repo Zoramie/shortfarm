@@ -300,6 +300,11 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
             "options": opts, "answer": idx, "note": "", "fact": ans["fact"],
         }
 
+    if qtype.startswith("riddle:"):  # 26/12 : énigmes « Who is the thief? » en scènes dessinées
+        from .riddles import PREFIX, make_riddle
+
+        return make_riddle(qtype.removeprefix(PREFIX), tier, used)
+
     if qtype == "iq":  # 26/12 : énigmes de logique dessinées par le code
         from .iq import make_iq
 

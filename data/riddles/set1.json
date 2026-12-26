@@ -1,0 +1,498 @@
+{
+ "name": "Who is the culprit?",
+ "scenes": [
+  {
+   "slug": "cake",
+   "tier": "easy",
+   "question": "WHO STOLE THE CAKE?",
+   "answer": "B",
+   "hint": "Look at the faces",
+   "clue": "He still has chocolate on his cheek",
+   "labels": [
+    [
+     0.35,
+     0.1
+    ],
+    [
+     0.565,
+     0.235
+    ],
+    [
+     0.87,
+     0.22
+    ]
+   ],
+   "marks": [
+    [
+     0.584,
+     0.47,
+     0.032,
+     0.055
+    ]
+   ]
+  },
+  {
+   "slug": "doctor",
+   "tier": "easy",
+   "question": "WHO IS NOT A REAL DOCTOR?",
+   "answer": "A",
+   "hint": "Look down",
+   "clue": "He is wearing clown shoes",
+   "labels": [
+    [
+     0.36,
+     0.075
+    ],
+    [
+     0.497,
+     0.1
+    ],
+    [
+     0.637,
+     0.075
+    ]
+   ],
+   "marks": [
+    [
+     0.356,
+     0.886,
+     0.095,
+     0.07
+    ]
+   ]
+  },
+  {
+   "slug": "rain",
+   "tier": "easy",
+   "question": "WHO JUST CAME IN FROM THE RAIN?",
+   "answer": "B",
+   "hint": "Look at the floor",
+   "clue": "There is a puddle under his chair",
+   "labels": [
+    [
+     0.335,
+     0.335
+    ],
+    [
+     0.495,
+     0.3
+    ],
+    [
+     0.665,
+     0.325
+    ]
+   ],
+   "marks": [
+    [
+     0.49,
+     0.855,
+     0.095,
+     0.07
+    ]
+   ]
+  },
+  {
+   "slug": "pilot",
+   "tier": "easy",
+   "question": "WHO IS NOT A REAL PILOT?",
+   "answer": "A",
+   "hint": "Check the uniform from head to toe",
+   "clue": "No pilot flies a plane in flip-flops",
+   "labels": [
+    [
+     0.335,
+     0.055
+    ],
+    [
+     0.5,
+     0.12
+    ],
+    [
+     0.665,
+     0.075
+    ]
+   ],
+   "marks": [
+    [
+     0.335,
+     0.885,
+     0.08,
+     0.06
+    ]
+   ]
+  },
+  {
+   "slug": "vampire",
+   "tier": "medium",
+   "question": "WHICH PRINCESS IS A VAMPIRE?",
+   "answer": "C",
+   "hint": "Look behind them",
+   "clue": "Vampires have no reflection in the mirror",
+   "labels": [
+    [
+     0.22,
+     0.13
+    ],
+    [
+     0.345,
+     0.15
+    ],
+    [
+     0.72,
+     0.13
+    ]
+   ],
+   "marks": [
+    [
+     0.635,
+     0.5,
+     0.045,
+     0.22
+    ]
+   ],
+   "lens": false
+  },
+  {
+   "slug": "window",
+   "tier": "medium",
+   "question": "WHO BROKE THE WINDOW?",
+   "answer": "A",
+   "hint": "What is lying on the carpet?",
+   "clue": "The baseball belongs with his glove",
+   "labels": [
+    [
+     0.365,
+     0.14
+    ],
+    [
+     0.495,
+     0.16
+    ],
+    [
+     0.66,
+     0.14
+    ]
+   ],
+   "marks": [
+    [
+     0.33,
+     0.415,
+     0.05,
+     0.09
+    ],
+    [
+     0.608,
+     0.88,
+     0.04,
+     0.065
+    ]
+   ]
+  },
+  {
+   "slug": "garden",
+   "tier": "medium",
+   "question": "WHO WALKED ON THE FLOWERS?",
+   "answer": "B",
+   "hint": "Follow the footprints",
+   "clue": "His shoes are covered in fresh mud",
+   "labels": [
+    [
+     0.21,
+     0.055
+    ],
+    [
+     0.325,
+     0.14
+    ],
+    [
+     0.72,
+     0.13
+    ]
+   ],
+   "marks": [
+    [
+     0.405,
+     0.895,
+     0.1,
+     0.075
+    ]
+   ]
+  },
+  {
+   "slug": "camping",
+   "tier": "medium",
+   "question": "WHO IS LYING ABOUT THE CAMPING TRIP?",
+   "answer": "C",
+   "hint": "One photo was not taken outside",
+   "clue": "There is a power outlet in his forest",
+   "labels": [
+    [
+     0.19,
+     0.83
+    ],
+    [
+     0.5,
+     0.83
+    ],
+    [
+     0.8,
+     0.84
+    ]
+   ],
+   "marks": [
+    [
+     0.915,
+     0.435,
+     0.03,
+     0.06
+    ]
+   ]
+  },
+  {
+   "slug": "museum",
+   "tier": "hard",
+   "question": "WHICH PORTRAIT FROM 1650 IS FAKE?",
+   "answer": "C",
+   "hint": "One object did not exist yet",
+   "clue": "Nobody wore a smartwatch in 1650",
+   "labels": [
+    [
+     0.275,
+     0.07
+    ],
+    [
+     0.5,
+     0.05
+    ],
+    [
+     0.74,
+     0.07
+    ]
+   ],
+   "marks": [
+    [
+     0.77,
+     0.53,
+     0.035,
+     0.06
+    ]
+   ]
+  },
+  {
+   "slug": "tea",
+   "tier": "hard",
+   "question": "WHO POISONED THE TEA?",
+   "answer": "A",
+   "hint": "Compare the three cups",
+   "clue": "Only the guilty one did not drink",
+   "labels": [
+    [
+     0.26,
+     0.18
+    ],
+    [
+     0.495,
+     0.22
+    ],
+    [
+     0.755,
+     0.19
+    ]
+   ],
+   "marks": [
+    [
+     0.255,
+     0.69,
+     0.055,
+     0.085
+    ]
+   ]
+  },
+  {
+   "slug": "train",
+   "tier": "hard",
+   "question": "WHO STOLE THE RED SCARF?",
+   "answer": "A",
+   "hint": "Someone is hiding something",
+   "clue": "It is around his neck, under the coat",
+   "labels": [
+    [
+     0.225,
+     0.17
+    ],
+    [
+     0.5,
+     0.235
+    ],
+    [
+     0.77,
+     0.25
+    ]
+   ],
+   "marks": [
+    [
+     0.25,
+     0.545,
+     0.05,
+     0.055
+    ]
+   ]
+  },
+  {
+   "slug": "brothers",
+   "tier": "hard",
+   "question": "WHICH BROTHER IS THE ROBBER?",
+   "answer": "C",
+   "hint": "Study the wanted poster",
+   "clue": "He hides the snake tattoo with a scarf",
+   "labels": [
+    [
+     0.285,
+     0.9
+    ],
+    [
+     0.497,
+     0.9
+    ],
+    [
+     0.715,
+     0.92
+    ]
+   ],
+   "marks": [
+    [
+     0.7,
+     0.64,
+     0.065,
+     0.075
+    ],
+    [
+     0.5,
+     0.335,
+     0.05,
+     0.055
+    ]
+   ]
+  },
+  {
+   "slug": "robot",
+   "tier": "impossible",
+   "question": "WHO IS SECRETLY A ROBOT?",
+   "answer": "B",
+   "hint": "Everyone eats, but someone needs to charge",
+   "clue": "A charging cable comes out of her pants",
+   "labels": [
+    [
+     0.29,
+     0.06
+    ],
+    [
+     0.5,
+     0.09
+    ],
+    [
+     0.71,
+     0.06
+    ]
+   ],
+   "marks": [
+    [
+     0.415,
+     0.87,
+     0.085,
+     0.11
+    ]
+   ]
+  },
+  {
+   "slug": "cookies",
+   "tier": "impossible",
+   "question": "WHO ATE THE COOKIES?",
+   "answer": "A",
+   "hint": "The jar was on the top shelf",
+   "clue": "Only the short one needed the stool",
+   "labels": [
+    [
+     0.29,
+     0.365
+    ],
+    [
+     0.405,
+     0.17
+    ],
+    [
+     0.51,
+     0.19
+    ]
+   ],
+   "marks": [
+    [
+     0.66,
+     0.865,
+     0.065,
+     0.12
+    ]
+   ]
+  },
+  {
+   "slug": "boat",
+   "tier": "impossible",
+   "question": "WHO WAS NEVER ON THE BOAT?",
+   "answer": "C",
+   "hint": "They all claim a full day in the sun",
+   "clue": "A whole day at sea and no sunburn at all",
+   "labels": [
+    [
+     0.24,
+     0.23
+    ],
+    [
+     0.495,
+     0.31
+    ],
+    [
+     0.77,
+     0.2
+    ]
+   ],
+   "marks": [
+    [
+     0.77,
+     0.43,
+     0.065,
+     0.125
+    ]
+   ]
+  },
+  {
+   "slug": "will",
+   "tier": "impossible",
+   "question": "WHO WROTE THE FAKE WILL?",
+   "answer": "B",
+   "hint": "The ink is still fresh",
+   "clue": "He has blue ink on his fingers",
+   "labels": [
+    [
+     0.205,
+     0.07
+    ],
+    [
+     0.44,
+     0.11
+    ],
+    [
+     0.735,
+     0.09
+    ]
+   ],
+   "marks": [
+    [
+     0.337,
+     0.375,
+     0.04,
+     0.085
+    ]
+   ]
+  }
+ ]
+}

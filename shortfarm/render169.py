@@ -176,6 +176,68 @@ def decor169(name: str, dim: float) -> Image.Image:
     return Image.blend(vign, dark, 1 - dim).convert("RGBA")
 
 
+# 26/12 : énigmes illustrées (riddles.py). Cadre de la scène dans l'écran.
+SW, SH = 1536, 864
+SX, SY = (LW - SW) // 2, 146
+
+
+def _marks(v: dict) -> tuple:
+    return tuple(tuple(m) for m in v["marks"])
+
+
+@lru_cache(maxsize=2)
+def _scene_src(name: str) -> Image.Image:
+    return Image.open(ROOT / "assets" / "riddles" / f"{name}.jpg").convert("RGB")
+
+
+@lru_cache(maxsize=2)
+def scene_img(name: str) -> Image.Image:
+    return _scene_src(name).resize((SW, SH), Image.LANCZOS)
+
+
+@lru_cache(maxsize=1)
+def scene_mask() -> Image.Image:
+    m = Image.new("L", (SW, SH), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, SW - 1, SH - 1), 20, fill=255)
+    return m
+
+
+@lru_cache(maxsize=2)
+def scene_spot(name: str, marks: tuple) -> Image.Image:
+    """Réponse : tout s'assombrit sauf l'indice."""
+    im = scene_img(name)
+    m = Image.new("L", (SW // 4, SH // 4), 0)
+    d = ImageDraw.Draw(m)
+    for x, y, rx, ry in marks:
+        x, y, rx, ry = x * m.width, y * m.height, rx * m.width * 1.1, ry * m.height * 1.1
+        d.ellipse((x - rx, y - ry, x + rx, y + ry), fill=255)
+    m = m.filter(ImageFilter.GaussianBlur(3)).resize((SW, SH), Image.BICUBIC)
+    return Image.composite(im, im.point(lambda p: int(p * 0.5)), m)
+
+
+@lru_cache(maxsize=2)
+def scene_lens(name: str, mark: tuple, size: int = 380) -> Image.Image:
+    im = _scene_src(name)
+    x, y, rx, ry = mark[0] * im.width, mark[1] * im.height, mark[2] * im.width, mark[3] * im.height
+    r = max(rx, ry) * 1.05
+    x, y = min(max(x, r), im.width - r), min(max(y, r), im.height - r)
+    big = im.crop((int(x - r), int(y - r), int(x + r), int(y + r))).resize((size, size), Image.LANCZOS)
+    m = Image.new("L", (size * 2, size * 2), 0)
+    ImageDraw.Draw(m).ellipse((0, 0, size * 2 - 1, size * 2 - 1), fill=255)
+    out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    out.paste(big, (0, 0), m.resize((size, size), Image.LANCZOS))
+    ImageDraw.Draw(out).ellipse((3, 3, size - 4, size - 4), outline=(255, 214, 0), width=12)
+    return shadowed(out)
+
+
+@lru_cache(maxsize=16)
+def _letter(ch: str, col: tuple) -> Image.Image:
+    b = Image.new("RGBA", (176, 176), (0, 0, 0, 0))
+    ImageDraw.Draw(b).ellipse((4, 4, 171, 171), fill=(*col, 255), outline=WHITE, width=12)
+    text_center(ImageDraw.Draw(b), (88, 91), ch, font(104, "Black"))
+    return shadowed(b.resize((88, 88), Image.LANCZOS))
+
+
 def bg169(accent: tuple, t: float, decor: dict | None = None) -> Image.Image:
     if decor:  # 18/12 (Nils) : décor fixe. Le travelling lent avançait par sauts d'un pixel et repartait à chaque
         # question (décalage visible) : on cadre le centre de l'image, sans mouvement.
@@ -235,7 +297,7 @@ class LandscapeRenderer(Renderer):
     # -- question --
     def full_width(self, q) -> bool:
         v = q["visual"]
-        return v["kind"] in ("pair", "grid", "duel") or bool(v.get("open") or v.get("big"))
+        return v["kind"] in ("pair", "grid", "duel", "scene") or bool(v.get("open") or v.get("big"))
 
     def prompt(self, d, text, y=None):
         q = self._cur
@@ -544,6 +606,8 @@ class LandscapeRenderer(Renderer):
         self._cur = q
         if q["visual"]["kind"] == "photo" and t - seg.start >= seg.q_len:
             return self.photo_reveal(seg, q, t - seg.start - seg.q_len)
+        if q["visual"]["kind"] == "scene":
+            return self.scene_frame(seg, q, t)
         canvas = bg169(self.accent, t, self.cfg["render"].get("decor"))
         d = ImageDraw.Draw(canvas)
         t_in = t - seg.start
@@ -562,6 +626,77 @@ class LandscapeRenderer(Renderer):
         elif q.get("fact"):
             self.fact(canvas, q["fact"], revealed)
         return canvas
+
+    def scene_frame(self, seg, q, t):
+        """Énigme illustrée (26/12) : scène en 1536 x 864, question au-dessus, minuteur et coup de pouce en dessous.
+        Rien ne couvre jamais les pieds ni le sol, où se cachent souvent les indices."""
+        v, r = q["visual"], self.rnd
+        t_in = t - seg.start
+        revealed = None if t_in < seg.q_len else t_in - seg.q_len
+        canvas = bg169(self.accent, t, self.cfg["render"].get("decor")).convert("RGBA")
+        d = ImageDraw.Draw(canvas)
+        sc = scene_img(v["file"])
+        if revealed is not None:
+            a = ease_out(min(1, revealed / 0.4))
+            sc = Image.blend(sc, scene_spot(v["file"], _marks(v)), a)
+        d.rounded_rectangle((SX - 8, SY - 8, SX + SW + 8, SY + SH + 8), 26, fill=WHITE)
+        canvas.paste(sc, (SX, SY), scene_mask())
+        # bandeau : la question, puis la réponse et l'explication
+        good = "ABC"[q["answer"]]
+        text = q["prompt"] if revealed is None else f"{good}: {q['fact'].upper()}"
+        f = fit_font(text, SW - 420, 68, min_size=40)
+        w = max(900, int(f.getlength(text)) + 110)
+        b = Image.new("RGBA", (w, 108), (0, 0, 0, 0))
+        ImageDraw.Draw(b).rounded_rectangle((0, 0, w - 1, 107), 34, outline=WHITE, width=5,
+                                            fill=(*(RED if revealed is None else GREEN), 255))
+        text_center(ImageDraw.Draw(b), (w / 2, 56), text, f)
+        paste_center(canvas, shadowed(b), LW / 2, 72,
+                     ease_out_back(min(1, (t_in if revealed is None else revealed) / 0.3)))
+        fn = font(40, "Black")
+        num = f"{r.get('q_offset', 0) + seg.idx + 1}/{r.get('q_total', self.n)}"
+        d.rounded_rectangle((24, 38, 184, 106), 34, fill=(255, 255, 255, 235))
+        text_center(d, (104, 73), num, fn, fill=INK)
+        tier = q.get("tier_label") or self.tr["tier_" + q["tier"]]
+        ft = fit_font(tier, 190, 34, min_size=20)
+        d.rounded_rectangle((LW - 234, 38, LW - 24, 106), 34, fill=(*TIER_COLOR[q["tier"]], 255))
+        text_center(d, (LW - 129, 73), tier, ft)
+        for k, (x, y) in enumerate(v["labels"]):
+            s = ease_out_back((t_in - 0.25 - 0.12 * k) / 0.3)
+            if s <= 0:
+                continue
+            ok = revealed is not None and k == q["answer"]
+            if ok:
+                s *= 1.25 + 0.05 * math.sin(revealed * 7)
+            col = GREEN if ok else (RED if revealed is None else (120, 124, 140))
+            paste_center(canvas, _letter("ABC"[k], col), SX + x * SW, SY + y * SH, s)
+        if revealed is None:
+            self.scene_timer(canvas, d, 1 - t_in / seg.q_len, seg.q_len - t_in, v["hint"])
+        else:
+            pulse = 1 + 0.05 * math.sin(revealed * 6)
+            for m in _marks(v):
+                k = ease_out_back(min(1, max(0, revealed - 0.2) / 0.35)) * pulse
+                x, y, rx, ry = SX + m[0] * SW, SY + m[1] * SH, m[2] * SW * k, m[3] * SH * k
+                if rx > 8 and ry > 8:
+                    d.ellipse((x - rx - 5, y - ry - 5, x + rx + 5, y + ry + 5), outline=WHITE, width=16)
+                    d.ellipse((x - rx, y - ry, x + rx, y + ry), outline=(255, 214, 0), width=9)
+            z = ease_out_back(min(1, max(0, revealed - 1.0) / 0.4))
+            if z > 0 and v.get("lens", True):  # loupe : le détail en grand, dans le coin opposé
+                x, y, *_ = _marks(v)[0]
+                paste_center(canvas, scene_lens(v["file"], _marks(v)[0]),
+                             SX + (SW - 215 if x < 0.5 else 215), SY + (SH - 215 if y < 0.5 else 215), z)
+        return canvas.convert("RGB")
+
+    def scene_timer(self, canvas, d, frac, secs, hint):
+        x0, x1, y = SX, SX + SW - 90, 1047
+        col = RED if secs <= 3 else self.accent
+        d.rounded_rectangle((x0, y - 25, x1, y + 25), 25, fill=(14, 16, 40, 235), outline=WHITE, width=3)
+        xe = x0 + (x1 - x0) * max(0.0, frac)
+        if xe > x0 + 50:
+            d.rounded_rectangle((x0 + 3, y - 22, xe, y + 22), 22, fill=(*col, 255))
+        if frac < 0.5:
+            text_center(d, ((x0 + x1) / 2, y + 1), f"HINT: {hint}", fit_font(f"HINT: {hint}", 1100, 36), stroke=5)
+        d.ellipse((x1 + 24, y - 32, x1 + 88, y + 32), fill=(*col, 255), outline=WHITE, width=4)
+        text_center(d, (x1 + 56, y + 2), str(max(1, math.ceil(secs))), font(34, "Black"))
 
     def photo_reveal(self, seg, q, revealed):
         """Réponse = l'animal en plein écran, son nom en très grand et une info surprenante (22/12).

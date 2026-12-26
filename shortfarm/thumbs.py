@@ -421,6 +421,43 @@ def v_iq(quizzes: list[dict], n: int) -> Image.Image | None:
     return im
 
 
+def v_lineup(headline=("WHO IS", "THE THIEF?")) -> Image.Image:
+    """26/12 : énigmes. Trois visages de tableaux que tout le monde reconnaît, alignés comme des suspects A, B, C
+    (règle de Nils du 24/12 : tableau viral adapté au thème du quiz)."""
+    im = Image.new("RGBA", (W, H), (*INK, 255))
+    d = ImageDraw.Draw(im)
+    cw = W // 3
+    for k, (name, box) in enumerate(LINEUP):
+        src = Image.open(PAINTINGS / f"{name}.jpg").convert("RGB")
+        x0, y0, w = (int(v * src.width) for v in box)
+        h = round(w * (H - 150) / (cw - 8))
+        im.paste(src.crop((x0, y0, x0 + w, y0 + h)).resize((cw - 8, H - 150), Image.LANCZOS), (k * cw + 4, 150))
+    banner(im, *headline)
+    for k in range(3):
+        cx, cy = k * cw + 84, 636
+        d.ellipse((cx - 68, cy - 68, cx + 68, cy + 68), fill=(*RED, 255), outline=(*WHITE, 255), width=9)
+        outlined(d, (cx, cy + 2), "ABC"[k], font(86, "Black"), WHITE, 0)
+    return im
+
+
+def v_scene(name: str, headline: tuple[str, str]) -> Image.Image:
+    """La scène d'une vraie énigme de la vidéo, avec sa question."""
+    from .render169 import _letter
+    from .riddles import IMAGES, scenes
+
+    s = next(s for s in scenes(name) if s.get("thumb")) if any(s.get("thumb") for s in scenes(name)) else scenes(name)[0]
+    src = Image.open(IMAGES / name / f"{s['slug']}.jpg").convert("RGB")
+    im = Image.new("RGBA", (W, H), (*INK, 255))
+    im.paste(src.resize((W, H), Image.LANCZOS).crop((0, 0, W, H - 150)), (0, 150))
+    banner(im, *headline)
+    for k, (x, y) in enumerate(s["labels"]):
+        b = _letter("ABC"[k], RED)
+        b = b.resize((b.width * 13 // 10, b.height * 13 // 10), Image.LANCZOS)
+        y = min(0.72, y)
+        im.alpha_composite(b, (int(x * W - b.width / 2), int(150 + y * H - b.height / 2)))
+    return im
+
+
 def v_word_trap(q: dict, headline=("GUESS THE", "COUNTRY"), tag="NO VOWELS!") -> Image.Image:
     """Mot à trous / sans voyelles en ÉNORME : on croit pouvoir le lire, on hésite."""
     im = background((255, 170, 30), (170, 40, 10))
@@ -557,6 +594,9 @@ def make_variants(theme: str, th: dict, quizzes: list[dict], n_total: int, work:
         q = pick_logo(quizzes)
         if q:
             out.append(("logo", v_logo(q)))
+    if any(str(t).startswith("riddle:") for t in qtypes):
+        out.append(("suspects", v_lineup()))
+        out.append(("scene", v_scene(th["qtype"].split(":")[1], ("WHICH ONE", "DID IT?"))))
     if "iq" in qtypes:
         im = v_iq(quizzes, n_total)
         if im is not None:
@@ -646,6 +686,8 @@ def v_painting(name: str, focus: tuple[float, float], zoom: float, headline: tup
 
 # Un tableau du domaine public par sujet : (fichier, point fort x/y, zoom, côté du titre, bulle x/y, bouche x/y).
 # Les cadrages sont réglés à l'œil sur le fil simulé ; la bulle cache ce qui ne doit pas être montré (Liberté).
+# visages alignés comme des suspects : (tableau, (x, y, largeur) en fraction de la largeur du tableau)
+LINEUP = [("monalisa", (0.27, 0.12, 0.46)), ("pearl", (0.12, 0.10, 0.72)), ("scream", (0.30, 0.50, 0.46))]
 PAINTING_FOR = {
     "flags100": ("liberty", (0.5, 0.0), 1.9, "left", (610, 420), (830, 335)),
     "capitals100": ("ambassadors", (0.25, 0.28), 1.0, "right", (80, 420), (360, 250)),
