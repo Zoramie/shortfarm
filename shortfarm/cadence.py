@@ -100,7 +100,17 @@ def long_due(cfg: dict, now: datetime | None = None) -> bool:
              if v.get("quiz_type") == "long" and v.get("published_at")]
     if not longs:
         return sum(1 for v in vids if v.get("published_at")) >= lf.get("min_shorts", 10)
-    return (now - max(longs)).total_seconds() > lf.get("every_days", 7) * 86400 - 3600
+    every = float(lf.get("every_days", 7))
+    if days:
+        # 26/12 : jours fixes = au plus une longue par jour (UTC), dès from_hour_utc. Avant, la règle
+        # « every_days x 24 h - 1 h depuis la dernière » faisait glisser l'horaire : une longue sortie à 16 h
+        # la veille n'était due qu'à 15 h le lendemain au lieu de midi (Paris).
+        if any(t.astimezone(timezone.utc).date() == now.date() for t in longs):
+            return False
+        if every <= 1:
+            return True
+        return (now.date() - max(longs).astimezone(timezone.utc).date()).days >= every
+    return (now - max(longs)).total_seconds() > every * 86400 - 3600
 
 
 def tiktok_long_due(cfg: dict, now: datetime | None = None, hours: float = 22.0) -> bool:
