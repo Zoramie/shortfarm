@@ -278,6 +278,28 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
             "options": opts, "answer": idx, "note": "", "animal_fact": fact(ans),
         }
 
+    if qtype.startswith("set:"):  # 26/12 : quiz photo par collection (voitures classiques, vieux objets)
+        from .animals import credit_line
+        from .photosets import items
+
+        name = qtype.removeprefix("set:")
+        pool = items(name)
+        order = ["easy", "medium", "hard", "impossible"]
+        free = [a for a in pool if a["slug"] not in used]
+        d0 = min(abs(order.index(a["tier"]) - order.index(tier)) for a in free)
+        ans = rnd.choice([a for a in free if abs(order.index(a["tier"]) - order.index(tier)) == d0])
+        rest = [a for a in pool if a["slug"] != ans["slug"]]
+        rnd.shuffle(rest)
+        rest.sort(key=lambda a: abs(order.index(a["tier"]) - order.index(ans["tier"])))  # notoriété voisine
+        opts, idx = _mc(ans["name"], [a["name"] for a in rest[:3]], rnd)
+        ask = ans.get("ask", tr.get(f"q_set_{name}", tr["q_set"]))
+        return {
+            "type": "photoset", "tier": tier, "ids": [ans["slug"]], "answer_code": ans["slug"],
+            "prompt": ask, "voice_q": ask, "voice_a": ans["name"],
+            "visual": {"kind": "photo", "file": f"{name}/{ans['slug']}", "credit": credit_line(ans["credit"])},
+            "options": opts, "answer": idx, "note": "", "fact": ans["fact"],
+        }
+
     if qtype == "iq":  # 26/12 : énigmes de logique dessinées par le code
         from .iq import make_iq
 

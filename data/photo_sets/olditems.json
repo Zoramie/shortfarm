@@ -1,0 +1,338 @@
+[
+ {
+  "name": "Typewriter",
+  "wiki": "Typewriter",
+  "q": "vintage typewriter",
+  "tier": "easy",
+  "fact": "The QWERTY layout was made for typewriters in the 1870s"
+ },
+ {
+  "name": "Rotary phone",
+  "wiki": "Rotary dial",
+  "q": "rotary dial telephone",
+  "tier": "easy",
+  "fact": "You dialed 0 with one full turn, so a long number took a while"
+ },
+ {
+  "name": "Cassette tape",
+  "wiki": "Cassette tape",
+  "q": "compact cassette tape",
+  "tier": "easy",
+  "fact": "Rewinding it with a pencil saved the batteries"
+ },
+ {
+  "name": "Floppy disk",
+  "wiki": "Floppy disk",
+  "q": "3.5 inch floppy disk",
+  "tier": "easy",
+  "fact": "The common 3.5-inch disk held just 1.44 megabytes"
+ },
+ {
+  "name": "Polaroid camera",
+  "wiki": "Polaroid SX-70",
+  "q": "Polaroid instant camera vintage",
+  "tier": "easy",
+  "fact": "The photo developed in your hand in about a minute"
+ },
+ {
+  "name": "Gramophone",
+  "wiki": "Phonograph record",
+  "q": "gramophone horn antique",
+  "tier": "easy",
+  "fact": "The big horn is the loudspeaker: no electricity needed"
+ },
+ {
+  "name": "Hourglass",
+  "wiki": "Hourglass",
+  "q": "hourglass",
+  "tier": "easy",
+  "fact": "Sailors used them on ships to measure time at sea"
+ },
+ {
+  "name": "Oil lamp",
+  "wiki": "Kerosene lamp",
+  "q": "kerosene lamp antique",
+  "tier": "easy",
+  "fact": "It lit homes before electricity, and the glass had to be cleaned often"
+ },
+ {
+  "name": "Jukebox",
+  "wiki": "Jukebox",
+  "q": "Wurlitzer jukebox",
+  "tier": "easy",
+  "fact": "Drop a coin, pick a song: the playlist of the 1950s diner"
+ },
+ {
+  "name": "Cash register",
+  "wiki": "Cash register",
+  "q": "antique National cash register",
+  "tier": "easy",
+  "fact": "The bell rang every time the drawer opened"
+ },
+ {
+  "name": "VHS tape",
+  "wiki": "VHS",
+  "q": "VHS video cassette tape",
+  "tier": "easy",
+  "fact": "\"Be kind, rewind\" was printed on rental tapes"
+ },
+ {
+  "name": "Pocket watch",
+  "wiki": "Pocket watch",
+  "q": "antique pocket watch",
+  "tier": "easy",
+  "fact": "Vests had a small pocket made just for it"
+ },
+ {
+  "name": "Butter churn",
+  "wiki": "Butter churn",
+  "q": "wooden butter churn",
+  "tier": "medium",
+  "fact": "Up to half an hour of pumping turned cream into butter"
+ },
+ {
+  "name": "Washboard",
+  "wiki": "Washboard (laundry)",
+  "q": "antique washboard laundry",
+  "tier": "medium",
+  "fact": "Clothes were rubbed on it by hand, and some bands play it as an instrument"
+ },
+ {
+  "name": "Abacus",
+  "wiki": "Abacus",
+  "q": "abacus",
+  "tier": "medium",
+  "fact": "A calculator with beads, still taught in some schools in Asia"
+ },
+ {
+  "name": "Coffee grinder",
+  "wiki": "Coffee mill",
+  "q": "antique manual coffee grinder",
+  "tier": "medium",
+  "fact": "The ground coffee falls into the small drawer"
+ },
+ {
+  "name": "Slide projector",
+  "wiki": "Slide projector",
+  "q": "Kodak Carousel slide projector",
+  "tier": "medium",
+  "fact": "Family vacations were shown on the living room wall"
+ },
+ {
+  "name": "Pager",
+  "wiki": "Pager",
+  "q": "pager Motorola",
+  "tier": "medium",
+  "fact": "Doctors carried them: it beeped, then you looked for a phone"
+ },
+ {
+  "name": "View-Master",
+  "wiki": "View-Master",
+  "q": "View-Master viewer",
+  "tier": "medium",
+  "fact": "Seven 3D pictures on each paper disk"
+ },
+ {
+  "name": "Spinning wheel",
+  "wiki": "Spinning wheel",
+  "q": "antique spinning wheel",
+  "tier": "medium",
+  "fact": "It turned wool or flax into thread, long before factories"
+ },
+ {
+  "name": "Slide rule",
+  "wiki": "Slide rule",
+  "q": "slide rule",
+  "tier": "medium",
+  "fact": "Engineers used one to help send astronauts to the Moon"
+ },
+ {
+  "name": "Inkwell",
+  "wiki": "Inkwell",
+  "q": "antique inkwell",
+  "tier": "medium",
+  "fact": "School desks had a round hole made to hold it"
+ },
+ {
+  "name": "Record player",
+  "wiki": "Phonograph",
+  "q": "vintage portable record player turntable",
+  "tier": "medium",
+  "fact": "Singles spin at 45 turns a minute, albums at 33"
+ },
+ {
+  "name": "Telegraph key",
+  "wiki": "Telegraph key",
+  "q": "antique telegraph key",
+  "tier": "medium",
+  "fact": "Tap short and long signals: that is Morse code"
+ },
+ {
+  "name": "Bed warmer",
+  "wiki": "Bed warmer",
+  "q": "antique bed warmer copper pan",
+  "tier": "hard",
+  "fact": "Filled with hot coals, it was slid between cold sheets"
+ },
+ {
+  "name": "Stereoscope",
+  "wiki": "Stereoscope",
+  "q": "Holmes stereoscope antique",
+  "tier": "hard",
+  "fact": "3D pictures in the 1800s, more than a century before VR"
+ },
+ {
+  "name": "Mimeograph",
+  "wiki": "Mimeograph",
+  "q": "mimeograph machine",
+  "tier": "hard",
+  "fact": "It printed school tests before photocopiers"
+ },
+ {
+  "name": "Icebox",
+  "wiki": "Icebox",
+  "q": "antique oak icebox",
+  "tier": "hard",
+  "fact": "A block of ice kept food cold, and a man delivered it"
+ },
+ {
+  "name": "Boot jack",
+  "wiki": "Boot jack",
+  "q": "antique boot jack",
+  "tier": "hard",
+  "fact": "Step on it and pull: it takes your boot off for you"
+ },
+ {
+  "name": "Darning egg",
+  "wiki": "Darning",
+  "q": "darning egg mushroom wooden",
+  "tier": "hard",
+  "fact": "Slipped inside a sock to mend the hole"
+ },
+ {
+  "name": "Apple peeler",
+  "wiki": "Peeler",
+  "q": "antique apple peeler cast iron",
+  "tier": "hard",
+  "fact": "Turn the crank and the peel comes off in one ribbon"
+ },
+ {
+  "name": "Metronome",
+  "wiki": "Metronome",
+  "q": "wooden metronome Maelzel",
+  "tier": "hard",
+  "fact": "It ticks a steady beat so musicians keep time"
+ },
+ {
+  "name": "Sextant",
+  "wiki": "Sextant",
+  "q": "antique sextant",
+  "tier": "hard",
+  "fact": "Sailors measured the sun and stars with it to find their position"
+ },
+ {
+  "name": "Bellows",
+  "wiki": "Bellows",
+  "q": "antique fireplace bellows",
+  "tier": "hard",
+  "fact": "Squeeze it to blow air and wake up the fire"
+ },
+ {
+  "name": "Sad iron",
+  "wiki": "Clothes iron",
+  "q": "antique sad iron",
+  "tier": "hard",
+  "fact": "Heated on the stove. \"Sad\" is an old word for heavy"
+ },
+ {
+  "name": "Candle snuffer",
+  "wiki": "Candle snuffer",
+  "q": "antique candle snuffer scissors",
+  "tier": "hard",
+  "fact": "It trimmed the burnt wick so the candle stopped smoking"
+ },
+ {
+  "name": "Astrolabe",
+  "wiki": "Astrolabe",
+  "q": "astrolabe brass",
+  "tier": "impossible",
+  "fact": "A pocket model of the sky used to tell time by the stars"
+ },
+ {
+  "name": "Orrery",
+  "wiki": "Orrery",
+  "q": "orrery antique",
+  "tier": "impossible",
+  "fact": "A clockwork model that moves the planets around the sun"
+ },
+ {
+  "name": "Sugar nips",
+  "wiki": "Sugar nips",
+  "q": "sugar nips antique",
+  "tier": "impossible",
+  "fact": "Sugar came in a hard cone, and these cut off a piece"
+ },
+ {
+  "name": "Zoetrope",
+  "wiki": "Zoetrope",
+  "q": "zoetrope",
+  "tier": "impossible",
+  "fact": "Spin it and look through the slits: the pictures move"
+ },
+ {
+  "name": "Butter stamp",
+  "wiki": "Butter mold",
+  "q": "antique wooden butter stamp mold",
+  "tier": "impossible",
+  "fact": "Each farm pressed its own pattern into its butter"
+ },
+ {
+  "name": "Spirit lamp",
+  "wiki": "Spirit lamp",
+  "q": "antique spirit lamp alcohol",
+  "tier": "impossible",
+  "fact": "It burns alcohol with a clean flame, handy to heat tea"
+ },
+ {
+  "name": "Chatelaine",
+  "wiki": "Chatelaine (chain)",
+  "q": "chatelaine antique silver sewing",
+  "tier": "impossible",
+  "fact": "Worn on the belt with keys, scissors and thimble on chains"
+ },
+ {
+  "name": "Ear trumpet",
+  "wiki": "Ear trumpet",
+  "q": "antique ear trumpet",
+  "tier": "impossible",
+  "fact": "A hearing aid before batteries: you held the wide end to the speaker"
+ },
+ {
+  "name": "Quill cutter",
+  "wiki": "Pen knife",
+  "q": "antique quill cutter pen",
+  "tier": "impossible",
+  "fact": "It shaped a goose feather into a pen point"
+ },
+ {
+  "name": "Flea trap",
+  "wiki": "Flea trap",
+  "q": "antique flea trap",
+  "tier": "impossible",
+  "fact": "Worn under clothes with a drop of bait inside"
+ },
+ {
+  "name": "Theodolite",
+  "wiki": "Theodolite",
+  "q": "antique theodolite",
+  "tier": "impossible",
+  "fact": "Surveyors measured angles with it to draw maps"
+ },
+ {
+  "name": "Magic lantern",
+  "wiki": "Magic lantern",
+  "q": "magic lantern antique projector",
+  "tier": "impossible",
+  "fact": "It projected painted glass slides long before the movies"
+ }
+]

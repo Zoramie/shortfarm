@@ -1,0 +1,139 @@
+"""Quiz photo par collection (26/12) : voitures classiques, vieux objets… une collection = une longue.
+
+Relevé du 26/12 : de toutes petites chaînes percent avec ces sujets (« 20 Classic 70s Cars » : 77 000 vues en 3 jours
+avec 66 abonnés ; « 50 Old Items » : 1,7 M). Une collection = data/photo_sets/{set}.json (nom, article Wikipedia,
+recherche Commons, niveau, info) + assets/photosets/{set}/{slug}.jpg + credits.json.
+
+Lancé sur GitHub Actions (.github/workflows/photo-sets.yml), Wikimedia limitant le conteneur de dev :
+1. entrée sans "pick" : image de l'article + résultats Commons -> planche numérotée cand/{set}-{k}.jpg à relire ;
+2. entrée avec "pick" (numéro du candidat ou nom de fichier Commons) : photo en 1600 px + auteur + licence.
+"skip": true écarte une entrée. Les planches ne vont jamais dans main.
+Usage : python -m shortfarm.photosets
+"""
+from __future__ import annotations
+
+import io
+import json
+import time
+import urllib.parse
+from functools import lru_cache
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+from .animals import slug
+from .config import DATA, ROOT
+from .photos import _get, _json, _strip
+
+SRC, OUT = DATA / "photo_sets", ROOT / "assets" / "photosets"
+N_CAND = 6
+
+
+@lru_cache(maxsize=8)
+def items(name: str) -> list[dict]:
+    """Entrées dont la photo choisie est là, avec leur crédit."""
+    cp = OUT / name / "credits.json"
+    cr = json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else {}
+    return [{**a, "slug": slug(a["name"]), "credit": cr[slug(a["name"])]}
+            for a in json.loads((SRC / f"{name}.json").read_text(encoding="utf-8"))
+            if slug(a["name"]) in cr and (OUT / name / f"{slug(a['name'])}.jpg").exists() and not a.get("skip")]
+
+
+def _info(params: str, width: int) -> list[dict]:
+    q = ("https://commons.wikimedia.org/w/api.php?action=query&format=json&prop=imageinfo"
+         f"&iiprop=url|size|extmetadata&iiurlwidth={width}&{params}")
+    pages = (_json(q).get("query") or {}).get("pages", {})
+    out = []
+    for p in sorted(pages.values(), key=lambda p: p.get("index", 0)):
+        i = (p.get("imageinfo") or [{}])[0]
+        m = i.get("extmetadata", {})
+        lic = _strip(m.get("LicenseShortName", {}).get("value", ""))
+        if lic and i.get("thumburl"):  # pas de licence lisible = on ne l'utilise pas
+            out.append({"file": p["title"].removeprefix("File:"), "thumb": i["thumburl"], "w": i["width"],
+                        "h": i["height"], "license": lic, "page": i.get("descriptionurl", ""),
+                        "author": _strip(m.get("Artist", {}).get("value", ""))[:60]})
+    return out
+
+
+def candidates(a: dict) -> list[dict]:
+    q = ("https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages&piprop=name&titles="
+         + urllib.parse.quote(a["wiki"]))
+    lead = next(iter(_json(q)["query"]["pages"].values())).get("pageimage")
+    found = _info("titles=" + urllib.parse.quote("File:" + lead), 480) if lead else []
+    found += _info("generator=search&gsrnamespace=6&gsrlimit=14&gsrsearch="
+                   + urllib.parse.quote("filetype:bitmap " + a["q"]), 480)
+    seen, out = set(), []
+    for c in found:
+        ok = c["file"].lower().endswith((".jpg", ".jpeg", ".png")) and min(c["w"], c["h"]) >= 700
+        if ok and c["file"] not in seen and 0.6 < c["w"] / c["h"] < 2.3:
+            seen.add(c["file"])
+            out.append(c)
+    return out[:N_CAND]
+
+
+def _sheet(rows: list[tuple[str, list[dict]]], path: Path) -> None:
+    w, h = 300, 210
+    im = Image.new("RGB", (w * N_CAND, (h + 26) * len(rows)), "white")
+    d = ImageDraw.Draw(im)
+    for r, (name, cands) in enumerate(rows):
+        d.text((6, r * (h + 26) + 6), name, fill="black")
+        for k, c in enumerate(cands):
+            try:
+                t = Image.open(io.BytesIO(_get(c["thumb"]))).convert("RGB")
+            except Exception as e:  # noqa: BLE001 - une vignette manquante ne bloque pas la planche
+                print(f"[photosets] vignette {c['file']}: {e}")
+                continue
+            t.thumbnail((w - 6, h))
+            im.paste(t, (k * w, r * (h + 26) + 24))
+            d.text((k * w + 6, r * (h + 26) + 28), str(k), fill="yellow", stroke_width=3, stroke_fill="black",
+                   font_size=30)
+            time.sleep(0.3)
+    im.save(path, quality=80)
+
+
+def _download(name: str, a: dict, fname: str) -> dict:
+    c = _info("titles=" + urllib.parse.quote("File:" + fname), 1600)[0]
+    im = Image.open(io.BytesIO(_get(c["thumb"]))).convert("RGB")
+    k = min(1.0, 1600 / max(im.size))
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    im.save(OUT / name / f"{slug(a['name'])}.jpg", quality=88)
+    return {"name": a["name"], "w": im.width, "h": im.height,
+            **{x: c[x] for x in ("file", "page", "author", "license")}}
+
+
+def run(name: str) -> None:
+    d = OUT / name
+    (OUT / "cand").mkdir(parents=True, exist_ok=True)
+    d.mkdir(exist_ok=True)
+    cp, kp = d / "credits.json", OUT / "cand" / f"{name}.json"
+    credits = json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else {}
+    cands = json.loads(kp.read_text(encoding="utf-8")) if kp.exists() else {}
+    fresh = []
+    for a in json.loads((SRC / f"{name}.json").read_text(encoding="utf-8")):
+        s, pick = slug(a["name"]), a.get("pick")
+        if a.get("skip"):
+            continue
+        try:
+            if pick is None:
+                if s not in cands or cands[s]["q"] != a["q"]:
+                    cs = candidates(a)
+                    cands[s] = {"q": a["q"], "files": [c["file"] for c in cs]}
+                    fresh.append((a["name"], cs))
+                    time.sleep(1)
+                continue
+            fname = cands[s]["files"][pick] if isinstance(pick, int) else pick
+            if credits.get(s, {}).get("file") != fname or not (d / f"{s}.jpg").exists():
+                credits[s] = _download(name, a, fname)
+                time.sleep(1)
+        except Exception as e:  # noqa: BLE001 - une photo manquante ne bloque pas les autres
+            print(f"[photosets] {name} {a['name']}: {e}")
+    for k in range(0, len(fresh), 10):
+        _sheet(fresh[k:k + 10], OUT / "cand" / f"{name}-{k // 10}.jpg")
+    kp.write_text(json.dumps(cands, ensure_ascii=False, indent=1), encoding="utf-8")
+    cp.write_text(json.dumps(credits, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[photosets] {name} : {len(credits)} photos, {len(fresh)} entrées à relire")
+
+
+if __name__ == "__main__":
+    for f in sorted(SRC.glob("*.json")):
+        run(f.stem)

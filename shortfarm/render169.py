@@ -9,9 +9,11 @@ from __future__ import annotations
 
 import math
 from functools import lru_cache
+from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
 
+from .config import ROOT
 from .iq import iq_img, opt_img
 from .render import (GREEN, INK, RED, TIER_COLOR, TOP, W, WHITE, Renderer, Seg, check_icon, ease_out, ease_out_back,
                      fake_flag_img, fit_font, flag_img, font, paste_center, shadowed, shape_img, text_center, wrap,
@@ -66,12 +68,15 @@ def oddgrid_img(v: dict, revealed: bool, w: int = 1700, h: int = 650, shadow: bo
     return _oddgrid(v["common"], v["odd"], v["cols"], v["rows"], v["r"], v["c"], revealed, w, h, shadow, pop)
 
 
+def photo_path(name: str) -> Path:
+    """Photo d'un animal (« lion ») ou d'une collection (« cars70/opel-gt », photosets.py)."""
+    return ROOT / "assets" / ("photosets" if "/" in name else "animals") / f"{name}.jpg"
+
+
 @lru_cache(maxsize=8)
 def photo_card(name: str, w: int, h: int, radius: int = 30, border: int = 8, shadow: bool = True) -> Image.Image:
     """Photo recadrée (cover) en carte arrondie à bord blanc et ombre portée."""
-    from .config import ROOT
-
-    im = Image.open(ROOT / "assets" / "animals" / f"{name}.jpg").convert("RGB")
+    im = Image.open(photo_path(name)).convert("RGB")
     iw, ih = w - 2 * border, h - 2 * border
     k = max(iw / im.width, ih / im.height)
     cov = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
@@ -96,9 +101,7 @@ def photo_card(name: str, w: int, h: int, radius: int = 30, border: int = 8, sha
 def photo_full(name: str) -> Image.Image:
     """Photo plein écran pour la réponse (22/12) : cover si la photo est en paysage, sinon entière sur elle-même
     floutée. Bas assombri pour le nom et l'info."""
-    from .config import ROOT
-
-    im = Image.open(ROOT / "assets" / "animals" / f"{name}.jpg").convert("RGB")
+    im = Image.open(photo_path(name)).convert("RGB")
     k = max(LW / im.width, LH / im.height)
     cov = im.resize((math.ceil(im.width * k), math.ceil(im.height * k)), Image.LANCZOS)
     x0, y0 = (cov.width - LW) // 2, int((cov.height - LH) * 0.3)
@@ -118,8 +121,6 @@ def photo_full(name: str) -> Image.Image:
 def logo_card(name: str, w: int, h: int, radius: int = 30, border: int = 0, shadow: bool = True,
               pad: float = 0.14) -> Image.Image:
     """Logo-symbole (PNG transparent Commons) centré entier sur une carte blanche arrondie à ombre portée."""
-    from .config import ROOT
-
     lg = Image.open(ROOT / "assets" / "logos" / f"{name}.png").convert("RGBA")
     bb = lg.getbbox()  # on rogne le vide autour du symbole
     if bb:
@@ -163,8 +164,6 @@ def background169(accent: tuple) -> Image.Image:
 def decor169(name: str, dim: float) -> Image.Image:
     """Décor photo du thème (18/12, Nils : salle de géo, bureau de prof de maths…), 10 % plus grand que l'image
     pour pouvoir glisser lentement. Bords assombris (vignette) pour que les cartes et textes restent lisibles."""
-    from .config import ROOT
-
     im = Image.open(ROOT / "assets" / "decor" / name).convert("RGB")
     W, H = int(LW * 1.1), int(LH * 1.1)
     im = im.resize((W, H), Image.LANCZOS) if im.size != (W, H) else im

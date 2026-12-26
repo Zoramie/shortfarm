@@ -31,6 +31,7 @@ ROUND_NAME = {
     "no_vowels": "Countries",
     "math": "Math",
     "odd_char": "Odd One Out", "iq": "Puzzles",
+    "set:cars70": "Cars", "set:olditems": "Old Items",
     "flag_capital": "Flag → Capital", "capital_flag": "Capital → Flag",
 }
 ROUNDS = ["flag", "capital", "odd_one_out", "higher_lower", "flag_zoom", "real_flag", "capital", "flag"]
@@ -261,6 +262,43 @@ THEMES["math40"] = {
              "mental math test", "brain test", "math quiz easy to impossible", "quiz", "trivia", "40 questions"],
 }
 # 26/12 (Nils : longues = priorité, une par jour) : sorti de la géographie, voir iq.py
+THEMES["cars70"] = {
+    "levels": LEVELS, "qtype": "set:cars70", "per_round": 8, "split": [1, 1, 1, 1], "sec": 9.0,
+    "level_sec": [8.0, 9.0, 10.0, 12.0], "easy_sec_max": None, "reveal": 6.0, "easy_reveal": 5.0, "facts": False,
+    "decor": {"file": "retro_garage.jpg"},
+    "titles": ["Only True Car Lovers Can Name All {n} Classic 70s Cars 🚗 | Easy to Impossible",
+               "Can You Name These {n} Classic Cars of the 1970s? 🚗 Easy to Impossible",
+               "Guess the Classic Car 🚗 | {n} Cars from the 1970s, Easy to Impossible"],
+    "hook": "{n} CLASSIC 70s CARS · CAN YOU NAME THEM ALL?",
+    "teaser": "ONLY REAL CAR LOVERS KNOW THIS ONE",
+    "hero": ("NAME THIS", "70s CAR!"), "thumb_photo": ("NAME THIS", "70s CAR!", "99% CAN'T"),
+    "what": "name 32 classic cars of the 1970s from their photo, from easy to impossible",
+    "intro": ("Name the classic car! {n} real photos of cars from the 1970s in 4 levels: Easy, Medium, Hard and "
+              "Impossible, with a story behind every car. Did your family own one of them? Tell us below, with your score 👇"),
+    "credits": "Photos: Wikimedia Commons, free licenses (author and license shown on screen under each photo).",
+    "tags": ["classic cars", "classic car quiz", "guess the car", "1970s cars", "70s cars", "muscle cars",
+             "car quiz", "name the car", "vintage cars", "american classic cars", "quiz", "trivia"],
+    "hashtags": "#classiccars #carquiz #70s #quiz",
+}
+THEMES["olditems40"] = {
+    "levels": LEVELS, "qtype": "set:olditems", "per_round": 10, "split": [1, 1, 1, 1], "sec": 7.0,
+    "level_sec": [6.0, 7.0, 8.0, 9.0], "easy_sec_max": None, "reveal": 5.5, "easy_reveal": 4.5, "facts": False,
+    "decor": {"file": "grandma_attic.jpg"},
+    "titles": ["Can You Identify These {n} Old Items? 🕰️ Easy to Impossible",
+               "Only People Born Before 1970 Know All {n} Old Items 🕰️",
+               "What Is This Old Thing? 🕰️ {n} Forgotten Items, Easy to Impossible"],
+    "hook": "{n} OLD ITEMS · DO YOU REMEMBER THEM?",
+    "teaser": "ALMOST NOBODY KNOWS WHAT THIS IS",
+    "hero": ("WHAT IS", "THIS?"), "thumb_photo": ("WHAT IS", "THIS?", "BORN BEFORE 1970?"),
+    "what": "identify 40 old items from their photo, from easy to impossible",
+    "intro": ("What is this old thing? {n} real photos of items from the past in 4 levels: Easy, Medium, Hard and "
+              "Impossible, with a short story for each one. Which ones did you have at home? "
+              "Tell us below, with your score 👇"),
+    "credits": "Photos: Wikimedia Commons, free licenses (author and license shown on screen under each photo).",
+    "tags": ["old items quiz", "identify old items", "vintage items", "antiques quiz", "nostalgia quiz",
+             "old things", "guess the object", "do you remember", "seniors quiz", "memory quiz", "quiz", "trivia"],
+    "hashtags": "#nostalgia #vintage #antiques #quiz",
+}
 THEMES["iq24"] = {
     "levels": [("Easy", "easy"), ("Medium", "medium"), ("Hard", "hard"), ("Genius", "impossible")],
     "qtype": "iq", "per_round": 6, "split": [1, 1, 1, 1], "sec": 15.0, "level_sec": [10.0, 14.0, 18.0, 22.0],
