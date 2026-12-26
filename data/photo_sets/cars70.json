@@ -28,7 +28,8 @@
   "wiki": "Ford Mustang Mach 1",
   "q": "Ford Mustang Mach 1 1971",
   "tier": "easy",
-  "fact": "James Bond drove one on two wheels in Diamonds Are Forever"
+  "fact": "James Bond drove one on two wheels in Diamonds Are Forever",
+  "pick": "1971 Ford Mustang Mach 1 (14564760649).jpg"
  },
  {
   "name": "Volkswagen Beetle",
@@ -36,7 +37,8 @@
   "q": "Volkswagen Beetle 1973 car",
   "tier": "easy",
   "fact": "In 1972 it overtook the Ford Model T as the best-selling car ever",
-  "cat": "Volkswagen Beetle (1972)"
+  "cat": "Volkswagen Beetle (1972)",
+  "pick": "Volkswagen Beetle .jpg"
  },
  {
   "name": "Cadillac Eldorado",
@@ -44,7 +46,8 @@
   "q": "Cadillac Eldorado 1976",
   "tier": "easy",
   "fact": "From 1970 its V8 grew to 8.2 liters, a giant for a passenger car",
-  "cat": "1976 Cadillac Eldorado"
+  "cat": "1976 Cadillac Eldorado",
+  "pick": "1976 Cadillac Eldorado convertible 1 -- 10-23-2009.jpg"
  },
  {
   "name": "Porsche 911",
@@ -52,7 +55,8 @@
   "q": "Porsche 911 1973",
   "tier": "easy",
   "fact": "The rear engine has stayed behind the back wheels since 1963",
-  "cat": "Porsche 911 (1973)"
+  "cat": "Porsche 911 (1973)",
+  "pick": "Porsche 911E ca 1969.jpg"
  },
  {
   "name": "Chevrolet El Camino",
@@ -60,14 +64,16 @@
   "q": "Chevrolet El Camino 1970",
   "tier": "easy",
   "fact": "Half car, half pickup: Chevrolet's answer to the Ford Ranchero",
-  "cat": "1970 Chevrolet El Camino"
+  "cat": "1970 Chevrolet El Camino",
+  "pick": "1970 Chevrolet El Camino (20880995411).jpg"
  },
  {
   "name": "Jeep CJ-5",
   "wiki": "Jeep CJ",
   "q": "Jeep CJ-5",
   "tier": "easy",
-  "fact": "CJ means Civilian Jeep: it came from the World War II Army Jeep"
+  "fact": "CJ means Civilian Jeep: it came from the World War II Army Jeep",
+  "pick": "1974 Jeep CJ-5 Renegade V8 in yellow - all original - at 2015 AACA Eastern Regional Fall Meet 1of7.jpg"
  },
  {
   "name": "AMC Gremlin",
@@ -82,7 +88,8 @@
   "wiki": "AMC Pacer",
   "q": "1975 AMC Pacer",
   "tier": "medium",
-  "fact": "Its passenger door is longer than the driver's door"
+  "fact": "Its passenger door is longer than the driver's door",
+  "pick": "AMC Pacer 1975-1978.jpg"
  },
  {
   "name": "Ford Pinto",
@@ -138,7 +145,8 @@
   "q": "1972 Chevrolet Monte Carlo",
   "tier": "medium",
   "fact": "Chevrolet named its personal luxury coupe after the Monaco district",
-  "cat": "1972 Chevrolet Monte Carlo"
+  "cat": "1972 Chevrolet Monte Carlo",
+  "pick": "1972 Chevrolet Monte Carlo, front left, 06-21-2023.jpg"
  },
  {
   "name": "MG MGB",
@@ -146,7 +154,8 @@
   "q": "MGB roadster 1973",
   "tier": "medium",
   "fact": "More than half a million were built between 1962 and 1980",
-  "cat": "MG MGB roadster"
+  "cat": "MG MGB roadster",
+  "pick": "1974 MGB roadster gunmetal.jpg"
  },
  {
   "name": "Buick Riviera",
@@ -170,7 +179,8 @@
   "q": "1976 Oldsmobile Cutlass Supreme",
   "tier": "hard",
   "fact": "The Cutlass was America's best-selling car in 1976",
-  "cat": "1976 Oldsmobile Cutlass Supreme"
+  "cat": "1976 Oldsmobile Cutlass Supreme",
+  "pick": "1976 Oldsmobile Cutlass Supreme Brougham coupe, front left, 07-21-2024.jpg"
  },
  {
   "name": "Ford Maverick",
@@ -186,7 +196,8 @@
   "q": "Mercury Cougar 1971",
   "tier": "hard",
   "fact": "TV ads showed a real cougar on top of the dealer's sign",
-  "cat": "1971 Mercury Cougar"
+  "cat": "1971 Mercury Cougar",
+  "pick": "1971 Mercury Cougar XR-7 Hardtop (30933128507).jpg"
  },
  {
   "name": "International Scout II",
@@ -201,7 +212,8 @@
   "wiki": "Triumph TR6",
   "q": "Triumph TR6 1973",
   "tier": "hard",
-  "fact": "Most of the TR6s built were sent overseas, mainly to the US"
+  "fact": "Most of the TR6s built were sent overseas, mainly to the US",
+  "pick": "1972 Triumph TR6 (11793).jpg"
  },
  {
   "name": "Pontiac Grand Prix",
@@ -209,7 +221,8 @@
   "q": "Pontiac Grand Prix 1972",
   "tier": "hard",
   "fact": "John DeLorean was Pontiac's boss when this long hood was approved",
-  "cat": "1972 Pontiac Grand Prix"
+  "cat": "1972 Pontiac Grand Prix",
+  "pick": "1972 Grand Prix 07-19-2019 1.jpg"
  },
  {
   "name": "Fiat X1/9",
@@ -232,7 +245,8 @@
   "wiki": "AMC Javelin",
   "q": "1973 AMC Javelin",
   "tier": "impossible",
-  "fact": "It won the Trans-Am racing title in 1971 and 1972"
+  "fact": "It won the Trans-Am racing title in 1971 and 1972",
+  "pick": "1973 AMC Javelin AMX (9678164080).jpg"
  },
  {
   "name": "Oldsmobile Toronado",
@@ -240,7 +254,8 @@
   "q": "Oldsmobile Toronado 1972",
   "tier": "impossible",
   "fact": "The 1966 Toronado brought front-wheel drive back to American cars",
-  "cat": "1972 Oldsmobile Toronado"
+  "cat": "1972 Oldsmobile Toronado",
+  "pick": "1971 Oldsmobile Toronado front 3-4.jpg"
  },
  {
   "name": "Bricklin SV-1",
@@ -255,7 +270,8 @@
   "wiki": "De Tomaso Pantera",
   "q": "De Tomaso Pantera 1972",
   "tier": "impossible",
-  "fact": "Italian body, Ford V8: Elvis Presley once shot at his"
+  "fact": "Italian body, Ford V8: Elvis Presley once shot at his",
+  "pick": "1972 De Tomaso Pantera 2.jpg"
  },
  {
   "name": "Opel GT",
@@ -263,7 +279,8 @@
   "q": "Opel GT 1970",
   "tier": "impossible",
   "fact": "A lever by the seat flips its headlights over by hand",
-  "cat": "Opel GT"
+  "cat": "Opel GT",
+  "pick": "A visitors Opel GT A-L, 1971 (7126133427) (cropped).jpg"
  },
  {
   "name": "Jensen Interceptor",
@@ -279,7 +296,8 @@
   "q": "1975 Chrysler Cordoba",
   "tier": "impossible",
   "fact": "Ricardo Montalbán made its leather seats famous in TV ads",
-  "cat": "Chrysler Cordoba"
+  "cat": "Chrysler Cordoba",
+  "pick": "1979 Chrysler Cordoba 300.jpg"
  },
  {
   "name": "AMC Matador",
@@ -287,7 +305,8 @@
   "q": "AMC Matador coupe 1974",
   "tier": "impossible",
   "fact": "A Matador turns into a flying car in The Man with the Golden Gun",
-  "cat": "AMC Matador coupe"
+  "cat": "AMC Matador coupe",
+  "pick": "1976 AMC Matador coupe cocoa fl-fl.jpg"
  },
  {
   "name": "Lotus Esprit",
@@ -295,7 +314,8 @@
   "q": "Lotus Esprit 1977",
   "tier": "impossible",
   "fact": "One became a submarine in the 1977 film The Spy Who Loved Me",
-  "cat": "Lotus Esprit S1"
+  "cat": "Lotus Esprit S1",
+  "pick": "1976 Lotus Esprit.jpg"
  },
  {
   "name": "Mercury Comet",
