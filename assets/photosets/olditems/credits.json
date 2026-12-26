@@ -1,0 +1,416 @@
+{
+ "typewriter": {
+  "name": "Typewriter",
+  "w": 1600,
+  "h": 1526,
+  "file": "MEK II-371.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:MEK_II-371.jpg",
+  "author": "GodeNehler",
+  "license": "CC BY-SA 4.0"
+ },
+ "rotary-phone": {
+  "name": "Rotary phone",
+  "w": 1600,
+  "h": 1143,
+  "file": "Grey rotary dial telephone.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Grey_rotary_dial_telephone.jpg",
+  "author": "Wilfredo Rodríguez (Wilfredor)",
+  "license": "CC BY-SA 4.0"
+ },
+ "cassette-tape": {
+  "name": "Cassette tape",
+  "w": 1600,
+  "h": 1040,
+  "file": "Compactcassette.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Compactcassette.jpg",
+  "author": "Thegreenj",
+  "license": "CC BY-SA 3.0"
+ },
+ "floppy-disk": {
+  "name": "Floppy disk",
+  "w": 1600,
+  "h": 778,
+  "file": "Floppy disk 2009 G1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Floppy_disk_2009_G1.jpg",
+  "author": "George Chernilevsky",
+  "license": "Public domain"
+ },
+ "polaroid-camera": {
+  "name": "Polaroid camera",
+  "w": 1024,
+  "h": 972,
+  "file": "Polaroid SX-70 (4462345243).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Polaroid_SX-70_(4462345243).jpg",
+  "author": "Thomas Backa from Turku, Finland",
+  "license": "CC0"
+ },
+ "hourglass": {
+  "name": "Hourglass",
+  "w": 1082,
+  "h": 1600,
+  "file": "Hourglass with sand.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hourglass_with_sand.jpg",
+  "author": "John Morgan",
+  "license": "CC BY 2.0"
+ },
+ "oil-lamp": {
+  "name": "Oil lamp",
+  "w": 1176,
+  "h": 1600,
+  "file": "A kerosene lamp produced by the factory of Karlskrona Lampfabrik in Sweden c. 1890s.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_kerosene_lamp_produced_by_the_factory_of_Karlskrona_Lampfabrik_in_Sweden_c._1890s.jpg",
+  "author": "Svante.tiren",
+  "license": "CC0"
+ },
+ "vhs-tape": {
+  "name": "VHS tape",
+  "w": 1003,
+  "h": 1600,
+  "file": "Circa 1981 SCENE E 180 VHS video cassette view 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Circa_1981_SCENE_E_180_VHS_video_cassette_view_2.jpg",
+  "author": "R. Henrik Nilsson",
+  "license": "CC BY 4.0"
+ },
+ "pocket-watch": {
+  "name": "Pocket watch",
+  "w": 1600,
+  "h": 1067,
+  "file": "Pocket Watch (Savonette).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pocket_Watch_(Savonette).jpg",
+  "author": "ElooKoN",
+  "license": "CC BY-SA 4.0"
+ },
+ "butter-churn": {
+  "name": "Butter churn",
+  "w": 1507,
+  "h": 1600,
+  "file": "Leeds butter churn.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Leeds_butter_churn.jpg",
+  "author": "Musphot",
+  "license": "CC BY-SA 3.0"
+ },
+ "slide-projector": {
+  "name": "Slide projector",
+  "w": 1600,
+  "h": 1068,
+  "file": "Kodak Carousel 4400 projector with 140-slide tray.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kodak_Carousel_4400_projector_with_140-slide_tray.jpg",
+  "author": "Steve Morgan",
+  "license": "CC BY-SA 4.0"
+ },
+ "view-master": {
+  "name": "View-Master",
+  "w": 1600,
+  "h": 1488,
+  "file": "View Master - Model G Red.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:View_Master_-_Model_G_Red.jpg",
+  "author": "L'Ospite Inatteso",
+  "license": "CC BY-SA 4.0"
+ },
+ "spinning-wheel": {
+  "name": "Spinning wheel",
+  "w": 1600,
+  "h": 1384,
+  "file": "Antique Scandinavian spinning wheel-1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Antique_Scandinavian_spinning_wheel-1.jpg",
+  "author": "Tangerineduel",
+  "license": "CC BY-SA 4.0"
+ },
+ "mimeograph": {
+  "name": "Mimeograph",
+  "w": 1447,
+  "h": 1083,
+  "file": "Powielacz bialkowy 'Cyklos'.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Powielacz_bialkowy_%27Cyklos%27.jpg",
+  "author": "",
+  "license": "Public domain"
+ },
+ "sad-iron": {
+  "name": "Sad iron",
+  "w": 1489,
+  "h": 1226,
+  "file": "Antique sad iron.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Antique_sad_iron.jpg",
+  "author": "Lambtron",
+  "license": "CC BY-SA 4.0"
+ },
+ "astrolabe": {
+  "name": "Astrolabe",
+  "w": 1243,
+  "h": 1600,
+  "file": "Khalili Collection Islamic Art sci 0430 back.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Khalili_Collection_Islamic_Art_sci_0430_back.jpg",
+  "author": "Khalili Collections",
+  "license": "CC BY-SA 3.0 igo"
+ },
+ "orrery": {
+  "name": "Orrery",
+  "w": 1280,
+  "h": 960,
+  "file": "Orrery small.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Orrery_small.jpg",
+  "author": "Kaptain Kobold",
+  "license": "CC BY 2.0"
+ },
+ "sugar-nips": {
+  "name": "Sugar nips",
+  "w": 1600,
+  "h": 1200,
+  "file": "Sugarnips62.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sugarnips62.jpg",
+  "author": "Hamster62",
+  "license": "Public domain"
+ },
+ "butter-stamp": {
+  "name": "Butter stamp",
+  "w": 1600,
+  "h": 1067,
+  "file": "Print, butter (AM 1965.78.358-1).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Print,_butter_(AM_1965.78.358-1).jpg",
+  "author": "not researched",
+  "license": "CC BY 4.0"
+ },
+ "theodolite": {
+  "name": "Theodolite",
+  "w": 872,
+  "h": 1152,
+  "file": "SovietTheodolite.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:SovietTheodolite.jpg",
+  "author": "en:User:Rolypolyman - Photo taken and uploaded by contributo",
+  "license": "CC BY-SA 3.0"
+ },
+ "jukebox": {
+  "name": "Jukebox",
+  "w": 1600,
+  "h": 1065,
+  "file": "Chinese Herbal Tea shop and AMI Jukebox (HKMH).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chinese_Herbal_Tea_shop_and_AMI_Jukebox_(HKMH).jpg",
+  "author": "Mk2010",
+  "license": "CC BY-SA 3.0"
+ },
+ "cash-register": {
+  "name": "Cash register",
+  "w": 1600,
+  "h": 1200,
+  "file": "Cmnational1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cmnational1.jpg",
+  "author": "Audrius Meskauskas",
+  "license": "CC BY-SA 3.0"
+ },
+ "washboard": {
+  "name": "Washboard",
+  "w": 1600,
+  "h": 1198,
+  "file": "Glass washboard.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Glass_washboard.jpg",
+  "author": "en:User:Ytrottier",
+  "license": "CC BY-SA 3.0"
+ },
+ "abacus": {
+  "name": "Abacus",
+  "w": 1600,
+  "h": 720,
+  "file": "Abacus Kit.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Abacus_Kit.jpg",
+  "author": "Manju Thilagavathi",
+  "license": "CC0"
+ },
+ "coffee-grinder": {
+  "name": "Coffee grinder",
+  "w": 1600,
+  "h": 902,
+  "file": "Grinders.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Grinders.jpg",
+  "author": "PMATAS",
+  "license": "CC BY-SA 4.0"
+ },
+ "pager": {
+  "name": "Pager",
+  "w": 1600,
+  "h": 1200,
+  "file": "Cfspager.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Cfspager.JPG",
+  "author": "Emmanuellives",
+  "license": "CC BY-SA 3.0"
+ },
+ "slide-rule": {
+  "name": "Slide rule",
+  "w": 1566,
+  "h": 880,
+  "file": "Sliderule.PickettN902T.agr.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sliderule.PickettN902T.agr.jpg",
+  "author": "ArnoldReinhold",
+  "license": "CC BY 2.5"
+ },
+ "inkwell": {
+  "name": "Inkwell",
+  "w": 1600,
+  "h": 1084,
+  "file": "England or America, 19th century - Inkwell Set - 1961.172 - Cleveland Museum of Art.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:England_or_America,_19th_century_-_Inkwell_Set_-_1961.172_-_Cleveland_Museum_of_Art.jpg",
+  "author": "Cleveland Museum of Art",
+  "license": "CC0"
+ },
+ "record-player": {
+  "name": "Record player",
+  "w": 1600,
+  "h": 1200,
+  "file": "Konsertniy EGP-$ portable record player.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Konsertniy_EGP-$_portable_record_player.jpg",
+  "author": "Jamshid Nurkulov",
+  "license": "CC BY 4.0"
+ },
+ "telegraph-key": {
+  "name": "Telegraph key",
+  "w": 1600,
+  "h": 856,
+  "file": "Wright Telegraph Key.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wright_Telegraph_Key.jpg",
+  "author": "Sanjay Acharya",
+  "license": "CC BY-SA 3.0"
+ },
+ "bed-warmer": {
+  "name": "Bed warmer",
+  "w": 1600,
+  "h": 1200,
+  "file": "Beddenpan-bovenzijde.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Beddenpan-bovenzijde.jpg",
+  "author": "Algont at Dutch Wikipedia",
+  "license": "CC BY-SA 3.0"
+ },
+ "stereoscope": {
+  "name": "Stereoscope",
+  "w": 1600,
+  "h": 1576,
+  "file": "Holmes stereoscope.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Holmes_stereoscope.jpg",
+  "author": "User Davepape on en.wikipedia",
+  "license": "Public domain"
+ },
+ "icebox": {
+  "name": "Icebox",
+  "w": 1067,
+  "h": 1600,
+  "file": "IceBox5378.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:IceBox5378.JPG",
+  "author": "יעקב",
+  "license": "CC BY-SA 4.0"
+ },
+ "boot-jack": {
+  "name": "Boot jack",
+  "w": 1217,
+  "h": 888,
+  "file": "HooksAndBootjack.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:HooksAndBootjack.jpg",
+  "author": "Montanabw",
+  "license": "CC BY-SA 3.0"
+ },
+ "darning-mushroom": {
+  "name": "Darning mushroom",
+  "w": 1600,
+  "h": 1079,
+  "file": "Stopfpilz.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Stopfpilz.jpg",
+  "author": "WilkyMay",
+  "license": "CC BY-SA 3.0"
+ },
+ "apple-peeler": {
+  "name": "Apple peeler",
+  "w": 1600,
+  "h": 900,
+  "file": "Apple Peeler-93445.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Apple_Peeler-93445.jpg",
+  "author": "Raimond Spekking",
+  "license": "CC BY-SA 4.0"
+ },
+ "metronome": {
+  "name": "Metronome",
+  "w": 972,
+  "h": 1600,
+  "file": "Metronome Mälzel 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Metronome_M%C3%A4lzel_1.jpg",
+  "author": "Myself",
+  "license": "CC BY-SA 3.0"
+ },
+ "sextant": {
+  "name": "Sextant",
+  "w": 1600,
+  "h": 1425,
+  "file": "A sextant.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:A_sextant.JPG",
+  "author": "Fotokannan",
+  "license": "CC BY 3.0"
+ },
+ "bellows": {
+  "name": "Bellows",
+  "w": 1600,
+  "h": 1067,
+  "file": "Fire bellows, UK (112893227).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Fire_bellows,_UK_(112893227).jpg",
+  "author": "Andy / Andrew Fogg from near Cambridge, UK",
+  "license": "CC BY 2.0"
+ },
+ "candle-snuffer": {
+  "name": "Candle snuffer",
+  "w": 1600,
+  "h": 742,
+  "file": "Candle snuffer (AM 1931.622-3).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Candle_snuffer_(AM_1931.622-3).jpg",
+  "author": "Auckland Museum",
+  "license": "CC BY 4.0"
+ },
+ "zoetrope": {
+  "name": "Zoetrope",
+  "w": 1600,
+  "h": 1200,
+  "file": "Leeds Industrial Museum zoetrope 7125.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Leeds_Industrial_Museum_zoetrope_7125.JPG",
+  "author": "Photograph by Clem Rutter, Rochester, Kent. (www.clemrutter.",
+  "license": "CC BY-SA 3.0"
+ },
+ "spirit-lamp": {
+  "name": "Spirit lamp",
+  "w": 1200,
+  "h": 1600,
+  "file": "Alcohol burner1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Alcohol_burner1.jpg",
+  "author": "Trisawan",
+  "license": "CC BY-SA 4.0"
+ },
+ "chatelaine": {
+  "name": "Chatelaine",
+  "w": 1600,
+  "h": 1068,
+  "file": "Zilveren chatelaine (eind 18e eeuw) - MOW Museum Westerwolde.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Zilveren_chatelaine_(eind_18e_eeuw)_-_MOW_Museum_Westerwolde.jpg",
+  "author": "Anton Tiktak / Collectie Groningen (naam volgens EXIF-metada",
+  "license": "Public domain"
+ },
+ "ear-trumpet": {
+  "name": "Ear trumpet",
+  "w": 1600,
+  "h": 1130,
+  "file": "A collapsible Victorian ear trumpet made of tin Wellcome L0035639.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_collapsible_Victorian_ear_trumpet_made_of_tin_Wellcome_L0035639.jpg",
+  "author": "Wellcome Collection",
+  "license": "CC BY 4.0"
+ },
+ "flea-trap": {
+  "name": "Flea trap",
+  "w": 1600,
+  "h": 1065,
+  "file": "Bamboo flea trap, China, 1751-1850 Wellcome L0058194.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bamboo_flea_trap,_China,_1751-1850_Wellcome_L0058194.jpg",
+  "author": "Wellcome Collection",
+  "license": "CC BY 4.0"
+ },
+ "magic-lantern": {
+  "name": "Magic lantern",
+  "w": 1280,
+  "h": 853,
+  "file": "Apparecchio per proiezione a lanterna elettrica - Museo scienza tecnologia Milano 05905.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Apparecchio_per_proiezione_a_lanterna_elettrica_-_Museo_scienza_tecnologia_Milano_05905.jpg",
+  "author": "Ganzini Namias &amp; C. (costruttore)",
+  "license": "CC BY-SA 4.0"
+ }
+}

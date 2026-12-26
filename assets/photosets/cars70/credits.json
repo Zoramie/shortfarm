@@ -1,0 +1,353 @@
+{
+ "chevrolet-corvette": {
+  "name": "Chevrolet Corvette",
+  "w": 1600,
+  "h": 1063,
+  "file": "Chevrolet Corvette C3 Stingray IMG 3199.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Chevrolet_Corvette_C3_Stingray_IMG_3199.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0"
+ },
+ "pontiac-firebird-trans-am": {
+  "name": "Pontiac Firebird Trans Am",
+  "w": 1600,
+  "h": 900,
+  "file": "El Dorado, KS 67042, USA - panoramio (37).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:El_Dorado,_KS_67042,_USA_-_panoramio_(37).jpg",
+  "author": "Eric Friedebach",
+  "license": "CC BY 3.0"
+ },
+ "dodge-challenger": {
+  "name": "Dodge Challenger",
+  "w": 1600,
+  "h": 1067,
+  "file": "1970 Dodge Challenger RT 440 Magnum (13440447413).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1970_Dodge_Challenger_RT_440_Magnum_(13440447413).jpg",
+  "author": "Sicnag",
+  "license": "CC BY 2.0"
+ },
+ "amc-gremlin": {
+  "name": "AMC Gremlin",
+  "w": 1600,
+  "h": 856,
+  "file": "Gremlin side (5903000893).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gremlin_side_(5903000893).jpg",
+  "author": "Gerry Dincher from Hope Mills, NC",
+  "license": "CC BY-SA 2.0"
+ },
+ "ford-pinto": {
+  "name": "Ford Pinto",
+  "w": 1600,
+  "h": 1112,
+  "file": "1973 Ford Pinto Runabout in Light Blue, Front Right, 06-17-2022.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1973_Ford_Pinto_Runabout_in_Light_Blue,_Front_Right,_06-17-2022.jpg",
+  "author": "Elise240SX",
+  "license": "CC BY-SA 4.0"
+ },
+ "datsun-240z": {
+  "name": "Datsun 240Z",
+  "w": 1600,
+  "h": 981,
+  "file": "1971 Datsun 240Z 5.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1971_Datsun_240Z_5.jpg",
+  "author": "Calreyn88",
+  "license": "CC BY-SA 4.0"
+ },
+ "plymouth-barracuda": {
+  "name": "Plymouth Barracuda",
+  "w": 1600,
+  "h": 1068,
+  "file": "1970 Plymouth 'Cuda (28085938680).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1970_Plymouth_%27Cuda_(28085938680).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "dodge-charger": {
+  "name": "Dodge Charger",
+  "w": 1600,
+  "h": 1034,
+  "file": "1971 Dodge Charger, Bangladesh. (40949552322).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1971_Dodge_Charger,_Bangladesh._(40949552322).jpg",
+  "author": "Shadman Samee from Dhaka, Bangladesh",
+  "license": "CC BY-SA 2.0"
+ },
+ "lincoln-continental-mark-v": {
+  "name": "Lincoln Continental Mark V",
+  "w": 1600,
+  "h": 1010,
+  "file": "1979 Lincoln Continental Mark V Collector's Series (7503042882) (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1979_Lincoln_Continental_Mark_V_Collector%27s_Series_(7503042882)_(cropped).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "ford-gran-torino": {
+  "name": "Ford Gran Torino",
+  "w": 1024,
+  "h": 768,
+  "file": "1970 ford torino cobra sportsroof chiolero.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1970_ford_torino_cobra_sportsroof_chiolero.jpg",
+  "author": "Caprice 96 at English Wikipedia",
+  "license": "CC BY-SA 3.0"
+ },
+ "buick-riviera": {
+  "name": "Buick Riviera",
+  "w": 1600,
+  "h": 1067,
+  "file": "Buick Boattail Riviera (21486941859).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Buick_Boattail_Riviera_(21486941859).jpg",
+  "author": "GPS 56 from New Zealand",
+  "license": "CC BY 2.0"
+ },
+ "chevrolet-vega": {
+  "name": "Chevrolet Vega",
+  "w": 1600,
+  "h": 948,
+  "file": "Vega Chevrolet (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Vega_Chevrolet_(cropped).jpg",
+  "author": "wallerdog",
+  "license": "CC BY-SA 3.0"
+ },
+ "ford-maverick": {
+  "name": "Ford Maverick",
+  "w": 1600,
+  "h": 1200,
+  "file": "Ford Maverick (538872007).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ford_Maverick_(538872007).jpg",
+  "author": "dave_7 from Lethbridge, Canada",
+  "license": "CC BY-SA 2.0"
+ },
+ "international-scout-ii": {
+  "name": "International Scout II",
+  "w": 1600,
+  "h": 1068,
+  "file": "1978 International Harvester Scout II wagon (23176143526) (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1978_International_Harvester_Scout_II_wagon_(23176143526)_(cropped).jpg",
+  "author": "Jeremy from Sydney, Australia",
+  "license": "CC BY 2.0"
+ },
+ "fiat-x1-9": {
+  "name": "Fiat X1/9",
+  "w": 1600,
+  "h": 886,
+  "file": "Nationale oldtimerdag Zandvoort 2010, 1978 FIAT X1-9, 51-VV-18 pic2.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Nationale_oldtimerdag_Zandvoort_2010,_1978_FIAT_X1-9,_51-VV-18_pic2.JPG",
+  "author": "Alf van Beem",
+  "license": "CC0"
+ },
+ "plymouth-duster": {
+  "name": "Plymouth Duster",
+  "w": 1600,
+  "h": 1066,
+  "file": "1970 Plymouth Valiant Duster 340 (27366262585) (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1970_Plymouth_Valiant_Duster_340_(27366262585)_(cropped).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "bricklin-sv-1": {
+  "name": "Bricklin SV-1",
+  "w": 1359,
+  "h": 1000,
+  "file": "Bricklin SV-1 AMI.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bricklin_SV-1_AMI.jpg",
+  "author": "Thomas doerfer",
+  "license": "CC BY-SA 3.0"
+ },
+ "jensen-interceptor": {
+  "name": "Jensen Interceptor",
+  "w": 1600,
+  "h": 1200,
+  "file": "1973 Jensen Interceptor Mark III.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1973_Jensen_Interceptor_Mark_III.jpg",
+  "author": "Calreyn88",
+  "license": "CC BY-SA 4.0"
+ },
+ "mercury-comet": {
+  "name": "Mercury Comet",
+  "w": 1600,
+  "h": 980,
+  "file": "1974 Mercury Comet, 55th Annual All Ford Day.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1974_Mercury_Comet,_55th_Annual_All_Ford_Day.jpg",
+  "author": "Xnatedawgx",
+  "license": "CC BY-SA 4.0"
+ },
+ "ford-mustang-mach-1": {
+  "name": "Ford Mustang Mach 1",
+  "w": 1600,
+  "h": 1065,
+  "file": "1971 Ford Mustang Mach 1 (14564760649).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1971_Ford_Mustang_Mach_1_(14564760649).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "volkswagen-beetle": {
+  "name": "Volkswagen Beetle",
+  "w": 1600,
+  "h": 1040,
+  "file": "Volkswagen Beetle .jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Volkswagen_Beetle_.jpg",
+  "author": "IFCAR",
+  "license": "Public domain"
+ },
+ "cadillac-eldorado": {
+  "name": "Cadillac Eldorado",
+  "w": 1600,
+  "h": 846,
+  "file": "1976 Cadillac Eldorado convertible 1 -- 10-23-2009.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1976_Cadillac_Eldorado_convertible_1_--_10-23-2009.jpg",
+  "author": "IFCAR",
+  "license": "Public domain"
+ },
+ "porsche-911": {
+  "name": "Porsche 911",
+  "w": 1600,
+  "h": 960,
+  "file": "Porsche 911E ca 1969.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Porsche_911E_ca_1969.jpg",
+  "author": "Charles01",
+  "license": "CC BY-SA 3.0"
+ },
+ "chevrolet-el-camino": {
+  "name": "Chevrolet El Camino",
+  "w": 1500,
+  "h": 927,
+  "file": "1970 Chevrolet El Camino (20880995411).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1970_Chevrolet_El_Camino_(20880995411).jpg",
+  "author": "dave_7 from Canada",
+  "license": "CC BY 2.0"
+ },
+ "jeep-cj-5": {
+  "name": "Jeep CJ-5",
+  "w": 1600,
+  "h": 1200,
+  "file": "1974 Jeep CJ-5 Renegade V8 in yellow - all original - at 2015 AACA Eastern Regional Fall Meet 1of7.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1974_Jeep_CJ-5_Renegade_V8_in_yellow_-_all_original_-_at_2015_AACA_Eastern_Regional_Fall_Meet_1of7.jpg",
+  "author": "CZmarlin — Christopher Ziemnowicz — a photo credit is requir",
+  "license": "CC BY-SA 4.0"
+ },
+ "amc-pacer": {
+  "name": "AMC Pacer",
+  "w": 1600,
+  "h": 842,
+  "file": "AMC Pacer 1975-1978.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:AMC_Pacer_1975-1978.jpg",
+  "author": "Charles01",
+  "license": "CC BY-SA 3.0"
+ },
+ "chevrolet-monte-carlo": {
+  "name": "Chevrolet Monte Carlo",
+  "w": 1600,
+  "h": 823,
+  "file": "1972 Chevrolet Monte Carlo, front left, 06-21-2023.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1972_Chevrolet_Monte_Carlo,_front_left,_06-21-2023.jpg",
+  "author": "MercurySable99",
+  "license": "CC BY-SA 4.0"
+ },
+ "mg-mgb": {
+  "name": "MG MGB",
+  "w": 1600,
+  "h": 847,
+  "file": "1974 MGB roadster gunmetal.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1974_MGB_roadster_gunmetal.jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 3.0"
+ },
+ "oldsmobile-cutlass-supreme": {
+  "name": "Oldsmobile Cutlass Supreme",
+  "w": 1600,
+  "h": 1140,
+  "file": "1976 Oldsmobile Cutlass Supreme Brougham coupe, front left, 07-21-2024.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1976_Oldsmobile_Cutlass_Supreme_Brougham_coupe,_front_left,_07-21-2024.jpg",
+  "author": "MercurySable99",
+  "license": "CC BY-SA 4.0"
+ },
+ "mercury-cougar": {
+  "name": "Mercury Cougar",
+  "w": 1600,
+  "h": 1067,
+  "file": "1971 Mercury Cougar XR-7 Hardtop (30933128507).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1971_Mercury_Cougar_XR-7_Hardtop_(30933128507).jpg",
+  "author": "Sicnag",
+  "license": "CC BY 2.0"
+ },
+ "triumph-tr6": {
+  "name": "Triumph TR6",
+  "w": 1600,
+  "h": 882,
+  "file": "1972 Triumph TR6 (11793).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1972_Triumph_TR6_(11793).jpg",
+  "author": "Calreyn88",
+  "license": "CC BY-SA 4.0"
+ },
+ "pontiac-grand-prix": {
+  "name": "Pontiac Grand Prix",
+  "w": 1600,
+  "h": 900,
+  "file": "1972 Grand Prix 07-19-2019 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1972_Grand_Prix_07-19-2019_1.jpg",
+  "author": "SsmIntrigue",
+  "license": "CC BY-SA 4.0"
+ },
+ "amc-javelin": {
+  "name": "AMC Javelin",
+  "w": 1600,
+  "h": 1065,
+  "file": "1973 AMC Javelin AMX (9678164080).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1973_AMC_Javelin_AMX_(9678164080).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "oldsmobile-toronado": {
+  "name": "Oldsmobile Toronado",
+  "w": 1600,
+  "h": 900,
+  "file": "1971 Oldsmobile Toronado front 3-4.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1971_Oldsmobile_Toronado_front_3-4.jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "de-tomaso-pantera": {
+  "name": "De Tomaso Pantera",
+  "w": 1600,
+  "h": 805,
+  "file": "1972 De Tomaso Pantera 2.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1972_De_Tomaso_Pantera_2.jpg",
+  "author": "Calreyn88",
+  "license": "CC BY 4.0"
+ },
+ "opel-gt": {
+  "name": "Opel GT",
+  "w": 1600,
+  "h": 1033,
+  "file": "A visitors Opel GT A-L, 1971 (7126133427) (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_visitors_Opel_GT_A-L,_1971_(7126133427)_(cropped).jpg",
+  "author": "granada_turnier",
+  "license": "CC BY 2.0"
+ },
+ "chrysler-cordoba": {
+  "name": "Chrysler Cordoba",
+  "w": 1600,
+  "h": 1200,
+  "file": "1979 Chrysler Cordoba 300.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1979_Chrysler_Cordoba_300.jpg",
+  "author": "Lawrence Jinx",
+  "license": "CC BY-SA 4.0"
+ },
+ "amc-matador": {
+  "name": "AMC Matador",
+  "w": 1553,
+  "h": 861,
+  "file": "1976 AMC Matador coupe cocoa fl-fl.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1976_AMC_Matador_coupe_cocoa_fl-fl.jpg",
+  "author": "CZmarlin — Christopher Ziemnowicz, releases all rights but a",
+  "license": "Public domain"
+ },
+ "lotus-esprit": {
+  "name": "Lotus Esprit",
+  "w": 1600,
+  "h": 787,
+  "file": "1976 Lotus Esprit.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1976_Lotus_Esprit.jpg",
+  "author": "Calreyn88",
+  "license": "CC BY 4.0"
+ }
+}
