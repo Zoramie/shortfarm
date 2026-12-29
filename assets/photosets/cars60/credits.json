@@ -1,1 +1,389 @@
-{}
+{
+ "ford-mustang": {
+  "name": "Ford Mustang",
+  "w": 1600,
+  "h": 1200,
+  "file": "1965 Ford Mustang 2D Hardtop Front.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1965_Ford_Mustang_2D_Hardtop_Front.jpg",
+  "author": "Kroelleboelle",
+  "license": "CC BY-SA 3.0"
+ },
+ "chevrolet-camaro": {
+  "name": "Chevrolet Camaro",
+  "w": 1600,
+  "h": 1200,
+  "file": "1969 red Chevrolet Camaro SS side.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:1969_red_Chevrolet_Camaro_SS_side.JPG",
+  "author": "BrokenSphere",
+  "license": "CC BY-SA 3.0"
+ },
+ "chevrolet-corvette-sting-ray": {
+  "name": "Chevrolet Corvette Sting Ray",
+  "w": 1600,
+  "h": 1067,
+  "file": "1963 Chevrolet Corvette C2 Sting Ray Z06 (24606854222).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1963_Chevrolet_Corvette_C2_Sting_Ray_Z06_(24606854222).jpg",
+  "author": "Jeremy from Sydney, Australia",
+  "license": "CC BY 2.0"
+ },
+ "chevrolet-impala": {
+  "name": "Chevrolet Impala",
+  "w": 1600,
+  "h": 938,
+  "file": "1965 Chevrolet Impala Sport Coupe, front left (Cruisin' the River Lowellville Car Show, June 19th, 2023).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1965_Chevrolet_Impala_Sport_Coupe,_front_left_(Cruisin%27_the_River_Lowellville_Car_Show,_June_19th,_2023).jpg",
+  "author": "MercurySable99",
+  "license": "CC BY-SA 4.0"
+ },
+ "volkswagen-bus": {
+  "name": "Volkswagen Bus",
+  "w": 1600,
+  "h": 1200,
+  "file": "11052009 5f5 1965 Volkswagen Bus seized by U.S. Customs and Border Protection.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:11052009_5f5_1965_Volkswagen_Bus_seized_by_U.S._Customs_and_Border_Protection.jpg",
+  "author": "U.S. Customs and Border Protection",
+  "license": "Public domain"
+ },
+ "mini-cooper": {
+  "name": "Mini Cooper",
+  "w": 1600,
+  "h": 1226,
+  "file": "1968 Austin Mini Cooper.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1968_Austin_Mini_Cooper.jpg",
+  "author": "Calreyn88",
+  "license": "CC BY-SA 4.0"
+ },
+ "jaguar-e-type": {
+  "name": "Jaguar E-Type",
+  "w": 1600,
+  "h": 1200,
+  "file": "Jaguar E-Type Flat Floor Roadster 850049 1961.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jaguar_E-Type_Flat_Floor_Roadster_850049_1961.jpg",
+  "author": "Calreyn88",
+  "license": "CC0"
+ },
+ "pontiac-gto": {
+  "name": "Pontiac GTO",
+  "w": 1600,
+  "h": 989,
+  "file": "1966 Pontiac GTO (14229809133) (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1966_Pontiac_GTO_(14229809133)_(cropped).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "aston-martin-db5": {
+  "name": "Aston Martin DB5",
+  "w": 1600,
+  "h": 1015,
+  "file": "Aston Martin DB5 (Skyfall).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Aston_Martin_DB5_(Skyfall).jpg",
+  "author": "DeFacto",
+  "license": "CC BY-SA 4.0"
+ },
+ "lincoln-continental": {
+  "name": "Lincoln Continental",
+  "w": 1600,
+  "h": 988,
+  "file": "1963 Lincoln Continental Sedan (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1963_Lincoln_Continental_Sedan_(cropped).jpg",
+  "author": "Sicnag",
+  "license": "CC BY 2.0"
+ },
+ "plymouth-road-runner": {
+  "name": "Plymouth Road Runner",
+  "w": 1600,
+  "h": 1067,
+  "file": "1969 Plymouth Road Runner (13493885724).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1969_Plymouth_Road_Runner_(13493885724).jpg",
+  "author": "Sicnag",
+  "license": "CC BY 2.0"
+ },
+ "ford-thunderbird": {
+  "name": "Ford Thunderbird",
+  "w": 1600,
+  "h": 1060,
+  "file": "1966 Ford Thunderbird (1144386862).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1966_Ford_Thunderbird_(1144386862).jpg",
+  "author": "Joe Ross from Lansing, Michigan",
+  "license": "CC BY-SA 2.0"
+ },
+ "chevrolet-corvair": {
+  "name": "Chevrolet Corvair",
+  "w": 1600,
+  "h": 1200,
+  "file": "1965 Chevrolet Corvair Corsa Fitch Sprint.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1965_Chevrolet_Corvair_Corsa_Fitch_Sprint.jpg",
+  "author": "V-Hantarex",
+  "license": "CC BY 4.0"
+ },
+ "ford-falcon": {
+  "name": "Ford Falcon",
+  "w": 1600,
+  "h": 1048,
+  "file": "1963 Ford Falcon Sprint Hardtop.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:1963_Ford_Falcon_Sprint_Hardtop.JPG",
+  "author": "GTHO",
+  "license": "CC BY-SA 3.0"
+ },
+ "chevrolet-chevelle": {
+  "name": "Chevrolet Chevelle",
+  "w": 1600,
+  "h": 1200,
+  "file": "1967 Chevrolet Chevelle (2398756453).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1967_Chevrolet_Chevelle_(2398756453).jpg",
+  "author": "dave_7 from Lethbridge, Canada",
+  "license": "CC BY-SA 2.0"
+ },
+ "dodge-dart": {
+  "name": "Dodge Dart",
+  "w": 1600,
+  "h": 900,
+  "file": "1967 Dodge Dart (53941448314).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1967_Dodge_Dart_(53941448314).jpg",
+  "author": "Mustang Joe",
+  "license": "CC0"
+ },
+ "volkswagen-karmann-ghia": {
+  "name": "Volkswagen Karmann Ghia",
+  "w": 1600,
+  "h": 873,
+  "file": "Volkswagen Karmann Ghia (Type 14) (front three-quarter view) at 14th Ibaraki Vintage Car Show.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Volkswagen_Karmann_Ghia_(Type_14)_(front_three-quarter_view)_at_14th_Ibaraki_Vintage_Car_Show.jpg",
+  "author": "Aos.1905",
+  "license": "CC BY 4.0"
+ },
+ "cadillac-deville": {
+  "name": "Cadillac DeVille",
+  "w": 1600,
+  "h": 782,
+  "file": "1962 Cadillac Coupe de Ville, front right side, Carmody Middle School Car Show 2026-09-17.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1962_Cadillac_Coupe_de_Ville,_front_right_side,_Carmody_Middle_School_Car_Show_2026-09-17.jpg",
+  "author": "Xnatedawgx",
+  "license": "CC BY-SA 4.0"
+ },
+ "fiat-500": {
+  "name": "Fiat 500",
+  "w": 1600,
+  "h": 1088,
+  "file": "1966 Fiat 500F.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1966_Fiat_500F.jpg",
+  "author": "Vauxford",
+  "license": "CC BY-SA 4.0"
+ },
+ "shelby-cobra": {
+  "name": "Shelby Cobra",
+  "w": 1600,
+  "h": 1200,
+  "file": "1965 Shelby Cobra - Flickr - Gamma Man (12).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1965_Shelby_Cobra_-_Flickr_-_Gamma_Man_(12).jpg",
+  "author": "Eli Christman from Richmond, VA, USA",
+  "license": "CC BY 2.0"
+ },
+ "dodge-coronet": {
+  "name": "Dodge Coronet",
+  "w": 1600,
+  "h": 928,
+  "file": "1967 Dodge Coronet RT 2-door hardtop, front left, 06-08-2024.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1967_Dodge_Coronet_RT_2-door_hardtop,_front_left,_06-08-2024.jpg",
+  "author": "MercurySable99",
+  "license": "CC BY-SA 4.0"
+ },
+ "volvo-p1800": {
+  "name": "Volvo P1800",
+  "w": 1600,
+  "h": 1060,
+  "file": "Volvo P1800S (1963).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Volvo_P1800S_(1963).jpg",
+  "author": "SG2012",
+  "license": "CC BY 2.0"
+ },
+ "austin-healey-3000": {
+  "name": "Austin-Healey 3000",
+  "w": 1600,
+  "h": 1067,
+  "file": "Austin Healey 3000 Mk II (1963) - 15033636981.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Austin_Healey_3000_Mk_II_(1963)_-_15033636981.jpg",
+  "author": "SG2012",
+  "license": "CC BY 2.0"
+ },
+ "oldsmobile-442": {
+  "name": "Oldsmobile 442",
+  "w": 1600,
+  "h": 1065,
+  "file": "1967 Oldsmobile 442 (19998332116).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1967_Oldsmobile_442_(19998332116).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "ford-gt40": {
+  "name": "Ford GT40",
+  "w": 1600,
+  "h": 958,
+  "file": "1966 Ford GT40 1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1966_Ford_GT40_1.jpg",
+  "author": "Calreyn88",
+  "license": "CC BY 4.0"
+ },
+ "plymouth-valiant": {
+  "name": "Plymouth Valiant",
+  "w": 1600,
+  "h": 992,
+  "file": "1964 Plymouth Valiant 4-door sedan in Black, front left.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1964_Plymouth_Valiant_4-door_sedan_in_Black,_front_left.jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 3.0"
+ },
+ "triumph-spitfire": {
+  "name": "Triumph Spitfire",
+  "w": 1600,
+  "h": 1205,
+  "file": "1969 Triumph Spitfire.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1969_Triumph_Spitfire.jpg",
+  "author": "Calreyn88",
+  "license": "CC BY-SA 4.0"
+ },
+ "bmw-2002": {
+  "name": "BMW 2002",
+  "w": 1600,
+  "h": 1024,
+  "file": "1972 BMW 2002 NY.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1972_BMW_2002_NY.jpg",
+  "author": "IFCAR",
+  "license": "Public domain"
+ },
+ "buick-skylark": {
+  "name": "Buick Skylark",
+  "w": 1600,
+  "h": 1172,
+  "file": "1965 Buick Skylark Gran Sport coupe, front left, 08-29-2026.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1965_Buick_Skylark_Gran_Sport_coupe,_front_left,_08-29-2026.jpg",
+  "author": "MercurySable99",
+  "license": "CC BY-SA 4.0"
+ },
+ "alfa-romeo-spider": {
+  "name": "Alfa Romeo Spider",
+  "w": 1600,
+  "h": 1067,
+  "file": "Alfa Romeo Spider Junior 1300 (1968) (14260594357).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Alfa_Romeo_Spider_Junior_1300_(1968)_(14260594357).jpg",
+  "author": "Steve Glover from Bolton, Lancs., England",
+  "license": "CC BY 2.0"
+ },
+ "studebaker-avanti": {
+  "name": "Studebaker Avanti",
+  "w": 1600,
+  "h": 1040,
+  "file": "1963 Studebaker Avanti Coupe - fvr (12913529854).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1963_Studebaker_Avanti_Coupe_-_fvr_(12913529854).jpg",
+  "author": "Rex Gray",
+  "license": "CC BY 2.0"
+ },
+ "citro-n-ds": {
+  "name": "Citroën DS",
+  "w": 1600,
+  "h": 1067,
+  "file": "Festival automobile international 2018 - Citroën DS 21 - 1965 - 002.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Festival_automobile_international_2018_-_Citro%C3%ABn_DS_21_-_1965_-_002.jpg",
+  "author": "Thesupermat",
+  "license": "CC BY-SA 4.0"
+ },
+ "lamborghini-miura": {
+  "name": "Lamborghini Miura",
+  "w": 1600,
+  "h": 767,
+  "file": "1968 Lambo Miura S P400 FOS23.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1968_Lambo_Miura_S_P400_FOS23.jpg",
+  "author": "MrWalkr",
+  "license": "CC BY-SA 4.0"
+ },
+ "toyota-2000gt": {
+  "name": "Toyota 2000GT",
+  "w": 1600,
+  "h": 982,
+  "file": "1967 Toyota 2000GT (MF10L), Bellatrix Yellow, front right side.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1967_Toyota_2000GT_(MF10L),_Bellatrix_Yellow,_front_right_side.jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 3.0"
+ },
+ "amphicar": {
+  "name": "Amphicar",
+  "w": 1600,
+  "h": 1200,
+  "file": "UlsterMuseumCar.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:UlsterMuseumCar.jpg",
+  "author": "Ddoherty958",
+  "license": "CC BY-SA 4.0"
+ },
+ "sunbeam-tiger": {
+  "name": "Sunbeam Tiger",
+  "w": 1497,
+  "h": 1014,
+  "file": "1965 Sunbeam Tiger (8166043683).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1965_Sunbeam_Tiger_(8166043683).jpg",
+  "author": "Steve Brown from Ann Arbor, Michigan, USA",
+  "license": "CC BY-SA 2.0"
+ },
+ "mazda-cosmo": {
+  "name": "Mazda Cosmo",
+  "w": 1600,
+  "h": 1067,
+  "file": "Mazda Cosmo L10A front-right 2016 Shanghai Auto Museum.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mazda_Cosmo_L10A_front-right_2016_Shanghai_Auto_Museum.jpg",
+  "author": "Morio",
+  "license": "CC BY-SA 4.0"
+ },
+ "lotus-elan": {
+  "name": "Lotus Elan",
+  "w": 1600,
+  "h": 1067,
+  "file": "1963 Lotus Elan 1600 S1 (4643818094).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1963_Lotus_Elan_1600_S1_(4643818094).jpg",
+  "author": "dave_7 from Lethbridge, Canada",
+  "license": "CC BY 2.0"
+ },
+ "checker-marathon": {
+  "name": "Checker Marathon",
+  "w": 1600,
+  "h": 894,
+  "file": "1972 Checker A12 Marathon in blue, front right (Hershey 2019).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1972_Checker_A12_Marathon_in_blue,_front_right_(Hershey_2019).jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 3.0"
+ },
+ "saab-96": {
+  "name": "Saab 96",
+  "w": 1600,
+  "h": 1201,
+  "file": "1960 Saab 96 pic1.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:1960_Saab_96_pic1.JPG",
+  "author": "Alf van Beem",
+  "license": "CC0"
+ },
+ "buick-wildcat": {
+  "name": "Buick Wildcat",
+  "w": 1600,
+  "h": 1200,
+  "file": "1965 Buick Wildcat (7457650132).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1965_Buick_Wildcat_(7457650132).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "renault-caravelle": {
+  "name": "Renault Caravelle",
+  "w": 1600,
+  "h": 734,
+  "file": "Renault Caravelle ca 1968 doing gregarious.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Renault_Caravelle_ca_1968_doing_gregarious.jpg",
+  "author": "Charles01",
+  "license": "CC BY-SA 3.0"
+ },
+ "rambler-american": {
+  "name": "Rambler American",
+  "w": 1600,
+  "h": 1000,
+  "file": "1961 Rambler American convertible, red, front right.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1961_Rambler_American_convertible,_red,_front_right.jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 3.0"
+ }
+}
