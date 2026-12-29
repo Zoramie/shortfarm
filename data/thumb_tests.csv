@@ -48,3 +48,7 @@ date,youtube_id,theme,styles_testes,impressions_48h,ctr_48h,impressions_total,ct
 2026-12-25,bNI-_2N3Cv8,a-to-z animaux,D tableau adapté au thème (Dame à l'hermine + A B C … Z),,,,,,test A/B lettres vs animal sans données (14 affichages en 53 h) supprimé ; remplacement direct
 2026-12-25,QC8OTlifQrw,math40,A évident (3+5, en place) vs D tableau (Le Cri craie 4+2×4),,,,,,test A/B Studio lancé 25/12
 2026-12-29,N0DoIYuWwSk,cars70,A Joconde + Fiat X1/9 (en place) vs B Le Cri + grande Dodge Challenger « NAME THIS CAR? »,,,,,,test A/B Studio lancé 29/12 (seule longue poussée sur l accueil)
+2026-12-29,QC8OTlifQrw,math40,relevé depuis publication (test A évident vs D Le Cri en cours),296,3.4,296,3.4,,test en cours
+2026-12-29,fgutpnONzVg,iq24,relevé depuis publication (Joconde + matrice),443,1.4,443,1.4,,
+2026-12-29,HBTCvEcA3eE,riddles-set1,relevé depuis publication (3 tableaux A/B/C),763,3.0,763,3.0,,
+2026-12-29,N0DoIYuWwSk,cars70,relevé 24 h (Joconde + Fiat X1/9),2400,2.1,2400,2.1,,seule longue poussée sur l accueil ; test lancé
