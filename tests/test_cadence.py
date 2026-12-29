@@ -52,3 +52,23 @@ def test_longues_quatre_jours_par_semaine(monkeypatch):
     assert not due(24, 12)  # jeudi
     assert not due(25, 0) and due(25, 11)  # vendredi : pas à minuit, mais à midi
     assert not due(26, 12) and due(27, 11)
+
+
+def test_longue_quotidienne_ne_glisse_pas(monkeypatch):
+    """26/12 : une longue sortie tard la veille (16 h UTC) ne repousse plus celle du jour après midi à Paris."""
+    from datetime import datetime, timezone
+
+    from shortfarm import cadence
+
+    cfg = {"longform": {"enabled": True, "every_days": 1, "weekdays": [1, 2, 3, 4, 5, 6, 7], "from_hour_utc": 11}}
+    pub = [{"quiz_type": "long", "published_at": "2026-12-25T16:07:00+00:00"}]
+    monkeypatch.setattr(cadence.ledger, "videos", lambda: pub)
+
+    def due(day, hour):
+        return cadence.long_due(cfg, datetime(2026, 12, day, hour, 5, tzinfo=timezone.utc))
+
+    assert not due(25, 20)  # déjà publiée ce jour-là
+    assert not due(26, 10)  # pas avant 11 h UTC
+    assert due(26, 11)  # avant le correctif : due seulement à 15 h UTC
+    pub.append({"quiz_type": "long", "published_at": "2026-12-26T11:20:00+00:00"})
+    assert not due(26, 23) and due(27, 11)
