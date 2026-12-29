@@ -75,9 +75,12 @@ def candidates(a: dict) -> list[dict]:
                        + urllib.parse.quote("Category:" + cat), 330)
     words = {w for w in a["q"].lower().split() if len(w) > 1}
 
+    m = re.search(r"\b(19\d)\d\b", a["q"])  # la bonne décennie d'abord (années 60 comme 70)
+    decade = m.group(1) if m else "197"
+
     def score(c: dict) -> int:
         f = c["file"].lower()
-        year = 2 if re.search(r"\b197\d\b", f) else -2 if re.search(r"\b(19[0-689]\d|20[01]\d)\b", f[:12]) else 0
+        year = 2 if re.search(rf"\b{decade}\d\b", f) else -2 if re.search(r"\b(19\d\d|20[01]\d)\b", f[:12]) else 0
         return sum(w in f for w in words) + year + (1 if c["w"] > c["h"] else 0)
 
     seen, out = set(), []

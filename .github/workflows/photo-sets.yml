@@ -17,7 +17,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        set: [cars70, olditems]
+        set: [cars70, olditems, cars60]
     steps:
       - uses: actions/checkout@v4
         with:
