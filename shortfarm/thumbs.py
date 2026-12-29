@@ -696,6 +696,7 @@ PAINTING_FOR = {
     "smart80": ("monalisa", (0.3, 0.25), 1.7, "left", (470, 520), (860, 450)),
     "iq24": ("monalisa", (0.0, 0.27), 1.45, "left", (850, 575), (850, 495)),
     "cars70": ("monalisa", (0.0, 0.27), 1.45, "left", (900, 600), (870, 495)),
+    "cars60": ("pearl", (0.5, 0.2), 1.0, "left", (900, 600), (870, 495)),
     "olditems40": ("scream", (0.3, 0.6), 1.35, "left", (980, 600), (930, 400)),
 }
 
@@ -719,12 +720,12 @@ def v_painting_for(theme: str, quizzes: list[dict], n_total: int) -> Image.Image
     if theme == "flags100":
         return v_painting(name, focus, zoom, (str(n_total), "FLAGS"), ["NAME THEM", "ALL!"], at, mouth, side,
                           "EASY → IMPOSSIBLE")
-    if theme in ("cars70", "olditems40"):  # le personnage sèche devant une vraie photo du niveau Hard
+    if theme in ("cars70", "cars60", "olditems40"):  # le personnage sèche devant une vraie photo du niveau Hard
         from .render169 import photo_path
 
         q = next(q for q in quizzes[min(2, len(quizzes) - 1)]["questions"] if q["type"] == "photoset")
         photo = _cover(Image.open(photo_path(q["visual"]["file"])).convert("RGB"), 0.5, 0.5, 1.0, 590, 360)
-        head, say = ((("NAME THIS", "70s CAR!"), ["99% CAN'T"]) if theme == "cars70" else
+        head, say = ((("NAME THIS", f"{theme[4:]}s CAR!"), ["99% CAN'T"]) if theme.startswith("cars") else
                      (("WHAT IS", "THIS THING?"), ["NO IDEA!"]))
         return v_painting(name, focus, zoom, head, say, at, mouth, side, prop=photo.convert("RGBA"))
     if theme == "iq24":  # la Joconde pose la vraie énigme « quelle case manque ? » de la vidéo
