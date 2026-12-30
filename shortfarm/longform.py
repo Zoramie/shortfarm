@@ -31,7 +31,7 @@ ROUND_NAME = {
     "no_vowels": "Countries",
     "math": "Math",
     "odd_char": "Odd One Out", "iq": "Puzzles",
-    "set:cars70": "Cars", "set:cars60": "Cars", "set:olditems": "Old Items",
+    "set:cars70": "Cars", "set:cars60": "Cars", "set:cars50": "Cars", "set:cars80": "Cars", "set:olditems": "Old Items",
     "flag_capital": "Flag → Capital", "capital_flag": "Capital → Flag",
 }
 ROUNDS = ["flag", "capital", "odd_one_out", "higher_lower", "flag_zoom", "real_flag", "capital", "flag"]
@@ -281,20 +281,22 @@ THEMES["cars70"] = {
     "hashtags": "#classiccars #carquiz #70s #quiz",
 }
 # 29/12 : « 70s Cars » est la première longue poussée par l'accueil YouTube (2 400 affichages en 24 h) : on décline
-THEMES["cars60"] = {
-    **THEMES["cars70"], "qtype": "set:cars60",
-    "titles": ["Can You Name All {n} Classic 60s Cars? 🚗 | Easy to Impossible",
-               "Only True Car Lovers Can Name These {n} Classic Cars of the 1960s 🚗",
-               "Guess the Classic Car 🚗 | {n} Cars from the 1960s, Easy to Impossible"],
-    "hook": "{n} CLASSIC 60s CARS · CAN YOU NAME THEM ALL?",
-    "hero": ("NAME THIS", "60s CAR!"), "thumb_photo": ("NAME THIS", "60s CAR!", "99% CAN'T"),
-    "what": "name 32 classic cars of the 1960s from their photo, from easy to impossible",
-    "intro": ("Name the classic car! {n} real photos of cars from the 1960s in 4 levels: Easy, Medium, Hard and "
-              "Impossible, with a story behind every car. Which one would you drive today? Tell us below, with your score 👇"),
-    "tags": ["classic cars", "classic car quiz", "guess the car", "1960s cars", "60s cars", "muscle cars",
-             "car quiz", "name the car", "vintage cars", "american classic cars", "quiz", "trivia"],
-    "hashtags": "#classiccars #carquiz #60s #quiz",
-}
+for _d in (50, 60, 80):
+    THEMES[f"cars{_d}"] = {
+        **THEMES["cars70"], "qtype": f"set:cars{_d}",
+        "titles": [f"Can You Name All {{n}} Classic {_d}s Cars? 🚗 | Easy to Impossible",
+                   f"Only True Car Lovers Can Name These {{n}} Classic Cars of the 19{_d}s 🚗",
+                   f"Guess the Classic Car 🚗 | {{n}} Cars from the 19{_d}s, Easy to Impossible"],
+        "hook": f"{{n}} CLASSIC {_d}s CARS · CAN YOU NAME THEM ALL?",
+        "hero": ("NAME THIS", f"{_d}s CAR!"), "thumb_photo": ("NAME THIS", f"{_d}s CAR!", "99% CAN'T"),
+        "what": f"name 32 classic cars of the 19{_d}s from their photo, from easy to impossible",
+        "intro": (f"Name the classic car! {{n}} real photos of cars from the 19{_d}s in 4 levels: Easy, Medium, Hard "
+                  "and Impossible, with a story behind every car. Which one would you drive today? "
+                  "Tell us below, with your score 👇"),
+        "tags": ["classic cars", "classic car quiz", "guess the car", f"19{_d}s cars", f"{_d}s cars", "car quiz",
+                 "name the car", "vintage cars", "american classic cars", "old cars", "quiz", "trivia"],
+        "hashtags": f"#classiccars #carquiz #{_d}s #quiz",
+    }
 THEMES["olditems40"] = {
     "levels": LEVELS, "qtype": "set:olditems", "per_round": 10, "split": [1, 1, 1, 1], "sec": 7.0,
     "level_sec": [6.0, 7.0, 8.0, 9.0], "easy_sec_max": None, "reveal": 5.5, "easy_reveal": 4.5, "facts": False,

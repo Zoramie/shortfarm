@@ -697,6 +697,8 @@ PAINTING_FOR = {
     "iq24": ("monalisa", (0.0, 0.27), 1.45, "left", (850, 575), (850, 495)),
     "cars70": ("monalisa", (0.0, 0.27), 1.45, "left", (900, 600), (870, 495)),
     "cars60": ("scream", (0.3, 0.6), 1.35, "left", (900, 600), (930, 400)),
+    "cars80": ("monalisa", (0.0, 0.27), 1.45, "left", (900, 600), (870, 495)),
+    "cars50": ("scream", (0.3, 0.6), 1.35, "left", (900, 600), (930, 400)),
     "olditems40": ("scream", (0.3, 0.6), 1.35, "left", (980, 600), (930, 400)),
 }
 
@@ -720,7 +722,7 @@ def v_painting_for(theme: str, quizzes: list[dict], n_total: int) -> Image.Image
     if theme == "flags100":
         return v_painting(name, focus, zoom, (str(n_total), "FLAGS"), ["NAME THEM", "ALL!"], at, mouth, side,
                           "EASY → IMPOSSIBLE")
-    if theme in ("cars70", "cars60", "olditems40"):  # le personnage sèche devant une vraie photo du niveau Hard
+    if theme.startswith("cars") or theme == "olditems40":  # le personnage sèche devant une vraie photo du niveau Hard
         from .render169 import photo_path
 
         # une photo marquée "thumb" (belle voiture américaine : le public vient de là) si elle est dans la vidéo
