@@ -1,0 +1,389 @@
+{
+ "delorean-dmc-12": {
+  "name": "DeLorean DMC-12",
+  "w": 1600,
+  "h": 1403,
+  "file": "1981 DeLorean DMC-12 Radwood.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1981_DeLorean_DMC-12_Radwood.jpg",
+  "author": "DestinationFearFan",
+  "license": "CC BY-SA 4.0"
+ },
+ "ferrari-testarossa": {
+  "name": "Ferrari Testarossa",
+  "w": 1600,
+  "h": 1200,
+  "file": "1986 Ferrari Testarossa.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1986_Ferrari_Testarossa.jpg",
+  "author": "Ssu",
+  "license": "CC BY-SA 4.0"
+ },
+ "chevrolet-camaro-iroc-z": {
+  "name": "Chevrolet Camaro IROC-Z",
+  "w": 1600,
+  "h": 1200,
+  "file": "1987 Chevrolet Camaro IROC-Z, Mecum Auctions Kissimmee 2024.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1987_Chevrolet_Camaro_IROC-Z,_Mecum_Auctions_Kissimmee_2024.jpg",
+  "author": "Pokemonprime",
+  "license": "CC BY 4.0"
+ },
+ "pontiac-firebird-trans-am": {
+  "name": "Pontiac Firebird Trans Am",
+  "w": 1600,
+  "h": 812,
+  "file": "1989 Pontiac Firebird Trans Am GTA Turbo t-top 20th anniv Indy Pace Car.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1989_Pontiac_Firebird_Trans_Am_GTA_Turbo_t-top_20th_anniv_Indy_Pace_Car.jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 3.0"
+ },
+ "lamborghini-countach": {
+  "name": "Lamborghini Countach",
+  "w": 1600,
+  "h": 802,
+  "file": "1985 Lamborghini Countach 5000 Quattrovalvole in Rosso, front right.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1985_Lamborghini_Countach_5000_Quattrovalvole_in_Rosso,_front_right.jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 4.0"
+ },
+ "jeep-cherokee": {
+  "name": "Jeep Cherokee",
+  "w": 1600,
+  "h": 1065,
+  "file": "1987 Jeep Cherokee (14177749500).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1987_Jeep_Cherokee_(14177749500).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "volkswagen-golf-gti": {
+  "name": "Volkswagen Golf GTI",
+  "w": 1600,
+  "h": 762,
+  "file": "1987 Volkswagen Golf GTi 1.8 Front.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1987_Volkswagen_Golf_GTi_1.8_Front.jpg",
+  "author": "Vauxford",
+  "license": "CC BY-SA 4.0"
+ },
+ "porsche-944": {
+  "name": "Porsche 944",
+  "w": 1600,
+  "h": 1200,
+  "file": "1987 Porsche 944 2.5 Coupe (7323425650).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1987_Porsche_944_2.5_Coupe_(7323425650).jpg",
+  "author": "Riley from Christchurch, New Zealand",
+  "license": "CC BY 2.0"
+ },
+ "ferrari-f40": {
+  "name": "Ferrari F40",
+  "w": 1600,
+  "h": 987,
+  "file": "1989 Ferrari F40 BS O24.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1989_Ferrari_F40_BS_O24.jpg",
+  "author": "MrWalkr",
+  "license": "CC BY-SA 4.0"
+ },
+ "ford-mustang-gt": {
+  "name": "Ford Mustang GT",
+  "w": 1600,
+  "h": 1068,
+  "file": "1982 Ford Mustang GT Hatchback (14393014141) (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1982_Ford_Mustang_GT_Hatchback_(14393014141)_(cropped).jpg",
+  "author": "Sicnag",
+  "license": "CC BY 2.0"
+ },
+ "buick-grand-national": {
+  "name": "Buick Grand National",
+  "w": 1600,
+  "h": 788,
+  "file": "1987 Buick Regal Grand National, front left (2022 Back to the 50's Weekend).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1987_Buick_Regal_Grand_National,_front_left_(2022_Back_to_the_50%27s_Weekend).jpg",
+  "author": "MercurySable99",
+  "license": "CC BY-SA 4.0"
+ },
+ "pontiac-fiero": {
+  "name": "Pontiac Fiero",
+  "w": 1600,
+  "h": 1200,
+  "file": "1988 Pontiac Fiero (34645492212).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1988_Pontiac_Fiero_(34645492212).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "bmw-m3": {
+  "name": "BMW M3",
+  "w": 1600,
+  "h": 1040,
+  "file": "1987 BMW M3 E30 Red SP21.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1987_BMW_M3_E30_Red_SP21.jpg",
+  "author": "MrWalkr",
+  "license": "CC BY-SA 4.0"
+ },
+ "honda-crx": {
+  "name": "Honda CRX",
+  "w": 1600,
+  "h": 1023,
+  "file": "1987 Honda CRX 1.6i-16 at Montlhéry.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1987_Honda_CRX_1.6i-16_at_Montlh%C3%A9ry.jpg",
+  "author": "File:Honda CRX - 48323486097.jpg: crash71100 derivative work",
+  "license": "CC0"
+ },
+ "toyota-supra": {
+  "name": "Toyota Supra",
+  "w": 1600,
+  "h": 1021,
+  "file": "1985 Toyota Supra P-type in Super White, front right.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1985_Toyota_Supra_P-type_in_Super_White,_front_right.jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 3.0"
+ },
+ "mazda-rx-7": {
+  "name": "Mazda RX-7",
+  "w": 1600,
+  "h": 888,
+  "file": "1983 Mazda RX-7 GSL, front left.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1983_Mazda_RX-7_GSL,_front_left.jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 3.0"
+ },
+ "volvo-240": {
+  "name": "Volvo 240",
+  "w": 1600,
+  "h": 1200,
+  "file": "1986 Volvo 244 GL in Bucharest.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1986_Volvo_244_GL_in_Bucharest.jpg",
+  "author": "TrainSimFan",
+  "license": "CC BY-SA 4.0"
+ },
+ "ford-taurus": {
+  "name": "Ford Taurus",
+  "w": 1600,
+  "h": 742,
+  "file": "1986-1988 Ford Taurus sedan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1986-1988_Ford_Taurus_sedan.jpg",
+  "author": "IFCAR",
+  "license": "Public domain"
+ },
+ "chrysler-lebaron": {
+  "name": "Chrysler LeBaron",
+  "w": 1600,
+  "h": 978,
+  "file": "1985 Chrysler LeBaron Convertible, front right, 06-04-2023.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1985_Chrysler_LeBaron_Convertible,_front_right,_06-04-2023.jpg",
+  "author": "MercurySable99",
+  "license": "CC BY-SA 4.0"
+ },
+ "nissan-300zx": {
+  "name": "Nissan 300ZX",
+  "w": 1600,
+  "h": 1200,
+  "file": "1985 Nissan 300ZX (32701817244).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1985_Nissan_300ZX_(32701817244).jpg",
+  "author": "Riley from Christchurch, New Zealand",
+  "license": "CC BY 2.0"
+ },
+ "saab-900": {
+  "name": "Saab 900",
+  "w": 1600,
+  "h": 842,
+  "file": "1985-SAAB900CD-front.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1985-SAAB900CD-front.jpg",
+  "author": "Liftarn",
+  "license": "CC BY-SA 3.0"
+ },
+ "amc-eagle": {
+  "name": "AMC Eagle",
+  "w": 1600,
+  "h": 1004,
+  "file": "1981 AMC Eagle Sport Wagon in Medium Blue Metallic, front left.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1981_AMC_Eagle_Sport_Wagon_in_Medium_Blue_Metallic,_front_left.jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 3.0"
+ },
+ "toyota-mr2": {
+  "name": "Toyota MR2",
+  "w": 1600,
+  "h": 944,
+  "file": "1988 Toyota MR2 Supercharged T-Bar in Super Red, front left.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1988_Toyota_MR2_Supercharged_T-Bar_in_Super_Red,_front_left.jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 3.0"
+ },
+ "audi-quattro": {
+  "name": "Audi Quattro",
+  "w": 1600,
+  "h": 947,
+  "file": "1985 Audi Quattro.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1985_Audi_Quattro.jpg",
+  "author": "Calreyn88",
+  "license": "CC0"
+ },
+ "yugo-gv": {
+  "name": "Yugo GV",
+  "w": 1600,
+  "h": 1063,
+  "file": "1987 Yugo GV in Burgundy, front right.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1987_Yugo_GV_in_Burgundy,_front_right.jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 3.0"
+ },
+ "suzuki-samurai": {
+  "name": "Suzuki Samurai",
+  "w": 1600,
+  "h": 1077,
+  "file": "1986 Suzuki Samurai (49796903008).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1986_Suzuki_Samurai_(49796903008).jpg",
+  "author": "George",
+  "license": "CC BY-SA 2.0"
+ },
+ "plymouth-voyager": {
+  "name": "Plymouth Voyager",
+  "w": 1600,
+  "h": 998,
+  "file": "85 Plymouth Voyager LE (14362689524) (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:85_Plymouth_Voyager_LE_(14362689524)_(cropped).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "subaru-brat": {
+  "name": "Subaru BRAT",
+  "w": 1600,
+  "h": 1200,
+  "file": "1985SubaruBrat.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:1985SubaruBrat.JPG",
+  "author": "Subarubratman at English Wikipedia",
+  "license": "Public domain"
+ },
+ "dodge-daytona": {
+  "name": "Dodge Daytona",
+  "w": 1600,
+  "h": 1067,
+  "file": "1989 Dodge Shelby Daytona (34279236564).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1989_Dodge_Shelby_Daytona_(34279236564).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "peugeot-205-gti": {
+  "name": "Peugeot 205 GTI",
+  "w": 1600,
+  "h": 962,
+  "file": "1985 Peugeot 205 GTi.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1985_Peugeot_205_GTi.jpg",
+  "author": "Calreyn88",
+  "license": "CC BY-SA 4.0"
+ },
+ "lincoln-mark-vii": {
+  "name": "Lincoln Mark VII",
+  "w": 1600,
+  "h": 865,
+  "file": "1989 Lincoln Mark VII LSC, front left, 03-24-2023.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1989_Lincoln_Mark_VII_LSC,_front_left,_03-24-2023.jpg",
+  "author": "MercurySable99",
+  "license": "CC BY-SA 4.0"
+ },
+ "volkswagen-scirocco": {
+  "name": "Volkswagen Scirocco",
+  "w": 1600,
+  "h": 1200,
+  "file": "1982 Volkswagen Scirocco 1.6 GTi.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1982_Volkswagen_Scirocco_1.6_GTi.jpg",
+  "author": "kieranwhite599",
+  "license": "CC BY 2.0"
+ },
+ "cadillac-allant": {
+  "name": "Cadillac Allanté",
+  "w": 1600,
+  "h": 811,
+  "file": "1989 Cadillac Allanté Convertible 4.5L V8 front, Chelsea 5.18.19.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1989_Cadillac_Allant%C3%A9_Convertible_4.5L_V8_front,_Chelsea_5.18.19.jpg",
+  "author": "Kevauto",
+  "license": "CC BY-SA 4.0"
+ },
+ "buick-reatta": {
+  "name": "Buick Reatta",
+  "w": 1600,
+  "h": 1200,
+  "file": "1989 Buick Reatta, Mecum Auctions Kissimmee 2024.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1989_Buick_Reatta,_Mecum_Auctions_Kissimmee_2024.jpg",
+  "author": "Pokemonprime",
+  "license": "CC BY 4.0"
+ },
+ "lancia-delta-integrale": {
+  "name": "Lancia Delta Integrale",
+  "w": 1600,
+  "h": 966,
+  "file": "1987 Lancia Delta HF Integrale.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1987_Lancia_Delta_HF_Integrale.jpg",
+  "author": "Calreyn88",
+  "license": "CC BY-SA 4.0"
+ },
+ "maserati-biturbo": {
+  "name": "Maserati Biturbo",
+  "w": 1600,
+  "h": 868,
+  "file": "1985 Maserati Biturbo E, front left (US).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1985_Maserati_Biturbo_E,_front_left_(US).jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 3.0"
+ },
+ "mitsubishi-starion": {
+  "name": "Mitsubishi Starion",
+  "w": 1600,
+  "h": 1200,
+  "file": "1983 Mitsubishi Starion (8494716022).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1983_Mitsubishi_Starion_(8494716022).jpg",
+  "author": "Riley from Christchurch, New Zealand",
+  "license": "CC BY 2.0"
+ },
+ "merkur-xr4ti": {
+  "name": "Merkur XR4Ti",
+  "w": 1500,
+  "h": 1000,
+  "file": "1987 Merkur XR4Ti (14140933025).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1987_Merkur_XR4Ti_(14140933025).jpg",
+  "author": "dave_7 from Lethbridge, Canada",
+  "license": "CC BY 2.0"
+ },
+ "isuzu-impulse": {
+  "name": "Isuzu Impulse",
+  "w": 1600,
+  "h": 906,
+  "file": "1987 Isuzu Impulse RS Turbo in Pure White, front left, 11-05-2022.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1987_Isuzu_Impulse_RS_Turbo_in_Pure_White,_front_left,_11-05-2022.jpg",
+  "author": "Cutlass",
+  "license": "CC0"
+ },
+ "cadillac-cimarron": {
+  "name": "Cadillac Cimarron",
+  "w": 1024,
+  "h": 768,
+  "file": "1982 Cadillac Cimarron, front left.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1982_Cadillac_Cimarron,_front_left.jpg",
+  "author": "Improbcat",
+  "license": "CC BY-SA 3.0"
+ },
+ "bmw-m1": {
+  "name": "BMW M1",
+  "w": 1600,
+  "h": 969,
+  "file": "BMW M1, front right (Brooklyn).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:BMW_M1,_front_right_(Brooklyn).jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 3.0"
+ },
+ "chevrolet-citation": {
+  "name": "Chevrolet Citation",
+  "w": 1600,
+  "h": 952,
+  "file": "1980 Chevrolet Citation fr.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1980_Chevrolet_Citation_fr.jpg",
+  "author": "Herranderssvensson",
+  "license": "CC BY-SA 3.0"
+ },
+ "renault-fuego": {
+  "name": "Renault Fuego",
+  "w": 1600,
+  "h": 1006,
+  "file": "1984 Renault Fuego 2.2 Litre, front right.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1984_Renault_Fuego_2.2_Litre,_front_right.jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 3.0"
+ }
+}
