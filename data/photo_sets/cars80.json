@@ -24,8 +24,7 @@
   "tier": "easy",
   "fact": "IROC stands for International Race of Champions",
   "cat": "Chevrolet Camaro IROC-Z",
-  "pick": "1987 Chevrolet Camaro IROC-Z, Mecum Auctions Kissimmee 2024.jpg",
-  "thumb": true
+  "pick": "1987 Chevrolet Camaro IROC-Z, Mecum Auctions Kissimmee 2024.jpg"
  },
  {
   "name": "Pontiac Firebird Trans Am",
@@ -89,7 +88,8 @@
   "tier": "easy",
   "fact": "Fans call this generation the \"Fox Body\"",
   "cat": "Ford Mustang (third generation)",
-  "pick": "1982 Ford Mustang GT Hatchback (14393014141) (cropped).jpg"
+  "pick": "1982 Ford Mustang GT Hatchback (14393014141) (cropped).jpg",
+  "thumb": true
  },
  {
   "name": "Buick Grand National",
