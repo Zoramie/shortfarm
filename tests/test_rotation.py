@@ -159,6 +159,7 @@ def test_hook_design_alternates():
     from shortfarm import strategy
 
     cfg = load_config()
+    cfg["strategy"]["hook_designs"] = ["classic", "punch"]  # le test est clos (29/12), on vérifie le mécanisme
     base = [{"quiz_type": "flag", "published_at": "2026-12-16T14:00:00+00:00"}]
     with mock.patch.object(strategy.ledger, "videos", return_value=base), \
             mock.patch.object(strategy, "scored_videos", return_value=[]):
@@ -167,6 +168,17 @@ def test_hook_design_alternates():
     with mock.patch.object(strategy.ledger, "videos", return_value=rows), \
             mock.patch.object(strategy, "scored_videos", return_value=[]):
         assert strategy.choose(cfg, 2)["hook_design"] == "classic"
+
+
+def test_hook_design_after_ab_is_punch():
+    """29/12 : bilan A/B -> punch pour tous les Shorts."""
+    from shortfarm import strategy
+
+    cfg = load_config()
+    rows = [{"quiz_type": "capital", "hook_design": "punch"}]
+    with mock.patch.object(strategy.ledger, "videos", return_value=rows), \
+            mock.patch.object(strategy, "scored_videos", return_value=[]):
+        assert strategy.choose(cfg, 1)["hook_design"] == "punch"
 
 
 def test_punch_hooks_are_short():

@@ -25,7 +25,9 @@ strategy:
   # impact sonore, échelle de difficulté) pendant 1,6 s, puis vidéo identique (18/12, Nils : seule l'image 0 change). Alternance stricte (pas de bandit) pour une comparaison propre ;
   # mesure = « Ont continué de regarder » (Studio) + % moyen regardé à 48-72 h. Doctrine : coffre,
   # Quiz Planet Geo/Projet/Hook et 3 premières secondes.md
-  hook_designs: ["classic", "punch"]
+  # 29/12 bilan A/B (30 Shorts après PR 25) : punch 54,8 % vs classic 52,0 % « ont continué » (médianes),
+  # écart < 3 points -> on garde punch pour tous ; prochaine variable à tester sur l'image 0.
+  hook_designs: ["punch"]
   alternate: ["hook_design"]
   max_type_share: 0.4       # un format ne dépasse jamais 40 % des 10 dernières vidéos
   epsilon: 0.25             # part d'exploration une fois qu'on a des données
