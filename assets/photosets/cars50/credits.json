@@ -1,1 +1,380 @@
-{}
+{
+ "chevrolet-bel-air": {
+  "name": "Chevrolet Bel Air",
+  "w": 1600,
+  "h": 1067,
+  "file": "1957 Chevrolet Bel Air Convertible (33342361716).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1957_Chevrolet_Bel_Air_Convertible_(33342361716).jpg",
+  "author": "Sicnag",
+  "license": "CC BY 2.0"
+ },
+ "cadillac-eldorado": {
+  "name": "Cadillac Eldorado",
+  "w": 1600,
+  "h": 1067,
+  "file": "1959 Cadillac Eldorado Biarritz (33916124923).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1959_Cadillac_Eldorado_Biarritz_(33916124923).jpg",
+  "author": "Greg Gjerdingen",
+  "license": "CC BY 2.0"
+ },
+ "ford-thunderbird": {
+  "name": "Ford Thunderbird",
+  "w": 1600,
+  "h": 1146,
+  "file": "1955 Ford Thunderbird, front left, 09-07-2024.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1955_Ford_Thunderbird,_front_left,_09-07-2024.jpg",
+  "author": "MercurySable99",
+  "license": "CC BY-SA 4.0"
+ },
+ "chevrolet-corvette": {
+  "name": "Chevrolet Corvette",
+  "w": 1600,
+  "h": 900,
+  "file": "1955 Chevrolet Corvette Convertible (20658648930).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1955_Chevrolet_Corvette_Convertible_(20658648930).jpg",
+  "author": "Mustang Joe",
+  "license": "CC0"
+ },
+ "volkswagen-beetle": {
+  "name": "Volkswagen Beetle",
+  "w": 1600,
+  "h": 1143,
+  "file": "Volkswagen Beetle (ca 1961) rear three quarters.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Volkswagen_Beetle_(ca_1961)_rear_three_quarters.JPG",
+  "author": "Charles01",
+  "license": "CC BY-SA 4.0"
+ },
+ "mercedes-benz-300-sl": {
+  "name": "Mercedes-Benz 300 SL",
+  "w": 1600,
+  "h": 1200,
+  "file": "1955 Mercedes-Benz 300SL Gullwin.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1955_Mercedes-Benz_300SL_Gullwin.jpg",
+  "author": "This picture has been taken by Oleg Yunakov. Contact e-mail:",
+  "license": "CC BY-SA 4.0"
+ },
+ "ford-f-100": {
+  "name": "Ford F-100",
+  "w": 1600,
+  "h": 1075,
+  "file": "1956 Ford F-100 in Bright Red (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1956_Ford_F-100_in_Bright_Red_(cropped).jpg",
+  "author": "crudmucosa",
+  "license": "CC BY 2.0"
+ },
+ "porsche-356": {
+  "name": "Porsche 356",
+  "w": 1600,
+  "h": 929,
+  "file": "1953 Porsche 356 1500 Super Coupé, front right.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1953_Porsche_356_1500_Super_Coup%C3%A9,_front_right.jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 4.0"
+ },
+ "bmw-isetta": {
+  "name": "BMW Isetta",
+  "w": 1600,
+  "h": 1312,
+  "file": "1957 BMW Isetta from the UK (49550334706).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1957_BMW_Isetta_from_the_UK_(49550334706).jpg",
+  "author": "Jones028 from Hong Kong",
+  "license": "CC BY 2.0"
+ },
+ "citro-n-2cv": {
+  "name": "Citroën 2CV",
+  "w": 1600,
+  "h": 1067,
+  "file": "Paris - Bonhams 2013 - Citroën 2CV A - 1950 - 002.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Bonhams_2013_-_Citro%C3%ABn_2CV_A_-_1950_-_002.jpg",
+  "author": "Thesupermat",
+  "license": "CC BY-SA 3.0"
+ },
+ "plymouth-fury": {
+  "name": "Plymouth Fury",
+  "w": 1600,
+  "h": 988,
+  "file": "1958 Plymouth Fury (20402932206) (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1958_Plymouth_Fury_(20402932206)_(cropped).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "hudson-hornet": {
+  "name": "Hudson Hornet",
+  "w": 1600,
+  "h": 1076,
+  "file": "1952 Hudson Hornet Club Coupe.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1952_Hudson_Hornet_Club_Coupe.jpg",
+  "author": "GTHO",
+  "license": "CC BY-SA 3.0"
+ },
+ "buick-roadmaster": {
+  "name": "Buick Roadmaster",
+  "w": 1600,
+  "h": 1026,
+  "file": "1953 Buick Roadmaster Riviera sedan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1953_Buick_Roadmaster_Riviera_sedan.jpg",
+  "author": "GTHO",
+  "license": "CC BY-SA 4.0"
+ },
+ "chevrolet-nomad": {
+  "name": "Chevrolet Nomad",
+  "w": 1600,
+  "h": 999,
+  "file": "1955 Chevrolet Nomad, front right (Wings-n-Wheels 2023).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1955_Chevrolet_Nomad,_front_right_(Wings-n-Wheels_2023).jpg",
+  "author": "MercurySable99",
+  "license": "CC BY-SA 4.0"
+ },
+ "jaguar-xk120": {
+  "name": "Jaguar XK120",
+  "w": 1600,
+  "h": 1068,
+  "file": "Jaguar XK 120, Bj. 1953, Nürb'ring Südschleife (2008-06-28).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jaguar_XK_120,_Bj._1953,_N%C3%BCrb%27ring_S%C3%BCdschleife_(2008-06-28).jpg",
+  "author": "Spurzem - Lothar Spurzem",
+  "license": "CC BY-SA 2.0 de"
+ },
+ "pontiac-bonneville": {
+  "name": "Pontiac Bonneville",
+  "w": 1600,
+  "h": 1201,
+  "file": "1958 Pontiac Bonneville photo2.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:1958_Pontiac_Bonneville_photo2.JPG",
+  "author": "AlfvanBeem",
+  "license": "CC0"
+ },
+ "oldsmobile-88": {
+  "name": "Oldsmobile 88",
+  "w": 1600,
+  "h": 927,
+  "file": "1957 Oldsmobile Golden Rocket 88 Holiday Coupe, front right (Cruisin' the River Lowellville Car Cruise, July 17, 2023).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1957_Oldsmobile_Golden_Rocket_88_Holiday_Coupe,_front_right_(Cruisin%27_the_River_Lowellville_Car_Cruise,_July_17,_2023).jpg",
+  "author": "MercurySable99",
+  "license": "CC BY-SA 4.0"
+ },
+ "mg-mga": {
+  "name": "MG MGA",
+  "w": 1600,
+  "h": 1067,
+  "file": "MG A 1500 (1956) - 15838588582.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:MG_A_1500_(1956)_-_15838588582.jpg",
+  "author": "SG2012",
+  "license": "CC BY 2.0"
+ },
+ "ford-fairlane": {
+  "name": "Ford Fairlane",
+  "w": 1600,
+  "h": 900,
+  "file": "1957 Ford Fairlane (48746513501).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1957_Ford_Fairlane_(48746513501).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "chrysler-300": {
+  "name": "Chrysler 300",
+  "w": 1600,
+  "h": 988,
+  "file": "1958 Chrysler 300D Hardtop (15701505403) (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1958_Chrysler_300D_Hardtop_(15701505403)_(cropped).jpg",
+  "author": "Sicnag",
+  "license": "CC BY 2.0"
+ },
+ "mercury-eight": {
+  "name": "Mercury Eight",
+  "w": 1600,
+  "h": 971,
+  "file": "1950 Mercury Sport Sedan, front left (Cruisin' the River Lowellville Car Cruise, July 17, 2023).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1950_Mercury_Sport_Sedan,_front_left_(Cruisin%27_the_River_Lowellville_Car_Cruise,_July_17,_2023).jpg",
+  "author": "MercurySable99",
+  "license": "CC BY-SA 4.0"
+ },
+ "edsel": {
+  "name": "Edsel",
+  "w": 1600,
+  "h": 1024,
+  "file": "Edsel Pacer 1958 - Flickr - RL GNZLZ.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Edsel_Pacer_1958_-_Flickr_-_RL_GNZLZ.jpg",
+  "author": "RL GNZLZ from Chile",
+  "license": "CC BY-SA 2.0"
+ },
+ "nash-metropolitan": {
+  "name": "Nash Metropolitan",
+  "w": 1600,
+  "h": 1065,
+  "file": "1958 Nash Metropolitan (19402721993).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1958_Nash_Metropolitan_(19402721993).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "studebaker-golden-hawk": {
+  "name": "Studebaker Golden Hawk",
+  "w": 1600,
+  "h": 1014,
+  "file": "1957 Studebaker Golden Hawk (27268524132).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1957_Studebaker_Golden_Hawk_(27268524132).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "triumph-tr3": {
+  "name": "Triumph TR3",
+  "w": 1600,
+  "h": 1060,
+  "file": "Triumph TR3 (1957) - 18320015345.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Triumph_TR3_(1957)_-_18320015345.jpg",
+  "author": "SG2012",
+  "license": "CC BY 2.0"
+ },
+ "lincoln-continental-mark-ii": {
+  "name": "Lincoln Continental Mark II",
+  "w": 1600,
+  "h": 1000,
+  "file": "1956 Continental Mark II - midnight blue - fvr.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1956_Continental_Mark_II_-_midnight_blue_-_fvr.jpg",
+  "author": "Rex Gray from Southern California",
+  "license": "CC BY 2.0"
+ },
+ "austin-healey-100": {
+  "name": "Austin-Healey 100",
+  "w": 1600,
+  "h": 805,
+  "file": "Austin Healey 100 BN1 Le Mans (1953) Solitude Revival 2019 IMG 1823.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Austin_Healey_100_BN1_Le_Mans_(1953)_Solitude_Revival_2019_IMG_1823.jpg",
+  "author": "Alexander Migl",
+  "license": "CC BY-SA 4.0"
+ },
+ "morris-minor": {
+  "name": "Morris Minor",
+  "w": 1600,
+  "h": 1000,
+  "file": "1956 Morris Minor 1.3 Front.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1956_Morris_Minor_1.3_Front.jpg",
+  "author": "Vauxford",
+  "license": "CC BY-SA 4.0"
+ },
+ "desoto-fireflite": {
+  "name": "DeSoto Fireflite",
+  "w": 1600,
+  "h": 988,
+  "file": "1959 DeSoto Fireflite Sportsman photo-1 (cropped).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1959_DeSoto_Fireflite_Sportsman_photo-1_(cropped).jpg",
+  "author": "AlfvanBeem",
+  "license": "CC0"
+ },
+ "studebaker-champion": {
+  "name": "Studebaker Champion",
+  "w": 1600,
+  "h": 1070,
+  "file": "1950 Studebaker Champion (16344537149).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1950_Studebaker_Champion_(16344537149).jpg",
+  "author": "Bob Adams from Amanzimtoti, South Africa",
+  "license": "CC BY-SA 2.0"
+ },
+ "fiat-600": {
+  "name": "Fiat 600",
+  "w": 1600,
+  "h": 1067,
+  "file": "1955 Fiat 600 (25198154060).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1955_Fiat_600_(25198154060).jpg",
+  "author": "Jeremy from Sydney, Australia",
+  "license": "CC BY 2.0"
+ },
+ "kaiser-darrin": {
+  "name": "Kaiser Darrin",
+  "w": 1600,
+  "h": 974,
+  "file": "1954 Kaiser Darrin front concours 6.1.19 der.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1954_Kaiser_Darrin_front_concours_6.1.19_der.jpg",
+  "author": "File:1954 Kaiser Darrin front concours 6.1.19.jpg: Kevauto d",
+  "license": "CC BY-SA 4.0"
+ },
+ "messerschmitt-kr200": {
+  "name": "Messerschmitt KR200",
+  "w": 1600,
+  "h": 1065,
+  "file": "FMR KR200 (Messerschmitt KR 200), 1959 - DSC 0976 Realistic (37008411505).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:FMR_KR200_(Messerschmitt_KR_200),_1959_-_DSC_0976_Realistic_(37008411505).jpg",
+  "author": "Lav Ulv from Viby J, Denmark",
+  "license": "CC BY 2.0"
+ },
+ "packard-caribbean": {
+  "name": "Packard Caribbean",
+  "w": 1600,
+  "h": 913,
+  "file": "1956 Packard Caribbean in Black and White, front left.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1956_Packard_Caribbean_in_Black_and_White,_front_left.jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 3.0"
+ },
+ "nash-healey": {
+  "name": "Nash-Healey",
+  "w": 1600,
+  "h": 960,
+  "file": "1953 Nash-Healey Roadster (33939790844).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1953_Nash-Healey_Roadster_(33939790844).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "henry-j": {
+  "name": "Henry J",
+  "w": 1600,
+  "h": 1067,
+  "file": "1952 Henry J Vagabond (35905034390).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1952_Henry_J_Vagabond_(35905034390).jpg",
+  "author": "Greg Gjerdingen from Willmar, USA",
+  "license": "CC BY 2.0"
+ },
+ "dodge-royal": {
+  "name": "Dodge Royal",
+  "w": 1600,
+  "h": 1200,
+  "file": "1958 Dodge Royal 2 door Hardtop - Flickr - Sicnag.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1958_Dodge_Royal_2_door_Hardtop_-_Flickr_-_Sicnag.jpg",
+  "author": "Sicnag",
+  "license": "CC BY 2.0"
+ },
+ "hudson-italia": {
+  "name": "Hudson Italia",
+  "w": 1600,
+  "h": 1067,
+  "file": "Hudson Italia - 3734034962.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hudson_Italia_-_3734034962.jpg",
+  "author": "D. Miller",
+  "license": "CC BY 2.0"
+ },
+ "muntz-jet": {
+  "name": "Muntz Jet",
+  "w": 1600,
+  "h": 1028,
+  "file": "Yellow 1950 Muntz Jet.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Yellow_1950_Muntz_Jet.jpg",
+  "author": "Cullen328 (Jim Heaphy)",
+  "license": "CC BY-SA 3.0"
+ },
+ "imperial-crown": {
+  "name": "Imperial Crown",
+  "w": 1600,
+  "h": 1105,
+  "file": "1957 Imperial Crown 2 Door Hardtop.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:1957_Imperial_Crown_2_Door_Hardtop.JPG",
+  "author": "GTHO",
+  "license": "CC BY-SA 3.0"
+ },
+ "willys-aero": {
+  "name": "Willys Aero",
+  "w": 1600,
+  "h": 992,
+  "file": "1954 Willys Aero Eagle Hardtop, front right (Hershey 2019).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1954_Willys_Aero_Eagle_Hardtop,_front_right_(Hershey_2019).jpg",
+  "author": "Mr.choppers",
+  "license": "CC BY-SA 3.0"
+ },
+ "bmw-507": {
+  "name": "BMW 507",
+  "w": 1600,
+  "h": 782,
+  "file": "1957 BMW 507 HCC25.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:1957_BMW_507_HCC25.jpg",
+  "author": "MrWalkr",
+  "license": "CC BY-SA 4.0"
+ }
+}
