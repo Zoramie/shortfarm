@@ -1,0 +1,392 @@
+[
+ {
+  "name": "DeLorean DMC-12",
+  "wiki": "DMC DeLorean",
+  "q": "1981 DeLorean DMC-12",
+  "tier": "easy",
+  "fact": "Its body panels are bare stainless steel, without any paint",
+  "cat": "DMC DeLorean",
+  "pick": "1981 DeLorean DMC-12 Radwood.jpg"
+ },
+ {
+  "name": "Ferrari Testarossa",
+  "wiki": "Ferrari Testarossa",
+  "q": "1986 Ferrari Testarossa",
+  "tier": "easy",
+  "fact": "A white one became a star of the TV series Miami Vice",
+  "cat": "Ferrari Testarossa",
+  "pick": "1986 Ferrari Testarossa.jpg"
+ },
+ {
+  "name": "Chevrolet Camaro IROC-Z",
+  "wiki": "Chevrolet Camaro (third generation)",
+  "q": "1987 Chevrolet Camaro IROC-Z",
+  "tier": "easy",
+  "fact": "IROC stands for International Race of Champions",
+  "cat": "Chevrolet Camaro IROC-Z",
+  "pick": "1987 Chevrolet Camaro IROC-Z, Mecum Auctions Kissimmee 2024.jpg"
+ },
+ {
+  "name": "Pontiac Firebird Trans Am",
+  "wiki": "Pontiac Firebird (third generation)",
+  "q": "1985 Pontiac Firebird Trans Am",
+  "tier": "easy",
+  "fact": "KITT, the talking car of Knight Rider, was a 1982 Trans Am",
+  "cat": "Pontiac Firebird (third generation)",
+  "pick": "1989 Pontiac Firebird Trans Am GTA Turbo t-top 20th anniv Indy Pace Car.jpg",
+  "thumb": true
+ },
+ {
+  "name": "Lamborghini Countach",
+  "wiki": "Lamborghini Countach",
+  "q": "1985 Lamborghini Countach",
+  "tier": "easy",
+  "fact": "The dream car on countless bedroom posters, with doors that open up",
+  "cat": "Lamborghini Countach",
+  "pick": "1985 Lamborghini Countach 5000 Quattrovalvole in Rosso, front right.jpg"
+ },
+ {
+  "name": "Jeep Cherokee",
+  "wiki": "Jeep Cherokee (XJ)",
+  "q": "1988 Jeep Cherokee XJ",
+  "tier": "easy",
+  "fact": "Launched for 1984, it helped start the family SUV craze",
+  "cat": "Jeep Cherokee (XJ)",
+  "pick": "1987 Jeep Cherokee (14177749500).jpg"
+ },
+ {
+  "name": "Volkswagen Golf GTI",
+  "wiki": "Volkswagen Golf Mk2",
+  "q": "1986 Volkswagen Golf GTI",
+  "tier": "easy",
+  "fact": "The first Golf GTI of 1976 made the \"hot hatch\" popular",
+  "cat": "Volkswagen Golf II GTI",
+  "pick": "1987 Volkswagen Golf GTi 1.8 Front.jpg"
+ },
+ {
+  "name": "Porsche 944",
+  "wiki": "Porsche 944",
+  "q": "1987 Porsche 944",
+  "tier": "easy",
+  "fact": "Its engine is in the front and its gearbox is at the back",
+  "cat": "Porsche 944",
+  "pick": "1987 Porsche 944 2.5 Coupe (7323425650).jpg"
+ },
+ {
+  "name": "Ferrari F40",
+  "wiki": "Ferrari F40",
+  "q": "1989 Ferrari F40",
+  "tier": "easy",
+  "fact": "The last Ferrari personally approved by Enzo Ferrari",
+  "cat": "Ferrari F40",
+  "pick": "1989 Ferrari F40 BS O24.jpg"
+ },
+ {
+  "name": "Ford Mustang GT",
+  "wiki": "Ford Mustang (third generation)",
+  "q": "1987 Ford Mustang GT",
+  "tier": "easy",
+  "fact": "Fans call this generation the \"Fox Body\"",
+  "cat": "Ford Mustang (third generation)",
+  "pick": "1982 Ford Mustang GT Hatchback (14393014141) (cropped).jpg",
+  "thumb": true
+ },
+ {
+  "name": "Buick Grand National",
+  "wiki": "Buick Regal",
+  "q": "1987 Buick Grand National",
+  "tier": "medium",
+  "fact": "Always black, with a turbo V6 that could beat many sports cars",
+  "cat": "Buick Grand National",
+  "pick": "1987 Buick Regal Grand National, front left (2022 Back to the 50's Weekend).jpg",
+  "thumb": true
+ },
+ {
+  "name": "Pontiac Fiero",
+  "wiki": "Pontiac Fiero",
+  "q": "1986 Pontiac Fiero",
+  "tier": "medium",
+  "fact": "A two-seat American car with its engine behind the driver",
+  "cat": "Pontiac Fiero",
+  "pick": "1988 Pontiac Fiero (34645492212).jpg"
+ },
+ {
+  "name": "BMW M3",
+  "wiki": "BMW M3",
+  "q": "1988 BMW M3 E30",
+  "tier": "medium",
+  "fact": "The first M3 was built so that BMW could race it",
+  "cat": "BMW M3 (E30)",
+  "pick": "1987 BMW M3 E30 Red SP21.jpg"
+ },
+ {
+  "name": "Honda CRX",
+  "wiki": "Honda CR-X",
+  "q": "1988 Honda CRX",
+  "tier": "medium",
+  "fact": "This tiny coupe was famous for its amazing gas mileage",
+  "cat": "Honda CR-X",
+  "pick": "1987 Honda CRX 1.6i-16 at Montlhéry.jpg"
+ },
+ {
+  "name": "Toyota Supra",
+  "wiki": "Toyota Supra",
+  "q": "1987 Toyota Supra",
+  "tier": "medium",
+  "fact": "The first Supra was a longer version of the Toyota Celica",
+  "cat": "Toyota Supra A70",
+  "pick": "1985 Toyota Supra P-type in Super White, front right.jpg"
+ },
+ {
+  "name": "Mazda RX-7",
+  "wiki": "Mazda RX-7",
+  "q": "1986 Mazda RX-7 FC",
+  "tier": "medium",
+  "fact": "There are no pistons in its engine: it is a rotary",
+  "cat": "Mazda RX-7 FC",
+  "pick": "1983 Mazda RX-7 GSL, front left.jpg"
+ },
+ {
+  "name": "Volvo 240",
+  "wiki": "Volvo 200 Series",
+  "q": "1985 Volvo 240",
+  "tier": "medium",
+  "fact": "Boxy, slow and safe: more than 2 million were built",
+  "cat": "Volvo 240",
+  "pick": "1986 Volvo 244 GL in Bucharest.jpg"
+ },
+ {
+  "name": "Ford Taurus",
+  "wiki": "Ford Taurus (first generation)",
+  "q": "1986 Ford Taurus",
+  "tier": "medium",
+  "fact": "It played the police cars of the future in RoboCop",
+  "cat": "Ford Taurus (first generation)",
+  "pick": "1986-1988 Ford Taurus sedan.jpg"
+ },
+ {
+  "name": "Chrysler LeBaron",
+  "wiki": "Chrysler LeBaron",
+  "q": "1985 Chrysler LeBaron",
+  "tier": "medium",
+  "fact": "Some convertibles wore fake wood panels on the sides",
+  "cat": "Chrysler LeBaron",
+  "pick": "1985 Chrysler LeBaron Convertible, front right, 06-04-2023.jpg"
+ },
+ {
+  "name": "Nissan 300ZX",
+  "wiki": "Nissan 300ZX",
+  "q": "1985 Nissan 300ZX Z31",
+  "tier": "medium",
+  "fact": "It replaced the Datsun 280ZX in the famous Z family",
+  "cat": "Nissan 300ZX (Z31)",
+  "pick": "1985 Nissan 300ZX (32701817244).jpg"
+ },
+ {
+  "name": "Saab 900",
+  "wiki": "Saab 900",
+  "q": "1986 Saab 900 Turbo",
+  "tier": "medium",
+  "fact": "Its ignition key goes between the front seats, not on the dash",
+  "cat": "Saab 900",
+  "pick": "1985-SAAB900CD-front.jpg"
+ },
+ {
+  "name": "AMC Eagle",
+  "wiki": "AMC Eagle",
+  "q": "1981 AMC Eagle",
+  "tier": "hard",
+  "fact": "A family car with four-wheel drive, long before crossovers",
+  "cat": "AMC Eagle",
+  "pick": "1981 AMC Eagle Sport Wagon in Medium Blue Metallic, front left.jpg"
+ },
+ {
+  "name": "Toyota MR2",
+  "wiki": "Toyota MR2",
+  "q": "1986 Toyota MR2 AW11",
+  "tier": "hard",
+  "fact": "Its engine sits in the middle, behind the two seats",
+  "cat": "Toyota MR2 AW11",
+  "pick": "1988 Toyota MR2 Supercharged T-Bar in Super Red, front left.jpg"
+ },
+ {
+  "name": "Audi Quattro",
+  "wiki": "Audi Quattro",
+  "q": "1983 Audi Quattro",
+  "tier": "hard",
+  "fact": "It showed the rally world that four-wheel drive wins",
+  "cat": "Audi Quattro",
+  "pick": "1985 Audi Quattro.jpg"
+ },
+ {
+  "name": "Yugo GV",
+  "wiki": "Zastava Koral",
+  "q": "1987 Yugo GV",
+  "tier": "hard",
+  "fact": "At $3,990, it was sold as the cheapest new car in America",
+  "cat": "Yugo GV",
+  "pick": "1987 Yugo GV in Burgundy, front right.jpg"
+ },
+ {
+  "name": "Suzuki Samurai",
+  "wiki": "Suzuki Jimny",
+  "q": "1987 Suzuki Samurai",
+  "tier": "hard",
+  "fact": "A pocket-size 4x4 sold in the US from 1985 to 1995",
+  "cat": "Suzuki Samurai",
+  "pick": "1986 Suzuki Samurai (49796903008).jpg"
+ },
+ {
+  "name": "Plymouth Voyager",
+  "wiki": "Plymouth Voyager",
+  "q": "1984 Plymouth Voyager",
+  "tier": "hard",
+  "fact": "One of the first minivans: it changed the American family trip",
+  "cat": "Plymouth Voyager",
+  "pick": "85 Plymouth Voyager LE (14362689524) (cropped).jpg"
+ },
+ {
+  "name": "Subaru BRAT",
+  "wiki": "Subaru BRAT",
+  "q": "1982 Subaru BRAT",
+  "tier": "hard",
+  "fact": "President Ronald Reagan kept one at his ranch",
+  "cat": "Subaru BRAT",
+  "pick": "1985SubaruBrat.JPG"
+ },
+ {
+  "name": "Dodge Daytona",
+  "wiki": "Dodge Daytona",
+  "q": "1987 Dodge Daytona",
+  "tier": "hard",
+  "fact": "A front-wheel-drive coupe named after the famous Florida race",
+  "cat": "Dodge Daytona",
+  "pick": "1989 Dodge Shelby Daytona (34279236564).jpg"
+ },
+ {
+  "name": "Peugeot 205 GTI",
+  "wiki": "Peugeot 205",
+  "q": "1986 Peugeot 205 GTI",
+  "tier": "hard",
+  "fact": "This French hot hatch was never officially sold in the US",
+  "cat": "Peugeot 205 GTI",
+  "pick": "1985 Peugeot 205 GTi.jpg"
+ },
+ {
+  "name": "Lincoln Mark VII",
+  "wiki": "Lincoln Mark VII",
+  "q": "1988 Lincoln Mark VII",
+  "tier": "hard",
+  "fact": "The first American car of its time with modern shaped headlights",
+  "cat": "Lincoln Mark VII",
+  "pick": "1989 Lincoln Mark VII LSC, front left, 03-24-2023.jpg"
+ },
+ {
+  "name": "Volkswagen Scirocco",
+  "wiki": "Volkswagen Scirocco",
+  "q": "1985 Volkswagen Scirocco",
+  "tier": "hard",
+  "fact": "It is named after a hot wind from the Sahara desert",
+  "cat": "Volkswagen Scirocco II",
+  "pick": "1982 Volkswagen Scirocco 1.6 GTi.jpg"
+ },
+ {
+  "name": "Cadillac Allanté",
+  "wiki": "Cadillac Allanté",
+  "q": "1989 Cadillac Allante",
+  "tier": "impossible",
+  "fact": "Its bodies were flown from Italy to Detroit in Boeing 747s",
+  "cat": "Cadillac Allanté",
+  "pick": "1989 Cadillac Allanté Convertible 4.5L V8 front, Chelsea 5.18.19.jpg"
+ },
+ {
+  "name": "Buick Reatta",
+  "wiki": "Buick Reatta",
+  "q": "1989 Buick Reatta",
+  "tier": "impossible",
+  "fact": "A two-seat Buick with a touch screen in the dash, back in 1988",
+  "cat": "Buick Reatta",
+  "pick": "1989 Buick Reatta, Mecum Auctions Kissimmee 2024.jpg"
+ },
+ {
+  "name": "Lancia Delta Integrale",
+  "wiki": "Lancia Delta",
+  "q": "1989 Lancia Delta Integrale",
+  "tier": "impossible",
+  "fact": "The Delta won six world rally titles in a row",
+  "cat": "Lancia Delta HF Integrale",
+  "pick": "1987 Lancia Delta HF Integrale.jpg"
+ },
+ {
+  "name": "Maserati Biturbo",
+  "wiki": "Maserati Biturbo",
+  "q": "1984 Maserati Biturbo",
+  "tier": "impossible",
+  "fact": "The first production car with two turbochargers",
+  "cat": "Maserati Biturbo",
+  "pick": "1985 Maserati Biturbo E, front left (US).jpg"
+ },
+ {
+  "name": "Mitsubishi Starion",
+  "wiki": "Mitsubishi Starion",
+  "q": "1987 Mitsubishi Starion",
+  "tier": "impossible",
+  "fact": "In America it was also sold as the Chrysler Conquest",
+  "cat": "Mitsubishi Starion",
+  "pick": "1983 Mitsubishi Starion (8494716022).jpg"
+ },
+ {
+  "name": "Merkur XR4Ti",
+  "wiki": "Merkur XR4Ti",
+  "q": "1987 Merkur XR4Ti",
+  "tier": "impossible",
+  "fact": "A German Ford sold in America under a brand nobody could pronounce",
+  "cat": "Merkur XR4Ti",
+  "pick": "1987 Merkur XR4Ti (14140933025).jpg"
+ },
+ {
+  "name": "Isuzu Impulse",
+  "wiki": "Isuzu Piazza",
+  "q": "1985 Isuzu Impulse",
+  "tier": "impossible",
+  "fact": "It was drawn by Giugiaro, who also styled the DeLorean",
+  "cat": "Isuzu Piazza",
+  "pick": "1987 Isuzu Impulse RS Turbo in Pure White, front left, 11-05-2022.jpg"
+ },
+ {
+  "name": "Cadillac Cimarron",
+  "wiki": "Cadillac Cimarron",
+  "q": "1984 Cadillac Cimarron",
+  "tier": "impossible",
+  "fact": "A small Cadillac based on the Chevrolet Cavalier",
+  "cat": "Cadillac Cimarron",
+  "pick": "1982 Cadillac Cimarron, front left.jpg"
+ },
+ {
+  "name": "BMW M1",
+  "wiki": "BMW M1",
+  "q": "1980 BMW M1",
+  "tier": "impossible",
+  "fact": "A mid-engined BMW: only about 450 were ever built",
+  "cat": "BMW M1",
+  "pick": "BMW M1, front right (Brooklyn).jpg"
+ },
+ {
+  "name": "Chevrolet Citation",
+  "wiki": "Chevrolet Citation",
+  "q": "1980 Chevrolet Citation",
+  "tier": "impossible",
+  "fact": "It sold more than 800,000 in its first model year",
+  "cat": "Chevrolet Citation",
+  "pick": "1980 Chevrolet Citation fr.jpg"
+ },
+ {
+  "name": "Renault Fuego",
+  "wiki": "Renault Fuego",
+  "q": "1983 Renault Fuego",
+  "tier": "impossible",
+  "fact": "\"Fuego\" means fire in Spanish",
+  "cat": "Renault Fuego",
+  "pick": "1984 Renault Fuego 2.2 Litre, front right.jpg"
+ }
+]
