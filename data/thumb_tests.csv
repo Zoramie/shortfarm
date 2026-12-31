@@ -18,3 +18,41 @@ date,youtube_id,theme,styles_testes,impressions_48h,ctr_48h,impressions_total,ct
 2026-12-22,lvptSR4CfPs,logos100,A logo (Rockstar) | B échelle sans aperçu,,,1600,1.3,,test démarré 22/12 ; regen non fidèle pour logos (aperçu retiré)
 2026-12-22,WBn0Wiz9P9o,animals100,A photo (casoar) | B échelle sans aperçu,,,1600,4.3,,test démarré 22/12 ; regen non fidèle pour animaux (aperçu retiré)
 2026-12-22,-LaVftyZmj0,math100,A piège (14+9×7) | B échelle (8³),,,,,,test démarré 22/12 soir (doublon G3S7XCD_93g ignoré)
+2026-12-24,HHZ_Qo4_1Fg,flags100,D tableau viral (Liberté « WHICH ONE IS AUSTRALIA? »),,,,,,remplacement direct (Nils 24/12 « toutes, que des tableaux viraux ») ; test en cours supprimé sans données
+2026-12-24,f6JzhlBTe7U,novowels100,D tableau viral (Jeune Fille à la perle « TH__L_ND ? »),,,,,,remplacement direct (Nils 24/12 « toutes, que des tableaux viraux ») ; test en cours supprimé sans données
+2026-12-24,cmfeDPajMb4,capitals100,D tableau viral (Perle « CAPITAL OF AUSTRALIA? »),,,,,,remplacement direct (Nils 24/12 « toutes, que des tableaux viraux ») ; test en cours supprimé sans données
+2026-12-24,Cq3FuYGd8xE,capitals100,D tableau viral (Perle « CAPITAL OF AUSTRALIA? » + NOT SYDNEY),,,,,,remplacement direct (Nils 24/12 « toutes, que des tableaux viraux ») ; test en cours supprimé sans données
+2026-12-24,vTg7G3YInFw,math100,D tableau viral (Le Cri « 2 + 8 × 2 = ? »),,,,,,remplacement direct (Nils 24/12 « toutes, que des tableaux viraux ») ; test en cours supprimé sans données
+2026-12-24,-LaVftyZmj0,math100,D tableau viral (Le Cri « 14 + 9 × 7 = ? »),,,,,,remplacement direct (Nils 24/12 « toutes, que des tableaux viraux ») ; test en cours supprimé sans données
+2026-12-24,lvptSR4CfPs,logos100,D tableau viral (Le Cri « ONLY 1% GET 100/100 »),,,,,,remplacement direct (Nils 24/12 « toutes, que des tableaux viraux ») ; test en cours supprimé sans données
+2026-12-24,EQQklaDO15k,ultimate,D tableau viral (Joconde « 88 GEO QUESTIONS »),,,,,,remplacement direct (Nils 24/12 « toutes, que des tableaux viraux ») ; test en cours supprimé sans données
+2026-12-24,uvT4XHbtbhY,levels,D tableau viral (Grande Vague « 88 GEO QUESTIONS »),,,,,,remplacement direct (Nils 24/12 « toutes, que des tableaux viraux ») ; test en cours supprimé sans données
+2026-12-24,WBn0Wiz9P9o,animals100,D tableau viral (Grande Vague « GUESS THEM ALL! »),,,,,,remplacement direct (Nils 24/12 « toutes, que des tableaux viraux ») ; test en cours supprimé sans données
+2026-12-24,RP4rc4R17y4,odd80,D tableau viral (Nuit étoilée « FIND IT IN 3 SECONDS! »),,,,,,remplacement direct (Nils 24/12 « toutes, que des tableaux viraux ») ; test en cours supprimé sans données
+2026-12-24,pthog8chI9Y,carte,D tableau viral (Grande Vague « ONLY 1% GET 60/60 »),,,,,,remplacement direct (Nils 24/12 « toutes, que des tableaux viraux ») ; test en cours supprimé sans données
+2026-12-24,Wx_RrYQG0sY,cyberpunk,D tableau viral (Le Cri « ONLY 1% GET 40/40 »),,,,,,remplacement direct (Nils 24/12 « toutes, que des tableaux viraux ») ; test en cours supprimé sans données
+2026-12-24,cmfeDPajMb4,capitales,D tableau adapté au thème (Perle + carte drapeau Australie),,,,,,remplacement direct (Nils 24/12 « bien adapter au thème du quiz le tableau »)
+2026-12-24,Cq3FuYGd8xE,capitales,D tableau adapté au thème (Perle + carte drapeau Australie « NOT SYDNEY! »),,,,,,remplacement direct (Nils 24/12 « bien adapter au thème du quiz le tableau »)
+2026-12-24,f6JzhlBTe7U,sans voyelles,D tableau adapté au thème (Perle + mot TH__L_ND),,,,,,remplacement direct (Nils 24/12 « bien adapter au thème du quiz le tableau »)
+2026-12-24,jSv0kBD6YFg,a-to-z,D tableau adapté au thème (Perle + A B C … Z),,,,,,remplacement direct (Nils 24/12 « bien adapter au thème du quiz le tableau »)
+2026-12-24,Wx_RrYQG0sY,cyberpunk,D tableau adapté au thème (Perle étalonnage néon),,,,,,remplacement direct (Nils 24/12 « bien adapter au thème du quiz le tableau »)
+2026-12-24,vTg7G3YInFw,maths,D tableau adapté au thème (Le Cri + calculs à la craie, 2+8×2),,,,,,remplacement direct (Nils 24/12 « bien adapter au thème du quiz le tableau »)
+2026-12-24,-LaVftyZmj0,maths,D tableau adapté au thème (Le Cri + calculs à la craie, 14+9×7),,,,,,remplacement direct (Nils 24/12 « bien adapter au thème du quiz le tableau »)
+2026-12-24,lvptSR4CfPs,logos,D tableau adapté au thème (Joconde + carte logo Nike),,,,,,remplacement direct (Nils 24/12 « bien adapter au thème du quiz le tableau »)
+2026-12-24,aeESL8anVHs,smart80,D tableau adapté au thème (Joconde + carte drapeau NZ),,,,,,remplacement direct (Nils 24/12 « bien adapter au thème du quiz le tableau »)
+2026-12-24,pthog8chI9Y,carte,D tableau adapté au thème (Joconde + carte du monde),,,,,,remplacement direct (Nils 24/12 « bien adapter au thème du quiz le tableau »)
+2026-12-24,EQQklaDO15k,88 geo,D tableau adapté au thème (Liberté « HOW SMART ARE YOU? »),,,,,,remplacement direct (Nils 24/12 « bien adapter au thème du quiz le tableau »)
+2026-12-24,uvT4XHbtbhY,88 geo,D tableau adapté au thème (Liberté « ONLY 1% GET 88/88 »),,,,,,remplacement direct (Nils 24/12 « bien adapter au thème du quiz le tableau »)
+2026-12-24,WBn0Wiz9P9o,animaux,D tableau adapté au thème (Dame à l'hermine),,,,,,remplacement direct (Nils 24/12 « bien adapter au thème du quiz le tableau »)
+2026-12-24,RP4rc4R17y4,odd80,D tableau adapté au thème (Nuit étoilée + étoile rouge intruse),,,,,,remplacement direct (Nils 24/12 « bien adapter au thème du quiz le tableau »)
+2026-12-25,bNI-_2N3Cv8,a-to-z animaux,D tableau adapté au thème (Dame à l'hermine + A B C … Z),,,,,,test A/B lettres vs animal sans données (14 affichages en 53 h) supprimé ; remplacement direct
+2026-12-25,QC8OTlifQrw,math40,A évident (3+5, en place) vs D tableau (Le Cri craie 4+2×4),,,,,,test A/B Studio lancé 25/12
+2026-12-29,N0DoIYuWwSk,cars70,A Joconde + Fiat X1/9 (en place) vs B Le Cri + grande Dodge Challenger « NAME THIS CAR? »,,,,,,test A/B Studio lancé 29/12 (seule longue poussée sur l accueil)
+2026-12-29,QC8OTlifQrw,math40,relevé depuis publication (test A évident vs D Le Cri en cours),296,3.4,296,3.4,,test en cours
+2026-12-29,fgutpnONzVg,iq24,relevé depuis publication (Joconde + matrice),443,1.4,443,1.4,,
+2026-12-29,HBTCvEcA3eE,riddles-set1,relevé depuis publication (3 tableaux A/B/C),763,3.0,763,3.0,,
+2026-12-29,N0DoIYuWwSk,cars70,relevé 24 h (Joconde + Fiat X1/9),2400,2.1,2400,2.1,,seule longue poussée sur l accueil ; test lancé
+2026-12-31,zM-RSgXc4j8,cars60,A Le Cri + Buick Skylark (en place) vs B Joconde + grande Camaro orange,,,,,,test A/B Studio lancé 31/12 (1,3 % en 24 h avec A)
+2026-12-31,relevé 25-30/12,toutes,longues refaites le 24/12 : 14 vidéos = ~400 affichages en 6 jours (YouTube ne les montre plus) ; clics non mesurables,,,,,,second souffle non obtenu
+2026-12-31,N0DoIYuWwSk,cars70,test A/B en cours (12 j restants),4525,3.3,,,,cumul 25-30/12 avec test
+2026-12-31,relevé 25-30/12,nouvelles longues,zM 2412/1.3 ; KJdF 1590/2.9 ; HBTC 820/3.2 ; fgut 445/1.4 ; QC8O 300/3.3,,,,,,médiane ~2,9 % < ancienne médiane 3,9 %
