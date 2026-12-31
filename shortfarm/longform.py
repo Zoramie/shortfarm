@@ -317,15 +317,16 @@ THEMES["olditems40"] = {
     "hashtags": "#nostalgia #vintage #antiques #quiz",
 }
 # 31/12 : même public que les voitures anciennes et les vieux objets (accueil YouTube), décor du garage réutilisé
-THEMES["tools40"] = {
-    **THEMES["olditems40"], "qtype": "set:tools", "decor": {"file": "retro_garage.jpg"},
+THEMES["tools32"] = {
+    **THEMES["olditems40"], "qtype": "set:tools", "decor": {"file": "retro_garage.jpg"}, "per_round": 8,
+    "level_sec": [8.0, 9.0, 10.0, 12.0], "sec": 9.0, "reveal": 6.0, "easy_reveal": 5.0,
     "titles": ["Can You Name These {n} Old Tools? 🔧 | Easy to Impossible",
                "Only Real Handymen Can Name All {n} Old Tools 🔧",
                "What Is This Old Tool? 🔧 {n} Forgotten Tools, Easy to Impossible"],
     "hook": "{n} OLD TOOLS · CAN YOU NAME THEM ALL?",
     "teaser": "ALMOST NOBODY KNOWS THIS TOOL",
     "hero": ("NAME THIS", "OLD TOOL!"), "thumb_photo": ("NAME THIS", "OLD TOOL!", "99% CAN'T"),
-    "what": "name 40 old tools from their photo, from easy to impossible",
+    "what": "name 32 old tools from their photo, from easy to impossible",
     "intro": ("Name the old tool! {n} real photos of tools from the farm, the forge and the workshop in 4 levels: Easy, "
               "Medium, Hard and Impossible, with a short story for each one. Which ones have you used? "
               "Tell us below, with your score 👇"),
