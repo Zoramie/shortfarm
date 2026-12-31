@@ -766,6 +766,7 @@ PAINTING_FOR = {
     "cars60": ("scream", (0.3, 0.6), 1.35, "left", (900, 600), (930, 400)),
     "cars80": ("monalisa", (0.0, 0.27), 1.45, "left", (900, 600), (870, 495)),
     "cars50": ("scream", (0.3, 0.6), 1.35, "left", (900, 600), (930, 400)),
+    "tools32": ("monalisa", (0.0, 0.27), 1.45, "left", (900, 600), (870, 495)),
     "olditems40": ("scream", (0.3, 0.6), 1.35, "left", (980, 600), (930, 400)),
 }
 
@@ -799,17 +800,18 @@ def v_painting_for(theme: str, quizzes: list[dict], n_total: int) -> Image.Image
                           f"{n_total} PUZZLES", fx="oddstar")
     if theme == "novowels100":
         return v_painting(name, focus, zoom, ("NO", "VOWELS"), ["GUESS THE", "COUNTRY!"], at, mouth, side)
-    if theme.startswith("cars") or theme == "olditems40":  # le personnage sèche devant une vraie photo du niveau Hard
+    if theme.startswith("cars") or theme in ("olditems40", "tools32"):  # le personnage sèche devant une vraie photo du niveau Hard
         from .render169 import photo_path
 
         # une photo marquée "thumb" (belle voiture américaine : le public vient de là) si elle est dans la vidéo
         from .photosets import items
 
-        star = {a["slug"] for a in items(theme) if a.get("thumb")} if theme.startswith("cars") else set()
+        star = {a["slug"] for a in items("tools" if theme == "tools32" else "olditems" if theme == "olditems40" else theme) if a.get("thumb")}
         sets = [q for q in quizzes[min(2, len(quizzes) - 1)]["questions"] if q["type"] == "photoset"]
         q = next((q for q in sets + _all_q(quizzes) if q["answer_code"] in star), sets[0])
         photo = _cover(Image.open(photo_path(q["visual"]["file"])).convert("RGB"), 0.5, 0.5, 1.0, 590, 360)
         head, say = ((("NAME THIS", f"{theme[4:]}s CAR!"), ["99% CAN'T"]) if theme.startswith("cars") else
+                     (("NAME THIS", "OLD TOOL!"), ["99% CAN'T"]) if theme == "tools32" else
                      (("WHAT IS", "THIS THING?"), ["NO IDEA!"]))
         return v_painting(name, focus, zoom, head, say, at, mouth, side, prop=photo.convert("RGBA"))
     if theme == "iq24":  # la Joconde pose la vraie énigme « quelle case manque ? » de la vidéo

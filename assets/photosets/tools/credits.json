@@ -1,0 +1,398 @@
+{
+ "anvil": {
+  "name": "Anvil",
+  "w": 1600,
+  "h": 1053,
+  "file": "Blacksmith at work02 less contrast.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Blacksmith_at_work02_less_contrast.jpg",
+  "author": "User:Fir0002",
+  "license": "CC BY-SA 3.0"
+ },
+ "pitchfork": {
+  "name": "Pitchfork",
+  "w": 1600,
+  "h": 1200,
+  "file": "EtnoloskoDoboj 03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:EtnoloskoDoboj_03.jpg",
+  "author": "Aleksandra Đuričić",
+  "license": "CC BY-SA 4.0"
+ },
+ "scythe": {
+  "name": "Scythe",
+  "w": 1600,
+  "h": 1200,
+  "file": "Finished blade.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Finished_blade.jpg",
+  "author": "Ex nihil",
+  "license": "CC BY-SA 4.0"
+ },
+ "sickle": {
+  "name": "Sickle",
+  "w": 1600,
+  "h": 1200,
+  "file": "A sickle, reaping hook.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:A_sickle,_reaping_hook.jpg",
+  "author": "Thamizhpparithi Maari",
+  "license": "CC BY-SA 3.0"
+ },
+ "wheelbarrow": {
+  "name": "Wheelbarrow",
+  "w": 1600,
+  "h": 1067,
+  "file": "Wheelbarrow rests on grass near a goat.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wheelbarrow_rests_on_grass_near_a_goat.jpg",
+  "author": "Shixart1985",
+  "license": "CC BY 2.0"
+ },
+ "blowtorch": {
+  "name": "Blowtorch",
+  "w": 979,
+  "h": 1388,
+  "file": "Kerosene Blow Torch.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Kerosene_Blow_Torch.jpg",
+  "author": "Eugene Brennan",
+  "license": "CC BY-SA 3.0"
+ },
+ "pickaxe": {
+  "name": "Pickaxe",
+  "w": 1600,
+  "h": 1252,
+  "file": "Pickaxe.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pickaxe.jpg",
+  "author": "Hyena~commonswiki",
+  "license": "Public domain"
+ },
+ "bench-vise": {
+  "name": "Bench vise",
+  "w": 1600,
+  "h": 1296,
+  "file": "Bench vises (Mengeme).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bench_vises_(Mengeme).jpg",
+  "author": "Biser Todorov",
+  "license": "CC BY 4.0"
+ },
+ "pliers": {
+  "name": "Pliers",
+  "w": 1600,
+  "h": 800,
+  "file": "Tool-pliers.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tool-pliers.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain"
+ },
+ "oil-can": {
+  "name": "Oil can",
+  "w": 1200,
+  "h": 900,
+  "file": "Oilcan.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oilcan.jpg",
+  "author": "",
+  "license": "Public domain"
+ },
+ "brace-and-bit": {
+  "name": "Brace and bit",
+  "w": 1600,
+  "h": 1200,
+  "file": "Bohrwinde und Schraubendreherklinge.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bohrwinde_und_Schraubendreherklinge.jpg",
+  "author": "M_H.DE",
+  "license": "CC BY-SA 3.0"
+ },
+ "wood-plane": {
+  "name": "Wood plane",
+  "w": 1600,
+  "h": 1050,
+  "file": "JackPlane3.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:JackPlane3.jpg",
+  "author": "Jameslwoodward",
+  "license": "CC BY-SA 3.0"
+ },
+ "hacksaw": {
+  "name": "Hacksaw",
+  "w": 1600,
+  "h": 907,
+  "file": "Tool-hacksaw.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tool-hacksaw.jpg",
+  "author": "Evan-Amos",
+  "license": "Public domain"
+ },
+ "crosscut-saw": {
+  "name": "Crosscut saw",
+  "w": 1600,
+  "h": 1234,
+  "file": "Loggers with saw next to tree (3329045507).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Loggers_with_saw_next_to_tree_(3329045507).jpg",
+  "author": "OSU Special Collections &amp; Archives : Commons",
+  "license": "No restrictions"
+ },
+ "pipe-wrench": {
+  "name": "Pipe wrench",
+  "w": 1600,
+  "h": 1067,
+  "file": "Pipe wrench.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Pipe_wrench.JPG",
+  "author": "Altoscroll",
+  "license": "CC BY-SA 3.0"
+ },
+ "grindstone": {
+  "name": "Grindstone",
+  "w": 1200,
+  "h": 1600,
+  "file": "Finch Foundry, grindstone.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Finch_Foundry,_grindstone.jpg",
+  "author": "Rwendland",
+  "license": "CC BY-SA 3.0"
+ },
+ "chisel": {
+  "name": "Chisel",
+  "w": 1600,
+  "h": 1600,
+  "file": "Wood chisels.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Wood_chisels.jpg",
+  "author": "Michaelkurek011",
+  "license": "CC BY-SA 4.0"
+ },
+ "plumb-bob": {
+  "name": "Plumb bob",
+  "w": 1600,
+  "h": 1200,
+  "file": "Roman plumb bob.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Roman_plumb_bob.jpg",
+  "author": "Gaius Cornelius",
+  "license": "CC BY-SA 4.0"
+ },
+ "bolt-cutter": {
+  "name": "Bolt cutter",
+  "w": 1600,
+  "h": 1200,
+  "file": "Bolt Cutter Bolzenschneider.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bolt_Cutter_Bolzenschneider.jpg",
+  "author": "Bluemel1",
+  "license": "CC0"
+ },
+ "drawknife": {
+  "name": "Drawknife",
+  "w": 1600,
+  "h": 871,
+  "file": "ZiehmesserTop.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:ZiehmesserTop.jpeg",
+  "author": "Simon A. Eugster",
+  "license": "CC BY-SA 3.0"
+ },
+ "spokeshave": {
+  "name": "Spokeshave",
+  "w": 1600,
+  "h": 1068,
+  "file": "Spokeshave with swarf.jpeg",
+  "page": "https://commons.wikimedia.org/wiki/File:Spokeshave_with_swarf.jpeg",
+  "author": "Simon A. Eugster",
+  "license": "CC BY-SA 3.0"
+ },
+ "adze": {
+  "name": "Adze",
+  "w": 1600,
+  "h": 1200,
+  "file": "Cooperadze.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cooperadze.jpg",
+  "author": "LHOON",
+  "license": "CC BY-SA 3.0"
+ },
+ "froe": {
+  "name": "Froe",
+  "w": 1600,
+  "h": 1200,
+  "file": "Froe and club.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Froe_and_club.jpg",
+  "author": "Skiba, Justin M.",
+  "license": "CC BY-SA 4.0"
+ },
+ "auger": {
+  "name": "Auger",
+  "w": 1600,
+  "h": 1067,
+  "file": "Auger (AM 2015.34.30-2).jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Auger_(AM_2015.34.30-2).jpg",
+  "author": "not researched",
+  "license": "CC BY 4.0"
+ },
+ "caliper": {
+  "name": "Caliper",
+  "w": 1600,
+  "h": 1158,
+  "file": "OutsideCalipers.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:OutsideCalipers.jpg",
+  "author": "Glenn McKechnie",
+  "license": "CC BY-SA 3.0"
+ },
+ "hay-knife": {
+  "name": "Hay knife",
+  "w": 1200,
+  "h": 1600,
+  "file": "Hay knife.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hay_knife.jpg",
+  "author": "Bspersonal",
+  "license": "CC BY-SA 4.0"
+ },
+ "bucksaw": {
+  "name": "Bucksaw",
+  "w": 1600,
+  "h": 781,
+  "file": "Luthkovaya-tool.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Luthkovaya-tool.JPG",
+  "author": "VladimirZhV",
+  "license": "Public domain"
+ },
+ "cobbler-s-last": {
+  "name": "Cobbler's last",
+  "w": 1600,
+  "h": 1488,
+  "file": "Shoemakers tripartite metal last pre 1950s Gothenburg Sweden.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Shoemakers_tripartite_metal_last_pre_1950s_Gothenburg_Sweden.jpg",
+  "author": "R. Henrik Nilsson",
+  "license": "CC BY 4.0"
+ },
+ "post-hole-digger": {
+  "name": "Post hole digger",
+  "w": 1600,
+  "h": 1201,
+  "file": "Post hole digger - DSC00455.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Post_hole_digger_-_DSC00455.jpg",
+  "author": "Tahmid",
+  "license": "CC BY-SA 4.0"
+ },
+ "sheep-shears": {
+  "name": "Sheep shears",
+  "w": 1600,
+  "h": 1067,
+  "file": "Close up of hand shearer.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Close_up_of_hand_shearer.jpg",
+  "author": "Yallanish",
+  "license": "CC BY-SA 4.0"
+ },
+ "cant-hook": {
+  "name": "Cant hook",
+  "w": 1600,
+  "h": 1200,
+  "file": "Waldarbeit 1040993.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Waldarbeit_1040993.jpg",
+  "author": "Flominator (talk)",
+  "license": "CC BY-SA 3.0"
+ },
+ "marking-gauge": {
+  "name": "Marking gauge",
+  "w": 1429,
+  "h": 749,
+  "file": "Marking gauges.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Marking_gauges.jpg",
+  "author": "Luigi Zanasi",
+  "license": "CC BY-SA 2.0 ca"
+ },
+ "flail": {
+  "name": "Flail",
+  "w": 1600,
+  "h": 1200,
+  "file": "Dreschflegel.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dreschflegel.jpg",
+  "author": "Schweitzer",
+  "license": "Public domain"
+ },
+ "branding-iron": {
+  "name": "Branding iron",
+  "w": 1600,
+  "h": 1155,
+  "file": "Branding irons, Chastleton House - geograph.org.uk - 4429618.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Branding_irons,_Chastleton_House_-_geograph.org.uk_-_4429618.jpg",
+  "author": "Derek Harper",
+  "license": "CC BY-SA 2.0"
+ },
+ "corn-sheller": {
+  "name": "Corn sheller",
+  "w": 1306,
+  "h": 1100,
+  "file": "Égraineuse à maïs.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:%C3%89graineuse_%C3%A0_ma%C3%AFs.jpg",
+  "author": "Asp.",
+  "license": "CC0"
+ },
+ "plow-plane": {
+  "name": "Plow plane",
+  "w": 1234,
+  "h": 1600,
+  "file": "Veerploeg.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Veerploeg.jpg",
+  "author": "Rasbak",
+  "license": "CC BY-SA 3.0"
+ },
+ "monkey-wrench": {
+  "name": "Monkey wrench",
+  "w": 1600,
+  "h": 1060,
+  "file": "Monkey wrench Mexico 1900.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Monkey_wrench_Mexico_1900.jpg",
+  "author": "Carlos Valenzuela Montuy",
+  "license": "CC BY 4.0"
+ },
+ "tin-snips": {
+  "name": "Tin snips",
+  "w": 1600,
+  "h": 1067,
+  "file": "Tin snips.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tin_snips.jpg",
+  "author": "Twotonetoo",
+  "license": "CC BY-SA 4.0"
+ },
+ "billhook": {
+  "name": "Billhook",
+  "w": 1600,
+  "h": 1200,
+  "file": "A aesthetic billhook.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:A_aesthetic_billhook.JPG",
+  "author": "Thamizhpparithi Maari",
+  "license": "CC BY-SA 3.0"
+ },
+ "mattock": {
+  "name": "Mattock",
+  "w": 1195,
+  "h": 1600,
+  "file": "Cutter mattock.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cutter_mattock.jpg",
+  "author": "Stemonitis",
+  "license": "CC BY-SA 3.0"
+ },
+ "flax-comb": {
+  "name": "Flax comb",
+  "w": 1600,
+  "h": 935,
+  "file": "Hatchel of the Bugg Family.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hatchel_of_the_Bugg_Family.jpg",
+  "author": "Unknown authorUnknown author",
+  "license": "Public domain"
+ },
+ "broadaxe": {
+  "name": "Broadaxe",
+  "w": 1600,
+  "h": 770,
+  "file": "Broadaxe.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Broadaxe.jpg",
+  "author": "Luigi Zanasi",
+  "license": "CC BY-SA 2.0 ca"
+ },
+ "shaving-horse": {
+  "name": "Shaving horse",
+  "w": 1426,
+  "h": 1286,
+  "file": "Schniedesel.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Schniedesel.jpg",
+  "author": "Flominator",
+  "license": "CC BY-SA 3.0"
+ },
+ "niddy-noddy": {
+  "name": "Niddy noddy",
+  "w": 1600,
+  "h": 1298,
+  "file": "NiddyNoddy2.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:NiddyNoddy2.JPG",
+  "author": "Loggie-log",
+  "license": "Public domain"
+ }
+}
