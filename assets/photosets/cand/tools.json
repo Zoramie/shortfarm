@@ -138,9 +138,15 @@
   ]
  },
  "hand-drill": {
-  "q": "hand drill crank antique",
+  "q": "hand drill crank eggbeater",
   "files": [
-   "PSM V10 D029 Ancient fire making methods (cropped).jpg"
+   "Bosch GBH5-40 LargeDrill.jpg",
+   "CordlessDrill.jpg",
+   "Drillpress.jpg",
+   "Magnetic Drill.jpg",
+   "Geared drill press.jpg",
+   "MaryRose-carpentry tools1.jpg",
+   "La Tour.jpg"
   ]
  },
  "brace-and-bit": {
@@ -436,8 +442,14 @@
   ]
  },
  "scorp": {
-  "q": "scorp tool",
-  "files": []
+  "q": "inshave scorp",
+  "files": [
+   "Fire-setting.jpg",
+   "Jeffersontown Museum Woodworking Tools.jpg",
+   "Working with Drawknive.jpeg",
+   "ZiehmesserTop.jpeg",
+   "Hessenpark-stockmacher-002.jpg"
+  ]
  },
  "marking-gauge": {
   "q": "marking gauge wood",
@@ -454,8 +466,10 @@
  "seed-fiddle": {
   "q": "seed fiddle",
   "files": [
-   "Spreader AF.jpg",
-   "SpreadandPush.png"
+   "Såmaskin - Seed drill - Ystad-2025.jpg",
+   "7263 Canterbury Agricultural College farm.jpg",
+   "7268 Canterbury Agricultural College farm.jpg",
+   "1902 Monitor seed drill detail.jpg"
   ]
  },
  "hoof-knife": {
@@ -522,6 +536,118 @@
    "Smoothing plane drawing.png",
    "Wira bruk barkjärn.JPG",
    "Using a DTApe.JPG"
+  ]
+ },
+ "monkey-wrench": {
+  "q": "monkey wrench",
+  "files": [
+   "Early 20th century No 3 monkey wrench with wooden handle and V shaped jaws by Ali Andersson Torshalla Sagbladsfabrik Sweden view 2.jpg",
+   "Early 20th century No 3 monkey wrench with wooden handle and V shaped jaws by Ali Andersson Torshalla Sagbladsfabrik Sweden view 4.jpg",
+   "Monkey Wrench (PSF).png",
+   "Monkey wrench Mexico 1900.jpg",
+   "Ford Auto Wrench - Detail.jpg",
+   "MonkeyWrench1B.JPG",
+   "Tweedy and Popp - hand-forged adjustable wrench.jpg"
+  ]
+ },
+ "tin-snips": {
+  "q": "tin snips",
+  "files": [
+   "Tin snips.jpg",
+   "Left-right-snips.jpg"
+  ]
+ },
+ "billhook": {
+  "q": "billhook",
+  "files": [
+   "A aesthetic billhook.JPG",
+   "Antique billhooks at Ludlow market.JPG",
+   "Bushcraft-billhook-saw.jpg",
+   "Devon Billhook.jpg",
+   "Billhooks - দা - DSC00577.jpg",
+   "Billhooks - দা - DSC00578.jpg",
+   "Billhooks.jpg"
+  ]
+ },
+ "mattock": {
+  "q": "mattock",
+  "files": [
+   "Mattocking.jpg",
+   "Mattock (PSF).png",
+   "Cutter mattock.jpg",
+   "1-188 ADA at NTC 160906-A-ME706-003.jpg",
+   "23.Piquetas y tozuelo de pica.jpg",
+   "23.Piquetas.JPG",
+   "By 9 o'clock I was ready to call it a day - DPLA - 9853d2932f26da8e98262d5c38fe879d.jpg"
+  ]
+ },
+ "dibber": {
+  "q": "dibber",
+  "files": [
+   "Plastic dibber.JPG",
+   "Dibble (PSF).png"
+  ]
+ },
+ "flax-comb": {
+  "q": "flax hackle comb heckle",
+  "files": [
+   "Heckle, hackeling comb, hatchel for flax and wool, local museum Bodenfelde.jpg",
+   "Collectie NMvWereldculturen, TM-4214-135, Wolkam. Josephine Powell Collection, voor 1974.jpg",
+   "Breaking flax 3960 Pellavanlihtaaja C.JPG",
+   "Heckling comb - State Historical Museum of the Southern Urals.jpg",
+   "Hatchel of the Bugg Family.jpg",
+   "Heckling Shop Irvine.JPG",
+   "104 Musée du Léon.jpg"
+  ]
+ },
+ "broadaxe": {
+  "q": "broadaxe",
+  "files": [
+   "Broadaxe.jpg",
+   "Arizona, Bryce Canyon Visitor Center, broadaxe & wheelbarrow wheel.jpg",
+   "06 Timmerbilor.jpg",
+   "Haches.jpg",
+   "Jeffersontown Museum Woodworking Tools.jpg",
+   "Miki City Hardware Museum08s3872.jpg",
+   "Old axes.jpg"
+  ]
+ },
+ "fleam": {
+  "q": "fleam",
+  "files": [
+   "Bone fleam case, intricately carved with representation of t Wellcome L0058569.jpg",
+   "Case to hold fleams, carved.jpg",
+   "FLEAM (FindID 958766).jpg",
+   "Burg Reichenstein - Burgmuseum Aderlassmesser.jpg",
+   "Fleam, for bloodletting.jpg",
+   "Fleam, made by E. Dalman of London. Wellcome L0001346.jpg",
+   "LeechApplicatorTubes.JPG"
+  ]
+ },
+ "shaving-horse": {
+  "q": "shaving horse",
+  "files": [
+   "Banc etau.jpg",
+   "Fire-setting.jpg",
+   "Schniedesel.jpg"
+  ]
+ },
+ "niddy-noddy": {
+  "q": "niddy noddy",
+  "files": [
+   "NiddyNoddy2.JPG"
+  ]
+ },
+ "hand-cards": {
+  "q": "hand cards wool carding",
+  "files": [
+   "Jamieson wool Shetland.jpg",
+   "William Tatham Breaker Carding engine.jpg",
+   "Double carder.JPG",
+   "Pat Green Jumbo Exotic Carder.jpg",
+   "Quilt making 04.JPG",
+   "Catalonia Terrassa mNATEC CardaObridora.jpg",
+   "Catalonia Terrassa mNATEC Pentinadora.jpg"
   ]
  }
 }
