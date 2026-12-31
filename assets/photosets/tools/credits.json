@@ -331,5 +331,77 @@
   "page": "https://commons.wikimedia.org/wiki/File:Wira_bruk_barkj%C3%A4rn.JPG",
   "author": "Boberger. Photo: Bengt Oberger",
   "license": "CC BY-SA 3.0"
+ },
+ "monkey-wrench": {
+  "name": "Monkey wrench",
+  "w": 1600,
+  "h": 1060,
+  "file": "Monkey wrench Mexico 1900.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Monkey_wrench_Mexico_1900.jpg",
+  "author": "Carlos Valenzuela Montuy",
+  "license": "CC BY 4.0"
+ },
+ "tin-snips": {
+  "name": "Tin snips",
+  "w": 1600,
+  "h": 1067,
+  "file": "Tin snips.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tin_snips.jpg",
+  "author": "Twotonetoo",
+  "license": "CC BY-SA 4.0"
+ },
+ "billhook": {
+  "name": "Billhook",
+  "w": 1600,
+  "h": 1200,
+  "file": "A aesthetic billhook.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:A_aesthetic_billhook.JPG",
+  "author": "Thamizhpparithi Maari",
+  "license": "CC BY-SA 3.0"
+ },
+ "mattock": {
+  "name": "Mattock",
+  "w": 1195,
+  "h": 1600,
+  "file": "Cutter mattock.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cutter_mattock.jpg",
+  "author": "Stemonitis",
+  "license": "CC BY-SA 3.0"
+ },
+ "flax-comb": {
+  "name": "Flax comb",
+  "w": 1600,
+  "h": 935,
+  "file": "Hatchel of the Bugg Family.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Hatchel_of_the_Bugg_Family.jpg",
+  "author": "Unknown authorUnknown author",
+  "license": "Public domain"
+ },
+ "broadaxe": {
+  "name": "Broadaxe",
+  "w": 1600,
+  "h": 770,
+  "file": "Broadaxe.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Broadaxe.jpg",
+  "author": "Luigi Zanasi",
+  "license": "CC BY-SA 2.0 ca"
+ },
+ "shaving-horse": {
+  "name": "Shaving horse",
+  "w": 1426,
+  "h": 1286,
+  "file": "Schniedesel.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Schniedesel.jpg",
+  "author": "Flominator",
+  "license": "CC BY-SA 3.0"
+ },
+ "niddy-noddy": {
+  "name": "Niddy noddy",
+  "w": 1600,
+  "h": 1298,
+  "file": "NiddyNoddy2.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:NiddyNoddy2.JPG",
+  "author": "Loggie-log",
+  "license": "Public domain"
  }
 }
