@@ -53,3 +53,6 @@ date,youtube_id,theme,styles_testes,impressions_48h,ctr_48h,impressions_total,ct
 2026-12-29,HBTCvEcA3eE,riddles-set1,relevé depuis publication (3 tableaux A/B/C),763,3.0,763,3.0,,
 2026-12-29,N0DoIYuWwSk,cars70,relevé 24 h (Joconde + Fiat X1/9),2400,2.1,2400,2.1,,seule longue poussée sur l accueil ; test lancé
 2026-12-31,zM-RSgXc4j8,cars60,A Le Cri + Buick Skylark (en place) vs B Joconde + grande Camaro orange,,,,,,test A/B Studio lancé 31/12 (1,3 % en 24 h avec A)
+2026-12-31,relevé 25-30/12,toutes,longues refaites le 24/12 : 14 vidéos = ~400 affichages en 6 jours (YouTube ne les montre plus) ; clics non mesurables,,,,,,second souffle non obtenu
+2026-12-31,N0DoIYuWwSk,cars70,test A/B en cours (12 j restants),4525,3.3,,,,cumul 25-30/12 avec test
+2026-12-31,relevé 25-30/12,nouvelles longues,zM 2412/1.3 ; KJdF 1590/2.9 ; HBTC 820/3.2 ; fgut 445/1.4 ; QC8O 300/3.3,,,,,,médiane ~2,9 % < ancienne médiane 3,9 %
