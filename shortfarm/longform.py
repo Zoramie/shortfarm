@@ -31,7 +31,7 @@ ROUND_NAME = {
     "no_vowels": "Countries",
     "math": "Math",
     "odd_char": "Odd One Out", "iq": "Puzzles",
-    "set:cars70": "Cars", "set:cars60": "Cars", "set:cars50": "Cars", "set:cars80": "Cars", "set:olditems": "Old Items",
+    "set:cars70": "Cars", "set:cars60": "Cars", "set:cars50": "Cars", "set:cars80": "Cars", "set:olditems": "Old Items", "set:tools": "Old Tools",
     "flag_capital": "Flag → Capital", "capital_flag": "Capital → Flag",
 }
 ROUNDS = ["flag", "capital", "odd_one_out", "higher_lower", "flag_zoom", "real_flag", "capital", "flag"]
@@ -315,6 +315,23 @@ THEMES["olditems40"] = {
     "tags": ["old items quiz", "identify old items", "vintage items", "antiques quiz", "nostalgia quiz",
              "old things", "guess the object", "do you remember", "seniors quiz", "memory quiz", "quiz", "trivia"],
     "hashtags": "#nostalgia #vintage #antiques #quiz",
+}
+# 31/12 : même public que les voitures anciennes et les vieux objets (accueil YouTube), décor du garage réutilisé
+THEMES["tools40"] = {
+    **THEMES["olditems40"], "qtype": "set:tools", "decor": {"file": "retro_garage.jpg"},
+    "titles": ["Can You Name These {n} Old Tools? 🔧 | Easy to Impossible",
+               "Only Real Handymen Can Name All {n} Old Tools 🔧",
+               "What Is This Old Tool? 🔧 {n} Forgotten Tools, Easy to Impossible"],
+    "hook": "{n} OLD TOOLS · CAN YOU NAME THEM ALL?",
+    "teaser": "ALMOST NOBODY KNOWS THIS TOOL",
+    "hero": ("NAME THIS", "OLD TOOL!"), "thumb_photo": ("NAME THIS", "OLD TOOL!", "99% CAN'T"),
+    "what": "name 40 old tools from their photo, from easy to impossible",
+    "intro": ("Name the old tool! {n} real photos of tools from the farm, the forge and the workshop in 4 levels: Easy, "
+              "Medium, Hard and Impossible, with a short story for each one. Which ones have you used? "
+              "Tell us below, with your score 👇"),
+    "tags": ["old tools quiz", "name the tool", "antique tools", "vintage tools", "what is this tool", "tool quiz",
+             "woodworking tools", "farm tools", "guess the tool", "handyman quiz", "quiz", "trivia"],
+    "hashtags": "#oldtools #vintagetools #antiques #quiz",
 }
 THEMES["iq24"] = {
     "levels": [("Easy", "easy"), ("Medium", "medium"), ("Hard", "hard"), ("Genius", "impossible")],
