@@ -19,7 +19,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter
 
-from . import ledger, riddles
+from . import carquiz, ledger, riddles
 from .config import OUT, ROOT
 from .metadata import TOPIC
 from .quiz import build_quiz, hard_tier_plan
@@ -394,17 +394,50 @@ for _name in riddles.set_names():
 ROTATION = ["flags100", "math40", "logos100", "animals100", "smart80"]  # 23/12 : math40 remplace math100
 
 
+def _cars24_theme(name: str) -> dict:
+    """01/01 (plan qualité, OK Nils) : 24 voitures en deux temps, photo seule puis 4 réponses (carquiz.py)."""
+    dec = carquiz.load(name)["decades"]
+    return {
+        **{k: v for k, v in THEMES["cars70"].items() if k not in ("split", "teaser", "thumb_photo")},
+        "qtype": f"{carquiz.PREFIX}{name}", "per_round": 6,
+        # courbe de cars70 (118 spectateurs) : 95 % encore là à 16 s, 64 % à 26 s, pendant le compte à rebours de la
+        # 2e question. Le 1er niveau va donc vite (12 s par voiture), ceux qui passent 2 min restent jusqu'au bout.
+        "solo": [4.0, 6.0, 7.0, 8.0], "level_sec": [8.0, 12.0, 15.0, 17.0], "level_reveal": [4.0, 6.0, 7.0, 8.0], "points": carquiz.POINTS,
+        "titles": [f"Name These {{n}} Classic Cars from the {dec} 🚗 Most People Fail",
+                   f"{{n}} Classic Cars from the {dec}: Can You Name Them From One Photo? 🚗",
+                   f"Classic Car Quiz 🚗 Can You Name All {{n}} Cars from the {dec}?"],
+        "hook": f"{{n}} CLASSIC CARS · {dec}", "hero": ("NAME THIS", "CLASSIC CAR!"),
+        "outro_title": "HOW GOOD ARE YOU?", "score_line": "Your score out of {n} points:",
+        "verdict": [("60-72", "CAR LEGEND"), ("42-59", "TRUE CAR LOVER"), ("20-41", "WEEKEND DRIVER"),
+                    ("0-19", "BACK SEAT")],
+        "what": f"name classic cars of the {dec} from one photo",
+        "intro": (f"Can you name the car from the photo alone? {{n}} classic cars from the {dec}, from easy to "
+                  "impossible.\n\nHow to play:\n• Name it from the photo alone: 3 points\n"
+                  "• Need the four choices: 1 point\n\nTell us your score out of 72, and the car you would "
+                  "take home 👇"),
+        "tags": ["classic cars", "classic car quiz", "guess the car", "name the car", "car quiz", "60s cars", "70s cars",
+                 "muscle cars", "vintage cars", "old cars", "american classic cars", "quiz", "trivia"],
+        "hashtags": "#classiccars #carquiz #quiz",
+    }
+
+
+for _name in carquiz.set_names():
+    THEMES[carquiz.theme_of(_name)] = _cars24_theme(_name)
+    ROUND_NAME[f"{carquiz.PREFIX}{_name}"] = "Cars"
+SERIES = {"riddles": riddles, "cars24": carquiz}  # thèmes à séries : chacune ne sort qu'une fois
+
+
 def next_rotation_theme(rotation: list[str]) -> str:
     """Thème suivant le dernier thème publié dans la rotation (premier de la liste sinon)."""
     # « riddles » = la prochaine série d'énigmes jamais publiée ; plus de série : le thème est sauté
-    rotation = [t for t in rotation if t in THEMES or (t == "riddles" and riddles.next_theme())] or ROTATION
+    rotation = [t for t in rotation if t in THEMES or (t in SERIES and SERIES[t].next_theme())] or ROTATION
     gone = ledger.deleted_ids()
     last = [v.get("hook_style", "").removeprefix("theme:") for v in ledger.videos()
             if v.get("quiz_type") == LONG_TYPE and v.get("published_at") and v.get("youtube_id") not in gone]
-    last = ["riddles" if t.startswith("riddles-") else t for t in last]
+    last = [next((s for s in SERIES if t.startswith(f"{s}-")), t) for t in last]
     last = [t for t in last if t in rotation]
     pick = rotation[(rotation.index(last[-1]) + 1) % len(rotation)] if last else rotation[0]
-    return riddles.next_theme() if pick == "riddles" else pick
+    return SERIES[pick].next_theme() if pick in SERIES else pick
 
 
 def pick_title(th: dict, rnd: random.Random, **fmt) -> str:
@@ -889,7 +922,7 @@ def make_outro(th: dict, cfg: dict, work: Path, n_total: int, seconds: float = 8
         f = fit_font(title, LW - 200, 96)
         d.text((LW / 2, 150), title, font=f, fill=(255, 255, 255), anchor="mm",
                stroke_width=6, stroke_fill=(20, 22, 40))
-        d.text((LW / 2, 245), f"Your score out of {n_total}:", font=font(52, "ExtraBold"), fill=(255, 222, 0),
+        d.text((LW / 2, 245), th.get("score_line", "Your score out of {n}:").format(n=n_total), font=font(52, "ExtraBold"), fill=(255, 222, 0),
                anchor="mm", stroke_width=4, stroke_fill=(20, 22, 40))
         for i, (rng, label) in enumerate(verdict):
             a = min(1.0, max(0.0, (t - 0.25 - 0.3 * i) / 0.3))
@@ -994,6 +1027,66 @@ def make_teaser(quiz: dict, cfg: dict, work: Path, sec: float, top_text: str, se
     return out
 
 
+def make_lineup(quizzes: list[dict], cfg: dict, work: Path, n_total: int, each: float = 0.85,
+                rules: float = 3.0) -> Path | None:
+    """Ouverture du quiz voitures (01/01) : 4 belles voitures qui défilent, puis la règle des points en une image."""
+    from .carquiz import POINTS
+    from .render import ease_out, ease_out_back, fit_font, font, paste_center, shadowed
+    from .render169 import LH, LW, _tupled, photo_backdrop, photo_fit
+
+    qs = [q for z in quizzes for q in z["questions"]]
+    show = ([q for q in qs if q.get("open")] + [q for q in qs if not q.get("open")])[:4]
+    if len(show) < 4:
+        return None
+    ink, yellow = (16, 18, 34), (255, 214, 0)
+
+    def plate(text, size, fill, color, max_w=LW - 220):
+        f = fit_font(text, max_w, size)
+        lay = Image.new("RGBA", (int(f.getlength(text)) + 110, int(size * 1.5)), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(lay)
+        ld.rounded_rectangle((0, 0, lay.width - 1, lay.height - 1), 36, fill=(*fill, 255), outline=(255, 255, 255, 255),
+                             width=5)
+        ld.text((lay.width / 2, lay.height / 2 + 3), text, font=f, fill=color, anchor="mm")
+        return shadowed(lay, radius=12, offset=6)
+
+    def pic(q, h):
+        return photo_fit(q["visual"]["file"], _tupled(q["visual"].get("hide")), h)
+
+    title = plate(f"CAN YOU NAME THESE {n_total} CARS?", 96, (226, 32, 40), (255, 255, 255))
+    full = [(photo_backdrop(q["visual"]["file"]).copy(), pic(q, LH).copy()) for q in show]
+    small = [pic(q, 400).copy() for q in show]
+    lines = [plate(f"JUST THE PHOTO = {POINTS} POINTS", 92, yellow, ink), plate("WITH 4 CHOICES = 1 POINT", 72, (255, 255, 255), ink)]
+    fps = int(cfg["render"].get("fps", 30))
+    frames = work / "teaser_frames"
+    frames.mkdir(exist_ok=True)
+    seconds = 4 * each + rules
+    for k in range(int(seconds * fps)):
+        t = k / fps
+        if t < 4 * each:
+            i = min(3, int(t / each))
+            back, car = full[i]
+            im = back.copy()
+            x = (LW - car.width) // 2
+            # la première voiture est déjà en place à l'image 0, les suivantes arrivent de la droite
+            dx = 0 if i == 0 else int((1 - ease_out(min(1.0, (t - i * each) / 0.25))) * LW)
+            if dx:
+                prev = full[i - 1][1]
+                im.paste(prev, ((LW - prev.width) // 2 - (LW - dx), (LH - prev.height) // 2))
+            im.paste(car, (x + dx, (LH - car.height) // 2))
+            paste_center(im, title, LW / 2, 120)
+        else:
+            te = t - 4 * each
+            im = full[3][0].copy()
+            for j, s in enumerate(small):  # 4 voitures entières aux quatre coins, la règle au centre
+                paste_center(im, s, LW * (0.27, 0.73)[j % 2], (250, 830)[j // 2])
+            for j, lay in enumerate(lines):
+                paste_center(im, lay, LW / 2, (478, 606)[j], ease_out_back((te - 0.1 - 0.45 * j) / 0.3))
+        im.convert("RGB").save(frames / f"{k:04d}.jpg", quality=92)
+    out = work / "teaser.mp4"
+    _encode_frames(frames, out, fps, seconds, cfg, work, seed=7)
+    return out
+
+
 def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, preview: bool = False) -> dict:
     """Rend la compilation en 16:9 natif, puis la passe au contrôle qualité (qc.py).
 
@@ -1018,6 +1111,8 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     cfg = json.loads(json.dumps(cfg))
     cfg["render"].update(sec_per_question=float(th.get("sec") or lf.get("sec_per_question", 5.0)), loop_fade=0.0,
                          end_seconds=float(lf.get("round_end_seconds", 4.0)), hook_seconds=1.8)
+    if th.get("solo"):  # 01/01 : voiture seule à l'écran avant les 4 réponses (compris dans level_sec)
+        cfg["render"]["solo_seconds"] = [float(x) for x in th["solo"]]
     if "levels" in th:  # 15/12 (standards des leaders) : la réponse reste ~3,5 s au lieu de 1,3 s, avec une info
         cfg["render"]["reveal_seconds"] = float(th.get("reveal") or lf.get("reveal_seconds", 3.5))
     cfg["render"]["sound"] = lf.get("sound", "pro")  # 18/12 (Nils) : plus de bruitages gadgets dans les longues
@@ -1037,7 +1132,7 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     if "levels" in th:  # format « niveaux » : un seul type de question, difficulté imposée par niveau
         rounds = list(th.get("qtypes") or [th["qtype"]] * len(th["levels"]))
         sizes = [n_q] * len(rounds)
-        reveals, secs = None, th.get("level_sec")
+        reveals, secs = th.get("level_reveal"), th.get("level_sec")
         # 18/12 (rétention, data/retention_long.csv) : sur Guess 100 Flags, 36 % des spectateurs sont partis à 30 s,
         # 52 % à 1 min et 66 % à 2 min, tous pendant le niveau Easy (25 drapeaux faciles x 8 s ≈ 3,5 min), alors que
         # 90 % des vues viennent des vidéos suggérées des leaders : ces gens veulent du défi. Easy raccourci (60 %
@@ -1086,14 +1181,17 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
     if not intro_clip and "levels" in th and quizzes and lf.get("teaser", True):
         try:  # 17/12 : ouverture sur une énigme du dernier niveau (pourquoi rester), voir make_teaser
             last_sec = float((th.get("level_sec") or [th.get("sec", 5.0)])[-1])
-            teaser = make_teaser(quizzes[-1], cfg, work, last_sec, th.get("teaser", "ONLY 1% GET THIS ONE RIGHT"),
-                                 voice=hook_voice)
+            if th.get("solo"):
+                teaser = make_lineup(quizzes, cfg, work, n_total)
+            else:
+                teaser = make_teaser(quizzes[-1], cfg, work, last_sec,
+                                     th.get("teaser", "ONLY 1% GET THIS ONE RIGHT"), voice=hook_voice)
         except Exception as e:
             print(f"[long] ouverture ignorée : {e}")
     outro = None
     if th.get("verdict"):
         try:
-            outro = make_outro(th, cfg, work, n_total)
+            outro = make_outro(th, cfg, work, n_total * th.get("points", 1))
         except Exception as e:
             print(f"[long] écran de score ignoré : {e}")
     video = concat(parts, work / "long.mp4", intro=intro_clip or teaser,

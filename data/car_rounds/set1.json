@@ -1,0 +1,29 @@
+{
+ "decades": "60s & 70s",
+ "cars": [
+  {"tier": "easy", "photo": "cars70/dodge-challenger", "answer": "1970 Dodge Challenger", "wrong": ["1970 Plymouth 'Cuda", "1970 Pontiac Firebird", "1970 Chevrolet Camaro"], "open": true, "hide": [[0.16, 0.455, 0.09, 0.055], [0.64, 0.455, 0.055, 0.045], [0.235, 0.53, 0.055, 0.045]]},
+  {"tier": "easy", "photo": "cars60/shelby-cobra", "answer": "1965 Shelby Cobra", "wrong": ["1965 Austin-Healey 3000", "1965 TVR Griffith", "1965 Jaguar E-Type"], "open": true, "zoom": [0.54, 0.68, 0.3]},
+  {"tier": "easy", "photo": "cars60/mini-cooper", "answer": "1968 Mini Cooper", "wrong": ["1968 Fiat 500", "1968 Hillman Imp", "1968 Honda N360"]},
+  {"tier": "easy", "photo": "cars70/ford-pinto", "answer": "1973 Ford Pinto", "wrong": ["1973 Chevrolet Vega", "1973 AMC Gremlin", "1973 Dodge Colt"], "hide": [[0.195, 0.425, 0.04, 0.065], [0.865, 0.485, 0.055, 0.045], [0.245, 0.19, 0.1, 0.12]]},
+  {"tier": "easy", "photo": "cars60/chevrolet-camaro", "answer": "1969 Chevrolet Camaro", "wrong": ["1969 Pontiac Firebird", "1969 Ford Mustang", "1969 AMC Javelin"], "hide": [[0.675, 0.455, 0.055, 0.08]]},
+  {"tier": "easy", "photo": "cars70/ford-mustang-mach-1", "answer": "1971 Ford Mustang Mach 1", "wrong": ["1971 Dodge Charger", "1971 AMC Javelin", "1971 Pontiac Firebird"], "hide": [[0.325, 0.62, 0.052, 0.08]]},
+  {"tier": "medium", "photo": "cars60/pontiac-gto", "answer": "1966 Pontiac GTO", "wrong": ["1966 Oldsmobile 442", "1966 Chevrolet Chevelle", "1966 Buick Skylark"], "hide": [[0.025, 0.33, 0.03, 0.04], [0.705, 0.59, 0.04, 0.065]]},
+  {"tier": "medium", "photo": "cars70/datsun-240z", "answer": "1971 Datsun 240Z", "wrong": ["1971 Toyota Celica", "1971 Opel GT", "1971 Porsche 914"], "open": true, "hide": [[0.295, 0.565, 0.055, 0.055]], "zoom": [0.6, 0.56, 0.28]},
+  {"tier": "medium", "photo": "cars60/lincoln-continental", "answer": "1963 Lincoln Continental", "wrong": ["1963 Cadillac DeVille", "1963 Imperial Crown", "1963 Buick Electra"], "hide": [[0.905, 0.26, 0.04, 0.04]]},
+  {"tier": "medium", "photo": "cars60/plymouth-road-runner", "answer": "1969 Plymouth Road Runner", "wrong": ["1969 Dodge Super Bee", "1969 Ford Torino", "1969 Chevrolet Chevelle"], "hide": [[0.235, 0.505, 0.085, 0.06], [0.685, 0.425, 0.055, 0.06]]},
+  {"tier": "medium", "photo": "cars60/bmw-2002", "answer": "1972 BMW 2002", "wrong": ["1972 BMW 3.0 CS", "1972 BMW Bavaria", "1972 BMW 520"], "hide": [[0.885, 0.53, 0.075, 0.125]]},
+  {"tier": "medium", "photo": "cars70/lincoln-continental-mark-v", "answer": "1979 Lincoln Continental Mark V", "wrong": ["1979 Cadillac Eldorado", "1979 Ford Thunderbird", "1979 Buick Riviera"], "hide": [[0.81, 0.35, 0.04, 0.035], [0.255, 0.595, 0.04, 0.04]]},
+  {"tier": "hard", "photo": "cars70/mercury-cougar", "answer": "1971 Mercury Cougar", "wrong": ["1971 Ford Torino", "1971 Pontiac GTO", "1971 Buick GS"], "open": true, "thumb": ["FORD", "MERCURY", "PONTIAC", "BUICK"], "hide": [[0.295, 0.475, 0.05, 0.045], [0.105, 0.275, 0.037, 0.045]], "thumb_box": [0.15, 0.755]},
+  {"tier": "hard", "photo": "cars60/studebaker-avanti", "answer": "1963 Studebaker Avanti", "wrong": ["1963 Buick Riviera", "1963 Pontiac Grand Prix", "1963 Ford Thunderbird"], "zoom": [0.72, 0.62, 0.28], "hide": [[0.75, 0.6, 0.065, 0.065]]},
+  {"tier": "hard", "photo": "cars60/ford-falcon", "answer": "1963 Ford Falcon", "wrong": ["1963 Chevy II Nova", "1963 Dodge Dart", "1963 Plymouth Valiant"], "hide": [[0.17, 0.465, 0.15, 0.065], [0.47, 0.575, 0.085, 0.06]]},
+  {"tier": "hard", "photo": "cars60/alfa-romeo-spider", "answer": "1968 Alfa Romeo Spider", "wrong": ["1968 Fiat 124 Spider", "1968 MG MGB", "1968 Triumph TR250"]},
+  {"tier": "hard", "photo": "cars70/oldsmobile-cutlass-supreme", "answer": "1976 Oldsmobile Cutlass Supreme", "wrong": ["1976 Buick Regal", "1976 Chevrolet Monte Carlo", "1976 Pontiac Grand Prix"], "hide": [[0.24, 0.51, 0.05, 0.04], [0.65, 0.485, 0.055, 0.05]]},
+  {"tier": "hard", "photo": "cars60/triumph-spitfire", "answer": "1969 Triumph Spitfire", "wrong": ["1969 MG Midget", "1969 Austin-Healey Sprite", "1969 Fiat 850 Spider"], "hide": [[0.62, 0.59, 0.2, 0.07], [0.14, 0.22, 0.055, 0.05]]},
+  {"tier": "impossible", "photo": "cars60/sunbeam-tiger", "answer": "1965 Sunbeam Tiger", "wrong": ["1965 MG MGB", "1965 Triumph TR4", "1965 Datsun Fairlady"], "hide": [[0.26, 0.605, 0.17, 0.065], [0.76, 0.49, 0.045, 0.045]]},
+  {"tier": "impossible", "photo": "cars70/chrysler-cordoba", "answer": "1979 Chrysler Cordoba", "wrong": ["1979 Dodge Magnum", "1979 Mercury Cougar", "1979 Pontiac Grand Prix"], "zoom": [0.42, 0.57, 0.28]},
+  {"tier": "impossible", "photo": "cars60/saab-96", "answer": "1960 Saab 96", "wrong": ["1960 Volvo PV544", "1960 Skoda Octavia", "1960 DKW Junior"]},
+  {"tier": "impossible", "photo": "cars70/lotus-esprit", "answer": "1976 Lotus Esprit", "wrong": ["1976 Maserati Merak", "1976 Triumph TR7", "1976 Ferrari 308 GT4"], "hide": [[0.165, 0.52, 0.08, 0.085], [0.855, 0.22, 0.045, 0.055]]},
+  {"tier": "impossible", "photo": "cars70/oldsmobile-toronado", "answer": "1971 Oldsmobile Toronado", "wrong": ["1971 Cadillac Eldorado", "1971 Ford Thunderbird", "1971 Buick Electra"], "hide": [[0.3, 0.57, 0.095, 0.105], [0.385, 0.49, 0.065, 0.045], [0.74, 0.495, 0.035, 0.04]]},
+  {"tier": "impossible", "photo": "cars70/jensen-interceptor", "answer": "1973 Jensen Interceptor", "wrong": ["1973 Aston Martin V8", "1973 Maserati Indy", "1973 Iso Lele"], "hide": [[0.172, 0.585, 0.06, 0.045]]}
+ ]
+}

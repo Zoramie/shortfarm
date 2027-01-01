@@ -117,6 +117,53 @@ def photo_full(name: str) -> Image.Image:
     return Image.composite(Image.new("RGB", (LW, LH), (8, 10, 24)), cov, shade.resize((LW, LH))).convert("RGBA")
 
 
+def _tupled(hide) -> tuple:
+    return tuple(tuple(b) for b in hide or ())
+
+
+@lru_cache(maxsize=4)
+def photo_whole(name: str, hide: tuple = ()) -> Image.Image:
+    """Photo entière, jamais recadrée (01/01). `hide` : zones où le nom se lit, floutées tant qu'on cherche."""
+    im = Image.open(photo_path(name)).convert("RGB")
+    for x, y, w, h in hide:
+        box = (int(x * im.width), int(y * im.height), int((x + w) * im.width), int((y + h) * im.height))
+        part = im.crop(box)
+        m = Image.new("L", part.size, 0)
+        pad = max(3, min(part.size) // 8)
+        ImageDraw.Draw(m).rounded_rectangle((pad, pad, part.width - pad, part.height - pad), pad * 2, fill=255)
+        im.paste(part.filter(ImageFilter.GaussianBlur(max(7, part.height / 4))), box[:2],
+                 m.filter(ImageFilter.GaussianBlur(pad / 2)))
+    return im
+
+
+@lru_cache(maxsize=2)
+def photo_backdrop(name: str) -> Image.Image:
+    """Fond : la même photo, floutée et assombrie. La voiture reste le seul sujet de l'écran."""
+    im = photo_whole(name)
+    k = max(LW / im.width, LH / im.height) / 10
+    sm = im.resize((math.ceil(im.width * k), math.ceil(im.height * k)), Image.BILINEAR)
+    sm = sm.crop(((sm.width - LW // 10) // 2, (sm.height - LH // 10) // 2,
+                  (sm.width - LW // 10) // 2 + LW // 10, (sm.height - LH // 10) // 2 + LH // 10))
+    sm = sm.filter(ImageFilter.GaussianBlur(5)).resize((LW, LH), Image.BICUBIC)
+    return Image.blend(sm, Image.new("RGB", (LW, LH), (8, 10, 24)), 0.62).convert("RGBA")
+
+
+@lru_cache(maxsize=6)
+def photo_fit(name: str, hide: tuple, h: int) -> Image.Image:
+    """Photo entière à la hauteur h (bord blanc en carte, sans bord en plein écran)."""
+    im = photo_whole(name, hide)
+    k = min(h / im.height, LW / im.width)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    if h >= LH:
+        return im.convert("RGBA")
+    card = Image.new("RGBA", (im.width + 16, im.height + 16), (0, 0, 0, 0))
+    ImageDraw.Draw(card).rounded_rectangle((0, 0, card.width - 1, card.height - 1), 26, fill=(255, 255, 255, 255))
+    m = Image.new("L", im.size, 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, im.width - 1, im.height - 1), 18, fill=255)
+    card.paste(im, (8, 8), m)
+    return card
+
+
 @lru_cache(maxsize=8)
 def logo_card(name: str, w: int, h: int, radius: int = 30, border: int = 0, shadow: bool = True,
               pad: float = 0.14) -> Image.Image:
@@ -604,6 +651,8 @@ class LandscapeRenderer(Renderer):
     def question_frame(self, seg: Seg, t: float) -> Image.Image:
         q = self.q["questions"][seg.idx]
         self._cur = q
+        if q.get("two_step"):
+            return self.two_step_frame(seg, q, t - seg.start)
         if q["visual"]["kind"] == "photo" and t - seg.start >= seg.q_len:
             return self.photo_reveal(seg, q, t - seg.start - seg.q_len)
         if q["visual"]["kind"] == "scene":
@@ -626,6 +675,100 @@ class LandscapeRenderer(Renderer):
         elif q.get("fact"):
             self.fact(canvas, q["fact"], revealed)
         return canvas
+
+    # -- voitures en deux temps (carquiz.py) --
+    def two_step_header(self, d, i, q, mid: str, fill, ink=INK):
+        """Numéro à gauche, points en jeu au centre, niveau à droite : tout sur une ligne, hors de la voiture."""
+        f = font(40, "ExtraBold")
+        num = f"CAR {self.rnd.get('q_offset', 0) + i + 1}/{self.rnd.get('q_total', self.n)}"
+        tier = self.tr["tier_" + q["tier"]]
+        for text, col, c, side in ((num, WHITE, INK, 0), (mid, fill, ink, 1), (tier, TIER_COLOR[q["tier"]], WHITE, 2)):
+            if not text:
+                continue
+            w = int(f.getlength(text)) + 64
+            x = (60, (LW - w) / 2, LW - 60 - w)[side]
+            d.rounded_rectangle((x, 34, x + w, 106), 36, fill=(*col[:3], 255), outline=(*INK, 255), width=4)
+            text_center(d, (x + w / 2, 71), text, f, fill=c)
+
+    def clock(self, d, cx, cy, secs_left, total):
+        """Compte à rebours rond : un seul repère, loin de la voiture."""
+        col = RED if secs_left <= 2.0 else self.accent
+        r = 62
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(*INK, 235))
+        d.arc((cx - r + 5, cy - r + 5, cx + r - 5, cy + r - 5), -90, -90 + 360 * max(0.0, secs_left / total),
+              fill=(*col, 255), width=13)
+        text_center(d, (cx, cy + 3), str(max(1, math.ceil(secs_left))), font(58, "Black"))
+
+    def two_step_frame(self, seg, q, t_in):
+        from .carquiz import POINTS
+
+        name, hide = q["visual"]["file"], _tupled(q["visual"].get("hide"))
+        solos = self.cfg["render"].get("solo_seconds") or [6.0]
+        solo = float(solos[min(self.rnd.get("i", 0), len(solos) - 1)])
+        canvas = photo_backdrop(name).copy()
+        d = ImageDraw.Draw(canvas)
+        if t_in < solo:  # 1. la voiture seule, entière, plein écran
+            full = photo_fit(name, hide, LH)
+            z = q.get("zoom")
+            if z:  # détail tenu 40 % du temps, puis recul jusqu'à la voiture entière (coordonnées réelles, sans saut)
+                p = min(1.0, max(0.0, (t_in / solo - 0.4) / 0.4))
+                p = p * p * (3 - 2 * p)
+                src = photo_whole(name, hide)
+                fw = z[2] ** (1 - p)
+                x0 = min(max(0.0, z[0] * (1 - p) + 0.5 * p - fw / 2), 1 - fw) * src.width
+                y0 = min(max(0.0, z[1] * (1 - p) + 0.5 * p - fw / 2), 1 - fw) * src.height
+                full = src.resize(full.size, Image.BICUBIC, box=(x0, y0, x0 + fw * src.width, y0 + fw * src.height))
+            dx = (1 - ease_out(min(1.0, t_in / 0.4))) * LW
+            canvas.paste(full, (int((LW - full.width) / 2 + dx), (LH - full.height) // 2))
+            self.two_step_header(d, seg.idx, q, f"{'ZOOM ROUND' if z else 'NAME IT NOW'}: {POINTS} POINTS", (255, 214, 0))
+            self.clock(d, LW - 100, LH - 100, solo - t_in, solo)
+            if seg.idx == 0 and self.rnd.get("i") and t_in < self.cfg["render"]["hook_seconds"]:
+                self.hook_banner(canvas, t_in)
+            return canvas
+        h1, cy1 = 640, 452
+        if t_in < seg.q_len:  # 2. elle rétrécit vers le haut, les 4 réponses arrivent dessous
+            te = t_in - solo
+            a = ease_out(min(1.0, te / 0.4))
+            im = photo_fit(name, hide, h1)
+            sc = 1 + (1 - a) * (LH / h1 - 1)
+            paste_center(canvas, im, LW / 2, LH / 2 + (cy1 - LH / 2) * a, sc if a < 1 else 1.0)
+            self.two_step_header(d, seg.idx, q, "WITH CHOICES: 1 POINT", WHITE)
+            self.wide_options(canvas, q, te - 0.15, None)
+            self.clock(d, LW - 150, cy1, seg.q_len - t_in, seg.q_len - solo)
+            return canvas
+        rev = t_in - seg.q_len  # 3. réponse : la voiture entière (nom visible), son nom en grand, une info
+        im = photo_fit(name, (), 700)
+        paste_center(canvas, im, LW / 2, 478, 1.0)
+        self.two_step_header(d, seg.idx, q, "", WHITE)
+        text = q["options"][q["answer"]].upper()
+        f = fit_font(text, LW - 420, 88)
+        lay = Image.new("RGBA", (int(f.getlength(text)) + 190, 130), (0, 0, 0, 0))
+        ld = ImageDraw.Draw(lay)
+        ld.rounded_rectangle((0, 0, lay.width - 1, 129), 44, fill=(*GREEN, 255), outline=WHITE, width=6)
+        lay.alpha_composite(check_icon(70), (34, 30))
+        text_center(ld, (lay.width / 2 + 42, 67), text, f)
+        paste_center(canvas, shadowed(lay), LW / 2, 888, 0.8 + 0.2 * ease_out_back(min(1, rev / 0.3)))
+        if q.get("fact") and rev > 0.35:
+            text_center(d, (LW / 2, 1003), q["fact"], fit_font(q["fact"], LW - 200, 50, min_size=34), stroke=5)
+        text_center(d, (LW / 2, 1056), q["visual"].get("credit", ""), font(20, "SemiBold"), fill=(215, 215, 225))
+        return canvas
+
+    def wide_options(self, canvas, q, t_in, revealed):
+        """4 réponses larges en 2 x 2 sous la photo : « 1976 Oldsmobile Cutlass Supreme » tient sur une ligne."""
+        w, h = 860, 108
+        f = min((fit_font(x, w - h - 44, 50) for x in q["options"]), key=lambda x: x.size)  # même taille pour les 4
+        for k, label in enumerate(q["options"]):
+            appear = ease_out_back((t_in - 0.07 * k) / 0.3)
+            if appear <= 0:
+                continue
+            b = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            bd = ImageDraw.Draw(b)
+            bd.rounded_rectangle((0, 0, w - 1, h - 1), 34, fill=(255, 255, 255, 250), outline=(*INK, 255), width=4)
+            bd.ellipse((14, 14, h - 14, h - 14), fill=(*self.accent, 255))
+            text_center(bd, (h / 2, h / 2 + 2), "ABCD"[k], font(48, "Black"), fill=INK)
+            bd.text((h + 12, h / 2 + 2), label, font=f, fill=INK, anchor="lm")
+            paste_center(canvas, b, LW / 2 + (-1, 1)[k % 2] * (w / 2 + 14), 862 + (k // 2) * (h + 20),
+                         min(1.0, appear), alpha=min(1, max(0, appear)))
 
     def scene_frame(self, seg, q, t):
         """Énigme illustrée (26/12) : scène en 1536 x 864, question au-dessus, minuteur et coup de pouce en dessous.
@@ -745,6 +888,10 @@ class LandscapeRenderer(Renderer):
         text_center(ImageDraw.Draw(layer), (LW / 2, 85), title, f, stroke=8)
         paste_center(canvas, layer, LW / 2, 250, ease_out_back(te / 0.35))
         total = r.get("q_total", self.n) if last else self.n
+        if self.q["questions"][0].get("two_step"):
+            from .carquiz import POINTS
+
+            total = f"{total * POINTS} POINTS"
         # 25/12 : dernière conclusion = zones libres pour l'écran de fin YouTube, posé dans Studio
         # (vidéo suivante x 38-672, y 320-695 ; bouton d'abonnement x 1570-1890)
         cx = 1125 if last else LW / 2

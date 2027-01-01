@@ -300,6 +300,11 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
             "options": opts, "answer": idx, "note": "", "fact": ans["fact"],
         }
 
+    if qtype.startswith("cars2:"):  # 01/01 : voitures en deux temps (photo seule, puis 4 réponses)
+        from .carquiz import make_car
+
+        return make_car(qtype.removeprefix("cars2:"), tier, rnd, used)
+
     if qtype.startswith("riddle:"):  # 26/12 : énigmes « Who is the thief? » en scènes dessinées
         from .riddles import PREFIX, make_riddle
 
