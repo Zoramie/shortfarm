@@ -221,6 +221,38 @@ def v_photo(q: dict, headline: tuple[str, str, str]) -> Image.Image:
     return im
 
 
+def v_car(q: dict, decade: str) -> Image.Image:
+    """01/01 (plan qualité) : la voiture entière sur toute la largeur, fond sombre, 4 marques. Code des miniatures
+    « NAME THIS 70s CAR! » qui font 100 000 vues et plus sur de toutes petites chaînes."""
+    from .render169 import _tupled, photo_backdrop, photo_whole
+
+    src = photo_whole(q["visual"]["file"], _tupled(q["visual"].get("hide")))
+    top, bot = q.get("thumb_box") or (0.15, 0.85)
+    full = src.height * W / src.width
+    k = min(1.0, 450 / ((bot - top) * full))  # du toit au bas des roues entre le titre et les réponses
+    ph = src.resize((round(W * k), round(full * k)), Image.LANCZOS)
+    im = photo_backdrop(q["visual"]["file"]).resize((W, H)).copy()
+    im.paste(ph, ((W - ph.width) // 2, 147 - round(top * ph.height)))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, W, 138), fill=(*INK, 255))
+    d.rectangle((0, 606, W, H), fill=(*INK, 255))
+    white, yellow = "NAME THIS", f"{decade} CAR!"
+    f = font(132, "Black")
+    while f.getlength(f"{white} {yellow}") > W - 50:
+        f = font(f.size - 3, "Black")
+    x = (W - f.getlength(f"{white} {yellow}")) / 2
+    d.text((x, 72), white, font=f, fill=WHITE, anchor="lm")
+    d.text((x + f.getlength(f"{white} "), 72), yellow, font=f, fill=YELLOW, anchor="lm")
+    for i, brand in enumerate(q["thumb"]):
+        x0 = 14 + i * 316
+        d.rounded_rectangle((x0, 618, x0 + 304, 708), 20, fill=(*WHITE, 255))
+        d.rounded_rectangle((x0, 618, x0 + 74, 708), 20, fill=(*RED, 255))
+        d.text((x0 + 37, 665), "ABCD"[i], font=font(56, "Black"), fill=WHITE, anchor="mm")
+        d.text((x0 + 189, 665), brand, font=fit_font(brand, 214, 54, min_size=26), fill=INK, anchor="mm")
+    sticker(im, ["MOST FAIL"], 1120, 190, angle=7, size=46)
+    return im
+
+
 def v_animal(q: dict) -> Image.Image:
     """« WHAT ANIMAL IS THIS? » : une grande vraie photo, 3 réponses de la même famille (18/12, animals100)."""
     from .render169 import photo_card
@@ -585,6 +617,9 @@ def make_variants(theme: str, th: dict, quizzes: list[dict], n_total: int, work:
         q = pick_animal(quizzes)
         if q:
             out.append(("photo", v_animal(q)))
+    star = next((q for q in _all_q(quizzes) if q.get("thumb")), None)
+    if star:
+        out.append(("voiture", v_car(star, re.search(r"19(\d)\d", star["options"][star["answer"]]).group(1) + "0s")))
     if th.get("thumb_photo"):
         # niveau Hard : on hésite, mais l'objet se reconnaît ; photo en paysage pour remplir l'image
         qs = [q for q in quizzes[min(2, len(quizzes) - 1)]["questions"] if q["type"] == "photoset"]
@@ -766,6 +801,7 @@ PAINTING_FOR = {
     "cars60": ("scream", (0.3, 0.6), 1.35, "left", (900, 600), (930, 400)),
     "cars80": ("monalisa", (0.0, 0.27), 1.45, "left", (900, 600), (870, 495)),
     "cars50": ("scream", (0.3, 0.6), 1.35, "left", (900, 600), (930, 400)),
+    "cars24-set1": ("monalisa", (0.0, 0.27), 1.45, "left", (900, 600), (870, 495)),
     "tools32": ("monalisa", (0.0, 0.27), 1.45, "left", (900, 600), (870, 495)),
     "olditems40": ("scream", (0.3, 0.6), 1.35, "left", (980, 600), (930, 400)),
 }
@@ -800,6 +836,14 @@ def v_painting_for(theme: str, quizzes: list[dict], n_total: int) -> Image.Image
                           f"{n_total} PUZZLES", fx="oddstar")
     if theme == "novowels100":
         return v_painting(name, focus, zoom, ("NO", "VOWELS"), ["GUESS THE", "COUNTRY!"], at, mouth, side)
+    if theme.startswith("cars24-"):  # même voiture que la miniature « voiture » : le test ne compare que le style
+        from .render169 import _tupled, photo_whole
+
+        q = next((q for q in _all_q(quizzes) if q.get("thumb")), _all_q(quizzes)[0])
+        photo = _cover(photo_whole(q["visual"]["file"], _tupled(q["visual"].get("hide"))), 0.5, 0.6, 1.0, 590, 360)
+        dec = re.search(r"19(\d)\d", q["options"][q["answer"]]).group(1)
+        return v_painting(name, focus, zoom, ("NAME THIS", f"{dec}0s CAR!"), ["99% CAN'T"], at, mouth, side,
+                          prop=photo.convert("RGBA"))
     if theme.startswith("cars") or theme in ("olditems40", "tools32"):  # le personnage sèche devant une vraie photo du niveau Hard
         from .render169 import photo_path
 

@@ -12,7 +12,10 @@ channel:
 # Ce que la boucle d'auto-amélioration a le droit de faire varier.
 strategy:
   # 11/12 (diagnostic analyste) : shape et higher_lower retirés (flops), 3 nouveaux formats
-  quiz_types: ["capital", "odd_one_out", "flag_zoom", "real_flag", "missing_letters", "first_two_letters", "bigger_country"]
+  # 01/01 (plan qualité, OK Nils) : seulement les 4 formats où les gens restent le plus ; capitales, intrus et lettres
+  # manquantes retirés.
+  quiz_types: ["first_two_letters", "flag_zoom", "bigger_country", "real_flag"]
+  every_other: cars         # 01/01 : un Short sur deux = voitures classiques, même public que les longues voitures (test)
   fixed_params:             # formats courts (12-21 s) : boucle plus facile
     real_flag: {n_questions: 4, sec_per_question: 3.0}
   n_questions: [4, 5]       # Shorts courts (15-25 s) ; bras 8 (~45 s) retiré le 12/12 (rétention)
@@ -75,7 +78,7 @@ longform:
   # vide = ancienne rotation (ultimate | flags | countries | speed).
   theme: rotation
   next: atoz-animals        # 22/12 (OK Nils) : « A to Z » pays + animaux remplace UNE fois la longue du 23/12, puis la rotation reprend
-  rotation: [math40, iq24, riddles, cars70, olditems40, cars60, cars80, cars50, tools32, logos100, flags100, animals100]   # 31/12 : + vieux outils (même public que les voitures) ; 30/12 : + voitures 80s et 50s (cars70 = 427 vues à 48 h, vieux objets 136 à 24 h, les autres 12 à 41) ; 29/12 : + voitures des années 60 (cars70 = 2 400 affichages en 24 h, la seule poussée par l'accueil) ; 26/12 : + énigmes « Who is the thief? » (la prochaine série jamais publiée, voir riddles.py), + voitures des années 70 et vieux objets (photos libres), + « IQ Test » (24 énigmes de logique), − « How Smart Are You? » (géographie : aucune des petites chaînes de géo relevées ne perce) ; 23/12 : math40 (40 calculs, 9 min) remplace math100, format qui perce chez les petites chaînes ; 22/12 : − capitales et « odd one out » (74 à 350 vues, odd s'effondre à 2 min ; choix Nils) ; 18/12 : + « Guess 100 Animals » et « Guess 100 Logos » (hors géo, demande Nils) ; 15/12 : + maths ; 17/12 : + « odd one out », − sans voyelles (225 vues à 41 h, choix Nils) ; 18/12 : + « How Smart Are You? »
+  rotation: [math40, iq24, riddles, cars70, olditems40, cars60, cars80, cars50, tools32, logos100, cars24, flags100, animals100]   # 01/01 (plan qualité, OK Nils) : + cars24 = 24 voitures en deux temps (carquiz.py), pour le 4/01 ; 31/12 : + vieux outils (même public que les voitures) ; 30/12 : + voitures 80s et 50s (cars70 = 427 vues à 48 h, vieux objets 136 à 24 h, les autres 12 à 41) ; 29/12 : + voitures des années 60 (cars70 = 2 400 affichages en 24 h, la seule poussée par l'accueil) ; 26/12 : + énigmes « Who is the thief? » (la prochaine série jamais publiée, voir riddles.py), + voitures des années 70 et vieux objets (photos libres), + « IQ Test » (24 énigmes de logique), − « How Smart Are You? » (géographie : aucune des petites chaînes de géo relevées ne perce) ; 23/12 : math40 (40 calculs, 9 min) remplace math100, format qui perce chez les petites chaînes ; 22/12 : − capitales et « odd one out » (74 à 350 vues, odd s'effondre à 2 min ; choix Nils) ; 18/12 : + « Guess 100 Animals » et « Guess 100 Logos » (hors géo, demande Nils) ; 15/12 : + maths ; 17/12 : + « odd one out », − sans voyelles (225 vues à 41 h, choix Nils) ; 18/12 : + « How Smart Are You? »
   host: false               # 16/12 (Nils) : pas de présentatrice Maya pour l'instant (0 vue en 12 h)
   hook_voice: false         # 18/12 (Nils) : la voix d'accroche fait trop IA -> retirée (et plus de mention « contenu synthétique »)
 

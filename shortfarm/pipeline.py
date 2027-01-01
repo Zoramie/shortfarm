@@ -43,6 +43,8 @@ def make_short(cfg: dict, overrides: dict | None = None, seed: int | None = None
     # série « Part N » par format (l'écran final annonce la partie suivante)
     episode = sum(1 for v in ledger.videos() if v.get("quiz_type") == quiz["type"] and v.get("published_at")) + 1
     quiz["part"] = episode
+    if quiz["type"] == "cars":
+        quiz["sources"] = "Photos: Wikimedia Commons, free licenses"
     music = str(pick.get("music", "file"))
     video, total = render_quiz(quiz, hook, cfg, seed, work, music=music)
 

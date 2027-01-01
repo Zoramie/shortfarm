@@ -24,6 +24,7 @@ TYPE_ACCENT = {
     "capital": (90, 170, 255), "higher_lower": (255, 80, 140), "odd_one_out": (170, 120, 255),
     "real_flag": (255, 70, 70), "mixed": (255, 196, 0), "missing_letters": (0, 200, 255),
     "first_two_letters": (120, 220, 90), "no_vowels": (0, 200, 255), "bigger_country": (255, 150, 30),
+    "cars": (255, 196, 0),
 }
 TIER_COLOR = {"easy": (46, 204, 113), "medium": (241, 196, 15), "hard": (231, 76, 60), "impossible": (155, 89, 182)}
 GREEN, RED, WHITE, INK = (46, 204, 113), (231, 76, 60), (255, 255, 255), (20, 22, 40)
@@ -335,10 +336,14 @@ class Renderer:
             letter = "ABCD"[k]
             ld.ellipse((40, 20 + bh / 2 - 30, 100, 20 + bh / 2 + 30), fill=(*self.accent, 255) if revealed is None else (255, 255, 255, 200))
             text_center(ld, (70, 20 + bh / 2 + 1), letter, font(34, "Black"), fill=INK)
-            lines, f = wrap(label, bw - 120, 46, "ExtraBold")
+            # place réelle entre la pastille et le bord : 318 px (avant, « Mozambique » touchait le bord)
+            tw = bw - 122
+            lines, f = wrap(label, tw, 46, "ExtraBold")
+            while f.size > 24 and max(f.getlength(x) for x in lines) > tw:
+                f = font(f.size - 2, "ExtraBold")
             lh = f.size * 1.1
             for j, line in enumerate(lines):
-                text_center(ld, (20 + 60 + bw / 2, 20 + bh / 2 + (j - (len(lines) - 1) / 2) * lh), line, f, fill=txt)
+                text_center(ld, (110 + tw / 2, 20 + bh / 2 + (j - (len(lines) - 1) / 2) * lh), line, f, fill=txt)
             scale = 1.0
             if revealed is not None and k == q["answer"]:
                 scale = 1 + 0.08 * math.sin(min(1, revealed / 0.35) * math.pi)
@@ -367,6 +372,16 @@ class Renderer:
             else:
                 img = flag_img(v["code"], 760, 440)
             paste_center(canvas, img, W / 2 - 30, cy, pop if revealed is None else 1 + 0.05 * math.sin(min(1, revealed / 0.3) * math.pi))
+        elif v["kind"] == "photo":  # voiture entière, jamais recadrée
+            from .render169 import photo_fit
+
+            k = 1.0 if revealed is None else 1 + 0.04 * math.sin(min(1, revealed / 0.3) * math.pi)
+            img = photo_fit(v["file"], (), 470)
+            if img.width > 860:
+                img = img.resize((860, round(img.height * 860 / img.width)), Image.LANCZOS)
+            paste_center(canvas, img, W / 2 - 30, 722, pop * k)
+            text_center(ImageDraw.Draw(canvas), (W / 2 - 30, 722 + img.height / 2 + 20), v.get("credit", ""),
+                        font(20, "SemiBold"), fill=(225, 225, 235), stroke=2)
         elif v["kind"] == "shape":
             col = GREEN if revealed is not None else self.accent
             img = shape_img(v["code"], 700, 460, col)
@@ -533,15 +548,16 @@ class Renderer:
         d = ImageDraw.Draw(canvas)
         n, gap = self.n, 14
         cw = min(120, (W - 520 - gap * (n - 1)) / n)
-        x0 = W / 2 - 30 - (n * cw + (n - 1) * gap) / 2
+        last = self.q["questions"][-1].get("tier", "hard")
+        lf = font(30, "Black")
+        bars = n * cw + (n - 1) * gap
+        x0 = W / 2 - 30 - (bars + 22 + lf.getlength(self.tr["tier_" + last])) / 2  # cases + mot centrés ensemble
         for k, qq in enumerate(self.q["questions"]):
             col = TIER_COLOR.get(qq.get("tier", "easy"), WHITE)
             xa = x0 + k * (cw + gap)
             on = k == 0 and int(t_in * 4) % 2 == 0
             d.rounded_rectangle((xa, y - 14, xa + cw, y + 14), 14, fill=(*col, 255 if k == 0 else 150),
                                 outline=WHITE if on else None, width=4)
-        last = self.q["questions"][-1].get("tier", "hard")
-        lf = font(30, "Black")
         d.text((x0 + n * cw + (n - 1) * gap + 22, y + 2), self.tr["tier_" + last], font=lf, anchor="lm",
                fill=(*TIER_COLOR.get(last, WHITE), 255), stroke_width=4, stroke_fill=INK)
 
@@ -550,7 +566,9 @@ class Renderer:
     def punch_in(self, canvas: Image.Image, t_in: float) -> Image.Image:
         """Image 0 : caméra serrée sur le visuel (drapeau, carte…) qui recule en 0,5 s jusqu'au cadrage normal.
         L'image 0 montre donc un seul objet géant + le défi, puis tout le quiz apparaît en mouvement."""
-        z = 1.0 + 0.32 * (1 - ease_out(t_in / self.PUNCH_ZOOM_S))
+        # le cadre entier reste visible à l'image 0 : carte de lettres 880 px, photo 860 px, drapeau 760 px
+        kind = self.q["questions"][0]["visual"]["kind"]
+        z = 1.0 + {"word": 0.14, "photo": 0.16}.get(kind, 0.32) * (1 - ease_out(t_in / self.PUNCH_ZOOM_S))
         if z <= 1.001:
             return canvas
         cw, ch = int(W / z), int(H / z)
@@ -620,7 +638,7 @@ class Renderer:
                 text_center(ld, ((W - 200) / 2, 35 + f.size * 0.58 + k * f.size * 1.15), line, f)
             pulse = 1 + 0.04 * math.sin(te * 6)
             paste_center(canvas, shadowed(layer), W / 2 - 30, 1290, fl * pulse)
-        text_center(d, (W / 2 - 30, 1440), self.tr["sources"], font(24, "Medium"), fill=(200, 200, 220))
+        text_center(d, (W / 2 - 30, 1440), self.q.get("sources") or self.tr["sources"], font(24, "Medium"), fill=(200, 200, 220))
         # boucle : fondu vers la première image
         lf = self.cfg["render"]["loop_fade"]
         if self.total - t < lf and self._first is not None:
