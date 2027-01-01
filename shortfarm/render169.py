@@ -704,7 +704,7 @@ class LandscapeRenderer(Renderer):
 
         name, hide = q["visual"]["file"], _tupled(q["visual"].get("hide"))
         solos = self.cfg["render"].get("solo_seconds") or [6.0]
-        solo = float(solos[min(self.rnd.get("i", 0), len(solos) - 1)])
+        solo = float(q.get("solo_sec") or solos[min(self.rnd.get("i", 0), len(solos) - 1)])
         canvas = photo_backdrop(name).copy()
         d = ImageDraw.Draw(canvas)
         if t_in < solo:  # 1. la voiture seule, entière, plein écran
