@@ -402,7 +402,7 @@ def _cars24_theme(name: str) -> dict:
         "qtype": f"{carquiz.PREFIX}{name}", "per_round": 6,
         # courbe de cars70 (118 spectateurs) : 95 % encore là à 16 s, 64 % à 26 s, pendant le compte à rebours de la
         # 2e question. Le 1er niveau va donc vite (12 s par voiture), ceux qui passent 2 min restent jusqu'au bout.
-        "solo": [4.0, 6.0, 7.0, 8.0], "level_sec": [8.0, 12.0, 15.0, 17.0], "level_reveal": [4.0, 6.0, 7.0, 8.0], "points": carquiz.POINTS,
+        "solo": [4.0, 6.0, 7.0, 8.0], "level_sec": [8.0, 12.0, 15.0, 17.0], "level_reveal": [4.0, 6.0, 7.0, 8.0], "points": carquiz.POINTS, "sources": "Photos: Wikimedia Commons, free licenses",
         "titles": [f"Name These {{n}} Classic Cars from the {dec} 🚗 Most People Fail",
                    f"{{n}} Classic Cars from the {dec}: Can You Name Them From One Photo? 🚗",
                    f"Classic Car Quiz 🚗 Can You Name All {{n}} Cars from the {dec}?"],
