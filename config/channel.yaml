@@ -12,7 +12,10 @@ channel:
 # Ce que la boucle d'auto-amélioration a le droit de faire varier.
 strategy:
   # 11/12 (diagnostic analyste) : shape et higher_lower retirés (flops), 3 nouveaux formats
-  quiz_types: ["capital", "odd_one_out", "flag_zoom", "real_flag", "missing_letters", "first_two_letters", "bigger_country"]
+  # 01/01 (plan qualité, OK Nils) : seulement les 4 formats où les gens restent le plus ; capitales, intrus et lettres
+  # manquantes retirés.
+  quiz_types: ["first_two_letters", "flag_zoom", "bigger_country", "real_flag"]
+  every_other: cars         # 01/01 : un Short sur deux = voitures classiques, même public que les longues voitures (test)
   fixed_params:             # formats courts (12-21 s) : boucle plus facile
     real_flag: {n_questions: 4, sec_per_question: 3.0}
   n_questions: [4, 5]       # Shorts courts (15-25 s) ; bras 8 (~45 s) retiré le 12/12 (rétention)

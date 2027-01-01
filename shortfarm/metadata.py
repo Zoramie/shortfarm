@@ -33,6 +33,7 @@ TOPIC = {
     "missing_letters": ("Missing Letters Quiz", ["missing letters", "guess the country", "word quiz"]),
     "first_two_letters": ("First Letters Quiz", ["guess the country", "first letters", "word quiz"]),
     "bigger_country": ("Which Country Is Bigger?", ["bigger country", "country size", "higher or lower"]),
+    "cars": ("Classic Car Quiz", ["classic cars", "guess the car", "car quiz", "vintage cars"]),
     "mixed": ("Geography Quiz", ["geography", "trivia", "general knowledge"]),
 }
 
@@ -57,6 +58,8 @@ TITLES = {
     "first_two_letters": ["Guess the Country From 2 Letters 🌍", "Only {p}% Can Get {n}/{n} From 2 Letters 🧠"],
     "bigger_country": ["Which Country Is Bigger? {f}% Fail 🌍", "Bigger or Smaller? Only {p}% Get {n}/{n} 🗺️",
                        "Which Country Is Bigger? (99% Fail the Last One!)"],
+    "cars": ["Name This Classic Car 🚗 Only {p}% Get {n}/{n}", "Can You Name All {n} Classic Cars? 🚗",
+             "{f}% Fail the Last Classic Car 🚗"],
     "mixed": ["Geography Quiz (Easy → Impossible) 🌎", "Only {p}% Get {n}/{n} 🌍"],
 }
 
@@ -64,7 +67,7 @@ SERIES = {
     "flag": "Guess the Flag", "flag_zoom": "Guess the Zoomed Flag", "capital": "Guess the Capital",
     "odd_one_out": "Odd One Out", "real_flag": "Spot the FAKE Flag", "missing_letters": "Guess the Country by Missing Letters",
     "first_two_letters": "Guess the Country From 2 Letters", "bigger_country": "Which Country Is Bigger?",
-    "shape": "Guess the Country Shape", "higher_lower": "Higher or Lower",
+    "cars": "Name the Classic Car", "shape": "Guess the Country Shape", "higher_lower": "Higher or Lower",
 }
 
 
@@ -91,8 +94,12 @@ def make_metadata(quiz: dict, hook: str, cfg: dict, episode: int, rnd: random.Ra
             f"Comment your score below 👇 Follow for a new quiz every day!\n\n"
             f"Data: Natural Earth (public domain), mledoze/countries (ODbL), public-domain flags.\n\n"
             f"#shorts #quiz #geography")
-    meta = {"title": title[:95], "description": desc,
-            "tags": list(dict.fromkeys(tags + cfg["channel"]["default_tags"]))}
+    base_tags = cfg["channel"]["default_tags"]
+    if quiz["type"] == "cars":
+        desc = (desc.split("Data: ")[0] + "Photos: Wikimedia Commons, free licenses (author and license shown on screen).\n\n"
+                "#shorts #classiccars #carquiz")
+        base_tags = [t for t in base_tags if t != "geography"]
+    meta = {"title": title[:95], "description": desc, "tags": list(dict.fromkeys(tags + base_tags))}
     if cfg.get("llm", {}).get("enabled") and env("ANTHROPIC_API_KEY", required=False):
         try:
             keep = meta["title"]
@@ -111,7 +118,7 @@ def _llm_polish(quiz: dict, hook: str, meta: dict, cfg: dict) -> dict:
 
     qs = [{"tier": q["tier"], "type": q["type"], "answer": q["options"][q["answer"]]} for q in quiz["questions"]]
     prompt = (
-        "You write metadata for a YouTube Shorts geography quiz channel (language: "
+        "You write metadata for a YouTube Shorts quiz channel (language: "
         f"{quiz['lang']}). Questions (do NOT reveal answers in title): {json.dumps(qs)}\n"
         f"On-screen hook: {hook}\nDraft: {json.dumps(meta)}\n"
         f"Channel performance so far:\n{strategy.report(cfg)}\n\n"

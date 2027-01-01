@@ -82,7 +82,9 @@ def choose(cfg: dict, seed: int | None = None) -> dict:
     s = cfg["strategy"]
     rnd = random.Random(seed)
     rows = scored_videos(s.get("min_age_hours", 48))
-    last10 = [v.get("quiz_type") for v in ledger.videos() if v.get("quiz_type") not in ("long", "tiktok_long")][-10:]
+    types = [v.get("quiz_type") for v in ledger.videos() if v.get("quiz_type") not in ("long", "tiktok_long")]
+    every_other = s.get("every_other")  # 01/01 : un Short sur deux dans ce format (test « voiture »)
+    last10 = [t for t in types if t != every_other][-10:]
     recent_types = last10[-2:]
     max_share = s.get("max_type_share", 0.4)
     pick: dict = {"explored": []}
@@ -100,6 +102,9 @@ def choose(cfg: dict, seed: int | None = None) -> dict:
         if dim == "quiz_type":  # jamais 3 fois le même format d'affilée (anti « gabarit »)
             if len(recent_types) == 2 and recent_types[0] == recent_types[1] and len(options) > 1:
                 options = [o for o in options if str(o) != recent_types[0]]
+            if every_other and (not types or types[-1] != every_other):
+                pick[dim] = every_other
+                continue
             # aucun format ne dépasse max_type_share des 10 dernières vidéos : rotation garantie
             capped = [o for o in options if last10.count(str(o)) < max_share * 10]
             options = capped or options

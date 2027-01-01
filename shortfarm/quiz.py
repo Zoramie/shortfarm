@@ -90,6 +90,14 @@ def _distractors(ans: dict, k: int, tier: str, rnd: random.Random, by: str = "re
     return rnd.sample(pool, k)
 
 
+US_BRANDS = ("AMC Buick Cadillac Checker Chevrolet Chrysler DeSoto Dodge Edsel Ford Hudson Imperial International Jeep "
+             "Lincoln Mercury Nash Oldsmobile Packard Plymouth Pontiac Rambler Shelby Studebaker Willys Kaiser").split()
+
+
+def _american(car: dict) -> bool:
+    return car["name"].split()[0] in US_BRANDS
+
+
 def _mc(ans_label: str, wrong: list[str], rnd: random.Random) -> tuple[list[str], int]:
     opts = wrong + [ans_label]
     rnd.shuffle(opts)
@@ -278,6 +286,28 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
             "options": opts, "answer": idx, "note": "", "animal_fact": fact(ans),
         }
 
+    if qtype == "cars":  # 01/01 : Short « voiture », même public que les longues voitures
+        from .animals import credit_line
+        from .photosets import items
+
+        order = ["easy", "medium", "hard", "impossible"]
+        every = [(s, a) for s in ("cars50", "cars60", "cars70", "cars80") for a in items(s)
+                 if 1.3 <= a["credit"]["w"] / a["credit"]["h"] <= 2.1 and len(a["name"]) <= 20]
+        free = [(s, a) for s, a in every if a["slug"] not in used]
+        d0 = min(abs(order.index(a["tier"]) - order.index(tier)) for _, a in free)
+        col, ans = rnd.choice([x for x in free if abs(order.index(x[1]["tier"]) - order.index(tier)) == d0])
+        # même décennie, même origine (une Pontiac entre une Mini et un Combi ne fait hésiter personne), notoriété voisine
+        rest = [a for s, a in every if s == col and a["slug"] != ans["slug"] and _american(a) == _american(ans)]
+        rnd.shuffle(rest)
+        rest.sort(key=lambda a: abs(order.index(a["tier"]) - order.index(ans["tier"])))
+        opts, idx = _mc(ans["name"], [a["name"] for a in rest[:3]], rnd)
+        return {
+            "type": "cars", "tier": tier, "ids": [ans["slug"]], "answer_code": ans["slug"],
+            "prompt": tr["q_cars"].format(col[4:]), "voice_q": "Name this car!", "voice_a": ans["name"],
+            "visual": {"kind": "photo", "file": f"{col}/{ans['slug']}", "credit": credit_line(ans["credit"])},
+            "options": opts, "answer": idx, "note": "",
+        }
+
     if qtype.startswith("set:"):  # 26/12 : quiz photo par collection (voitures classiques, vieux objets)
         from .animals import credit_line
         from .photosets import items
@@ -405,6 +435,9 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
 
     if qtype in ("missing_letters", "first_two_letters", "no_vowels"):
         pool = [c for c in _pool(tier, used) if 4 <= len(name(c).replace(" ", "")) <= 14]
+        if qtype == "first_two_letters":  # 01/01 : seulement les pays dont 3 autres commencent par les 2 mêmes lettres
+            n2 = [name(c).upper()[:2] for c in countries()]
+            pool = [c for c in pool if n2.count(name(c).upper()[:2]) >= 4] or pool
         ans = rnd.choice(pool)
         nm = name(ans).upper()
         letters = [i for i, ch in enumerate(nm) if ch.isalpha()]
@@ -422,7 +455,11 @@ def make_question(qtype: str, tier: str, rnd: random.Random, used: set[str], lan
                     and (qtype != "first_two_letters" or name(c).upper()[:1] == nm[:1])]
         if qtype == "first_two_letters":  # mêmes 2 premières lettres si possible : la longueur et le continent départagent
             same2 = [c for c in countries() if c["cca2"] != ans["cca2"] and name(c).upper()[:2] == nm[:2]]
-            same_len = same2 + [c for c in same_len if c not in same2] if len(same2) < 3 else same2
+            if len(same2) < 3:
+                same_len = same2 + [c for c in same_len if c not in same2]
+            else:  # les plus proches en longueur, sinon le nombre de tirets donne la réponse
+                rnd.shuffle(same2)
+                same_len = sorted(same2, key=lambda c: abs(len(name(c)) - len(nm)))
         wrong = (same_len[:3] if qtype == "first_two_letters" and len(same_len) >= 3 else
                  rnd.sample(same_len, 3) if len(same_len) >= 3 else _distractors(ans, 3, tier, rnd))
         opts, idx = _mc(name(ans), [name(c) for c in wrong], rnd)
