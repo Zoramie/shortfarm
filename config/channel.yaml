@@ -14,7 +14,10 @@ strategy:
   # 11/12 (diagnostic analyste) : shape et higher_lower retirés (flops), 3 nouveaux formats
   # 01/01 (plan qualité, OK Nils) : seulement les 4 formats où les gens restent le plus ; capitales, intrus et lettres
   # manquantes retirés.
-  quiz_types: ["first_two_letters", "flag_zoom", "bigger_country", "real_flag"]
+  # 01/01 (soir) : quiz à lettres retirés (« 2 lettres », « lettres manquantes ») : depuis le 15/12, 6 Shorts sur 21 sont
+  # restés sous 30 vues, jamais montrés dans le fil Shorts, contre 2 sur 42 pour les autres formats. Retrait dû à la
+  # diffusion, pas à la rétention (« 2 lettres » gardait le mieux les gens, ~60 %). Réversible.
+  quiz_types: ["flag_zoom", "bigger_country", "real_flag"]
   every_other: cars         # 01/01 : un Short sur deux = voitures classiques, même public que les longues voitures (test)
   fixed_params:             # formats courts (12-21 s) : boucle plus facile
     real_flag: {n_questions: 4, sec_per_question: 3.0}
