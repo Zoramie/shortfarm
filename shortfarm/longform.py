@@ -261,9 +261,22 @@ THEMES["math40"] = {
     "tags": ["math quiz", "mental math", "math challenge", "maths quiz", "can you pass this math quiz",
              "mental math test", "brain test", "math quiz easy to impossible", "quiz", "trivia", "40 questions"],
 }
+# 01/01 (Nils : « réduire les comptes à rebours pour la deuxième, c'est trop long ») : sur cars70, 95 % des gens sont
+# encore là à 16 s et 64 % à 26 s, pendant le compte à rebours de la 2e question (vieux objets : même chute). Les
+# premières questions vont donc vite, la 2e surtout, puis le rythme normal revient. Une ligne par question :
+# (compte à rebours, réponse) ou (compte à rebours, réponse, dont photo seule).
+OPENING_PHOTOS = [(6.0, 3.5), (4.0, 3.5), (5.0, 4.0), (6.0, 4.5), (7.0, 5.0)]
+OPENING_TWO_STEP = [(7.0, 3.0, 3.5), (5.5, 3.0, 2.5), (6.5, 3.5, 3.0), (7.0, 4.0, 3.5)]
+
+
+def apply_opening(questions: list[dict], opening: list[tuple]) -> None:
+    for q, (sec, reveal, *solo) in zip(questions, opening):
+        q.update(sec=sec, reveal_sec=reveal, **({"solo_sec": solo[0]} if solo else {}))
+
+
 # 26/12 (Nils : longues = priorité, une par jour) : sorti de la géographie, voir iq.py
 THEMES["cars70"] = {
-    "levels": LEVELS, "qtype": "set:cars70", "per_round": 8, "split": [1, 1, 1, 1], "sec": 9.0,
+    "levels": LEVELS, "qtype": "set:cars70", "opening": OPENING_PHOTOS, "per_round": 8, "split": [1, 1, 1, 1], "sec": 9.0,
     "level_sec": [8.0, 9.0, 10.0, 12.0], "easy_sec_max": None, "reveal": 6.0, "easy_reveal": 5.0, "facts": False,
     "decor": {"file": "retro_garage.jpg"},
     "titles": ["Only True Car Lovers Can Name All {n} Classic 70s Cars 🚗 | Easy to Impossible",
@@ -298,7 +311,7 @@ for _d in (50, 60, 80):
         "hashtags": f"#classiccars #carquiz #{_d}s #quiz",
     }
 THEMES["olditems40"] = {
-    "levels": LEVELS, "qtype": "set:olditems", "per_round": 10, "split": [1, 1, 1, 1], "sec": 7.0,
+    "levels": LEVELS, "qtype": "set:olditems", "opening": OPENING_PHOTOS, "per_round": 10, "split": [1, 1, 1, 1], "sec": 7.0,
     "level_sec": [6.0, 7.0, 8.0, 9.0], "easy_sec_max": None, "reveal": 5.5, "easy_reveal": 4.5, "facts": False,
     "decor": {"file": "grandma_attic.jpg"},
     "titles": ["Can You Identify These {n} Old Items? 🕰️ Easy to Impossible",
@@ -399,7 +412,7 @@ def _cars24_theme(name: str) -> dict:
     dec = carquiz.load(name)["decades"]
     return {
         **{k: v for k, v in THEMES["cars70"].items() if k not in ("split", "teaser", "thumb_photo")},
-        "qtype": f"{carquiz.PREFIX}{name}", "per_round": 6,
+        "qtype": f"{carquiz.PREFIX}{name}", "opening": OPENING_TWO_STEP, "per_round": 6,
         # courbe de cars70 (118 spectateurs) : 95 % encore là à 16 s, 64 % à 26 s, pendant le compte à rebours de la
         # 2e question. Le 1er niveau va donc vite (12 s par voiture), ceux qui passent 2 min restent jusqu'au bout.
         "solo": [4.0, 6.0, 7.0, 8.0], "level_sec": [8.0, 12.0, 15.0, 17.0], "level_reveal": [4.0, 6.0, 7.0, 8.0], "points": carquiz.POINTS, "sources": "Photos: Wikimedia Commons, free licenses",
@@ -731,7 +744,8 @@ def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lan
                   hooks: list[str] | None = None, label: str | None = None, avoid_recent: bool = True,
                   quizzes_out: list | None = None, secs: list[float] | None = None, facts: bool = False,
                   sources: str | None = None, tier_labels: dict | None = None,
-                  reveals: list[float] | None = None, last_end: float | None = None):
+                  reveals: list[float] | None = None, last_end: float | None = None,
+                  opening: list[tuple] | None = None):
     """Construit et rend chaque manche (en parallèle). Renvoie (fichiers, chapitres, codes pays, durée)."""
     jobs, seen = [], set()
     for i, qtype in enumerate(rounds):
@@ -757,6 +771,8 @@ def render_rounds(rounds: list[str], sizes: list[int], cfg: dict, seed: int, lan
         for q in quiz["questions"]:
             if tier_labels and q["tier"] in tier_labels:
                 q["tier_label"] = tier_labels[q["tier"]]
+        if opening and i == 0:
+            apply_opening(quiz["questions"], opening)
         rcfg = json.loads(json.dumps(cfg))
         rcfg["render"]["energy"] = min(3, round(3 * i / max(1, len(rounds) - 1)))  # la musique monte de niveau en niveau
         if secs:  # timer propre au niveau (15/12 : plus de temps quand la question devient dure)
@@ -1158,7 +1174,7 @@ def make_long(cfg: dict, seed: int | None = None, questions: int | None = None, 
                                                   label="LEVEL", avoid_recent=False, quizzes_out=quizzes,
                                                   secs=secs, facts=th.get("facts", True),
                                                   sources=th.get("sources"), tier_labels=th.get("tier_labels"),
-                                                  reveals=reveals,
+                                                  reveals=reveals, opening=th.get("opening"),
                                                   last_end=None if th.get("verdict") else lf.get("final_end_seconds", 8.0))
         # chapitres lisibles et cherchables (« Level 1 – Easy Flags (1-25) »)
         chapters = [(s0, f"Level {k + 1} – {names[k]} {ROUND_NAME[rounds[k]]} ({sum(sizes[:k]) + 1}-{sum(sizes[:k + 1])})")

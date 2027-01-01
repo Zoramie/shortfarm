@@ -249,8 +249,9 @@ def timeline(quiz: dict, cfg: dict, voice_lens: list[tuple[float, float]]) -> tu
         base = r["sec_per_question"] + (0.6 if q["type"] in ("odd_one_out", "higher_lower") else 0)
         if i == 0 and r.get("q1_seconds"):  # accroche « punch » : 1re réponse avant 3 s (récompense rapide)
             base = float(r["q1_seconds"]) + (0.4 if q["type"] in ("odd_one_out", "higher_lower") else 0)
-        q_len = max(base, vq + 1.3)
-        a_len = max(r["reveal_seconds"], va + 0.35)
+        # rythme propre à une question (longues : les premières vont plus vite, voir longform « opening »)
+        q_len = max(float(q.get("sec") or base), vq + 1.3)
+        a_len = max(float(q.get("reveal_sec") or r["reveal_seconds"]), va + 0.35)
         segs.append(Seg("question", t, q_len, a_len, i))
         t += q_len + a_len
     segs.append(Seg("end", t, r["end_seconds"], 0))
