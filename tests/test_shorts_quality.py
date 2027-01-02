@@ -29,4 +29,4 @@ def test_one_short_out_of_two_is_cars(monkeypatch):
         rows.append({"quiz_type": strategy.choose(cfg, k)["quiz_type"]})
     got = [r["quiz_type"] for r in rows]
     assert got[::2] == ["cars"] * 10
-    assert set(got[1::2]) <= {"first_two_letters", "flag_zoom", "bigger_country", "real_flag"}
+    assert set(got[1::2]) <= {"flag_zoom", "bigger_country", "real_flag"}
