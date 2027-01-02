@@ -1,0 +1,647 @@
+{
+"puzzles": [
+{
+"level": "easy",
+"answer": "Australia",
+"code": "AU",
+"clue": [
+"🦘",
+"🐨",
+"🏄"
+],
+"why": ""
+},
+{
+"level": "easy",
+"answer": "Italy",
+"code": "IT",
+"clue": [
+"🍕",
+"🍝",
+"🛵"
+],
+"why": ""
+},
+{
+"level": "easy",
+"answer": "France",
+"code": "FR",
+"clue": [
+"🥐",
+"🥖",
+"🍷"
+],
+"why": ""
+},
+{
+"level": "easy",
+"answer": "USA",
+"code": "US",
+"clue": [
+"🗽",
+"🍔",
+"🦅"
+],
+"why": ""
+},
+{
+"level": "easy",
+"answer": "Egypt",
+"code": "EG",
+"clue": [
+"🐪",
+"🏜️",
+"🐊"
+],
+"why": ""
+},
+{
+"level": "easy",
+"answer": "Mexico",
+"code": "MX",
+"clue": [
+"🌮",
+"🌵",
+"🪅"
+],
+"why": ""
+},
+{
+"level": "easy",
+"answer": "India",
+"code": "IN",
+"clue": [
+"🐘",
+"🍛",
+"🧘"
+],
+"why": ""
+},
+{
+"level": "easy",
+"answer": "Brazil",
+"code": "BR",
+"clue": [
+"🦜",
+"⚽",
+"🎉"
+],
+"why": ""
+},
+{
+"level": "easy",
+"answer": "Canada",
+"code": "CA",
+"clue": [
+"🍁",
+"🏒",
+"🫎"
+],
+"why": ""
+},
+{
+"level": "easy",
+"answer": "United Kingdom",
+"code": "GB",
+"clue": [
+"💂",
+"☕",
+"👑"
+],
+"why": ""
+},
+{
+"level": "easy",
+"answer": "Netherlands",
+"code": "NL",
+"clue": [
+"🌷",
+"🧀",
+"🚲"
+],
+"why": ""
+},
+{
+"level": "easy",
+"answer": "Russia",
+"code": "RU",
+"clue": [
+"🪆",
+"❄️",
+"🐻"
+],
+"why": ""
+},
+{
+"level": "easy",
+"answer": "Switzerland",
+"code": "CH",
+"clue": [
+"🏔️",
+"🍫",
+"⌚"
+],
+"why": ""
+},
+{
+"level": "easy",
+"answer": "Greece",
+"code": "GR",
+"clue": [
+"🏛️",
+"🫒",
+"🏺"
+],
+"why": ""
+},
+{
+"level": "easy",
+"answer": "New Zealand",
+"code": "NZ",
+"clue": [
+"🥝",
+"🐑",
+"🏉"
+],
+"why": ""
+},
+{
+"level": "medium",
+"answer": "Belgium",
+"code": "BE",
+"clue": [
+"🧇",
+"🍫",
+"🍟"
+],
+"why": ""
+},
+{
+"level": "medium",
+"answer": "Argentina",
+"code": "AR",
+"clue": [
+"🐄",
+"🥩",
+"⚽"
+],
+"why": ""
+},
+{
+"level": "medium",
+"answer": "Peru",
+"code": "PE",
+"clue": [
+"🦙",
+"🏔️",
+"🌽"
+],
+"why": ""
+},
+{
+"level": "medium",
+"answer": "South Korea",
+"code": "KR",
+"clue": [
+"🎤",
+"🥢",
+"📱"
+],
+"why": ""
+},
+{
+"level": "medium",
+"answer": "Jamaica",
+"code": "JM",
+"clue": [
+"🎶",
+"🏃",
+"🌴"
+],
+"why": ""
+},
+{
+"level": "medium",
+"answer": "Kenya",
+"code": "KE",
+"clue": [
+"🦁",
+"🏃",
+"🏅"
+],
+"why": ""
+},
+{
+"level": "medium",
+"answer": "Germany",
+"code": "DE",
+"clue": [
+"🍺",
+"🥨",
+"🚗"
+],
+"why": ""
+},
+{
+"level": "medium",
+"answer": "Ireland",
+"code": "IE",
+"clue": [
+"☘️",
+"🌈",
+"🪙"
+],
+"why": ""
+},
+{
+"level": "medium",
+"answer": "Madagascar",
+"code": "MG",
+"clue": [
+"🐒",
+"🏝️",
+"🦎"
+],
+"why": ""
+},
+{
+"level": "medium",
+"answer": "Saudi Arabia",
+"code": "SA",
+"clue": [
+"🐪",
+"🛢️",
+"🕋"
+],
+"why": ""
+},
+{
+"level": "medium",
+"answer": "Austria",
+"code": "AT",
+"clue": [
+"🎻",
+"🏔️",
+"🎿"
+],
+"why": ""
+},
+{
+"level": "medium",
+"answer": "Mongolia",
+"code": "MN",
+"clue": [
+"🐎",
+"⛺",
+"🏹"
+],
+"why": ""
+},
+{
+"level": "medium",
+"answer": "Denmark",
+"code": "DK",
+"clue": [
+"🧱",
+"🧜‍♀️",
+"🥐"
+],
+"why": ""
+},
+{
+"level": "medium",
+"answer": "Singapore",
+"code": "SG",
+"clue": [
+"🦁",
+"🏙️",
+"✈️"
+],
+"why": ""
+},
+{
+"level": "medium",
+"answer": "Sweden",
+"code": "SE",
+"clue": [
+"🫎",
+"🪑",
+"🍓"
+],
+"why": ""
+},
+{
+"level": "hard",
+"answer": "Turkey",
+"code": "TR",
+"clue": [
+"🦃"
+],
+"why": "Turkey 🦃"
+},
+{
+"level": "hard",
+"answer": "Chile",
+"code": "CL",
+"clue": [
+"🌶️"
+],
+"why": "Chili pepper"
+},
+{
+"level": "hard",
+"answer": "China",
+"code": "CN",
+"clue": [
+"🍽️"
+],
+"why": "China (plates)"
+},
+{
+"level": "hard",
+"answer": "Jordan",
+"code": "JO",
+"clue": [
+"👟"
+],
+"why": "Air Jordan"
+},
+{
+"level": "hard",
+"answer": "Guinea",
+"code": "GN",
+"clue": [
+"🐹"
+],
+"why": "Guinea pig"
+},
+{
+"level": "hard",
+"answer": "Japan",
+"code": "JP",
+"clue": [
+"T:J",
+"+",
+"🍳"
+],
+"why": "J + pan"
+},
+{
+"level": "hard",
+"answer": "Iceland",
+"code": "IS",
+"clue": [
+"🧊",
+"+",
+"🏝️"
+],
+"why": "Ice + land"
+},
+{
+"level": "hard",
+"answer": "Finland",
+"code": "FI",
+"clue": [
+"🦈",
+"+",
+"🏝️"
+],
+"why": "Fin + land"
+},
+{
+"level": "hard",
+"answer": "Thailand",
+"code": "TH",
+"clue": [
+"👔",
+"+",
+"🏝️"
+],
+"why": "Tie + land"
+},
+{
+"level": "hard",
+"answer": "Cuba",
+"code": "CU",
+"clue": [
+"🎲",
+"+",
+"T:A"
+],
+"why": "Cube + a"
+},
+{
+"level": "hard",
+"answer": "Spain",
+"code": "ES",
+"clue": [
+"T:S",
+"+",
+"🤕"
+],
+"why": "S + pain"
+},
+{
+"level": "hard",
+"answer": "Oman",
+"code": "OM",
+"clue": [
+"T:O",
+"+",
+"👨"
+],
+"why": "O + man"
+},
+{
+"level": "hard",
+"answer": "Iran",
+"code": "IR",
+"clue": [
+"👁️",
+"+",
+"🏃"
+],
+"why": "I (eye) + ran"
+},
+{
+"level": "hard",
+"answer": "Togo",
+"code": "TG",
+"clue": [
+"🥡"
+],
+"why": "To-go box"
+},
+{
+"level": "hard",
+"answer": "Ukraine",
+"code": "UA",
+"clue": [
+"T:U",
+"+",
+"🏗️"
+],
+"why": "U + crane"
+},
+{
+"level": "impossible",
+"answer": "Norway",
+"code": "NO",
+"clue": [
+"🙅",
+"+",
+"🛣️"
+],
+"why": "No + way"
+},
+{
+"level": "impossible",
+"answer": "Nepal",
+"code": "NP",
+"clue": [
+"🦵",
+"+",
+"🤝"
+],
+"why": "Knee + pal"
+},
+{
+"level": "impossible",
+"answer": "Kuwait",
+"code": "KW",
+"clue": [
+"🕊️",
+"+",
+"⏳"
+],
+"why": "Coo + wait"
+},
+{
+"level": "impossible",
+"answer": "Brunei",
+"code": "BN",
+"clue": [
+"☕",
+"+",
+"🐴"
+],
+"why": "Brew + neigh"
+},
+{
+"level": "impossible",
+"answer": "Bahrain",
+"code": "BH",
+"clue": [
+"🐑",
+"+",
+"🌧️"
+],
+"why": "Baa + rain"
+},
+{
+"level": "impossible",
+"answer": "Tuvalu",
+"code": "TV",
+"clue": [
+"2️⃣",
+"+",
+"💰"
+],
+"why": "Two + value"
+},
+{
+"level": "impossible",
+"answer": "Cameroon",
+"code": "CM",
+"clue": [
+"📷",
+"+",
+"🏃"
+],
+"why": "Camera + run"
+},
+{
+"level": "impossible",
+"answer": "Haiti",
+"code": "HT",
+"clue": [
+"👋",
+"+",
+"🍵"
+],
+"why": "Hi + tea"
+},
+{
+"level": "impossible",
+"answer": "Panama",
+"code": "PA",
+"clue": [
+"🍳",
+"+",
+"T:AMA"
+],
+"why": "Pan + ama"
+},
+{
+"level": "impossible",
+"answer": "Benin",
+"code": "BJ",
+"clue": [
+"🫘",
+"+",
+"T:IN"
+],
+"why": "Bean + in"
+},
+{
+"level": "impossible",
+"answer": "Grenada",
+"code": "GD",
+"clue": [
+"💣"
+],
+"why": "Grenade"
+},
+{
+"level": "impossible",
+"answer": "Belize",
+"code": "BZ",
+"clue": [
+"🐝",
+"+",
+"🍃"
+],
+"why": "Bee + leaves"
+},
+{
+"level": "impossible",
+"answer": "Bhutan",
+"code": "BT",
+"clue": [
+"👻",
+"+",
+"🏖️"
+],
+"why": "Boo + tan"
+},
+{
+"level": "impossible",
+"answer": "Qatar",
+"code": "QA",
+"clue": [
+"🔪"
+],
+"why": "Cutter"
+},
+{
+"level": "impossible",
+"answer": "Hungary",
+"code": "HU",
+"clue": [
+"😫",
+"🍔"
+],
+"why": "Hungry!"
+}
+]
+}
