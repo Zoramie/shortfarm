@@ -1,0 +1,515 @@
+[
+ {
+  "round": 1,
+  "type": "multiple_choice",
+  "question": "Which studio developed Cyberpunk 2077?",
+  "answer": "CD Projekt Red",
+  "fact": "The same Polish studio made The Witcher 3: Wild Hunt.",
+  "source": "https://en.wikipedia.org/wiki/Cyberpunk_2077",
+  "options": [
+   "CD Projekt Red",
+   "Ubisoft Montreal",
+   "Bethesda",
+   "BioWare"
+  ]
+ },
+ {
+  "round": 1,
+  "type": "multiple_choice",
+  "question": "Who plays Johnny Silverhand in Cyberpunk 2077?",
+  "answer": "Keanu Reeves",
+  "fact": "Keanu was revealed on stage at E3 2019: \"You're breathtaking!\"",
+  "source": "https://en.wikipedia.org/wiki/Cyberpunk_2077",
+  "options": [
+   "Keanu Reeves",
+   "Idris Elba",
+   "Ryan Gosling",
+   "Hugo Weaving"
+  ]
+ },
+ {
+  "round": 1,
+  "type": "multiple_choice",
+  "question": "In which city is Cyberpunk 2077 set?",
+  "answer": "Night City",
+  "fact": "It sits on the coast of the Free State of Northern California.",
+  "source": "https://en.wikipedia.org/wiki/Cyberpunk_2077 ; https://cyberpunk.fandom.com/wiki/Night_City",
+  "options": [
+   "Night City",
+   "Neo-Tokyo",
+   "Iron City",
+   "New Port City"
+  ]
+ },
+ {
+  "round": 1,
+  "type": "true_false",
+  "question": "True or false: Cyberpunk 2077 first launched in December 2020.",
+  "answer": "True",
+  "fact": "It came out on 10 December 2020, after three delays.",
+  "source": "https://en.wikipedia.org/wiki/Cyberpunk_2077"
+ },
+ {
+  "round": 1,
+  "type": "complete_the_quote",
+  "question": "Complete Johnny's line: \"Wake up, Samurai. We have a city to...\"",
+  "answer": "burn",
+  "fact": "The real line is spicier: Johnny swears in it.",
+  "source": "https://www.gamespot.com/articles/e3-2019-keanu-reeves-is-in-cyberpunk-2077/1100-6467538/ (E3 2019 trailer line)"
+ },
+ {
+  "round": 1,
+  "type": "true_false",
+  "question": "True or false: Johnny Silverhand fronted a rock band called Samurai.",
+  "answer": "True",
+  "fact": "Samurai's songs in the game are sung by Dennis Lyxzén of Refused.",
+  "source": "https://cyberpunk.fandom.com/wiki/Johnny_Silverhand"
+ },
+ {
+  "round": 1,
+  "type": "multiple_choice",
+  "question": "Which streaming service released Cyberpunk: Edgerunners?",
+  "answer": "Netflix",
+  "fact": "All 10 episodes dropped at once on 13 September 2022.",
+  "source": "https://en.wikipedia.org/wiki/Cyberpunk:_Edgerunners",
+  "options": [
+   "Netflix",
+   "Crunchyroll",
+   "Prime Video",
+   "Disney+"
+  ]
+ },
+ {
+  "round": 1,
+  "type": "multiple_choice",
+  "question": "Which anime studio made Cyberpunk: Edgerunners?",
+  "answer": "Trigger",
+  "fact": "It was directed by Hiroyuki Imaishi, co-founder of Trigger.",
+  "source": "https://en.wikipedia.org/wiki/Cyberpunk:_Edgerunners",
+  "options": [
+   "Trigger",
+   "Studio Ghibli",
+   "MAPPA",
+   "Production I.G"
+  ]
+ },
+ {
+  "round": 1,
+  "type": "multiple_choice",
+  "question": "In The Matrix, which pill does Neo take?",
+  "answer": "The red pill",
+  "fact": "The blue pill would have sent him back to his normal life.",
+  "source": "https://en.wikipedia.org/wiki/The_Matrix",
+  "options": [
+   "The red pill",
+   "The blue pill",
+   "The green pill",
+   "The white pill"
+  ]
+ },
+ {
+  "round": 1,
+  "type": "true_false",
+  "question": "True or false: Blade Runner is based on a novel by Philip K. Dick.",
+  "answer": "True",
+  "fact": "The book: Do Androids Dream of Electric Sheep? (1968).",
+  "source": "https://en.wikipedia.org/wiki/Blade_Runner"
+ },
+ {
+  "round": 2,
+  "type": "multiple_choice",
+  "question": "Which walled-off district is added by Phantom Liberty?",
+  "answer": "Dogtown",
+  "fact": "Dogtown is run by Kurt Hansen and his Barghest militia.",
+  "source": "https://en.wikipedia.org/wiki/Cyberpunk_2077:_Phantom_Liberty",
+  "options": [
+   "Dogtown",
+   "Santo Domingo",
+   "Heywood",
+   "Westbrook"
+  ]
+ },
+ {
+  "round": 2,
+  "type": "multiple_choice",
+  "question": "Which character does Idris Elba play in Phantom Liberty?",
+  "answer": "Solomon Reed",
+  "fact": "Elba is also a DJ: the radio station Impulse 99.9 plays his tracks.",
+  "source": "https://en.wikipedia.org/wiki/Cyberpunk_2077:_Phantom_Liberty",
+  "options": [
+   "Solomon Reed",
+   "Kurt Hansen",
+   "Goro Takemura",
+   "Adam Smasher"
+  ]
+ },
+ {
+  "round": 2,
+  "type": "multiple_choice",
+  "question": "What is the mercs' bar run by Rogue in Night City?",
+  "answer": "The Afterlife",
+  "fact": "The Afterlife was rebuilt inside an old morgue.",
+  "source": "https://cyberpunk.fandom.com/wiki/Afterlife",
+  "options": [
+   "The Afterlife",
+   "Lizzie's Bar",
+   "Totentanz",
+   "El Coyote Cojo"
+  ]
+ },
+ {
+  "round": 2,
+  "type": "odd_one_out",
+  "question": "Odd one out: which is NOT a Cyberpunk 2077 gang?",
+  "answer": "Capsules",
+  "fact": "The Capsules are Kaneda's biker gang in Akira.",
+  "source": "https://www.pcgamer.com/cyberpunk-2077-gangs-factions ; https://en.wikipedia.org/wiki/Akira_(1988_film)",
+  "options": [
+   "Maelstrom",
+   "Valentinos",
+   "Tyger Claws",
+   "Capsules"
+  ]
+ },
+ {
+  "round": 2,
+  "type": "multiple_choice",
+  "question": "In Edgerunners, which implant lets David move at super speed?",
+  "answer": "Sandevistan",
+  "fact": "It is a military-grade spinal implant.",
+  "source": "https://en.wikipedia.org/wiki/Cyberpunk:_Edgerunners",
+  "options": [
+   "Sandevistan",
+   "Mantis Blades",
+   "Kiroshi Optics",
+   "Gorilla Arms"
+  ]
+ },
+ {
+  "round": 2,
+  "type": "multiple_choice",
+  "question": "In Edgerunners, where does Lucy dream of going?",
+  "answer": "The Moon",
+  "fact": "In the last scene, Lucy finally walks on the Moon, without David.",
+  "source": "https://looper.com/1036614/the-ending-of-cyberpunk-edgerunners-explained",
+  "options": [
+   "The Moon",
+   "Mars",
+   "Tokyo",
+   "An orbital hotel"
+  ]
+ },
+ {
+  "round": 2,
+  "type": "multiple_choice",
+  "question": "Who composed the music for Blade Runner (1982)?",
+  "answer": "Vangelis",
+  "fact": "Zimmer co-scored the sequel, Blade Runner 2049.",
+  "source": "https://en.wikipedia.org/wiki/Blade_Runner",
+  "options": [
+   "Vangelis",
+   "Hans Zimmer",
+   "Jean-Michel Jarre",
+   "Giorgio Moroder"
+  ]
+ },
+ {
+  "round": 2,
+  "type": "multiple_choice",
+  "question": "What is the name of Morpheus's ship in The Matrix?",
+  "answer": "Nebuchadnezzar",
+  "fact": "The film is set in a fake 1999; the real year is about 2199.",
+  "source": "https://en.wikipedia.org/wiki/The_Matrix",
+  "options": [
+   "Nebuchadnezzar",
+   "Logos",
+   "Hammer",
+   "Osiris"
+  ]
+ },
+ {
+  "round": 2,
+  "type": "which_came_first",
+  "question": "Which came first: Blade Runner or The Matrix?",
+  "answer": "Blade Runner",
+  "fact": "The Matrix came out 17 years later, in March 1999.",
+  "source": "https://en.wikipedia.org/wiki/Blade_Runner ; https://en.wikipedia.org/wiki/The_Matrix",
+  "options": [
+   "Blade Runner",
+   "The Matrix"
+  ],
+  "years": {
+   "Blade Runner": "1982",
+   "The Matrix": "1999"
+  }
+ },
+ {
+  "round": 2,
+  "type": "complete_the_quote",
+  "question": "Complete Roy Batty's line: \"...lost in time, like ___ in rain.\"",
+  "answer": "tears",
+  "fact": "Actor Rutger Hauer rewrote this speech himself before filming.",
+  "source": "https://en.wikipedia.org/wiki/Blade_Runner"
+ },
+ {
+  "round": 3,
+  "type": "multiple_choice",
+  "question": "What is Johnny Silverhand's signature handgun?",
+  "answer": "Malorian Arms 3516",
+  "fact": "V gets it from Grayson in the side job Chippin' In.",
+  "source": "https://cyberpunk.fandom.com/wiki/Johnny_Silverhand",
+  "options": [
+   "Malorian Arms 3516",
+   "Skippy",
+   "Militech Crusher",
+   "Kang Tao Type-31"
+  ]
+ },
+ {
+  "round": 3,
+  "type": "multiple_choice",
+  "question": "Who founded Night City?",
+  "answer": "Richard Night",
+  "fact": "Richard Night was murdered in 1998.",
+  "source": "https://cyberpunk.fandom.com/wiki/Night_City",
+  "options": [
+   "Richard Night",
+   "Saburo Arasaka",
+   "Kerry Eurodyne",
+   "Lucius Rhyne"
+  ]
+ },
+ {
+  "round": 3,
+  "type": "multiple_choice",
+  "question": "Samurai's songs in the game are sung by the singer of which band?",
+  "answer": "Refused",
+  "fact": "Refused is a Swedish punk band; its singer is Dennis Lyxzén.",
+  "source": "https://cyberpunk.fandom.com/wiki/Johnny_Silverhand",
+  "options": [
+   "Refused",
+   "Ghost",
+   "In Flames",
+   "Rammstein"
+  ]
+ },
+ {
+  "round": 3,
+  "type": "multiple_choice",
+  "question": "Which netrunner created the Soulkiller program?",
+  "answer": "Alt Cunningham",
+  "fact": "Alt was Johnny Silverhand's girlfriend.",
+  "source": "https://cyberpunk.fandom.com/wiki/Altiera_Cunningham",
+  "options": [
+   "Alt Cunningham",
+   "Lucy Kushinada",
+   "Song So Mi",
+   "T-Bug"
+  ]
+ },
+ {
+  "round": 3,
+  "type": "timeline_order",
+  "question": "Put these Cyberpunk tabletop editions in release order.",
+  "answer": "Cyberpunk (1988) → Cyberpunk 2020 (1990) → Cyberpunk Red (2020)",
+  "fact": "Cyberpunk Red's core book came out a month before the game.",
+  "source": "https://en.wikipedia.org/wiki/Cyberpunk_(role-playing_game)",
+  "options": [
+   "Cyberpunk Red",
+   "Cyberpunk (first edition)",
+   "Cyberpunk 2020"
+  ]
+ },
+ {
+  "round": 3,
+  "type": "which_came_first",
+  "question": "Which came first: the Shadowrun RPG or the Cyberpunk RPG?",
+  "answer": "Cyberpunk",
+  "fact": "Shadowrun (FASA, 1989) mixes cyberpunk with elves and magic.",
+  "source": "https://en.wikipedia.org/wiki/Cyberpunk_(role-playing_game) ; https://en.wikipedia.org/wiki/Shadowrun",
+  "options": [
+   "Shadowrun",
+   "Cyberpunk"
+  ],
+  "years": {
+   "Shadowrun": "1989",
+   "Cyberpunk": "1988"
+  }
+ },
+ {
+  "round": 3,
+  "type": "closest_number",
+  "question": "How many Oscars did The Matrix (1999) win?",
+  "answer": "4",
+  "fact": "Editing, Sound, Sound Effects Editing and Visual Effects.",
+  "source": "https://en.wikipedia.org/wiki/The_Matrix"
+ },
+ {
+  "round": 3,
+  "type": "multiple_choice",
+  "question": "Who wrote the 1983 short story \"Cyberpunk\" that named the genre?",
+  "answer": "Bruce Bethke",
+  "fact": "It ran in Amazing Stories magazine in 1983.",
+  "source": "https://en.wikipedia.org/wiki/Cyberpunk_(short_story)",
+  "options": [
+   "Bruce Bethke",
+   "Bruce Sterling",
+   "Rudy Rucker",
+   "Pat Cadigan"
+  ]
+ },
+ {
+  "round": 3,
+  "type": "true_false",
+  "question": "True or false: Philip K. Dick lived to see Blade Runner in cinemas.",
+  "answer": "False",
+  "fact": "He died on 2 March 1982; the film opened on 25 June.",
+  "source": "https://en.wikipedia.org/wiki/Philip_K._Dick"
+ },
+ {
+  "round": 3,
+  "type": "odd_one_out",
+  "question": "Odd one out: which is NOT in Gibson's Sprawl trilogy?",
+  "answer": "Snow Crash",
+  "fact": "Snow Crash is by Neal Stephenson (1992).",
+  "source": "https://en.wikipedia.org/wiki/Neuromancer ; https://en.wikipedia.org/wiki/Snow_Crash",
+  "options": [
+   "Neuromancer",
+   "Count Zero",
+   "Mona Lisa Overdrive",
+   "Snow Crash"
+  ]
+ },
+ {
+  "round": 4,
+  "type": "multiple_choice",
+  "question": "Night City is built where which real California town stands?",
+  "answer": "Morro Bay",
+  "fact": "Morro Bay's people were moved to an area called Old Downtown.",
+  "source": "https://en.wikipedia.org/wiki/Cyberpunk_(role-playing_game) ; https://cyberpunk.fandom.com/wiki/Night_City",
+  "options": [
+   "Morro Bay",
+   "Monterey",
+   "San Luis Obispo",
+   "Santa Cruz"
+  ]
+ },
+ {
+  "round": 4,
+  "type": "multiple_choice",
+  "question": "Which rules system powers Cyberpunk 2020?",
+  "answer": "Interlock",
+  "fact": "Cyberpunk V3.0 (2005) switched to the Fuzion system.",
+  "source": "https://en.wikipedia.org/wiki/Cyberpunk_2020",
+  "options": [
+   "Interlock",
+   "Fuzion",
+   "d20 System",
+   "Storyteller"
+  ]
+ },
+ {
+  "round": 4,
+  "type": "multiple_choice",
+  "question": "What is K's serial number in Blade Runner 2049?",
+  "answer": "KD6-3.7",
+  "fact": "K is a Nexus-9 replicant made by Niander Wallace.",
+  "source": "https://en.wikipedia.org/wiki/Blade_Runner_2049",
+  "options": [
+   "KD6-3.7",
+   "N6MAA10816",
+   "2501",
+   "THX 1138"
+  ]
+ },
+ {
+  "round": 4,
+  "type": "multiple_choice",
+  "question": "In which short story did William Gibson coin \"cyberspace\"?",
+  "answer": "Burning Chrome",
+  "fact": "He later made the word famous in Neuromancer (1984).",
+  "source": "https://en.wikipedia.org/wiki/Neuromancer",
+  "options": [
+   "Burning Chrome",
+   "Johnny Mnemonic",
+   "New Rose Hotel",
+   "Count Zero"
+  ]
+ },
+ {
+  "round": 4,
+  "type": "closest_number",
+  "question": "How many years do Nexus-6 replicants live in Blade Runner?",
+  "answer": "4",
+  "fact": "The limit was meant to stop them from growing emotions.",
+  "source": "https://en.wikipedia.org/wiki/Replicant"
+ },
+ {
+  "round": 4,
+  "type": "timeline_order",
+  "question": "Put these events of Cyberpunk lore in order.",
+  "answer": "Arasaka Tower bombing (2023) → Cyberpunk Red era (2045) → Konpeki Plaza heist (2077)",
+  "fact": "Over half a century separates the bombing from V's story.",
+  "source": "https://en.wikipedia.org/wiki/Cyberpunk_2077 ; https://en.wikipedia.org/wiki/Cyberpunk_(role-playing_game)",
+  "options": [
+   "Konpeki Plaza heist",
+   "Arasaka Tower bombing",
+   "Cyberpunk Red era"
+  ]
+ },
+ {
+  "round": 4,
+  "type": "timeline_order",
+  "question": "Order these games by the year their story is set in.",
+  "answer": "Deus Ex: Human Revolution (2027) → Deus Ex (2052) → System Shock (2072)",
+  "fact": "Warren Spector worked on both System Shock and Deus Ex.",
+  "source": "https://en.wikipedia.org/wiki/Deus_Ex:_Human_Revolution ; https://en.wikipedia.org/wiki/Deus_Ex_(video_game) ; https://en.wikipedia.org/wiki/System_Shock",
+  "options": [
+   "System Shock",
+   "Deus Ex",
+   "Deus Ex: Human Revolution"
+  ]
+ },
+ {
+  "round": 4,
+  "type": "multiple_choice",
+  "question": "What is Songbird's real name in Phantom Liberty?",
+  "answer": "Song So Mi",
+  "fact": "She is a top netrunner working for the NUSA government.",
+  "source": "https://en.wikipedia.org/wiki/Cyberpunk_2077:_Phantom_Liberty",
+  "options": [
+   "Song So Mi",
+   "Alena Xenakis",
+   "Lucyna Kushinada",
+   "Hanako Arasaka"
+  ]
+ },
+ {
+  "round": 4,
+  "type": "multiple_choice",
+  "question": "In Neuromancer, what is the Tessier-Ashpool home called?",
+  "answer": "Villa Straylight",
+  "fact": "It sits on Freeside, a spinning space habitat.",
+  "source": "https://en.wikipedia.org/wiki/Neuromancer",
+  "options": [
+   "Villa Straylight",
+   "Citadel Station",
+   "Zalem",
+   "Arcology One"
+  ]
+ },
+ {
+  "round": 4,
+  "type": "multiple_choice",
+  "question": "What was Night City's name before it was renamed?",
+  "answer": "Coronado City",
+  "fact": "It was renamed Night City after its founder's death.",
+  "source": "https://cyberpunk.fandom.com/wiki/Night_City",
+  "options": [
+   "Coronado City",
+   "Bay City",
+   "New Port City",
+   "Old Downtown"
+  ]
+ }
+]
